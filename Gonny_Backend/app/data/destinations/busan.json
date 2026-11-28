@@ -32370,6 +32370,1708 @@
         "water",
         "leisure"
       ]
+    },
+    {
+      "id": "busan-restaurant-tour-2852250",
+      "name": "철마한우수목원",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "국립달음산자연휴양림 인근, 대표 메뉴는 한우모듬",
+      "latitude": 35.2943538074,
+      "longitude": 129.169311721,
+      "content_id": "2852250",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2852289",
+      "name": "해운대해물칼국수",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "임랑해수욕장 인근, 대표 메뉴는 해물칼국수",
+      "latitude": 35.3220220198,
+      "longitude": 129.2676929037,
+      "content_id": "2852289",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2872395",
+      "name": "미동암소정",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "아홉산숲 인근, 대표 메뉴는 생고기모듬",
+      "latitude": 35.2883099592,
+      "longitude": 129.1708987183,
+      "content_id": "2872395",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-850121",
+      "name": "꺼먹동네",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "칠암항 인근, 대표 메뉴는 아나고 회",
+      "latitude": 35.298547997,
+      "longitude": 129.2595446354,
+      "content_id": "850121",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2865941",
+      "name": "밤나무집",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "부산 치유의 숲 인근, 대표 메뉴는 추어탕",
+      "latitude": 35.2690173764,
+      "longitude": 129.1487003269,
+      "content_id": "2865941",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2832642",
+      "name": "풍원장시골밥상집",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "국립부산과학관 인근, 대표 메뉴는 돼지불고기정식",
+      "latitude": 35.1974101556,
+      "longitude": 129.2232124556,
+      "content_id": "2832642",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2845099",
+      "name": "바보낙지",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "오시리아 해안산책로 인근, 대표 메뉴는 낙지볶음",
+      "latitude": 35.1949130176,
+      "longitude": 129.2218930329,
+      "content_id": "2845099",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-850891",
+      "name": "용궁해물야채쟁반짜장",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "롯데월드 어드벤처 부산 인근, 대표 메뉴는 해물쟁반짜장",
+      "latitude": 35.1940032713,
+      "longitude": 129.2207191826,
+      "content_id": "850891",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2808104",
+      "name": "송정해녀집",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "국립수산과학관 인근, 대표 메뉴는 해산물모듬",
+      "latitude": 35.1860096285,
+      "longitude": 129.2133200952,
+      "content_id": "2808104",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2844698",
+      "name": "제주항통갈치",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "해동용궁사 인근, 대표 메뉴는 제주항스페셜",
+      "latitude": 35.1861028359,
+      "longitude": 129.2116665805,
+      "content_id": "2844698",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2844643",
+      "name": "진품물회",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "젖병등대 인근, 대표 메뉴는 물회",
+      "latitude": 35.2150026005,
+      "longitude": 129.2236758504,
+      "content_id": "2844643",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-850018",
+      "name": "고스락",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "임랑해수욕장 인근, 대표 메뉴는 돼지국밥",
+      "latitude": 35.322138,
+      "longitude": 129.269115,
+      "content_id": "850018",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2852301",
+      "name": "형제가든",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "아홉산숲 인근, 대표 메뉴는 생고기모듬",
+      "latitude": 35.2857321041,
+      "longitude": 129.1648718248,
+      "content_id": "2852301",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2872610",
+      "name": "월화횟집",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "칠암항 인근, 대표 메뉴는 붕장어회",
+      "latitude": 35.2982426937,
+      "longitude": 129.2592904085,
+      "content_id": "2872610",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2875311",
+      "name": "철마원조추어탕",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "부산 치유의 숲 인근, 대표 메뉴는 추어탕",
+      "latitude": 35.2683841323,
+      "longitude": 129.1496613718,
+      "content_id": "2875311",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2759611",
+      "name": "해풍가마솥",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "국립부산과학관 인근, 대표 메뉴는 코스메뉴",
+      "latitude": 35.215202578,
+      "longitude": 129.22364807,
+      "content_id": "2759611",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-1805578",
+      "name": "원조짚불곰장어 기장외가집",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "롯데월드 어드벤처 부산 인근, 대표 메뉴는 짚불곰장어",
+      "latitude": 35.1857540735,
+      "longitude": 129.2117535816,
+      "content_id": "1805578",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-1805619",
+      "name": "해변짚불곰장어",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "국립수산과학관 인근, 대표 메뉴는 짚불곰장어",
+      "latitude": 35.1853957788,
+      "longitude": 129.2115647203,
+      "content_id": "1805619",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2946078",
+      "name": "기장종가집곰장어",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "해동용궁사 인근, 대표 메뉴는 짚불곰장어",
+      "latitude": 35.1856346354,
+      "longitude": 129.2113425121,
+      "content_id": "2946078",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2785272",
+      "name": "고향연화",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "젖병등대 인근, 대표 메뉴는 스페셜 안심 카츠",
+      "latitude": 35.2172003907,
+      "longitude": 129.2245697189,
+      "content_id": "2785272",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2853031",
+      "name": "황토마루",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "바모스승마클럽 인근, 대표 메뉴는 황토마루 자유이용권",
+      "latitude": 35.3429147479,
+      "longitude": 129.1928139784,
+      "content_id": "2853031",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2853079",
+      "name": "만선해물탕",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "소두방공원 인근, 대표 메뉴는 만선해물탕",
+      "latitude": 35.3216704073,
+      "longitude": 129.1810766062,
+      "content_id": "2853079",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2853131",
+      "name": "부산조개창고",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "정관박물관 인근, 대표 메뉴는 무한리필",
+      "latitude": 35.3214426643,
+      "longitude": 129.181571014,
+      "content_id": "2853131",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2778443",
+      "name": "가야포차선지국",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gijang",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "윗골공원 인근, 대표 메뉴는 선지국밥",
+      "latitude": 35.3222845911,
+      "longitude": 129.1788639361,
+      "content_id": "2778443",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2847969",
+      "name": "브리타니",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gadeok",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "가덕도 인근, 대표 메뉴는 클래식 베녜",
+      "latitude": 35.0375815671,
+      "longitude": 128.8128719869,
+      "content_id": "2847969",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-1280921",
+      "name": "초원농원",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gangseo",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "대저생태공원 인근, 대표 메뉴는 왕갈비탕",
+      "latitude": 35.1922351334,
+      "longitude": 128.9829191816,
+      "content_id": "1280921",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2785277",
+      "name": "사천게장집",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gangseo",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "대저생태공원 인근, 대표 메뉴는 간장양념게장+재첩국",
+      "latitude": 35.1934916281,
+      "longitude": 128.9855682203,
+      "content_id": "2785277",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2869249",
+      "name": "푸디1354",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gangseo",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "두루팜 인근, 대표 메뉴는 특수모듬세트",
+      "latitude": 35.1855710768,
+      "longitude": 128.9029178872,
+      "content_id": "2869249",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2872496",
+      "name": "장룡수산 본점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gangseo",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "부산자원순환협력센터 인근, 대표 메뉴는 민물장어 소금구이",
+      "latitude": 35.1214496572,
+      "longitude": 128.8965341924,
+      "content_id": "2872496",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2872574",
+      "name": "박가네순두부",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gangseo",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "신호공원 인근, 대표 메뉴는 박가네순두부",
+      "latitude": 35.0807891429,
+      "longitude": 128.87619968,
+      "content_id": "2872574",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2872626",
+      "name": "강호중마라도물회",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gangseo",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "화전공원 인근, 대표 메뉴는 마라도물회",
+      "latitude": 35.1119654626,
+      "longitude": 128.8722212431,
+      "content_id": "2872626",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2911100",
+      "name": "정원오리촌",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gangseo",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "낙동아트센터 인근, 대표 메뉴는 오리소금구이",
+      "latitude": 35.0869029849,
+      "longitude": 128.9099027967,
+      "content_id": "2911100",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2911217",
+      "name": "합천일류돼지국밥",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gupo",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "삼락생태공원 인근, 대표 메뉴는 고기국밥",
+      "latitude": 35.1622969434,
+      "longitude": 128.9802313714,
+      "content_id": "2911217",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2838889",
+      "name": "툇마루",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gupo",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "화명생태공원 인근, 대표 메뉴는 툇마루 한상세트",
+      "latitude": 35.2342053444,
+      "longitude": 129.0090032538,
+      "content_id": "2838889",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2853156",
+      "name": "해물왕창칼국수",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gupo",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "삼락생태공원 인근, 대표 메뉴는 해물칼국수",
+      "latitude": 35.1726983453,
+      "longitude": 128.9837661395,
+      "content_id": "2853156",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2869439",
+      "name": "신라농원",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gupo",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "화명생태공원 인근, 대표 메뉴는 즉석 철판돼지갈비",
+      "latitude": 35.2116726427,
+      "longitude": 129.0059659703,
+      "content_id": "2869439",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2939476",
+      "name": "만드리곤드레밥",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gupo",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "삼락수상레포츠타운 인근, 대표 메뉴는 돌솥 곤드레 정식",
+      "latitude": 35.1772224436,
+      "longitude": 128.9523502271,
+      "content_id": "2939476",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-1855868",
+      "name": "부전돼지국밥",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "gupo",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "사상생활사박물관 인근, 대표 메뉴는 돼지국밥",
+      "latitude": 35.1641940107,
+      "longitude": 128.9839087537,
+      "content_id": "1855868",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2865403",
+      "name": "초함",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "seomyeon",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "성지곡수원지 인근, 대표 메뉴는 유황오리백숙",
+      "latitude": 35.1791980283,
+      "longitude": 129.0523488679,
+      "content_id": "2865403",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2838820",
+      "name": "주문진 막국수",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "seomyeon",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "부산 어린이대공원 인근, 대표 메뉴는 막국수",
+      "latitude": 35.1960005813,
+      "longitude": 129.0595347924,
+      "content_id": "2838820",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2938788",
+      "name": "엄마손팥칼국수",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "seomyeon",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "삼광사 인근, 대표 메뉴는 팥칼국수",
+      "latitude": 35.1636811397,
+      "longitude": 129.0352234262,
+      "content_id": "2938788",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2852685",
+      "name": "금강만두",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "seomyeon",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "부산 어린이대공원 인근, 대표 메뉴는 충무세트",
+      "latitude": 35.1961222312,
+      "longitude": 129.060245193,
+      "content_id": "2852685",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-574250",
+      "name": "남성관",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "seomyeon",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "삼광사 인근, 대표 메뉴는 짜장면",
+      "latitude": 35.1621923982,
+      "longitude": 129.0337263849,
+      "content_id": "574250",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2784321",
+      "name": "개금밀면",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "seomyeon",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "개금벚꽃길 인근, 대표 메뉴는 물밀면",
+      "latitude": 35.1524120806,
+      "longitude": 129.0250732334,
+      "content_id": "2784321",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-3486625",
+      "name": "한우고집 부산가야본점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "seomyeon",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "한국신발관 인근, 대표 메뉴는 한우특모둠",
+      "latitude": 35.1474261291,
+      "longitude": 129.0294941326,
+      "content_id": "3486625",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "busan-restaurant-tour-2869241",
+      "name": "공원집",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "seomyeon",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "가야공원 인근, 대표 메뉴는 오리불고기",
+      "latitude": 35.1456784239,
+      "longitude": 129.0290568117,
+      "content_id": "2869241",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
     }
   ],
   "featured_video": {

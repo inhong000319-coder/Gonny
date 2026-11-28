@@ -20,17 +20,31 @@ collect_place_candidates.py의 공통 부분(TourApiClient, lDongRegnCd 기반
 find_dedup_match와 같은 기준), 식당 공백 구역/장소 판정, 공백 장소별
 후보 선정, shortlist CSV 작성.
 
-후보 선정(요구사항 5)의 "가까운 순 최대 2곳" + "firstmenu 있는 후보
-우선"은 선정 시점에는 firstmenu를 모른다(areaBasedList2 응답에는 없고
-detailIntro2에만 있다) - 둘을 동시에 만족시키려고, 공백 장소마다 2km
-이내 미배정 후보 중 가장 가까운 DETAIL_POOL_SIZE_PER_GAP_PLACE(3)곳의
-상세를 먼저 조회하고, 그 결과로 (firstmenu 있음 여부, 거리) 순으로
-재정렬해 최종 FINAL_PICKS_PER_GAP_PLACE(2)곳만 남긴다(나머지 1곳은
-다른 공백 장소가 다시 고를 수 있게 미배정으로 되돌린다). "상세 조회는
-선정된 후보에 대해서만"이라는 요구사항의 "선정"을 이 3곳 예비 선정까지
-포함하는 것으로 해석했다 - 순수 거리만으로 2곳을 먼저 확정하면
-firstmenu를 아예 못 써보므로, 가장 가까운 소수(3곳)로 범위를 좁혀 상세
-호출 비용을 작게 유지하면서도 firstmenu 우선순위를 실제로 적용했다.
+후보 선정은 처음에는 모든 공백 장소를 공백 거리(gap_distance_km) 내림차순
+하나로만 처리했는데, 그러면 구역 한도가 내륙 대안(alternate) 장소의
+후보로 먼저 채워져 정작 메인(mvp_tier != alternate) 장소에는 후보가
+하나도 안 돌아가는 문제가 있었다(실행 결과로 확인됨). 그래서 3단계로
+나눴다(요구사항 1): 1단계 - 메인 공백 장소가 각각 1곳씩, 2단계 - 메인
+공백 장소가 각각 두 번째 1곳씩, 3단계 - 대안 공백 장소가 각각 1곳씩(최대
+1곳). 같은 단계 안에서는 여전히 gap_distance_km 내림차순이다. 구역별
+한도(AREA_CANDIDATE_LIMITS)는 이 3단계 순서 그대로 쌓인 리스트의
+앞에서부터 남기므로, 한도를 넘으면 3단계(대안) -> 2단계(메인 두 번째) ->
+1단계(메인 첫 번째) 순으로 잘려나간다(1단계가 가장 안전하게 보호됨).
+
+카페 제외(요구사항 2)는 "기본적으로 FD05 제외, 메인 1단계에서만 반경 안에
+FD05 아닌 후보가 전혀 없을 때 카페로 대체"라고 명시했고, 2단계·3단계는
+언급이 없어 그 둘은 예외 없이 FD05를 제외하기만 한다(대체도, 반경 확장도
+없음) - 이렇게 읽은 것은 해석의 여지가 있는 판단이라 보고에 남긴다. 같은
+이유로 반경 확장(요구사항 3)도 "메인 1단계"에서만 2km -> 4km로 한 번
+넓히고, 2단계·3단계는 2km 고정이다.
+
+firstmenu 있는 후보 우선 규칙(가까운 최대 DETAIL_POOL_SIZE_PER_GAP_PLACE
+(3)곳의 상세를 조회해 (firstmenu 유무, 거리) 순으로 정렬 후 1곳만 남기고
+나머지는 다른 공백 장소가 다시 고를 수 있게 미배정으로 되돌림)은 단계와
+무관하게 그대로 쓴다(요구사항 4) - 카페 대체 픽(요구사항 2의 예외)만은
+이미 "FD05 중 가장 가까운 1곳"으로 후보가 정해져 있으므로 이 풀/재정렬
+없이 상세만 한 번 조회한다.
+
 firstmenu가 진짜 TourAPI detailIntro2 필드인지는 이 저장소에
 DETAIL_INTRO_HOURS_FIELDS_BY_CONTENT_TYPE 같은 검증된 상수가 없어
 직접 실행으로 확인하지 못했다 - 다만 local_only/data/
@@ -68,6 +82,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from app.core.settings import Settings  # noqa: E402
+from app.domains.destination_catalog.schemas import ALTERNATE_TIER  # noqa: E402
 from app.domains.rule_planner.services.travel_estimate import haversine_distance_km  # noqa: E402
 from app.services.external_clients import TOUR_API_LDONG_REGN_CD_BY_CITY, TourApiClient  # noqa: E402
 
@@ -105,21 +120,28 @@ EXISTING_RESTAURANT_DEDUP_SIMILARITY_THRESHOLD = 0.45
 TARGET_AREAS = ["gijang", "gadeok", "gangseo", "gupo", "seomyeon"]
 GAP_DISTANCE_KM_THRESHOLD = 3.0
 
-# 공백 장소 하나당 찾는 후보 반경과 최종 픽 수.
+# 공백 장소 하나당 찾는 후보 반경(메인 1단계에서 후보가 전혀 없으면
+# EXPANDED_CANDIDATE_SEARCH_RADIUS_KM으로 한 번만 넓힌다 - 요구사항 3).
 CANDIDATE_SEARCH_RADIUS_KM = 2.0
-FINAL_PICKS_PER_GAP_PLACE = 2
+EXPANDED_CANDIDATE_SEARCH_RADIUS_KM = 4.0
 # firstmenu 우선순위를 실제로 적용하기 위한 예비 후보 풀 크기 - 모듈
 # docstring의 설계 설명 참고.
 DETAIL_POOL_SIZE_PER_GAP_PLACE = 3
 
-# 구역별 최종 후보 수 한도(요구사항 5) - 합 56, "50곳 안팎" 목표에 맞춘
-# 고정값. 넘으면 공백 거리가 큰 장소의 후보부터 남긴다.
+# 카페/전통찻집 분류 코드 - 기본적으로 선정 대상에서 뺀다(요구사항 2).
+CAFE_LCLS_SYSTM2 = "FD05"
+CAFE_FALLBACK_EVIDENCE_NOTE = "카페 대체 후보 - 식사 적합성 확인 필요"
+RADIUS_EXPANDED_EVIDENCE_NOTE = "반경 4km 확장"
+
+# 구역별 최종 후보 수 한도(요구사항 5, 서면만 10->14로 상향) - 넘으면
+# 처리 순서(1단계 메인 1픽 -> 2단계 메인 2픽 -> 3단계 대안 1픽)의
+# 뒤쪽부터 잘린다.
 AREA_CANDIDATE_LIMITS: dict[str, int] = {
     "gijang": 24,
     "gangseo": 8,
     "gadeok": 6,
     "gupo": 6,
-    "seomyeon": 10,
+    "seomyeon": 14,
 }
 
 CSV_FIELDNAMES = [
@@ -233,6 +255,7 @@ def analyze_gap_places(target_places: list[dict], existing_restaurants: list[dic
                     "latitude": place.get("latitude"),
                     "longitude": place.get("longitude"),
                     "gap_distance_km": distance_km,
+                    "mvp_tier": place.get("mvp_tier"),
                 }
             )
     return by_area
@@ -251,79 +274,199 @@ def build_gap_summary(gap_analysis: dict) -> dict:
     return summary
 
 
+def _candidates_within_radius(
+    gap_place: dict, geocoded_candidates: list[dict], claimed_content_ids: set[str], radius_km: float
+) -> list[tuple[float, dict]]:
+    in_range = []
+    for candidate in geocoded_candidates:
+        content_id = candidate.get("contentid")
+        if not content_id or content_id in claimed_content_ids:
+            continue
+        distance_km = haversine_distance_km(
+            gap_place["latitude"], gap_place["longitude"], candidate["latitude"], candidate["longitude"]
+        )
+        if distance_km <= radius_km:
+            in_range.append((distance_km, candidate))
+    in_range.sort(key=lambda pair: pair[0])
+    return in_range
+
+
+def _pick_best_from_pool(
+    pool: list[tuple[float, dict]],
+    claimed_content_ids: set[str],
+    client: TourApiClient,
+    call_counter: list[int],
+    cache: dict[str, dict],
+) -> tuple[float, dict, str | None]:
+    """(요구사항 4) 풀(최대 DETAIL_POOL_SIZE_PER_GAP_PLACE곳)의 상세를
+    전부 조회해 (firstmenu 유무, 거리) 순으로 정렬하고 1곳만 남긴다.
+    나머지는 다른 공백 장소가 다시 고를 수 있게 미배정으로 되돌린다."""
+    enriched = []
+    for distance_km, candidate in pool:
+        content_id = candidate["contentid"]
+        claimed_content_ids.add(content_id)  # 상세 조회 중 다른 공백 장소가 동시에 집어가지 않게 임시 선점
+        detail_intro = fetch_restaurant_detail(client, candidate, call_counter, cache)
+        firstmenu = (detail_intro or {}).get("firstmenu") or None
+        enriched.append((distance_km, candidate, firstmenu))
+
+    enriched.sort(key=lambda row: (row[2] is None, row[0]))
+    best = enriched[0]
+    for distance_km, candidate, _firstmenu in enriched[1:]:
+        claimed_content_ids.discard(candidate["contentid"])
+    return best
+
+
+def _pick_one_candidate(
+    gap_place: dict,
+    geocoded_candidates: list[dict],
+    claimed_content_ids: set[str],
+    cafe_seen_content_ids: set[str],
+    client: TourApiClient,
+    call_counter: list[int],
+    cache: dict[str, dict],
+    *,
+    allow_cafe_fallback: bool,
+    allow_radius_expansion: bool,
+) -> dict | None:
+    """공백 장소 하나에 대해 이번 단계의 픽 1곳을 고른다(없으면 None).
+    allow_cafe_fallback/allow_radius_expansion은 메인 1단계에서만 True다
+    (요구사항 2·3) - 메인 2단계·대안 3단계는 2km 고정, FD05 예외 없음."""
+    if gap_place["latitude"] is None or gap_place["longitude"] is None:
+        return None
+
+    radii = [CANDIDATE_SEARCH_RADIUS_KM]
+    if allow_radius_expansion:
+        radii.append(EXPANDED_CANDIDATE_SEARCH_RADIUS_KM)
+
+    for radius_index, radius_km in enumerate(radii):
+        in_range = _candidates_within_radius(gap_place, geocoded_candidates, claimed_content_ids, radius_km)
+        if not in_range:
+            continue  # 이 반경엔 후보가 전혀 없음 - 다음(더 넓은) 반경으로
+
+        non_cafe = [pair for pair in in_range if pair[1].get("lcls_systm2") != CAFE_LCLS_SYSTM2]
+        cafe = [pair for pair in in_range if pair[1].get("lcls_systm2") == CAFE_LCLS_SYSTM2]
+        for _, candidate in cafe:
+            cafe_seen_content_ids.add(candidate["contentid"])
+
+        notes = [RADIUS_EXPANDED_EVIDENCE_NOTE] if radius_index > 0 else []
+
+        if non_cafe:
+            pool = non_cafe[:DETAIL_POOL_SIZE_PER_GAP_PLACE]
+            distance_km, candidate, firstmenu = _pick_best_from_pool(pool, claimed_content_ids, client, call_counter, cache)
+            return _build_selection(candidate, gap_place, distance_km, firstmenu, notes)
+
+        if allow_cafe_fallback and cafe:
+            distance_km, candidate = cafe[0]
+            claimed_content_ids.add(candidate["contentid"])
+            detail_intro = fetch_restaurant_detail(client, candidate, call_counter, cache)
+            firstmenu = (detail_intro or {}).get("firstmenu") or None
+            notes.append(CAFE_FALLBACK_EVIDENCE_NOTE)
+            return _build_selection(candidate, gap_place, distance_km, firstmenu, notes)
+
+        # 이 반경엔 카페만 있고 카페 대체가 허용되지 않음 - 다음(더 넓은) 반경 시도
+    return None
+
+
+def _build_selection(candidate: dict, gap_place: dict, distance_km: float, firstmenu: str | None, notes: list[str]) -> dict:
+    return {
+        **candidate,
+        "firstmenu": firstmenu,
+        "fills_gap_place": gap_place["name"],
+        "fills_gap_place_id": gap_place["id"],
+        "dist_to_nearest_existing_restaurant_gap_km": round(distance_km, 3),
+        "evidence_source": " + ".join(notes),
+    }
+
+
 def select_candidates_for_gap_places(
     client: TourApiClient,
     gap_analysis: dict,
     new_candidates: list[dict],
     call_counter: list[int],
     cache: dict[str, dict],
-) -> tuple[list[dict], list[dict]]:
-    """(요구사항 5) 모든 공백 장소를 구역과 무관하게 공백 거리가 큰
-    순서로 정렬해 처리한다 - 희소한 후보를 더 심한 공백부터 우선 배정
-    하면서, 구역별 한도 초과 시에도 "뒤에 처리된(공백이 작은) 장소"의
-    후보가 먼저 잘려나가게 한다(구역 안에서의 순서도 이미 공백이 큰
-    순서이므로).
+) -> tuple[list[dict], list[dict], dict]:
+    """(요구사항 1) 처리를 3단계로 나눈다 - 1단계: 메인(mvp_tier !=
+    alternate) 공백 장소가 각각 1곳씩, 2단계: 메인 공백 장소가 각각 두
+    번째 1곳씩, 3단계: 대안 공백 장소가 각각 1곳씩(최대 1곳). 같은 단계
+    안에서는 gap_distance_km 내림차순. 이미 다른 장소가 고른 후보는
+    claimed_content_ids로 다시 고르지 않는다.
 
-    Returns (selected, excluded) - selected는 구역 한도까지 통과한 최종
-    후보(fills_gap_place 등 포함), excluded는 상세 풀에서 탈락했거나
-    구역 한도로 잘린 후보(exclude_reason 포함)."""
+    Returns (selected, excluded, main_place_coverage) - selected는 구역
+    한도(이 3단계 순서 그대로 앞에서부터 유지)까지 통과한 최종 후보,
+    excluded는 구역 한도 초과(area_limit_exceeded)·카페라서 제외
+    (cafe_excluded)된 후보, main_place_coverage는 구역별 메인 공백 장소
+    커버리지(요구사항 6)."""
     all_gap_places = [
-        {**gap_place, "area": area}
-        for area, data in gap_analysis.items()
-        for gap_place in data["gap_places"]
+        {**gap_place, "area": area} for area, data in gap_analysis.items() for gap_place in data["gap_places"]
     ]
-    all_gap_places.sort(key=lambda p: p["gap_distance_km"], reverse=True)
+    main_gap_places = sorted(
+        (gp for gp in all_gap_places if gp.get("mvp_tier") != ALTERNATE_TIER),
+        key=lambda p: p["gap_distance_km"],
+        reverse=True,
+    )
+    alternate_gap_places = sorted(
+        (gp for gp in all_gap_places if gp.get("mvp_tier") == ALTERNATE_TIER),
+        key=lambda p: p["gap_distance_km"],
+        reverse=True,
+    )
 
     claimed_content_ids: set[str] = set()
+    cafe_seen_content_ids: set[str] = set()
     per_area_selected: dict[str, list[dict]] = {area: [] for area in TARGET_AREAS}
-    excluded: list[dict] = []
 
     geocoded_candidates = [c for c in new_candidates if c.get("latitude") is not None and c.get("longitude") is not None]
+    candidates_by_id = {c["contentid"]: c for c in geocoded_candidates if c.get("contentid")}
 
-    for gap_place in all_gap_places:
-        if gap_place["latitude"] is None or gap_place["longitude"] is None:
-            continue
-        nearby = []
-        for candidate in geocoded_candidates:
-            content_id = candidate.get("contentid")
-            if not content_id or content_id in claimed_content_ids:
-                continue
-            distance_km = haversine_distance_km(
-                gap_place["latitude"], gap_place["longitude"], candidate["latitude"], candidate["longitude"]
-            )
-            if distance_km <= CANDIDATE_SEARCH_RADIUS_KM:
-                nearby.append((distance_km, candidate))
-        nearby.sort(key=lambda pair: pair[0])
-        detail_pool = nearby[:DETAIL_POOL_SIZE_PER_GAP_PLACE]
+    # 1단계: 메인 공백 장소 각각 1곳 (카페 대체·반경 확장 허용).
+    for gap_place in main_gap_places:
+        pick = _pick_one_candidate(
+            gap_place,
+            geocoded_candidates,
+            claimed_content_ids,
+            cafe_seen_content_ids,
+            client,
+            call_counter,
+            cache,
+            allow_cafe_fallback=True,
+            allow_radius_expansion=True,
+        )
+        if pick is not None:
+            per_area_selected[gap_place["area"]].append(pick)
 
-        enriched_pool = []
-        for distance_km, candidate in detail_pool:
-            content_id = candidate["contentid"]
-            claimed_content_ids.add(content_id)  # 상세 조회 중 다른 공백 장소가 동시에 집어가지 않게 임시 선점
-            detail_intro = fetch_restaurant_detail(client, candidate, call_counter, cache)
-            firstmenu = (detail_intro or {}).get("firstmenu") or None
-            enriched_pool.append((distance_km, candidate, firstmenu))
+    # 2단계: 메인 공백 장소 각각 두 번째 1곳 (2km 고정, 카페 대체 없음).
+    for gap_place in main_gap_places:
+        pick = _pick_one_candidate(
+            gap_place,
+            geocoded_candidates,
+            claimed_content_ids,
+            cafe_seen_content_ids,
+            client,
+            call_counter,
+            cache,
+            allow_cafe_fallback=False,
+            allow_radius_expansion=False,
+        )
+        if pick is not None:
+            per_area_selected[gap_place["area"]].append(pick)
 
-        # firstmenu 있는 후보 우선, 그 다음 가까운 순.
-        enriched_pool.sort(key=lambda row: (row[2] is None, row[0]))
-        final_picks = enriched_pool[:FINAL_PICKS_PER_GAP_PLACE]
-        losers = enriched_pool[FINAL_PICKS_PER_GAP_PLACE:]
-
-        for distance_km, candidate, _firstmenu in losers:
-            claimed_content_ids.discard(candidate["contentid"])  # 다른 공백 장소가 다시 고를 수 있게 되돌림
-
-        for distance_km, candidate, firstmenu in final_picks:
-            per_area_selected[gap_place["area"]].append(
-                {
-                    **candidate,
-                    "firstmenu": firstmenu,
-                    "fills_gap_place": gap_place["name"],
-                    "fills_gap_place_id": gap_place["id"],
-                    "dist_to_nearest_existing_restaurant_gap_km": round(distance_km, 3),
-                }
-            )
+    # 3단계: 대안 공백 장소 각각 1곳 (2km 고정, 카페 대체 없음, 최대 1곳).
+    for gap_place in alternate_gap_places:
+        pick = _pick_one_candidate(
+            gap_place,
+            geocoded_candidates,
+            claimed_content_ids,
+            cafe_seen_content_ids,
+            client,
+            call_counter,
+            cache,
+            allow_cafe_fallback=False,
+            allow_radius_expansion=False,
+        )
+        if pick is not None:
+            per_area_selected[gap_place["area"]].append(pick)
 
     selected: list[dict] = []
+    excluded: list[dict] = []
     for area, candidates in per_area_selected.items():
         limit = AREA_CANDIDATE_LIMITS[area]
         kept = candidates[:limit]
@@ -333,7 +476,33 @@ def select_candidates_for_gap_places(
             claimed_content_ids.discard(item["contentid"])
             excluded.append({**item, "exclude_reason": "area_limit_exceeded"})
 
-    return selected, excluded
+    already_excluded_ids = {item["contentid"] for item in excluded}
+    selected_content_ids = {item["contentid"] for item in selected}
+    for content_id in cafe_seen_content_ids:
+        if content_id in selected_content_ids or content_id in already_excluded_ids:
+            continue
+        candidate = candidates_by_id.get(content_id)
+        if candidate is not None:
+            excluded.append({**candidate, "exclude_reason": "cafe_excluded"})
+
+    main_place_coverage = _build_main_place_coverage(main_gap_places, selected)
+
+    return selected, excluded, main_place_coverage
+
+
+def _build_main_place_coverage(main_gap_places: list[dict], selected: list[dict]) -> dict:
+    """(요구사항 6) 구역별로 메인 공백 장소 수·후보를 받은 수·못 받은
+    장소 이름 목록."""
+    selected_place_ids = {item["fills_gap_place_id"] for item in selected}
+    coverage: dict[str, dict] = {area: {"main_gap_place_count": 0, "received_candidate_count": 0, "missing_main_place_names": []} for area in TARGET_AREAS}
+    for gap_place in main_gap_places:
+        area_coverage = coverage[gap_place["area"]]
+        area_coverage["main_gap_place_count"] += 1
+        if gap_place["id"] in selected_place_ids:
+            area_coverage["received_candidate_count"] += 1
+        else:
+            area_coverage["missing_main_place_names"].append(gap_place["name"])
+    return coverage
 
 
 def fetch_restaurant_detail(
@@ -387,7 +556,7 @@ def build_csv_rows(selected: list[dict]) -> list[dict]:
                 "google_rating": "",
                 "google_rating_count": "",
                 "price_level": "",
-                "evidence_source": "",
+                "evidence_source": item.get("evidence_source") or "",
                 "confidence": "",
             }
         )
@@ -454,12 +623,12 @@ def collect_restaurant_candidates(client: TourApiClient, *, list_only: bool = Fa
 
     cache = load_detail_cache(DETAIL_CACHE_PATH)
     try:
-        selected, selection_excluded = select_candidates_for_gap_places(
+        selected, selection_excluded, main_place_coverage = select_candidates_for_gap_places(
             client, gap_analysis, new_candidates, call_counter, cache
         )
     except QuotaExceeded:
         partial = True
-        selected, selection_excluded = [], []
+        selected, selection_excluded, main_place_coverage = [], [], {}
     finally:
         save_detail_cache(cache, DETAIL_CACHE_PATH)
 
@@ -482,6 +651,7 @@ def collect_restaurant_candidates(client: TourApiClient, *, list_only: bool = Fa
             "new_candidate_count": len(new_candidates),
             "selected_candidate_count": len(selected),
             "selected_by_area": dict(Counter(_area_of_selected(item, gap_analysis) for item in selected)),
+            "main_place_coverage": main_place_coverage,
             "stage1_api_call_count": stage1_api_call_count,
             "stage2_api_call_count": stage2_api_call_count,
             "api_call_count_total": call_counter[0],
@@ -563,6 +733,14 @@ def main(argv: list[str] | None = None) -> None:
             f"2단계 API 호출 {summary['stage2_api_call_count']}회, "
             f"합계 {summary['api_call_count_total']}회"
         )
+        print("\n메인 공백 장소 커버리지 (구역별):")
+        for area, coverage in summary.get("main_place_coverage", {}).items():
+            print(
+                f"  {area}: 메인 공백 장소 {coverage['main_gap_place_count']}곳 중 "
+                f"{coverage['received_candidate_count']}곳이 후보를 받음"
+            )
+            if coverage["missing_main_place_names"]:
+                print(f"    !! 후보를 못 받은 메인 장소: {', '.join(coverage['missing_main_place_names'])}")
         csv_path = DEFAULT_CSV_PATH
         write_shortlist_csv(build_csv_rows(result["selected_candidates"]), csv_path)
         print(f"shortlist CSV: {csv_path}")

@@ -90,9 +90,14 @@ def gap_place(**overrides) -> dict:
         "latitude": 0.0,
         "longitude": 0.0,
         "gap_distance_km": 5.0,
+        "mvp_tier": "core",  # 기본은 메인 장소 - 대안은 mvp_tier=crcb.ALTERNATE_TIER로 명시해서 만든다
     }
     data.update(overrides)
     return data
+
+
+def cafe_candidate(**overrides) -> dict:
+    return new_candidate(lcls_systm2=crcb.CAFE_LCLS_SYSTM2, **overrides)
 
 
 # --- find_existing_restaurant_duplicate / partition (요구사항 3) -----------
@@ -186,20 +191,22 @@ def test_build_gap_summary_reports_median_and_max_distance(monkeypatch) -> None:
     assert summary["gijang"]["nearest_restaurant_distance_km_max"] == 5.0
 
 
-# --- select_candidates_for_gap_places (요구사항 5) --------------------------
+# --- select_candidates_for_gap_places (요구사항 1~5) ------------------------
 
 
-def test_select_candidates_excludes_candidates_outside_the_search_radius(monkeypatch) -> None:
+def test_select_candidates_excludes_candidates_outside_even_the_expanded_search_radius(monkeypatch) -> None:
+    # 메인 1단계는 4km까지 넓히므로, 진짜 범위 밖(4km보다 먼)인지를 봐야 한다.
     fake_distance_by_latitude_diff(monkeypatch)
     gap_analysis = {"gijang": {"gap_places": [gap_place(latitude=0.0, gap_distance_km=5.0)]}}
-    far_candidate = new_candidate(contentid="200001", latitude=crcb.CANDIDATE_SEARCH_RADIUS_KM + 0.5)
+    far_candidate = new_candidate(contentid="200001", latitude=crcb.EXPANDED_CANDIDATE_SEARCH_RADIUS_KM + 0.5)
     client = FakeTourApiClient()
-    selected, excluded = crcb.select_candidates_for_gap_places(client, gap_analysis, [far_candidate], [0], {})
+    selected, excluded, coverage = crcb.select_candidates_for_gap_places(client, gap_analysis, [far_candidate], [0], {})
     assert selected == []
     assert client.detail_intro_calls == []  # 반경 밖이면 상세 조회도 안 한다
+    assert coverage["gijang"]["missing_main_place_names"] == ["공백 장소"]
 
 
-def test_select_candidates_picks_at_most_two_per_gap_place(monkeypatch) -> None:
+def test_select_candidates_picks_at_most_two_per_main_gap_place(monkeypatch) -> None:
     fake_distance_by_latitude_diff(monkeypatch)
     gap_analysis = {"gijang": {"gap_places": [gap_place(gap_distance_km=5.0)]}}
     candidates = [
@@ -207,13 +214,28 @@ def test_select_candidates_picks_at_most_two_per_gap_place(monkeypatch) -> None:
         for i in range(1, 5)  # 0.1, 0.2, 0.3, 0.4km - 전부 반경 안
     ]
     client = FakeTourApiClient()
-    selected, excluded = crcb.select_candidates_for_gap_places(client, gap_analysis, candidates, [0], {})
-    assert len(selected) == crcb.FINAL_PICKS_PER_GAP_PLACE == 2
+    selected, excluded, coverage = crcb.select_candidates_for_gap_places(client, gap_analysis, candidates, [0], {})
+    assert len(selected) == 2  # 메인 장소는 1단계+2단계로 최대 2곳
+    assert coverage["gijang"]["received_candidate_count"] == 1
+    assert coverage["gijang"]["missing_main_place_names"] == []
+
+
+def test_select_candidates_alternate_gap_place_gets_at_most_one(monkeypatch) -> None:
+    fake_distance_by_latitude_diff(monkeypatch)
+    gap_analysis = {
+        "gijang": {"gap_places": [gap_place(mvp_tier=crcb.ALTERNATE_TIER, gap_distance_km=5.0)]}
+    }
+    candidates = [new_candidate(contentid=f"20000{i}", latitude=0.1 * i) for i in range(1, 5)]
+    client = FakeTourApiClient()
+    selected, excluded, coverage = crcb.select_candidates_for_gap_places(client, gap_analysis, candidates, [0], {})
+    assert len(selected) == 1  # 대안 장소는 3단계에서 1곳만
+    # 대안 장소는 메인 커버리지 집계 대상이 아니다.
+    assert coverage["gijang"]["main_gap_place_count"] == 0
 
 
 def test_select_candidates_prefers_firstmenu_over_a_closer_candidate_without_it(monkeypatch) -> None:
     # 예비 풀(3곳) 중 firstmenu가 있는 후보가 더 가까운 "firstmenu 없는"
-    # 후보를 최종 2곳에서 밀어낸다 - 모듈 docstring에서 설명한 설계.
+    # 후보를 밀어낸다 - 요구사항 4(firstmenu 우선 규칙은 단계 불문 유지).
     fake_distance_by_latitude_diff(monkeypatch)
     gap_analysis = {"gijang": {"gap_places": [gap_place(gap_distance_km=5.0)]}}
     c_nearest_no_menu = new_candidate(contentid="c1", latitude=0.10)
@@ -226,15 +248,49 @@ def test_select_candidates_prefers_firstmenu_over_a_closer_candidate_without_it(
             "c3": ({"firstmenu": "낙지볶음"}, "ok"),
         }
     )
-    selected, excluded = crcb.select_candidates_for_gap_places(
+    selected, excluded, _coverage = crcb.select_candidates_for_gap_places(
         client, gap_analysis, [c_nearest_no_menu, c_second_no_menu, c_third_has_menu], [0], {}
     )
+    # 1단계: 풀(c1,c2,c3) 중 firstmenu 있는 c3가 뽑힘. 2단계: 남은 c1,c2 중
+    # 더 가까운 c1이 뽑힘(캐시 재사용으로 상세 재호출 없이). c2는 끝까지 미선정.
     selected_ids = {c["contentid"] for c in selected}
-    assert selected_ids == {"c1", "c3"}  # c2(0.15, 메뉴 없음)가 c3(0.20, 메뉴 있음)에 밀려 탈락
-    assert excluded == []  # 공백 장소 하나뿐이라 구역 한도로 잘리지 않음
+    assert selected_ids == {"c1", "c3"}
+    assert excluded == []  # 공백 장소 하나뿐이라 구역 한도로 잘리지 않고, c2는 카페도 아니라 추적되지 않음
 
 
-def test_select_candidates_does_not_reselect_a_candidate_for_another_gap_place(monkeypatch) -> None:
+def test_select_candidates_does_not_reselect_a_candidate_already_claimed(monkeypatch) -> None:
+    # 메인 장소가 서로의 1단계 픽을 다시 고르지 않는지 - 두 장소가 겹치지
+    # 않는 자기 전용 후보 2곳씩을 갖도록 떨어뜨려 놓는다.
+    fake_distance_by_latitude_diff(monkeypatch)
+    gap_analysis = {
+        "gijang": {
+            "gap_places": [
+                gap_place(id="gp-high", name="공백 큰 곳", latitude=0.0, gap_distance_km=10.0),
+                gap_place(id="gp-low", name="공백 작은 곳", latitude=100.0, gap_distance_km=4.0),
+            ]
+        }
+    }
+    candidates_for_high = [new_candidate(contentid=f"h{i}", latitude=0.1 * i) for i in range(1, 3)]  # h1,h2
+    candidates_for_low = [new_candidate(contentid=f"l{i}", latitude=100.0 + 0.1 * i) for i in range(1, 3)]  # l1,l2
+    client = FakeTourApiClient()
+
+    selected, excluded, coverage = crcb.select_candidates_for_gap_places(
+        client, gap_analysis, candidates_for_high + candidates_for_low, [0], {}
+    )
+
+    by_gap_place = {}
+    for item in selected:
+        by_gap_place.setdefault(item["fills_gap_place_id"], set()).add(item["contentid"])
+
+    assert by_gap_place["gp-high"] == {"h1", "h2"}
+    assert by_gap_place["gp-low"] == {"l1", "l2"}
+    assert coverage["gijang"]["received_candidate_count"] == 2
+
+
+def test_select_candidates_gives_every_main_place_its_first_pick_before_any_second_pick(monkeypatch) -> None:
+    # (요구사항 7-b) 두 메인 장소가 같은 후보 풀을 공유할 때, 2단계(두 번째
+    # 픽)는 두 장소 모두 1단계를 마친 뒤에만 진행된다 - gp-low가 gp-high의
+    # 2번째 몫을 "먼저" 가로챌 수 있어야 증명된다.
     fake_distance_by_latitude_diff(monkeypatch)
     gap_analysis = {
         "gijang": {
@@ -244,21 +300,26 @@ def test_select_candidates_does_not_reselect_a_candidate_for_another_gap_place(m
             ]
         }
     }
-    candidates = [new_candidate(contentid=f"c{i}", latitude=0.1 * i) for i in range(1, 5)]  # c1..c4
+    candidates = [new_candidate(contentid=f"c{i}", latitude=0.1 * i) for i in range(1, 5)]  # c1..c4, 공유 풀
     client = FakeTourApiClient()  # firstmenu 없음 -> 순수 거리 순
-    selected, excluded = crcb.select_candidates_for_gap_places(client, gap_analysis, candidates, [0], {})
+
+    selected, excluded, _coverage = crcb.select_candidates_for_gap_places(client, gap_analysis, candidates, [0], {})
 
     by_gap_place = {}
     for item in selected:
         by_gap_place.setdefault(item["fills_gap_place_id"], set()).add(item["contentid"])
 
-    assert by_gap_place["gp-high"] == {"c1", "c2"}  # 더 심한 공백(gp-high)이 먼저 처리돼 가장 가까운 2곳을 가져감
-    assert by_gap_place["gp-low"] == {"c3", "c4"}  # 남은 후보 중에서만 고름 - c1/c2 재선택 없음
+    # 1단계: gp-high -> c1(가장 가까움), gp-low -> c2(c1 제외하고 가장 가까움).
+    # 2단계: gp-high -> c3(c1,c2 제외하고 가장 가까움), gp-low -> c4(나머지).
+    assert by_gap_place["gp-high"] == {"c1", "c3"}
+    assert by_gap_place["gp-low"] == {"c2", "c4"}
 
 
-def test_select_candidates_truncates_by_area_limit_keeping_the_worst_gap_places(monkeypatch) -> None:
+def test_select_candidates_area_limit_protects_main_first_picks_over_main_second_picks(monkeypatch) -> None:
+    # (요구사항 1·5) 구역 한도가 빠듯하면 메인 장소의 "두 번째" 픽부터
+    # 잘리고, 각 메인 장소의 "첫 번째" 픽은 남는다.
     fake_distance_by_latitude_diff(monkeypatch)
-    monkeypatch.setitem(crcb.AREA_CANDIDATE_LIMITS, "gijang", 2)  # 한 공백 장소 몫만 남도록 한도를 낮춤
+    monkeypatch.setitem(crcb.AREA_CANDIDATE_LIMITS, "gijang", 2)
     gap_analysis = {
         "gijang": {
             "gap_places": [
@@ -267,17 +328,140 @@ def test_select_candidates_truncates_by_area_limit_keeping_the_worst_gap_places(
             ]
         }
     }
-    candidates_for_high = [new_candidate(contentid=f"h{i}", latitude=0.1 * i) for i in range(1, 3)]
-    candidates_for_low = [new_candidate(contentid=f"l{i}", latitude=100.0 + 0.1 * i) for i in range(1, 3)]
+    candidates_for_high = [new_candidate(contentid=f"h{i}", latitude=0.05 * i) for i in range(1, 3)]  # h1,h2
+    candidates_for_low = [new_candidate(contentid=f"l{i}", latitude=100.0 + 0.05 * i) for i in range(1, 3)]  # l1,l2
     client = FakeTourApiClient()
 
-    selected, excluded = crcb.select_candidates_for_gap_places(
+    selected, excluded, _coverage = crcb.select_candidates_for_gap_places(
         client, gap_analysis, candidates_for_high + candidates_for_low, [0], {}
     )
 
-    assert {c["contentid"] for c in selected} == {"h1", "h2"}  # 한도(2)까지 공백이 큰 gp-high 몫만 남음
-    assert {c["contentid"] for c in excluded} == {"l1", "l2"}
+    assert {c["contentid"] for c in selected} == {"h1", "l1"}  # 각 장소의 1단계 픽만 한도 안에 남음
+    assert {c["contentid"] for c in excluded} == {"h2", "l2"}
     assert all(c["exclude_reason"] == "area_limit_exceeded" for c in excluded)
+
+
+def test_select_candidates_area_limit_cuts_alternate_before_main(monkeypatch) -> None:
+    # (요구사항 7-a) 대안 장소의 공백 거리가 메인보다 커도, 처리 순서상
+    # 메인이 먼저이므로 한도 초과 시 대안 쪽이 먼저 잘린다.
+    fake_distance_by_latitude_diff(monkeypatch)
+    monkeypatch.setitem(crcb.AREA_CANDIDATE_LIMITS, "gijang", 1)
+    gap_analysis = {
+        "gijang": {
+            "gap_places": [
+                gap_place(id="main-1", name="메인 장소", latitude=0.0, gap_distance_km=5.0),
+                gap_place(
+                    id="alt-1", name="대안 장소", latitude=100.0, gap_distance_km=8.0, mvp_tier=crcb.ALTERNATE_TIER
+                ),
+            ]
+        }
+    }
+    candidates = [
+        new_candidate(contentid="m1", latitude=0.1),
+        new_candidate(contentid="a1", latitude=100.1),
+    ]
+    client = FakeTourApiClient()
+
+    selected, excluded, coverage = crcb.select_candidates_for_gap_places(client, gap_analysis, candidates, [0], {})
+
+    assert {c["contentid"] for c in selected} == {"m1"}
+    assert {c["contentid"] for c in excluded} == {"a1"}
+    assert excluded[0]["exclude_reason"] == "area_limit_exceeded"
+    assert coverage["gijang"]["received_candidate_count"] == 1
+    assert coverage["gijang"]["main_gap_place_count"] == 1  # 대안 장소는 집계에서 빠짐
+
+
+def test_select_candidates_excludes_cafes_by_default_when_a_non_cafe_candidate_exists(monkeypatch) -> None:
+    # (요구사항 7-c) 카페(FD05)보다 가까운 위치라도, 식사 후보(비카페)가
+    # 있으면 카페는 기본적으로 빠지고 cafe_excluded로 남는다.
+    fake_distance_by_latitude_diff(monkeypatch)
+    gap_analysis = {"gijang": {"gap_places": [gap_place(gap_distance_km=5.0)]}}
+    meal_candidate = new_candidate(contentid="meal-1", latitude=0.3)
+    cafe = cafe_candidate(contentid="cafe-1", latitude=0.1)  # 더 가깝지만 카페
+    client = FakeTourApiClient()
+
+    selected, excluded, _coverage = crcb.select_candidates_for_gap_places(
+        client, gap_analysis, [meal_candidate, cafe], [0], {}
+    )
+
+    assert {c["contentid"] for c in selected} == {"meal-1"}
+    cafe_excluded = [c for c in excluded if c["contentid"] == "cafe-1"]
+    assert len(cafe_excluded) == 1
+    assert cafe_excluded[0]["exclude_reason"] == "cafe_excluded"
+
+
+def test_select_candidates_falls_back_to_a_cafe_when_no_non_cafe_candidate_exists(monkeypatch) -> None:
+    # (요구사항 7-c) 메인 1단계에서 비카페 후보가 전혀 없으면 가장 가까운
+    # 카페로 대체하고, evidence_source에 대체 사유를 남긴다.
+    fake_distance_by_latitude_diff(monkeypatch)
+    gap_analysis = {"gijang": {"gap_places": [gap_place(gap_distance_km=5.0)]}}
+    cafe = cafe_candidate(contentid="cafe-1", latitude=0.2)
+    client = FakeTourApiClient()
+
+    selected, excluded, _coverage = crcb.select_candidates_for_gap_places(client, gap_analysis, [cafe], [0], {})
+
+    assert len(selected) == 1
+    assert selected[0]["contentid"] == "cafe-1"
+    assert selected[0]["evidence_source"] == crcb.CAFE_FALLBACK_EVIDENCE_NOTE
+    assert excluded == []  # 대체로 선정됐으니 cafe_excluded 대상이 아니다
+
+
+def test_select_candidates_expands_radius_to_4km_when_main_first_pick_has_nothing_within_2km(monkeypatch) -> None:
+    # (요구사항 7-d) 2km 안에 후보가 전혀 없으면 4km로 넓혀서 다시 찾고,
+    # evidence_source에 확장 사유를 남긴다.
+    fake_distance_by_latitude_diff(monkeypatch)
+    gap_analysis = {"gijang": {"gap_places": [gap_place(gap_distance_km=5.0)]}}
+    far_candidate = new_candidate(contentid="far-1", latitude=3.0)  # 2km 밖, 4km 안
+    client = FakeTourApiClient()
+
+    selected, excluded, _coverage = crcb.select_candidates_for_gap_places(
+        client, gap_analysis, [far_candidate], [0], {}
+    )
+
+    assert len(selected) == 1
+    assert selected[0]["contentid"] == "far-1"
+    assert selected[0]["evidence_source"] == crcb.RADIUS_EXPANDED_EVIDENCE_NOTE
+
+
+def test_select_candidates_alternate_places_never_expand_the_radius(monkeypatch) -> None:
+    # (요구사항 3) "대안 장소는 확장하지 않는다" - 2km 밖 4km 안의 후보는
+    # 대안 장소에는 아예 안 보인다.
+    fake_distance_by_latitude_diff(monkeypatch)
+    gap_analysis = {
+        "gijang": {"gap_places": [gap_place(mvp_tier=crcb.ALTERNATE_TIER, gap_distance_km=5.0)]}
+    }
+    far_candidate = new_candidate(contentid="far-1", latitude=3.0)  # 2km 밖, 4km 안
+    client = FakeTourApiClient()
+
+    selected, excluded, _coverage = crcb.select_candidates_for_gap_places(
+        client, gap_analysis, [far_candidate], [0], {}
+    )
+
+    assert selected == []
+    assert client.detail_intro_calls == []
+
+
+def test_select_candidates_reports_main_places_with_no_candidate_at_all(monkeypatch) -> None:
+    # (요구사항 7-e) 4km를 넘어서도 후보가 없는 메인 장소는 missing 목록에 남는다.
+    fake_distance_by_latitude_diff(monkeypatch)
+    gap_analysis = {
+        "gijang": {
+            "gap_places": [
+                gap_place(id="unreachable", name="닿지 않는 메인 장소", gap_distance_km=5.0),
+            ]
+        }
+    }
+    unreachable_far_candidate = new_candidate(contentid="too-far", latitude=999.0)
+    client = FakeTourApiClient()
+
+    selected, excluded, coverage = crcb.select_candidates_for_gap_places(
+        client, gap_analysis, [unreachable_far_candidate], [0], {}
+    )
+
+    assert selected == []
+    assert coverage["gijang"]["main_gap_place_count"] == 1
+    assert coverage["gijang"]["received_candidate_count"] == 0
+    assert coverage["gijang"]["missing_main_place_names"] == ["닿지 않는 메인 장소"]
 
 
 def test_select_candidates_resumes_detail_lookups_from_the_shared_cache(monkeypatch) -> None:
@@ -292,7 +476,9 @@ def test_select_candidates_resumes_detail_lookups_from_the_shared_cache(monkeypa
         def fetch_detail_intro2(self, content_id, content_type_id):
             raise AssertionError("캐시 적중이면 호출되면 안 된다")
 
-    selected, _ = crcb.select_candidates_for_gap_places(PoisonClient(), gap_analysis, [candidate], [0], cache)
+    selected, _excluded, _coverage = crcb.select_candidates_for_gap_places(
+        PoisonClient(), gap_analysis, [candidate], [0], cache
+    )
     assert selected[0]["firstmenu"] == "캐시된메뉴"
 
 
@@ -345,8 +531,21 @@ def test_build_csv_rows_maps_fields_and_leaves_human_review_columns_blank() -> N
     assert row["firstmenu"] == "낙지볶음"
     assert row["dist_to_nearest_existing_restaurant_gap_km"] == 0.16
     assert row["fills_gap_place"] == "Skyline Luge Busan"
-    for blank_column in ["google_rating", "google_rating_count", "price_level", "evidence_source", "confidence"]:
+    assert row["evidence_source"] == ""  # 선정 로직이 evidence_source를 안 붙였으면 공란
+    for blank_column in ["google_rating", "google_rating_count", "price_level", "confidence"]:
         assert row[blank_column] == ""
+
+
+def test_build_csv_rows_carries_evidence_source_from_the_selection_logic() -> None:
+    item = new_candidate(
+        contentid="cafe-1",
+        title="카페대체",
+        dist_to_nearest_existing_restaurant_gap_km=0.2,
+        fills_gap_place="공백 장소",
+        evidence_source=crcb.CAFE_FALLBACK_EVIDENCE_NOTE,
+    )
+    row = crcb.build_csv_rows([item])[0]
+    assert row["evidence_source"] == crcb.CAFE_FALLBACK_EVIDENCE_NOTE
 
 
 def test_write_shortlist_csv_uses_the_required_header_and_utf8_sig_encoding(tmp_path) -> None:
@@ -468,6 +667,8 @@ def test_collect_restaurant_candidates_full_mode_selects_and_saves_cache(monkeyp
     assert result["selected_candidates"][0]["contentid"] == "300001"
     assert result["selected_candidates"][0]["firstmenu"] == "낙지볶음"
     assert result["partial_due_to_quota"] is False
+    assert result["summary"]["main_place_coverage"]["gijang"]["received_candidate_count"] == 1
+    assert result["summary"]["main_place_coverage"]["gijang"]["missing_main_place_names"] == []
     assert cache_path.exists()  # 상세 캐시 파일이 실제로 저장됐는지(재개 가능성)
 
 

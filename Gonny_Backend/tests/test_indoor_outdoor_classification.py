@@ -96,9 +96,16 @@ def test_seoul_busan_jeju_catalogs_have_unique_place_ids() -> None:
     # gupo/gangseo/gadeok) - also all is_active=false, also all carrying a
     # real setting value (see test_all_109_korean_focus_places_are_classified
     # below).
+    #
+    # 825 = 779 + 46 Busan restaurant-gap-fill places added by
+    # scripts/add_busan_restaurants_expansion.py (TourAPI restaurants for
+    # gijang/gadeok/gangseo/gupo/seomyeon, is_active=false) - these are
+    # restaurants like the 201+31 above, so they carry no setting value
+    # (unclassified, see test_all_109_korean_focus_places_are_classified
+    # below).
     ids = [place.id for place in load_korean_focus_places()]
 
-    assert len(ids) == 779
+    assert len(ids) == 825
     assert len(set(ids)) == len(ids), "duplicate place_id found across seoul/busan/jeju catalogs"
 
 
@@ -142,9 +149,13 @@ def test_all_109_korean_focus_places_are_classified() -> None:
     # (outdoor 84 / indoor 38 / mixed 9, 22 with rain_sensitive_light=True) -
     # again added entirely to the classified side: outdoor 229+84=313,
     # indoor 138+38=176, mixed 49+9=58, rain_sensitive_light 96+22=118.
+    #
+    # scripts/add_busan_restaurants_expansion.py's 46 TourAPI restaurants
+    # carry no setting value (restaurants, same as the 201+31 above) -
+    # 232+46=278 unclassified. Classified side (547) is unaffected.
     EXPECTED_SETTING_COUNTS = {"outdoor": 313, "indoor": 176, "mixed": 58}
     EXPECTED_RAIN_SENSITIVE_LIGHT_TRUE_COUNT = 118
-    EXPECTED_UNCLASSIFIED_RESTAURANT_COUNT = 232
+    EXPECTED_UNCLASSIFIED_RESTAURANT_COUNT = 278
 
     places = load_korean_focus_places()
     classified_places = [place for place in places if place.setting is not None]

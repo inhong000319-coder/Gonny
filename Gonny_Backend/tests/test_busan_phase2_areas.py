@@ -227,7 +227,10 @@ def test_busan_activity_candidate_count_and_recommended_max_days_after_partial_a
     assert compute_recommended_max_days(active_count) == 48
 
 
-def test_busan_catalog_has_exactly_494_places_with_448_active():
+def test_busan_catalog_has_exactly_540_places_with_448_active():
+    # 494 -> 540: scripts/add_busan_restaurants_expansion.py가 식당 공백 구역
+    # (기장·가덕도·강서·구포·서면)의 TourAPI 식당 46곳을 is_active=false로
+    # 추가했다 - 활성 수는 그대로 448.
     catalog = _load_real_busan_catalog()
-    assert len(catalog.places) == 494
+    assert len(catalog.places) == 540
     assert sum(1 for place in catalog.places if place.is_active) == 448

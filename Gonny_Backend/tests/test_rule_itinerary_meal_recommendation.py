@@ -109,6 +109,41 @@ def test_every_non_full_day_gets_lunch_and_dinner_when_the_city_has_enough_food(
         assert item.category != "food"
 
 
+def test_meal_recommendation_and_alternatives_copy_coordinates_from_place_data():
+    # 식사 추천과 그 대안 모두 원본 PlaceData의 좌표를 그대로 복사하고,
+    # 좌표가 없는 식당은 null로 남는다.
+    fillers = [_place(f"culture-{i}", priority=9, activity_type=["문화·역사"]) for i in range(20)]
+    food_places = [
+        _place(f"food-{i}", priority=5, activity_type=["미식"], latitude=37.5 + i * 0.01, longitude=127.0 + i * 0.01)
+        for i in range(6)
+    ]
+    food_places.append(_place("food-no-coords", priority=5, activity_type=["미식"]))
+
+    response = _generate([*food_places, *fillers], days=3)
+
+    assert response.meal_recommendations
+    seen_no_coords = False
+    for meal in response.meal_recommendations:
+        if meal.place_name == "food-no-coords":
+            seen_no_coords = True
+            assert meal.latitude is None
+            assert meal.longitude is None
+        else:
+            place_index = int(meal.place_name.removeprefix("food-"))
+            assert meal.latitude == 37.5 + place_index * 0.01
+            assert meal.longitude == 127.0 + place_index * 0.01
+        for alt in meal.alternatives:
+            if alt.place_name == "food-no-coords":
+                seen_no_coords = True
+                assert alt.latitude is None
+                assert alt.longitude is None
+            else:
+                alt_index = int(alt.place_name.removeprefix("food-"))
+                assert alt.latitude == 37.5 + alt_index * 0.01
+                assert alt.longitude == 127.0 + alt_index * 0.01
+    assert seen_no_coords, "fixture should surface the coordinate-less restaurant somewhere (meal or alternative)"
+
+
 def test_full_day_place_still_gets_lunch_and_dinner():
     # "activity" concept + a full_day_recommended place makes day 2 of a
     # 3-day trip (the "middle" phase) a full-day day - see

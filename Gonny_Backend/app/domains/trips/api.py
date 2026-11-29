@@ -57,7 +57,7 @@ def list_trips(db: Session = Depends(get_db)):
 
 @router.get("/{trip_id}", response_model=TripDetailResponse)
 def get_trip(trip_id: int, db: Session = Depends(get_db)):
-    return trip_service.get_trip_or_404(db=db, trip_id=trip_id)
+    return trip_service.get_trip_detail(db=db, trip_id=trip_id)
 
 
 @router.patch("/{trip_id}/favorite", response_model=TripResponse)
@@ -94,7 +94,7 @@ def create_share_link(
 
 @share_router.get("/share/{token}", response_model=TripDetailResponse)
 def get_shared_trip(token: str, db: Session = Depends(get_db)):
-    return trip_service.get_trip_by_share_token(db=db, token=token)
+    return trip_service.get_shared_trip_detail(db=db, token=token)
 
 
 @router.patch("/{trip_id}/retrospective", response_model=TripResponse)

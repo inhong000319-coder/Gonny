@@ -180,6 +180,11 @@ class RuleSlotAlternative(BaseModel):
     # docstring. Additive, backward compatible; None for every place
     # without a booking hint (every place saved before this field existed).
     booking: Literal["required", "recommended"] | None = None
+    # Copied straight from the source PlaceData.latitude/longitude - lets a
+    # map client move a pin to this alternative without a separate lookup.
+    # Additive, backward compatible; None for any place without coordinates.
+    latitude: float | None = None
+    longitude: float | None = None
 
     model_config = ConfigDict(str_strip_whitespace=True)
 
@@ -218,6 +223,11 @@ class RuleItineraryItem(BaseModel):
     # RuleSlotAlternative.booking's docstring for the same additive,
     # backward-compatible contract.
     booking: Literal["required", "recommended"] | None = None
+    # Copied straight from the source PlaceData.latitude/longitude - see
+    # RuleSlotAlternative's pair for the same additive, backward-compatible
+    # contract. Set for both normal and full-day items.
+    latitude: float | None = None
+    longitude: float | None = None
 
     model_config = ConfigDict(str_strip_whitespace=True)
 
@@ -305,6 +315,11 @@ class RuleMealRecommendation(BaseModel):
     # generate) or the candidate pool is empty - same contract as
     # RuleItineraryItem.alternatives.
     alternatives: list[RuleSlotAlternative] = Field(default_factory=list)
+    # Copied straight from the source PlaceData.latitude/longitude - see
+    # RuleSlotAlternative's pair for the same additive, backward-compatible
+    # contract.
+    latitude: float | None = None
+    longitude: float | None = None
 
     model_config = ConfigDict(str_strip_whitespace=True)
 

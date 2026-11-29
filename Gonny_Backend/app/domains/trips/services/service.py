@@ -35,6 +35,7 @@ from app.domains.trips.schemas import (
     TripAccommodationUpdate,
     TripCategoryBreakdownItem,
     TripCreate,
+    TripDetailResponse,
     TripFavoriteUpdate,
     TripReportResponse,
     TripRetrospectiveUpdate,
@@ -146,6 +147,27 @@ def _load_city_place_coordinates(city: str) -> dict[str, tuple[float, float]]:
             continue
         coordinates[_normalize_place_name(name)] = (float(latitude), float(longitude))
     return coordinates
+
+
+def _attach_itinerary_coordinates(response: TripDetailResponse) -> TripDetailResponse:
+    """Backfills latitude/longitude on each saved itinerary item from the
+    destination city's catalog JSON, by place name (same best-effort
+    lookup _compute_trip_distance already uses) - the DB itself stores no
+    coordinates (see ItineraryItem), so this runs at read time only, on
+    every GET /trips/{id} and GET /share/{token} response. A place name
+    the catalog doesn't recognize (freehand edits, a since-removed place,
+    an unrecognized destination) just keeps latitude/longitude as None -
+    never guessed."""
+    coordinates = _load_city_place_coordinates(response.destination)
+    if not coordinates:
+        return response
+    items = [
+        item.model_copy(update={"latitude": point[0], "longitude": point[1]})
+        if (point := coordinates.get(_normalize_place_name(item.place_name))) is not None
+        else item
+        for item in response.itinerary_items
+    ]
+    return response.model_copy(update={"itinerary_items": items})
 
 
 def _compute_trip_distance(
@@ -576,6 +598,14 @@ class TripService:
         if trip is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Trip not found")
         return trip
+
+    def get_trip_detail(self, *, db: Session, trip_id: int) -> TripDetailResponse:
+        trip = self.get_trip_or_404(db=db, trip_id=trip_id)
+        return _attach_itinerary_coordinates(TripDetailResponse.model_validate(trip))
+
+    def get_shared_trip_detail(self, *, db: Session, token: str) -> TripDetailResponse:
+        trip = self.get_trip_by_share_token(db=db, token=token)
+        return _attach_itinerary_coordinates(TripDetailResponse.model_validate(trip))
 
     def update_trip_favorite(
         self,

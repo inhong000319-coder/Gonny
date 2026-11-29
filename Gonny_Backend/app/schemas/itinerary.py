@@ -25,5 +25,11 @@ class ItineraryItemResponse(BaseModel):
     place_name: str
     category: str
     notes: str | None
+    # Not stored on the ItineraryItem row itself - backfilled at read time
+    # from the destination city's catalog JSON by place name (see
+    # trips/services/service.py's _attach_itinerary_coordinates). None when
+    # the catalog has no coordinates for this place name.
+    latitude: float | None = None
+    longitude: float | None = None
 
     model_config = ConfigDict(from_attributes=True)

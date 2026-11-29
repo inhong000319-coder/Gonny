@@ -172,6 +172,8 @@ def rank_slot_candidates(
             ),
             average_cost_krw=place.average_cost_krw,
             booking=place.booking,
+            latitude=place.latitude,
+            longitude=place.longitude,
         )
         for place in ranked[:limit]
     ]

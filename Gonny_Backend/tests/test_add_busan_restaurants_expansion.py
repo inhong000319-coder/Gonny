@@ -396,22 +396,22 @@ def test_real_busan_catalog_excluded_content_ids_are_absent() -> None:
 
 
 def test_real_busan_catalog_active_place_count_and_recommended_max_days_after_activation() -> None:
-    # 이 식당 46곳을 활성화한 뒤 - 448->494. 식당은 activity_type이
-    # "미식"이라 is_activity_candidate가 False라서(식사 후보일 뿐 활동
-    # 후보가 아님) 활동 후보 수/recommended_max_days에는 영향이 없다
-    # (146/48 그대로 - 기장 46곳을 별도로 활성화해야 162/54가 된다).
+    # 이 식당 46곳과 기장 46곳(add_busan_expansion_places.py --activate all)을
+    # 모두 활성화한 뒤 - 비활성 장소가 하나도 안 남아 448->540.
+    # recommended_max_days는 기장이 활동 후보를 늘려 48->54(162 // 3)가
+    # 된다(식당 자체는 is_activity_candidate가 아니라서 영향 없음).
     from app.domains.destination_catalog.services.repository import DestinationCatalogRepository, compute_recommended_max_days
     from app.domains.destination_catalog.schemas import ALTERNATE_TIER
 
     repository = DestinationCatalogRepository()
     catalog = repository.get_city_catalog(continent=None, country=None, city="busan", visible_only=True)
     active_count = sum(1 for place in catalog.places if place.is_active)
-    assert active_count == 494
+    assert active_count == 540
 
     activity_candidate_count = sum(
         1 for place in catalog.places if place.is_active and place.is_activity_candidate and place.mvp_tier != ALTERNATE_TIER
     )
-    assert compute_recommended_max_days(activity_candidate_count) == 48
+    assert compute_recommended_max_days(activity_candidate_count) == 54
 
 
 def test_real_busan_catalog_rerunning_resolve_additions_adds_nothing_more() -> None:

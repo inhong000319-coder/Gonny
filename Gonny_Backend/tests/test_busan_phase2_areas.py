@@ -183,10 +183,12 @@ def test_nurimaru_and_busan_film_street_were_not_moved():
     assert places_by_id["busan-yeonghwaui-geori"].area == "haeundae"
 
 
-def test_gijang_places_are_present_but_still_inactive():
-    # #160 - 2단계 131곳 중 기장(gijang) 46곳은 식당 데이터 보강 전까지
-    # --exclude-areas gijang으로 활성화에서 뺐다. 나머지 85곳
-    # (seomyeon/gupo/gangseo/gadeok)은 활성화됐다.
+def test_gijang_places_are_all_active():
+    # #160에서는 기장(gijang) 46곳을 식당 데이터 보강 전까지
+    # --exclude-areas gijang으로 활성화에서 뺐었다. 이후 식당 공백을
+    # scripts/add_busan_restaurants_expansion.py로 메운 뒤, 비교(84개
+    # 시나리오: 오류 0, 빈 날 0, 식사 평균 거리 개선, 20km 초과 이동 해소)에서
+    # 이상이 없어 --activate all(--exclude-areas 없이)로 기장도 활성화했다.
     catalog = _load_real_busan_catalog()
     places_by_id = {place.id: place for place in catalog.places}
 
@@ -197,40 +199,36 @@ def test_gijang_places_are_present_but_still_inactive():
 
     assert len(gijang_ids) == 46
     assert len(non_gijang_ids) == 85
-    for place_id in gijang_ids:
-        assert places_by_id[place_id].is_active is False, place_id
-    for place_id in non_gijang_ids:
+    for place_id in gijang_ids | non_gijang_ids:
         assert places_by_id[place_id].is_active is True, place_id
 
 
-def test_gijang_places_are_not_in_the_active_candidate_pool():
-    # 기장은 여전히 비활성이므로, 어떤 활성 후보 풀에도 안 들어온다 -
-    # is_active 필터를 쓰는 모든 real pool이 같은 방식으로 걸러진다.
+def test_gijang_places_are_now_in_the_active_candidate_pool():
+    # 기장이 활성화됐으니, is_active 필터를 쓰는 활성 후보 풀에 들어온다.
     catalog = _load_real_busan_catalog()
     with PHASE2_INPUT_PATH.open(encoding="utf-8") as f:
         gijang_ids = {p["id"] for p in json.load(f)["places"] if p["area"] == "gijang"}
 
     active_ids = {place.id for place in catalog.places if place.is_active}
-    assert active_ids.isdisjoint(gijang_ids)
+    assert gijang_ids <= active_ids
 
 
-def test_busan_activity_candidate_count_and_recommended_max_days_after_partial_activation():
-    # #160으로 85곳(메인 32 포함)이 추가로 활성화됐다: 활동 후보
-    # 130 -> 146, recommended_max_days 43 -> 48(146 // 3).
+def test_busan_activity_candidate_count_and_recommended_max_days_after_full_activation():
+    # 식당 46곳(scripts/add_busan_restaurants_expansion.py --activate-added)과
+    # 기장 46곳(scripts/add_busan_expansion_places.py --activate all)을 모두
+    # 활성화한 뒤 - 활동 후보 146 -> 162, recommended_max_days 48 -> 54(162 // 3).
     catalog = _load_real_busan_catalog()
     active_count = sum(
         1
         for place in catalog.places
         if place.is_active and place.is_activity_candidate and place.mvp_tier != ALTERNATE_TIER
     )
-    assert active_count == 146
-    assert compute_recommended_max_days(active_count) == 48
+    assert active_count == 162
+    assert compute_recommended_max_days(active_count) == 54
 
 
-def test_busan_catalog_has_exactly_540_places_with_448_active():
-    # 494 -> 540: scripts/add_busan_restaurants_expansion.py가 식당 공백 구역
-    # (기장·가덕도·강서·구포·서면)의 TourAPI 식당 46곳을 is_active=false로
-    # 추가했다 - 활성 수는 그대로 448.
+def test_busan_catalog_has_exactly_540_places_all_active():
+    # 식당 46곳 + 기장 46곳을 모두 활성화해 비활성 장소가 하나도 안 남았다.
     catalog = _load_real_busan_catalog()
     assert len(catalog.places) == 540
-    assert sum(1 for place in catalog.places if place.is_active) == 448
+    assert sum(1 for place in catalog.places if place.is_active) == 540

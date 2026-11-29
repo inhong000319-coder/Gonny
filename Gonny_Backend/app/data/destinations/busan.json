@@ -24336,7 +24336,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": true,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "standard",
       "slot_bias": {
@@ -24407,7 +24407,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "standard",
       "slot_bias": {
@@ -24478,7 +24478,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "standard",
       "slot_bias": {
@@ -24549,7 +24549,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "standard",
       "slot_bias": {
@@ -24620,7 +24620,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": true,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "standard",
       "slot_bias": {
@@ -24689,7 +24689,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "standard",
       "slot_bias": {
@@ -24759,7 +24759,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": true,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "standard",
       "slot_bias": {
@@ -24828,7 +24828,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "standard",
       "slot_bias": {
@@ -24899,7 +24899,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "standard",
       "slot_bias": {
@@ -24970,7 +24970,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "standard",
       "slot_bias": {
@@ -25041,7 +25041,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "standard",
       "slot_bias": {
@@ -25112,7 +25112,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "standard",
       "slot_bias": {
@@ -25183,7 +25183,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "standard",
       "slot_bias": {
@@ -25254,7 +25254,7 @@
       "setting": "mixed",
       "rain_sensitive_light": true,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "standard",
       "slot_bias": {
@@ -25455,7 +25455,7 @@
       "setting": "indoor",
       "rain_sensitive_light": false,
       "average_cost_krw": 0,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "standard",
       "slot_bias": {
@@ -25522,7 +25522,7 @@
       "setting": "indoor",
       "rain_sensitive_light": false,
       "average_cost_krw": 3000,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "standard",
       "slot_bias": {
@@ -29115,7 +29115,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -29183,7 +29183,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -29253,7 +29253,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -29324,7 +29324,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -29393,7 +29393,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -29462,7 +29462,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -29531,7 +29531,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -29602,7 +29602,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": true,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -29677,7 +29677,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": true,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -29748,7 +29748,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -29817,7 +29817,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -29885,7 +29885,7 @@
       "setting": "mixed",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": false,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -29955,7 +29955,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -30019,7 +30019,7 @@
       "setting": "indoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -30086,7 +30086,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": true,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -30154,7 +30154,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -30218,7 +30218,7 @@
       "setting": "indoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -30285,7 +30285,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": true,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -30351,7 +30351,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": true,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -31299,7 +31299,7 @@
       "setting": "indoor",
       "rain_sensitive_light": false,
       "average_cost_krw": 0,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -31367,7 +31367,7 @@
       "setting": "indoor",
       "rain_sensitive_light": false,
       "average_cost_krw": 0,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -31435,7 +31435,7 @@
       "setting": "indoor",
       "rain_sensitive_light": false,
       "average_cost_krw": 0,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -31502,7 +31502,7 @@
       "setting": "indoor",
       "rain_sensitive_light": false,
       "average_cost_krw": 15000,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -31570,7 +31570,7 @@
       "setting": "indoor",
       "rain_sensitive_light": false,
       "average_cost_krw": 0,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -31638,7 +31638,7 @@
       "setting": "indoor",
       "rain_sensitive_light": false,
       "average_cost_krw": 0,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -31705,7 +31705,7 @@
       "setting": "indoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -32135,7 +32135,7 @@
       "setting": "indoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -32203,7 +32203,7 @@
       "setting": "indoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -32271,7 +32271,7 @@
       "setting": "indoor",
       "rain_sensitive_light": false,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -32340,7 +32340,7 @@
       "setting": "outdoor",
       "rain_sensitive_light": true,
       "average_cost_krw": null,
-      "is_active": false,
+      "is_active": true,
       "meal_eligible": true,
       "mvp_tier": "alternate",
       "slot_bias": {
@@ -32404,7 +32404,7 @@
       "content_id": "2852250",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -32441,7 +32441,7 @@
       "content_id": "2852289",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -32478,7 +32478,7 @@
       "content_id": "2872395",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -32515,7 +32515,7 @@
       "content_id": "850121",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -32552,7 +32552,7 @@
       "content_id": "2865941",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -32589,7 +32589,7 @@
       "content_id": "2832642",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -32626,7 +32626,7 @@
       "content_id": "2845099",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -32663,7 +32663,7 @@
       "content_id": "850891",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -32700,7 +32700,7 @@
       "content_id": "2808104",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -32737,7 +32737,7 @@
       "content_id": "2844698",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -32774,7 +32774,7 @@
       "content_id": "2844643",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -32811,7 +32811,7 @@
       "content_id": "850018",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -32848,7 +32848,7 @@
       "content_id": "2852301",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -32885,7 +32885,7 @@
       "content_id": "2872610",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -32922,7 +32922,7 @@
       "content_id": "2875311",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -32959,7 +32959,7 @@
       "content_id": "2759611",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -32996,7 +32996,7 @@
       "content_id": "1805578",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33033,7 +33033,7 @@
       "content_id": "1805619",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33070,7 +33070,7 @@
       "content_id": "2946078",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33107,7 +33107,7 @@
       "content_id": "2785272",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33144,7 +33144,7 @@
       "content_id": "2853031",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33181,7 +33181,7 @@
       "content_id": "2853079",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33218,7 +33218,7 @@
       "content_id": "2853131",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33255,7 +33255,7 @@
       "content_id": "2778443",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33292,7 +33292,7 @@
       "content_id": "2847969",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33329,7 +33329,7 @@
       "content_id": "1280921",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33366,7 +33366,7 @@
       "content_id": "2785277",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33403,7 +33403,7 @@
       "content_id": "2869249",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33440,7 +33440,7 @@
       "content_id": "2872496",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33477,7 +33477,7 @@
       "content_id": "2872574",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33514,7 +33514,7 @@
       "content_id": "2872626",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33551,7 +33551,7 @@
       "content_id": "2911100",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33588,7 +33588,7 @@
       "content_id": "2911217",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33625,7 +33625,7 @@
       "content_id": "2838889",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33662,7 +33662,7 @@
       "content_id": "2853156",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33699,7 +33699,7 @@
       "content_id": "2869439",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33736,7 +33736,7 @@
       "content_id": "2939476",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33773,7 +33773,7 @@
       "content_id": "1855868",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33810,7 +33810,7 @@
       "content_id": "2865403",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33847,7 +33847,7 @@
       "content_id": "2838820",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33884,7 +33884,7 @@
       "content_id": "2938788",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33921,7 +33921,7 @@
       "content_id": "2852685",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33958,7 +33958,7 @@
       "content_id": "574250",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -33995,7 +33995,7 @@
       "content_id": "2784321",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -34032,7 +34032,7 @@
       "content_id": "3486625",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     },
@@ -34069,7 +34069,7 @@
       "content_id": "2869241",
       "google_rating": null,
       "google_rating_count": null,
-      "is_active": false,
+      "is_active": true,
       "mood": [],
       "visual_feature": []
     }

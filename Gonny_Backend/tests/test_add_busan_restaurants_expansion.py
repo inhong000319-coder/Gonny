@@ -366,7 +366,10 @@ def test_activate_added_only_flips_this_scripts_own_ids() -> None:
 # --- real catalog sanity (addition already applied) ----------------------------
 
 
-def test_real_busan_catalog_has_540_places_including_46_new_inactive_restaurants() -> None:
+def test_real_busan_catalog_has_540_places_including_46_new_restaurants() -> None:
+    # --activate-added --apply(이 식당 46곳 활성화 작업)로 is_active가
+    # false->true가 됐다 - data 반영 당시의 "전부 비활성" 기대는 더는
+    # 맞지 않는다(의도된 변경).
     payload = json.loads((DESTINATIONS_DIR / "busan.json").read_text(encoding="utf-8"))
     places = [PlaceData.model_validate(p) for p in payload["places"]]
     assert len(places) == 540
@@ -377,7 +380,7 @@ def test_real_busan_catalog_has_540_places_including_46_new_inactive_restaurants
 
     for place in new_restaurants:
         assert place.activity_type == ["미식"]
-        assert place.is_active is False
+        assert place.is_active is True
         assert place.google_rating is None
         assert place.google_rating_count is None
         assert place.area in BUSAN_AREA_ROUTE_ORDER
@@ -392,14 +395,18 @@ def test_real_busan_catalog_excluded_content_ids_are_absent() -> None:
         assert candidate["content_id"] not in content_ids
 
 
-def test_real_busan_catalog_active_place_count_and_recommended_max_days_unchanged() -> None:
+def test_real_busan_catalog_active_place_count_and_recommended_max_days_after_activation() -> None:
+    # 이 식당 46곳을 활성화한 뒤 - 448->494. 식당은 activity_type이
+    # "미식"이라 is_activity_candidate가 False라서(식사 후보일 뿐 활동
+    # 후보가 아님) 활동 후보 수/recommended_max_days에는 영향이 없다
+    # (146/48 그대로 - 기장 46곳을 별도로 활성화해야 162/54가 된다).
     from app.domains.destination_catalog.services.repository import DestinationCatalogRepository, compute_recommended_max_days
     from app.domains.destination_catalog.schemas import ALTERNATE_TIER
 
     repository = DestinationCatalogRepository()
     catalog = repository.get_city_catalog(continent=None, country=None, city="busan", visible_only=True)
     active_count = sum(1 for place in catalog.places if place.is_active)
-    assert active_count == 448  # 46곳 전부 비활성으로 추가됐으니 그대로
+    assert active_count == 494
 
     activity_candidate_count = sum(
         1 for place in catalog.places if place.is_active and place.is_activity_candidate and place.mvp_tier != ALTERNATE_TIER

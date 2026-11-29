@@ -272,6 +272,17 @@ def test_generate_endpoint_response_has_existing_fields_plus_accommodation_alter
     # items[].alternatives (PR #104) unchanged by this feature
     assert all("alternatives" in item for item in body["items"])
 
+    # AccommodationData already carries latitude/longitude, and
+    # _hide_accommodation_price (model_copy) preserves every other field -
+    # so these already flow through to the response with no code change.
+    # Every real Seoul accommodation has coordinates (verified against
+    # app/data/accommodations/seoul.json), so these should never be null here.
+    assert body["accommodation_recommendation"]["latitude"] is not None
+    assert body["accommodation_recommendation"]["longitude"] is not None
+    for alt in body["accommodation_alternatives"]:
+        assert alt["latitude"] is not None
+        assert alt["longitude"] is not None
+
 
 def test_compare_transport_and_generate_each_plan_accommodation_stays_once_per_run(monkeypatch):
     """Accommodation ranking now happens once per generate()-equivalent

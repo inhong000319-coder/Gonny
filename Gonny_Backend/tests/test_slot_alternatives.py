@@ -187,6 +187,41 @@ def test_include_alternatives_false_yields_empty_lists():
     assert all(item.alternatives == [] for item in response.items)
 
 
+def test_items_and_alternatives_copy_coordinates_from_place_data():
+    # 좌표가 있는 장소는 item/alternatives 모두에 그대로 복사되고, 없는
+    # 장소는 null로 남는다(추측해서 채우지 않는다).
+    places = _filler_places(10)
+    for place in places:
+        place.latitude = 37.5
+        place.longitude = 127.0
+    # 다른 필러 장소와 우선순위를 동률로 둬서(최고 우선순위) 여러 슬롯
+    # 중 어딘가에는(선택이든 대안이든) 반드시 등장하게 한다.
+    places.append(_place("no-coords", priority=10))  # latitude/longitude 기본값(None) 그대로
+    request = _build_request(start_date=A_TUESDAY, days=3, nights=2)
+
+    response = _generate(places, request)
+
+    assert response.items
+    seen_no_coords = False
+    for item in response.items:
+        if item.place_name == "no-coords":
+            seen_no_coords = True
+            assert item.latitude is None
+            assert item.longitude is None
+        else:
+            assert item.latitude == 37.5
+            assert item.longitude == 127.0
+        for alt in item.alternatives:
+            if alt.place_name == "no-coords":
+                seen_no_coords = True
+                assert alt.latitude is None
+                assert alt.longitude is None
+            else:
+                assert alt.latitude == 37.5
+                assert alt.longitude == 127.0
+    assert seen_no_coords, "fixture should surface the coordinate-less place somewhere (item or alternative)"
+
+
 def test_full_day_item_has_empty_alternatives():
     places = _filler_places(10)
     places.append(

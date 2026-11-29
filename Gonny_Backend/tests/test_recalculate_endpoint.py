@@ -91,6 +91,20 @@ def test_place_id_populated_on_every_item_for_each_city():
         assert all(item.place_id for item in response.items), city
 
 
+def test_coordinates_populated_on_every_item_and_meal_for_each_city():
+    # 기본 2박3일 입력 기준 null 비율 측정(검증용, PR 본문용) - 세 도시 모두
+    # items/meal_recommendations 전부 좌표가 채워진다(null 0%). 카탈로그의
+    # 일부 장소는 좌표가 없을 수 있어 항상 100%를 보장하진 않지만, 이
+    # 대표 입력으로는 전부 채워짐을 확인한다.
+    service = RuleItineraryService()
+    for city in CITIES:
+        response = service.generate(build_real_request(city), include_weather=False)
+        assert all(item.latitude is not None and item.longitude is not None for item in response.items), city
+        assert all(meal.latitude is not None and meal.longitude is not None for meal in response.meal_recommendations), city
+        if response.accommodation_recommendation is not None:
+            assert response.accommodation_recommendation.latitude is not None, city
+
+
 def test_place_id_populated_on_full_day_items():
     service = RuleItineraryService()
     request = build_real_request("seoul", concepts=["activity"], companion_type="family")

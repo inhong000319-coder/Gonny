@@ -678,6 +678,8 @@ class RuleItineraryService:
                             travel_minutes_from_previous=None,
                             average_cost_krw=full_day_place.average_cost_krw,
                             booking=full_day_place.booking,
+                            latitude=full_day_place.latitude,
+                            longitude=full_day_place.longitude,
                         )
                     )
                 used_ids.add(full_day_place.id)
@@ -755,6 +757,8 @@ class RuleItineraryService:
                         travel_minutes_from_previous=travel_minutes_from_previous,
                         average_cost_krw=chosen.average_cost_krw,
                         booking=chosen.booking,
+                        latitude=chosen.latitude,
+                        longitude=chosen.longitude,
                     )
                 )
 
@@ -1883,9 +1887,13 @@ class RuleItineraryService:
                     ),
                     average_cost_krw=alternative.average_cost_krw,
                     booking=alternative.booking,
+                    latitude=alternative.latitude,
+                    longitude=alternative.longitude,
                 )
                 for alternative in (alternatives or [])
             ],
+            latitude=place.latitude,
+            longitude=place.longitude,
         )
 
     def _pick_full_day_place(

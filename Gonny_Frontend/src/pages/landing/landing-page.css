@@ -97,6 +97,11 @@
   border-left: 2px solid var(--day-color, var(--line));
 }
 
+.lp-mock-map {
+  margin-top: var(--space-4);
+  min-height: 220px;
+}
+
 .lp-mock-stop {
   display: grid;
   grid-template-columns: 44px 1fr;

@@ -1,0 +1,172 @@
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+.gonny-map-root {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--surface-strong);
+}
+
+.gonny-map-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* 로딩: 레이아웃이 흔들리지 않게 높이를 부모가 고정하고, 이 블록은 같은
+   높이의 무채색 배경 + 점 3개(경로선 모티프) - 기존 .lp-journal-card-loading
+   계열의 "애니메이션 없는 블록" 톤을 따른다(새 스켈레톤 컴포넌트 발명 안 함). */
+.gonny-map-skeleton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  background: var(--surface-strong);
+}
+
+.gonny-map-skeleton-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line-control);
+}
+
+.gonny-map-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  text-align: center;
+  background: var(--surface-strong);
+  color: var(--muted);
+  font-size: var(--font-small);
+}
+
+.gonny-map-missing-note {
+  margin-top: var(--space-2);
+  font-size: var(--font-caption);
+  color: var(--muted);
+}
+
+/* --- 핀 --- */
+
+.gonny-map-pin {
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 2px rgba(31, 42, 36, 0.25);
+  transition: transform var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+}
+
+.gonny-map-pin:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.gonny-map-pin--activity {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--pin-day-color, var(--brand));
+  font-size: 13px;
+}
+
+.gonny-map-pin--meal {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--pin-day-color, var(--brand));
+  border: 2px solid #fff;
+}
+
+.gonny-map-pin--accommodation {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-control);
+  background: var(--text);
+  font-size: 12px;
+}
+
+.gonny-map-pin--dimmed {
+  opacity: 0.3;
+}
+
+.gonny-map-pin--selected {
+  transform: scale(1.15);
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 3px var(--pin-day-color, var(--brand)), 0 1px 2px rgba(31, 42, 36, 0.25);
+}
+
+/* --- 컨트롤/출처 표기를 조용한 톤으로 --- */
+
+.gonny-map-root .maplibregl-ctrl-top-right {
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+.gonny-map-root .maplibregl-ctrl-attrib {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.gonny-map-root .maplibregl-ctrl-attrib a {
+  color: var(--muted);
+}
+
+/* --- 일차 필터 세그먼트 --- */
+
+.gonny-map-day-filter {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1;
+  display: flex;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  padding: 2px;
+  font-size: var(--font-caption);
+}
+
+.gonny-map-day-filter button {
+  border: none;
+  background: transparent;
+  padding: 4px 8px;
+  border-radius: calc(var(--radius-control) - 2px);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.gonny-map-day-filter button[aria-pressed="true"] {
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-weight: 600;
+}
+
+.gonny-map-missing-banner {
+  position: absolute;
+  bottom: var(--space-2);
+  left: var(--space-2);
+  right: var(--space-2);
+  z-index: 1;
+  font-size: var(--font-caption);
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-control);
+  padding: 2px 8px;
+  pointer-events: none;
+}

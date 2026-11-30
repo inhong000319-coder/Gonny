@@ -94,6 +94,14 @@
     position: static;
     top: auto;
   }
+
+  /* 1023px 이하에서는 지도 높이만 줄인다(420px -> 280px). 좁은 화면에서
+     지도를 타임라인 "위로" 옮기는 것은 지도가 .tc-result-side 맨 위에
+     중첩돼 있어(sticky 묶음 유지가 목적) DOM 재배치 없이는 어려워
+     보류했다 - PR에 명시. */
+  .gonny-map-root {
+    height: 280px !important;
+  }
 }
 
 .tc-weather-summary {
@@ -810,6 +818,13 @@
   display: grid;
   grid-template-columns: 52px 1fr;
   gap: var(--space-3);
+}
+
+/* 지도 핀을 눌렀을 때 타임라인의 같은 항목을 1초간 강조한다. */
+.tc-map-flash {
+  background: var(--brand-soft);
+  transition: background var(--duration-slow) var(--ease-out);
+  border-radius: var(--radius-control);
 }
 
 .tc-stop-time {

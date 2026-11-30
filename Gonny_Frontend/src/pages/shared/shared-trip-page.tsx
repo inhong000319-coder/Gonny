@@ -2,6 +2,7 @@ import { useMemo, type CSSProperties } from "react";
 import { useParams } from "react-router-dom";
 import { PublicLayout } from "../../app/layouts/public-layout";
 import { SharedItineraryItem } from "../../features/share/api/get-shared-trip";
+import { GonnyMap, type MapLine, type MapPin } from "../../shared/map";
 import { useSharedTripQuery } from "../../features/share/hooks/use-shared-trip-query";
 import { formatSharedAccommodationLines } from "../../features/trips/utils/format-accommodation-label";
 import { useDocumentTitle } from "../../shared/hooks/use-document-title";
@@ -35,6 +36,46 @@ export function SharedTripPage() {
   const { data, isLoading, isError } = useSharedTripQuery(token);
   useDocumentTitle(data?.title);
   const groupedItems = useMemo(() => groupByDay(data?.itinerary_items ?? []), [data]);
+  const sharedMapData = useMemo(() => {
+    const pins: MapPin[] = [];
+    const lines: MapLine[] = [];
+    let missingCoordinateCount = 0;
+    const timeSlotOrder: Record<string, number> = { morning: 0, afternoon: 1, evening: 2 };
+
+    for (const group of groupedItems) {
+      const sorted = [...group.items].sort(
+        (a, b) => (timeSlotOrder[a.time_slot] ?? 99) - (timeSlotOrder[b.time_slot] ?? 99),
+      );
+      const linePoints: [number, number][] = [];
+      let activityOrder = 0;
+      for (const item of sorted) {
+        if (item.latitude == null || item.longitude == null) {
+          missingCoordinateCount += 1;
+          continue;
+        }
+        const isMeal = item.category === "식사";
+        if (!isMeal) activityOrder += 1;
+        pins.push({
+          id: `item-${item.id}`,
+          latitude: item.latitude,
+          longitude: item.longitude,
+          kind: isMeal ? "meal" : "activity",
+          dayNumber: group.day,
+          order: isMeal ? undefined : activityOrder,
+          ariaLabel: isMeal
+            ? `${group.day}일차 식사, ${item.place_name}`
+            : `${group.day}일차 ${activityOrder}번째, ${item.place_name}`,
+          placeName: item.place_name,
+        });
+        linePoints.push([item.longitude, item.latitude]);
+      }
+      if (linePoints.length >= 2) {
+        lines.push({ id: `day-${group.day}`, dayNumber: group.day, points: linePoints });
+      }
+    }
+
+    return { pins, lines, missingCoordinateCount };
+  }, [groupedItems]);
   const accommodationLines = useMemo(
     () =>
       formatSharedAccommodationLines(
@@ -84,6 +125,14 @@ export function SharedTripPage() {
           </p>
         ))}
       </section>
+
+      <GonnyMap
+        pins={sharedMapData.pins}
+        lines={sharedMapData.lines}
+        heightPx={360}
+        missingCoordinateCount={sharedMapData.missingCoordinateCount}
+        className="sp-map"
+      />
 
       <div className="card sp-timeline-card">
         {groupedItems.length > 0 ? (

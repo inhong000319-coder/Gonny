@@ -205,6 +205,11 @@ cython_debug/
 Gonny_Frontend/node_modules/
 Gonny_Frontend/dist/
 
+# Playwright 실행 산출물(스크린샷 diff/trace 등) - 기준 스냅샷(e2e/*-snapshots/)은 커밋 대상.
+Gonny_Frontend/test-results/
+Gonny_Frontend/playwright-report/
+Gonny_Frontend/blob-report/
+
 # Marimo
 marimo/_static/
 marimo/_lsp/

@@ -48,6 +48,10 @@ export type TripDetailItemDto = {
   place_name: string;
   category: string;
   notes?: string | null;
+  // 저장 당시엔 좌표를 안 들고 있다 - 응답 시점에 목적지 카탈로그에서
+  // 장소명으로 찾아 채운다(백엔드 get_trip_detail). 못 찾으면 null.
+  latitude?: number | null;
+  longitude?: number | null;
 };
 
 export type TripDetailResponseDto = {

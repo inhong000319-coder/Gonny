@@ -5,6 +5,7 @@ import { PRICE_REFERENCE_PERIOD, formatApproxManwon, formatApproxManwonRange } f
 import { createItineraryItem } from "../../itinerary/api/create-itinerary-item";
 import { WeatherBanner } from "../../itinerary/components/weather-banner";
 import { createTrip } from "../../trips/api/create-trip";
+import { GonnyMap, type MapLine, type MapPin } from "../../../shared/map";
 import {
   createItineraryDocDownload,
   createItineraryPrintPreview,
@@ -132,6 +133,10 @@ type RuleSlotAlternative = {
   // 구버전 응답(캐시 등)에는 없을 수 있어 옵셔널 - 없거나 null이면
   // 예약 안내를 표시하지 않는다(labelBookingHint).
   booking?: BookingHint | null;
+  // 지도 핀 좌표(구버전 응답에는 없을 수 있어 옵셔널) - 카탈로그에
+  // 좌표가 없는 장소는 null.
+  latitude?: number | null;
+  longitude?: number | null;
 };
 
 type RuleItineraryItem = {
@@ -163,6 +168,9 @@ type RuleItineraryItem = {
   // 구버전 응답(캐시 등)에는 없을 수 있어 옵셔널 - RuleSlotAlternative.booking과
   // 같은 "없으면 표시 안 함" 규칙.
   booking?: BookingHint | null;
+  // RuleSlotAlternative.latitude/longitude와 같은 계약 - 지도 핀 좌표.
+  latitude?: number | null;
+  longitude?: number | null;
 };
 
 type RuleDayDurationWarning = {
@@ -226,6 +234,9 @@ type RuleMealRecommendation = {
   // PR #118 - 없거나 비어 있으면(구버전 포함) "다른 추천" 패널을 그리지
   // 않는다. category는 항상 "food".
   alternatives?: RuleSlotAlternative[];
+  // RuleSlotAlternative.latitude/longitude와 같은 계약 - 지도 핀 좌표.
+  latitude?: number | null;
+  longitude?: number | null;
 };
 
 // One day's at-a-glance load - see the backend's RuleDaySummary. Covers
@@ -266,6 +277,10 @@ type AccommodationRecommendation = {
   // 백엔드가 항상 null로 내려준다(시기별 가격 편차가 커 화면에 보여주지
   // 않기로 함) - 응답 호환을 위해 필드만 유지, 렌더링하지 않는다.
   average_price_krw?: number | null;
+  // 지도 숙소 핀 좌표 - AccommodationData에 이미 있어 백엔드 변경 없이
+  // 내려온다(구버전 응답 대비 옵셔널).
+  latitude?: number | null;
+  longitude?: number | null;
 };
 
 // 숙소 분할(#133) - 트립의 숙소 구역 하나. night n은 [start_night,
@@ -1563,6 +1578,164 @@ function dayTimelineEntryName(entry: DayTimelineEntry): string {
   return entry.type === "item" ? entry.item.place_name : entry.meal.place_name;
 }
 
+// 지도 핀 id(공백 포함 가능)를 타임라인 DOM의 id 속성으로 쓸 수 있게 한다.
+function htmlIdForMapPin(pinId: string): string {
+  return `map-pin-${pinId.replace(/\s+/g, "-")}`;
+}
+
+const MEAL_TYPE_LABEL: Record<RuleMealRecommendation["meal_type"], string> = {
+  breakfast: "아침식사",
+  lunch: "점심식사",
+  dinner: "저녁식사",
+};
+
+type ResultMapData = { pins: MapPin[]; lines: MapLine[]; missingCoordinateCount: number };
+
+// 지도 핀/선 - 교체(slotSwaps/mealSwaps/accommodationSwaps)가 적용된
+// "지금 보여야 하는" 장소로 계산한다(타임라인과 같은 getEffective* 규칙).
+// 숙소 핀은 stay_index 기준으로 트립 전체에서 1개(분할이면 2개)만 만들고,
+// 활동/식사 핀은 day_number 기준으로 매 일자 별도 핀을 만든다(같은
+// 장소가 여러 날 추천돼도 날짜별로 따로 보여야 하므로).
+function buildResultMapData(params: {
+  days: number;
+  totalNights: number;
+  itemsByDay: Map<number, RuleItineraryItem[]>;
+  mealsByDay: Map<number, DayMealsByType>;
+  accommodationStays: AccommodationStay[];
+  slotSwaps: SlotSwapMap;
+  mealSwaps: MealSwapMap;
+  accommodationSwaps: AccommodationSwapMap;
+}): ResultMapData {
+  const { days, totalNights, itemsByDay, mealsByDay, accommodationStays, slotSwaps, mealSwaps, accommodationSwaps } = params;
+  const pins: MapPin[] = [];
+  const lines: MapLine[] = [];
+  const addedPinIds = new Set<string>();
+  let missingCoordinateCount = 0;
+
+  function addAccommodationPin(stay: AccommodationStay | null, stayLabel: string | null): [number, number] | null {
+    const accommodation = stay?.accommodation
+      ? getEffectiveStayAccommodation(stay.accommodation, accommodationSwaps, stay.stay_index)
+      : null;
+    if (!stay || !accommodation) return null;
+    if (accommodation.latitude == null || accommodation.longitude == null) {
+      missingCoordinateCount += 1;
+      return null;
+    }
+    const id = `accommodation-${stay.stay_index}`;
+    if (!addedPinIds.has(id)) {
+      addedPinIds.add(id);
+      pins.push({
+        id,
+        latitude: accommodation.latitude,
+        longitude: accommodation.longitude,
+        kind: "accommodation",
+        dayNumber: 0,
+        stayLabel: stayLabel ?? undefined,
+        ariaLabel: stayLabel ? `숙소 ${stayLabel}, ${accommodation.name}` : `숙소, ${accommodation.name}`,
+        placeName: accommodation.name,
+      });
+    }
+    return [accommodation.longitude, accommodation.latitude];
+  }
+
+  const showStayLabels = accommodationStays.length > 1;
+
+  for (let day = 1; day <= days; day += 1) {
+    const rawItems = itemsByDay.get(day) ?? [];
+    const effItems = rawItems.map((item) => getEffectiveItem(item, slotSwaps));
+    const rawDayMeals = mealsByDay.get(day);
+    const effDayMeals: DayMealsByType | undefined = rawDayMeals
+      ? {
+          breakfast: rawDayMeals.breakfast ? getEffectiveMeal(rawDayMeals.breakfast, mealSwaps) : undefined,
+          lunch: rawDayMeals.lunch ? getEffectiveMeal(rawDayMeals.lunch, mealSwaps) : undefined,
+          dinner: rawDayMeals.dinner ? getEffectiveMeal(rawDayMeals.dinner, mealSwaps) : undefined,
+        }
+      : undefined;
+    const entries = buildDayTimelineEntries(effItems, effDayMeals);
+    if (entries.length === 0) continue;
+
+    const { start: startStay, end: endStay } = getDayAccommodationStays(accommodationStays, totalNights, day);
+    const linePoints: [number, number][] = [];
+
+    const startPoint = addAccommodationPin(
+      startStay,
+      showStayLabels && startStay ? String(accommodationStays.indexOf(startStay) + 1) : null,
+    );
+    if (startPoint) linePoints.push(startPoint);
+
+    let activityOrder = 0;
+    for (const entry of entries) {
+      if (entry.type === "item") {
+        activityOrder += 1;
+        const { item } = entry;
+        if (item.latitude == null || item.longitude == null) {
+          missingCoordinateCount += 1;
+          continue;
+        }
+        const id = `activity-${day}-${item.place_id ?? `${item.time_slot}-${item.place_name}`}`;
+        if (!addedPinIds.has(id)) {
+          addedPinIds.add(id);
+          pins.push({
+            id,
+            latitude: item.latitude,
+            longitude: item.longitude,
+            kind: "activity",
+            dayNumber: day,
+            order: activityOrder,
+            ariaLabel: `${day}일차 ${activityOrder}번째, ${item.place_name}`,
+            placeName: item.place_name,
+          });
+        }
+        linePoints.push([item.longitude, item.latitude]);
+      } else {
+        const { meal } = entry;
+        if (meal.latitude == null || meal.longitude == null) {
+          missingCoordinateCount += 1;
+          continue;
+        }
+        const id = `meal-${day}-${meal.meal_type}`;
+        if (!addedPinIds.has(id)) {
+          addedPinIds.add(id);
+          pins.push({
+            id,
+            latitude: meal.latitude,
+            longitude: meal.longitude,
+            kind: "meal",
+            dayNumber: day,
+            ariaLabel: `${day}일차 ${MEAL_TYPE_LABEL[meal.meal_type]}, ${meal.place_name}`,
+            placeName: meal.place_name,
+          });
+        }
+        linePoints.push([meal.longitude, meal.latitude]);
+      }
+    }
+
+    const endPoint = addAccommodationPin(
+      endStay,
+      showStayLabels && endStay ? String(accommodationStays.indexOf(endStay) + 1) : null,
+    );
+    if (endPoint) linePoints.push(endPoint);
+
+    if (linePoints.length >= 2) {
+      const daySlotSwapped = rawItems.some((item) => isSlotSwapped(slotSwaps, item));
+      const dayMealSwapped = [rawDayMeals?.breakfast, rawDayMeals?.lunch, rawDayMeals?.dinner].some(
+        (meal) => meal && isMealSwapped(mealSwaps, meal),
+      );
+      const dayAccommodationSwapped =
+        (startStay != null && isStaySwapped(accommodationSwaps, startStay.stay_index)) ||
+        (endStay != null && isStaySwapped(accommodationSwaps, endStay.stay_index));
+      lines.push({
+        id: `day-${day}`,
+        dayNumber: day,
+        points: linePoints,
+        stale: daySlotSwapped || dayMealSwapped || dayAccommodationSwapped,
+      });
+    }
+  }
+
+  return { pins, lines, missingCoordinateCount };
+}
+
 function DayTravelPanel({
   dayTravel,
   mode,
@@ -2102,6 +2275,10 @@ export function TripCreateForm() {
   // 상태(slotSwaps와 서로 읽지 않는다), 같은 시점(아래 useEffect)에 같이
   // 초기화된다. 키가 없는 stay는 원래 추천 숙소 그대로.
   const [accommodationSwaps, setAccommodationSwaps] = useState<AccommodationSwapMap>({});
+  // 지도 - 타임라인 hover로 핀을 강조하고(hoveredMapPinId), 핀 클릭으로
+  // 타임라인 해당 행을 스크롤+잠깐 강조한다(flashedTimelineMapPinId).
+  const [hoveredMapPinId, setHoveredMapPinId] = useState<string | null>(null);
+  const [flashedTimelineMapPinId, setFlashedTimelineMapPinId] = useState<string | null>(null);
   // "바뀐 일정으로 다시 계산"(POST /rule-itinerary/recalculate, PR #109) 상태.
   // isRecalculating은 중복 호출 방지용, recalculateError는 결과 화면 안
   // 버튼 근처에 보여줄 실패 메시지 - handleGenerate 실패와 달리 result는
@@ -2243,6 +2420,27 @@ export function TripCreateForm() {
   const effectiveAccommodationStays = useMemo(
     () => resolveEffectiveAccommodationStays(result?.accommodation_stays ?? [], accommodationSwaps),
     [result, accommodationSwaps],
+  );
+  // 지도 핀/선 - 별도 fetch 없이 기존 교체 상태로부터 매 렌더 파생한다.
+  // day_number <-> stay 매핑은 start_night가 필요해(getDayAccommodationStays)
+  // effectiveAccommodationStays(단순화된 모양, start_night 없음)가 아니라
+  // 원본 result.accommodation_stays를 쓰고, 교체된 숙소 데이터 자체는
+  // getEffectiveStayAccommodation으로 그 안에서 직접 해석한다.
+  const resultMapData = useMemo<ResultMapData>(
+    () =>
+      result
+        ? buildResultMapData({
+            days: result.days,
+            totalNights: selectedNights,
+            itemsByDay,
+            mealsByDay,
+            accommodationStays: result.accommodation_stays,
+            slotSwaps,
+            mealSwaps,
+            accommodationSwaps,
+          })
+        : { pins: [], lines: [], missingCoordinateCount: 0 },
+    [result, selectedNights, itemsByDay, mealsByDay, slotSwaps, mealSwaps, accommodationSwaps],
   );
   const anyAccommodationSwapped = hasAnyAccommodationSwap(accommodationSwaps);
   const canRecalculate = result !== null && canBuildFixedSlotsForRecalculate(result.items);
@@ -2704,6 +2902,19 @@ export function TripCreateForm() {
 
   const handleRevertMealAlternative = (meal: RuleMealRecommendation) => {
     setMealSwaps((previous) => revertMealSwap(previous, meal));
+  };
+
+  // 지도 핀 클릭 -> 타임라인의 같은 항목으로 스크롤 + 1초 강조(--brand-soft).
+  const handleMapPinClick = (pinId: string) => {
+    const element = document.getElementById(htmlIdForMapPin(pinId));
+    element?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "center",
+    });
+    setFlashedTimelineMapPinId(pinId);
+    window.setTimeout(() => {
+      setFlashedTimelineMapPinId((current) => (current === pinId ? null : current));
+    }, 1000);
   };
 
   // 날씨 경보 배너용 - affected item은 RuleItineraryItem 전체가 아니라
@@ -3718,6 +3929,7 @@ export function TripCreateForm() {
                         const visibleReasons = hideNearPreviousReason
                           ? item.reasons.filter((reason) => reason.code !== "near_previous")
                           : item.reasons;
+                        const itemMapPinId = `activity-${dayNumber}-${item.place_id ?? `${item.time_slot}-${item.place_name}`}`;
 
                         return (
                           <Fragment key={`${dayNumber}-${item.time_slot}`}>
@@ -3726,7 +3938,12 @@ export function TripCreateForm() {
                             ) : connectorLeg ? (
                               <TravelConnectorRow leg={connectorLeg} mode={mode} />
                             ) : null}
-                            <div className="tc-stop">
+                            <div
+                              id={htmlIdForMapPin(itemMapPinId)}
+                              className={`tc-stop${flashedTimelineMapPinId === itemMapPinId ? " tc-map-flash" : ""}`}
+                              onMouseEnter={() => setHoveredMapPinId(itemMapPinId)}
+                              onMouseLeave={() => setHoveredMapPinId(null)}
+                            >
                               <div className="tc-stop-time">
                                 <span>{labelTimeSlot(item.time_slot)}</span>
                               </div>
@@ -3785,6 +4002,7 @@ export function TripCreateForm() {
                         ? meal.reasons.filter((reason) => reason.code !== "near_previous")
                         : meal.reasons;
                       const mealChanged = changedMealKeys.has(buildMealKey(meal.day_number, meal.meal_type));
+                      const mealMapPinId = `meal-${dayNumber}-${meal.meal_type}`;
 
                       return (
                         <Fragment key={`${dayNumber}-meal-${meal.meal_type}`}>
@@ -3793,6 +4011,12 @@ export function TripCreateForm() {
                           ) : connectorLeg ? (
                             <TravelConnectorRow leg={connectorLeg} mode={mode} />
                           ) : null}
+                          <div
+                            id={htmlIdForMapPin(mealMapPinId)}
+                            className={flashedTimelineMapPinId === mealMapPinId ? "tc-map-flash" : undefined}
+                            onMouseEnter={() => setHoveredMapPinId(mealMapPinId)}
+                            onMouseLeave={() => setHoveredMapPinId(null)}
+                          >
                           <MealCard
                             activeAlternativePlaceId={activeMealAlternativeId}
                             changedNote={mealChanged}
@@ -3811,6 +4035,7 @@ export function TripCreateForm() {
                             showTravelTime={showFallbackTravelTime}
                             visibleReasons={visibleMealReasons}
                           />
+                          </div>
                         </Fragment>
                       );
                     })}
@@ -3839,6 +4064,14 @@ export function TripCreateForm() {
               </div>
 
               <aside className="tc-result-side">
+                <GonnyMap
+                  pins={resultMapData.pins}
+                  lines={resultMapData.lines}
+                  selectedPinId={hoveredMapPinId}
+                  onPinClick={handleMapPinClick}
+                  heightPx={420}
+                  missingCoordinateCount={resultMapData.missingCoordinateCount}
+                />
                 {result.accommodation_split_note ? (
                   <div className="tc-alert tc-alert-info">{result.accommodation_split_note}</div>
                 ) : null}

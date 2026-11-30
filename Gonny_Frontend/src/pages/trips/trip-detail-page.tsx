@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { AppShell } from "../../app/layouts/app-shell";
+import { GonnyMap, type MapLine, type MapPin } from "../../shared/map";
 import { queryKeys } from "../../shared/api/query-keys";
 import { AddExpenseForm } from "../../features/budget/components/add-expense-form";
 import { BudgetSummaryCard } from "../../features/budget/components/budget-summary-card";
@@ -32,6 +33,9 @@ type EditableItineraryItem = {
   place_name: string;
   category: string;
   notes: string;
+  // 지도 핀 좌표 - 서버 응답에만 있다(새로 추가/수정한 항목은 저장 전까지 null).
+  latitude?: number | null;
+  longitude?: number | null;
 };
 
 const timeSlotOptions = [
@@ -75,6 +79,8 @@ export function TripDetailPage() {
         place_name: item.place_name,
         category: item.category,
         notes: item.notes ?? "",
+        latitude: item.latitude,
+        longitude: item.longitude,
       })),
     );
   }, [tripDetail]);
@@ -88,6 +94,48 @@ export function TripDetailPage() {
       return acc;
     }, {});
   }, [editableItems]);
+
+  // 지도 핀 - "식사" 카테고리만 식사 핀(작은 원, 숫자 없음)으로 그리고
+  // 나머지는 활동 핀(일차색 원 + 그날 방문 순번)으로 그린다. 이 화면엔
+  // 숙소 좌표가 응답에 없어(저장된 여행은 accommodation_name만 들고
+  // 있음) 숙소 핀은 그리지 않는다.
+  const tripMapData = useMemo(() => {
+    const pins: MapPin[] = [];
+    const lines: MapLine[] = [];
+    let missingCoordinateCount = 0;
+    const timeSlotOrder: Record<string, number> = { morning: 0, afternoon: 1, evening: 2 };
+
+    for (const [dayNumberKey, items] of Object.entries(itineraryByDay)) {
+      const dayNumber = Number(dayNumberKey);
+      const sorted = [...items].sort((a, b) => (timeSlotOrder[a.time_slot] ?? 99) - (timeSlotOrder[b.time_slot] ?? 99));
+      const linePoints: [number, number][] = [];
+      let activityOrder = 0;
+      for (const item of sorted) {
+        if (item.latitude == null || item.longitude == null) {
+          missingCoordinateCount += 1;
+          continue;
+        }
+        const isMeal = item.category === "식사";
+        if (!isMeal) activityOrder += 1;
+        pins.push({
+          id: `item-${item.id}`,
+          latitude: item.latitude,
+          longitude: item.longitude,
+          kind: isMeal ? "meal" : "activity",
+          dayNumber,
+          order: isMeal ? undefined : activityOrder,
+          ariaLabel: isMeal ? `${dayNumber}일차 식사, ${item.place_name}` : `${dayNumber}일차 ${activityOrder}번째, ${item.place_name}`,
+          placeName: item.place_name,
+        });
+        linePoints.push([item.longitude, item.latitude]);
+      }
+      if (linePoints.length >= 2) {
+        lines.push({ id: `day-${dayNumber}`, dayNumber, points: linePoints });
+      }
+    }
+
+    return { pins, lines, missingCoordinateCount };
+  }, [itineraryByDay]);
 
   const createMutation = useMutation({
     mutationFn: () =>
@@ -415,6 +463,12 @@ export function TripDetailPage() {
         </div>
 
         <aside className="td-side">
+          <GonnyMap
+            pins={tripMapData.pins}
+            lines={tripMapData.lines}
+            heightPx={420}
+            missingCoordinateCount={tripMapData.missingCoordinateCount}
+          />
           <TripSummary
             budgetLabel={tripDetail.overview.budgetLabel}
             companionLabel={tripDetail.overview.companionLabel}

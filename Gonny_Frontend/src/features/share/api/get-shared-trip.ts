@@ -7,6 +7,11 @@ export type SharedItineraryItem = {
   place_name: string;
   category: string;
   notes: string | null;
+  // 지도 핀 좌표 - 백엔드가 응답 시점에 목적지 카탈로그에서 채운다. 못
+  // 찾으면 null(isSharedItineraryItem은 이 필드를 검사하지 않으므로
+  // 원본 값이 그대로 통과한다).
+  latitude?: number | null;
+  longitude?: number | null;
 };
 
 // #135 - 분할 저장된 여행의 숙소 구역 하나.

@@ -1,10 +1,71 @@
-import { FormEvent, type CSSProperties, useState } from "react";
+import { FormEvent, type CSSProperties, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { PublicLayout } from "../../app/layouts/public-layout";
 import { Button } from "../../shared/components/ui/button";
 import { EmptyState } from "../../shared/components/feedback/empty-state";
 import { useCommunityJournalsQuery } from "../../features/community/hooks/use-community-journals-query";
+import { GonnyMap, type MapLine, type MapPin } from "../../shared/map";
 import "./landing-page.css";
+
+// 실제 서울 카탈로그 장소 3곳 + 숙소 1곳의 좌표 - "그림"처럼만 쓰는
+// 비상호작용 지도용 상수(평점·방문자 수 등 지어낸 통계는 넣지 않았다).
+// HERO_TIMELINE(텍스트 목업)의 "광화문"은 카탈로그에 없는 장소라 지도
+// 쪽은 실제로 좌표가 있는 인근 장소(인사동)로 대신했다.
+const HERO_MAP_PINS: MapPin[] = [
+  {
+    id: "hero-gyeongbokgung",
+    latitude: 37.576030700049394,
+    longitude: 126.97672186606306,
+    kind: "activity",
+    dayNumber: 1,
+    order: 1,
+    ariaLabel: "1일차 1번째, 경복궁",
+    placeName: "경복궁",
+  },
+  {
+    id: "hero-insadong",
+    latitude: 37.57374,
+    longitude: 126.9853,
+    kind: "activity",
+    dayNumber: 1,
+    order: 2,
+    ariaLabel: "1일차 2번째, 인사동",
+    placeName: "인사동",
+  },
+  {
+    id: "hero-bukchon",
+    latitude: 37.5790529392,
+    longitude: 126.9867060298,
+    kind: "activity",
+    dayNumber: 1,
+    order: 3,
+    ariaLabel: "1일차 3번째, 북촌한옥마을",
+    placeName: "북촌한옥마을",
+  },
+  {
+    id: "hero-accommodation",
+    latitude: 37.566501918,
+    longitude: 127.0033298707,
+    kind: "accommodation",
+    dayNumber: 1,
+    ariaLabel: "숙소, 웨스턴 코업호텔앤레지던스",
+    placeName: "웨스턴 코업호텔앤레지던스",
+  },
+];
+
+const HERO_MAP_LINES: MapLine[] = [
+  {
+    id: "hero-day-1",
+    dayNumber: 1,
+    points: [
+      [127.0033298707, 37.566501918],
+      [126.97672186606306, 37.576030700049394],
+      [126.9853, 37.57374],
+      [126.9867060298, 37.5790529392],
+      [127.0033298707, 37.566501918],
+    ],
+  },
+];
 
 const CITY_OPTIONS = [
   { value: "seoul", label: "서울" },
@@ -42,6 +103,29 @@ export function LandingPage() {
   const [city, setCity] = useState(CITY_OPTIONS[0].value);
   const [duration, setDuration] = useState(DURATION_OPTIONS[1]);
   const [companion, setCompanion] = useState(COMPANION_OPTIONS[2].value);
+
+  // 랜딩 첫 화면 성능을 위해, 히어로의 지도 청크는 히어로가 실제로
+  // 화면에 들어온 뒤에만 불러온다(IntersectionObserver) - 그 전엔 스켈레톤.
+  const heroMapAnchorRef = useRef<HTMLDivElement | null>(null);
+  const [heroMapVisible, setHeroMapVisible] = useState(false);
+  useEffect(() => {
+    const el = heroMapAnchorRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setHeroMapVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setHeroMapVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const { data: journalData, isLoading: journalsLoading } = useCommunityJournalsQuery({
     page: 1,
@@ -127,6 +211,16 @@ export function LandingPage() {
                   </div>
                 ))}
               </div>
+            </div>
+            <div ref={heroMapAnchorRef} className="lp-mock-map">
+              {heroMapVisible ? (
+                <GonnyMap
+                  pins={HERO_MAP_PINS}
+                  lines={HERO_MAP_LINES}
+                  interactive={false}
+                  heightPx={220}
+                />
+              ) : null}
             </div>
           </div>
         </section>

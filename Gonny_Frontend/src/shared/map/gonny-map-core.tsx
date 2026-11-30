@@ -1,0 +1,285 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  AttributionControl,
+  LngLatBounds,
+  Map as MaplibreMap,
+  Marker,
+  NavigationControl,
+  setWorkerUrl,
+  type ExpressionSpecification,
+  type GeoJSONSource,
+} from "maplibre-gl";
+// maplibre-gl이 자기 번들 안에서 new URL(..., import.meta.url)로 워커
+// 경로를 스스로 찾게 두면, 이 컴포넌트가 React.lazy로 별도 청크에 실려
+// 비동기로 로드될 때 그 경로가 깨져("Worker failed to load") 지도가
+// 실패 상태로 빠지는 문제가 있었다(확인함 - 빌드된 청크 안엔 워커 파일이
+// 따로 안 나왔음). Vite의 ?url로 워커 파일 자체를 정적 자산으로 받아
+// 명시적으로 지정해 해결한다.
+import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
+import "./gonny-map.css";
+import { resolveMapStyleUrl } from "./map-style-url";
+import { dayColorIndex, getDayColorVar, resolveDayColorHexByIndex } from "./day-color";
+import type { GonnyMapProps, MapPin } from "./types";
+
+setWorkerUrl(maplibreWorkerUrl);
+
+const STYLE_LOAD_TIMEOUT_MS = 10000;
+const LINES_SOURCE_ID = "gonny-lines";
+const LINES_LAYER_ID = "gonny-lines-layer";
+
+function prefersReducedMotion(): boolean {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function isWebglSupported(): boolean {
+  try {
+    const canvas = document.createElement("canvas");
+    return Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+function pinKindLabel(pin: MapPin): string {
+  if (pin.kind === "accommodation") return pin.stayLabel ?? "";
+  if (pin.kind === "activity") return pin.order != null ? String(pin.order) : "";
+  return "";
+}
+
+function buildBounds(pins: MapPin[]): LngLatBounds | null {
+  if (pins.length === 0) return null;
+  const bounds = new LngLatBounds();
+  for (const pin of pins) bounds.extend([pin.longitude, pin.latitude]);
+  return bounds;
+}
+
+function linesToGeoJson(lines: GonnyMapProps["lines"]): GeoJSON.FeatureCollection {
+  return {
+    type: "FeatureCollection",
+    features: lines
+      .filter((line) => line.points.length >= 2)
+      .map((line) => ({
+        type: "Feature",
+        properties: { dayColorIndex: dayColorIndex(line.dayNumber), stale: Boolean(line.stale) },
+        geometry: { type: "LineString", coordinates: line.points },
+      })),
+  };
+}
+
+export default function GonnyMapCore({
+  pins,
+  lines,
+  selectedPinId,
+  onPinHover,
+  onPinClick,
+  interactive = true,
+  heightPx,
+  className,
+  onError,
+}: GonnyMapProps & { onError: (reason: string) => void }) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<MaplibreMap | null>(null);
+  const markersRef = useRef<Map<string, Marker>>(new Map());
+  const hasFitInitialBounds = useRef(false);
+  const [activeDay, setActiveDay] = useState<number | "all">("all");
+  const [mapLoaded, setMapLoaded] = useState(false);
+
+  const dayNumbers = Array.from(new Set(pins.map((pin) => pin.dayNumber))).sort((a, b) => a - b);
+
+  // --- 지도 생성(마운트 1회) ---
+  useEffect(() => {
+    if (!isWebglSupported()) {
+      onError("webgl-unsupported");
+      return;
+    }
+    if (!containerRef.current) return;
+
+    const map = new MaplibreMap({
+      container: containerRef.current,
+      style: resolveMapStyleUrl(),
+      center: [127.0, 36.5],
+      zoom: 6,
+      attributionControl: false,
+      dragRotate: false,
+      pitchWithRotate: false,
+      touchPitch: false,
+      maxPitch: 0,
+      cooperativeGestures: interactive,
+      interactive,
+      localIdeographFontFamily: "'Pretendard Variable', sans-serif",
+    });
+    mapRef.current = map;
+
+    if (interactive) {
+      map.addControl(new AttributionControl({ compact: true }), "bottom-right");
+      map.addControl(new NavigationControl({ showCompass: false, showZoom: true }), "top-right");
+    }
+
+    let timedOut = false;
+    const timeoutId = window.setTimeout(() => {
+      timedOut = true;
+      onError("timeout");
+    }, STYLE_LOAD_TIMEOUT_MS);
+
+    map.on("load", () => {
+      if (timedOut) return;
+      window.clearTimeout(timeoutId);
+      map.addSource(LINES_SOURCE_ID, { type: "geojson", data: linesToGeoJson([]) });
+      const dayColors = resolveDayColorHexByIndex();
+      map.addLayer({
+        id: LINES_LAYER_ID,
+        type: "line",
+        source: LINES_SOURCE_ID,
+        layout: { "line-cap": "round" },
+        paint: {
+          "line-width": 2,
+          "line-dasharray": [2, 2],
+          "line-opacity": 0.8,
+          "line-color": [
+            "case",
+            ["get", "stale"],
+            "#9ca3a0",
+            [
+              "match",
+              ["get", "dayColorIndex"],
+              1,
+              dayColors[0],
+              2,
+              dayColors[1],
+              3,
+              dayColors[2],
+              4,
+              dayColors[3],
+              5,
+              dayColors[4],
+              6,
+              dayColors[5],
+              dayColors[0],
+            ],
+          ] as ExpressionSpecification,
+        },
+      });
+      setMapLoaded(true);
+    });
+
+    map.on("error", (event) => {
+      // eslint-disable-next-line no-console
+      console.error("GonnyMap error", event?.error);
+      onError("style-or-tile-error");
+    });
+
+    return () => {
+      window.clearTimeout(timeoutId);
+      for (const marker of markersRef.current.values()) marker.remove();
+      markersRef.current.clear();
+      map.remove();
+      mapRef.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // --- 핀(DOM 마커) 갱신 ---
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapLoaded) return;
+
+    const nextIds = new Set(pins.map((pin) => pin.id));
+    for (const [id, marker] of markersRef.current.entries()) {
+      if (!nextIds.has(id)) {
+        marker.remove();
+        markersRef.current.delete(id);
+      }
+    }
+
+    for (const pin of pins) {
+      let marker = markersRef.current.get(pin.id);
+      if (!marker) {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = `gonny-map-pin gonny-map-pin--${pin.kind}`;
+        el.style.setProperty("--pin-day-color", getDayColorVar(pin.dayNumber));
+        el.textContent = pinKindLabel(pin);
+        el.setAttribute("aria-label", pin.ariaLabel);
+        if (interactive) {
+          el.addEventListener("mouseenter", () => onPinHover?.(pin.id));
+          el.addEventListener("mouseleave", () => onPinHover?.(null));
+          el.addEventListener("focus", () => onPinHover?.(pin.id));
+          el.addEventListener("blur", () => onPinHover?.(null));
+          el.addEventListener("click", () => onPinClick?.(pin.id));
+        } else {
+          el.tabIndex = -1;
+        }
+        marker = new Marker({ element: el }).setLngLat([pin.longitude, pin.latitude]).addTo(map);
+        markersRef.current.set(pin.id, marker);
+      } else {
+        marker.setLngLat([pin.longitude, pin.latitude]);
+      }
+
+      const el = marker.getElement();
+      const isSelected = selectedPinId === pin.id;
+      const isDimmed = activeDay !== "all" && pin.dayNumber !== activeDay;
+      el.classList.toggle("gonny-map-pin--selected", isSelected);
+      el.classList.toggle("gonny-map-pin--dimmed", isDimmed);
+    }
+  }, [pins, mapLoaded, selectedPinId, activeDay, interactive, onPinHover, onPinClick]);
+
+  // --- 선(GeoJSON) 갱신 ---
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapLoaded) return;
+    const source = map.getSource(LINES_SOURCE_ID) as GeoJSONSource | undefined;
+    source?.setData(linesToGeoJson(lines));
+    if (map.getLayer(LINES_LAYER_ID)) {
+      const opacityExpr: ExpressionSpecification =
+        activeDay === "all"
+          ? (["literal", 0.8] as unknown as ExpressionSpecification)
+          : ["case", ["==", ["get", "dayColorIndex"], dayColorIndex(activeDay)], 0.8, 0.3];
+      map.setPaintProperty(LINES_LAYER_ID, "line-opacity", opacityExpr);
+    }
+  }, [lines, mapLoaded, activeDay]);
+
+  // --- 최초 진입 시에만 전체 범위로 fitBounds ---
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapLoaded || hasFitInitialBounds.current || pins.length === 0) return;
+    const bounds = buildBounds(pins);
+    if (!bounds) return;
+    hasFitInitialBounds.current = true;
+    // 처음 보여주는 범위라 애니메이션 없이 바로 맞춘다(움직임 민감 설정과 무관).
+    map.fitBounds(bounds, { padding: 48, duration: 0, maxZoom: 16 });
+  }, [pins, mapLoaded]);
+
+  function handleSelectDay(day: number | "all") {
+    setActiveDay(day);
+    const map = mapRef.current;
+    if (!map) return;
+    const targetPins = day === "all" ? pins : pins.filter((pin) => pin.dayNumber === day);
+    const bounds = buildBounds(targetPins);
+    if (!bounds) return;
+    if (prefersReducedMotion()) {
+      map.jumpTo({ center: bounds.getCenter() });
+      map.fitBounds(bounds, { padding: 48, duration: 0 });
+    } else {
+      map.fitBounds(bounds, { padding: 48, duration: 500 });
+    }
+  }
+
+  return (
+    <div className={`gonny-map-root${className ? ` ${className}` : ""}`} style={{ height: heightPx }}>
+      <div ref={containerRef} className="gonny-map-canvas" />
+      {interactive && dayNumbers.length > 1 ? (
+        <div className="gonny-map-day-filter" role="group" aria-label="일차 필터">
+          <button type="button" aria-pressed={activeDay === "all"} onClick={() => handleSelectDay("all")}>
+            전체
+          </button>
+          {dayNumbers.map((day) => (
+            <button key={day} type="button" aria-pressed={activeDay === day} onClick={() => handleSelectDay(day)}>
+              {day}일차
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}

@@ -18,6 +18,9 @@ export type AccommodationAlternative = {
   checkout_time?: string | null;
   // 백엔드가 항상 null로 내려준다 - 응답 호환을 위해 필드만 유지, 렌더링하지 않는다.
   average_price_krw?: number | null;
+  // 지도 숙소 핀 좌표 - AccommodationData에 이미 있어 백엔드 변경 없이 내려온다.
+  latitude?: number | null;
+  longitude?: number | null;
 };
 
 // Keyed by stay_index - absent key = "그 stay는 원래 추천 그대로", present

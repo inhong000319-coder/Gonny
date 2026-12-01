@@ -497,7 +497,7 @@ export function TripMemoryReviewsPage() {
           <LoadErrorCard
             description="네트워크 상태를 확인하고 다시 시도해 주세요."
             onRetry={() => refetchTripDetail()}
-            title="여행 정보를 불러오지 못했습니다."
+            title="여행 정보를 불러오지 못했어요."
           />
         </AppShell>
       );

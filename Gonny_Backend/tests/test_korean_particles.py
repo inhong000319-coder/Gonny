@@ -45,3 +45,11 @@ def test_resolve_particles_leaves_ascii_ending_names_in_the_vowel_form() -> None
 def test_resolve_particles_leaves_unmatched_marker_untouched() -> None:
     # Nothing matches [가-힣A-Za-z0-9] immediately before the marker.
     assert resolve_particles("'와(과)' 모양") == "'와(과)' 모양"
+
+
+def test_resolve_particles_skips_a_trailing_closing_paren_in_the_name() -> None:
+    # 실제 카탈로그 이름(예: "산방굴사(산방산)")처럼 닫는 괄호가 이름에
+    # 바로 붙어 있어도, 받침 판정은 괄호 앞 글자("산")로 하고 괄호는
+    # 그대로 남긴다.
+    assert resolve_particles("산방굴사(산방산)은(는) 좋아요") == "산방굴사(산방산)은 좋아요"
+    assert resolve_particles("섭지코지(제주)은(는) 좋아요") == "섭지코지(제주)는 좋아요"

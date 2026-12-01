@@ -223,20 +223,11 @@ export function CommunityPage() {
                 <p className="community-meta-line">여행 이야기를 남겨볼까요?</p>
               </div>
             </div>
-            <div className="cm-profile-stats">
-              <div>
-                <strong>{myStats?.posts ?? 0}</strong>
-                <span>게시글</span>
-              </div>
-              <div>
-                <strong>{myStats?.comments ?? 0}</strong>
-                <span>댓글</span>
-              </div>
-              <div>
-                <strong>{trips.length}</strong>
-                <span>여행</span>
-              </div>
-            </div>
+            {(myStats?.posts ?? 0) > 0 || (myStats?.comments ?? 0) > 0 || trips.length > 0 ? (
+              <p className="community-meta-line">
+                게시글 {myStats?.posts ?? 0}개 · 댓글 {myStats?.comments ?? 0}개 · 여행 {trips.length}개
+              </p>
+            ) : null}
             <Link to="/profile">내 프로필 보기</Link>
           </section>
 
@@ -260,10 +251,9 @@ export function CommunityPage() {
 
           <section className="cm-side-card">
             <h2>오늘의 커뮤니티</h2>
-            <div className="cm-pulse-figure">
-              <strong>{featuredData?.total ?? 0}</strong>
-              <span>개의 공개 여행기록</span>
-            </div>
+            {(featuredData?.total ?? 0) > 0 ? (
+              <p className="community-meta-line">오늘 공개된 여행기록 {featuredData?.total}개</p>
+            ) : null}
             <p className="community-meta-line">좋아하는 여행기록에 공감하고, 나만의 장소 후기도 남겨보세요.</p>
             <Link to="/trips/recommend">
               <Button>새 여행 만들기</Button>

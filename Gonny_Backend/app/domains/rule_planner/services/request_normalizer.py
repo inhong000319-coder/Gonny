@@ -96,7 +96,7 @@ def normalize_duration(
     if nights == 0 and days != 1:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=f"nights가 0(당일치기)이면 days는 1이어야 합니다. 받은 값: nights=0, days={days}",
+            detail=f"nights가 0(당일치기)이면 days는 1이어야 해요. 받은 값: nights=0, days={days}",
         )
     return nights, days
 

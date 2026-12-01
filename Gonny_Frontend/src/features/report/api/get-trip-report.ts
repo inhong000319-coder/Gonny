@@ -38,12 +38,12 @@ function isTripCategoryBreakdown(value: unknown): value is TripCategoryBreakdown
 
 function normalizeTripReport(payload: unknown): TripReport {
   if (!payload || typeof payload !== "object") {
-    throw new Error("여행 회고 응답 형식이 올바르지 않습니다.");
+    throw new Error("여행 회고 응답 형식이 올바르지 않아요.");
   }
 
   const data = payload as Partial<TripReport>;
   if (typeof data.ready !== "boolean") {
-    throw new Error("여행 회고 응답 형식이 올바르지 않습니다.");
+    throw new Error("여행 회고 응답 형식이 올바르지 않아요.");
   }
 
   return {

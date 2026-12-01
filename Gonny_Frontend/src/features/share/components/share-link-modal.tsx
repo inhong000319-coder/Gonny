@@ -74,7 +74,7 @@ export function ShareLinkModal({ tripId }: ShareLinkModalProps) {
         ) : null}
 
         {createShareLinkMutation.isError ? (
-          <p className="planner-feedback error">링크를 생성하지 못했습니다. 잠시 후 다시 시도해 주세요.</p>
+          <p className="planner-feedback error">링크를 생성하지 못했어요. 잠시 후 다시 시도해 주세요.</p>
         ) : null}
         {copyMessage ? <p className="planner-feedback success">{copyMessage}</p> : null}
 

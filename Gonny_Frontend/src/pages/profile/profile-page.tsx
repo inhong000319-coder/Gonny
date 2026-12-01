@@ -31,13 +31,12 @@ export function ProfilePage() {
         </div>
       </section>
 
-      <section className="pf-overview-grid">
-        <article className="pf-overview-card"><span>ARCHIVED TRIPS</span><strong>{trips.length}</strong><p>차곡차곡 모인 여행</p></article>
-        <article className="pf-overview-card"><span>FAVORITES</span><strong>{favoriteTrips.length}</strong><p>다시 떠나고 싶은 곳</p></article>
-        <article className="pf-overview-card"><span>NEXT STEP</span><strong>+</strong><p>다음 여행을 계획해 보세요</p></article>
-      </section>
-
       <section className="pf-section">
+        {trips.length > 0 ? (
+          <p className="pf-overview-meta">
+            여행 {trips.length}개{favoriteTrips.length > 0 ? ` · 즐겨찾기 ${favoriteTrips.length}개` : ""}
+          </p>
+        ) : null}
         <div className="pf-section-heading">
           <h2>다시 펼쳐 보고 싶은 여행</h2>
           <Link to="/trips" className="text-link">전체 여행 보기</Link>

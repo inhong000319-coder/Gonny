@@ -45,7 +45,7 @@ export function TripMemoryTodoPage() {
           <LoadErrorCard
             description="네트워크 상태를 확인하고 다시 시도해 주세요."
             onRetry={() => refetchTripDetail()}
-            title="여행 정보를 불러오지 못했습니다."
+            title="여행 정보를 불러오지 못했어요."
           />
         </AppShell>
       );
@@ -54,7 +54,7 @@ export function TripMemoryTodoPage() {
     return (
       <AppShell>
         <div className="card">
-          <h2 className="section-title">TODO 리스트 화면을 준비하고 있습니다.</h2>
+          <h2 className="section-title">TODO 리스트 화면을 준비하고 있어요.</h2>
         </div>
       </AppShell>
     );
@@ -149,7 +149,7 @@ export function TripMemoryTodoPage() {
           </span>
         </div>
 
-        {isLoading ? <p className="section-subtitle">TODO 목록을 불러오고 있습니다.</p> : null}
+        {isLoading ? <p className="section-subtitle">TODO 목록을 불러오고 있어요.</p> : null}
 
         <div className="memory-scroll-list">
           {todosForSelectedDay.map((todo) => (

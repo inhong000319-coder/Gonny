@@ -7,9 +7,23 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+import pytest
+
 from app.schemas.place_catalog import PlaceData
-from app.schemas.rule_itinerary import NormalizedRuleRequest
+from app.schemas.rule_itinerary import NormalizedRuleRequest, RuleItineraryRequest
 from app.domains.rule_planner.services.note_generator import RuleNoteContext, TemplateRuleNoteGenerator
+from app.domains.rule_planner.services.service import RuleItineraryService
+
+# 금지 표현(A-1-6) - 막연하게 효과만 주장하는 문구는 템플릿에서 모두 뺐다.
+_VAGUE_PHRASES = [
+    "자연스럽게",
+    "깔끔하게",
+    "만족도를 챙기기",
+    "흐름을 안정적으로",
+    "한결 편안해져요",
+    "생동감을 더해줘요",
+]
+_PARTICLE_MARKERS = ["은(는)", "이(가)", "을(를)", "와(과)"]
 
 
 def build_place(**overrides) -> PlaceData:
@@ -52,7 +66,7 @@ def build_request(**overrides) -> NormalizedRuleRequest:
     return NormalizedRuleRequest.model_validate(data)
 
 
-def test_template_rule_note_generator_returns_four_lines() -> None:
+def test_template_rule_note_generator_returns_at_most_two_lines() -> None:
     generator = TemplateRuleNoteGenerator()
     context = RuleNoteContext(
         place=build_place(),
@@ -67,11 +81,10 @@ def test_template_rule_note_generator_returns_four_lines() -> None:
     note = generator.generate(context)
     lines = note.splitlines()
 
-    assert lines[0] == "함덕해수욕장, 오전 일정의 시작으로 넣기 좋아요!"
-    assert len(lines) == 4
-    assert lines[1].endswith("요.")
-    assert lines[2] == "바다를 가까이에서 느끼며 천천히 걷기 좋은 코스예요."
-    assert lines[3].endswith("요.")
+    # 여는 문장(시간대 안내)이 사라져서, summary가 그대로 1문장이 된다.
+    assert lines[0] == "바다를 가까이에서 느끼며 천천히 걷기 좋은 코스예요."
+    assert len(lines) <= 2
+    assert "!" not in note
 
 
 def test_template_rule_note_generator_prefers_same_area_route_hint() -> None:
@@ -89,10 +102,14 @@ def test_template_rule_note_generator_prefers_same_area_route_hint() -> None:
     )
 
     note = generator.generate(context)
+    lines = note.splitlines()
 
-    assert "월정리해변, 오후 일정에 자연스럽게 넣기 좋아요!" in note
+    assert lines[0] == "바다를 가까이에서 느끼며 천천히 걷기 좋은 코스예요."
     assert "함덕해수욕장과 같은 권역" in note
-    assert "친구" in note or "분위기" in note or "여유" in note
+    assert len(lines) <= 2
+    assert "!" not in note
+    # 스타일/동행/예산 이유는 더 이상 설명 문장에 들어가지 않는다(배지와 중복).
+    assert "친구" not in note
 
 
 def _route_sentence(*, previous_place, current_place, request, previous_area_name="제주 동부", localized_area_name="제주 동부"):
@@ -231,5 +248,110 @@ def test_template_rule_note_generator_resolves_particles_in_note_template() -> N
 
     note = generator.generate(context)
 
-    assert note.splitlines()[0] == "한림공원, 오후 일정에 자연스럽게 넣기 좋아요!"
-    assert "한림공원은 2일차 일정에서 제주 서부 권역 분위기를 더해주기 좋은 코스예요." in note
+    assert note.splitlines()[0] == "한림공원은 2일차 일정에서 제주 서부 권역 분위기를 더해주기 좋은 코스예요."
+
+
+# --- A-1 요구사항 통합 테스트(서울·부산·제주, 2박3일/3박4일) ------------------
+
+
+def _distinct_item_notes(response) -> list[str]:
+    """종일 일정(같은 place_id가 슬롯마다 연속으로 나옴)은 실제로 같은
+    문장이 반복되는 게 설계대로라, 중복 검사 대상에서 뺀다(프론트
+    buildResultMapData의 "연속되면 한 번만" 규칙과 같은 생각)."""
+    notes = []
+    previous_place_id = None
+    for item in response.items:
+        if item.place_id == previous_place_id:
+            previous_place_id = item.place_id
+            continue
+        previous_place_id = item.place_id
+        notes.append(item.notes)
+    return notes
+
+
+@pytest.mark.parametrize(
+    "city,nights,days",
+    [
+        ("seoul", 2, 3),
+        ("seoul", 3, 4),
+        ("busan", 2, 3),
+        ("busan", 3, 4),
+        ("jeju", 2, 3),
+        ("jeju", 3, 4),
+    ],
+)
+def test_generated_itinerary_has_no_repeated_sentence(city: str, nights: int, days: int) -> None:
+    request = RuleItineraryRequest(city=city, nights=nights, days=days)
+    response = RuleItineraryService().generate(request)
+
+    lines: list[str] = []
+    for note in _distinct_item_notes(response):
+        lines.extend(note.splitlines())
+
+    duplicates = sorted({line for line in lines if lines.count(line) > 1})
+    assert not duplicates, f"{city} {nights}박{days}일 - 같은 일정 안에서 반복된 문장: {duplicates}"
+
+
+@pytest.mark.parametrize(
+    "city,nights,days",
+    [
+        ("seoul", 2, 3),
+        ("busan", 2, 3),
+        ("jeju", 2, 3),
+    ],
+)
+def test_generated_itinerary_notes_are_at_most_two_sentences(city: str, nights: int, days: int) -> None:
+    request = RuleItineraryRequest(city=city, nights=nights, days=days)
+    response = RuleItineraryService().generate(request)
+
+    for item in response.items:
+        assert len(item.notes.splitlines()) <= 2, f"{item.place_name}: {item.notes!r}"
+
+
+@pytest.mark.parametrize(
+    "city,nights,days",
+    [
+        ("seoul", 2, 3),
+        ("busan", 2, 3),
+        ("jeju", 2, 3),
+    ],
+)
+def test_generated_itinerary_notes_have_no_exclamation_mark(city: str, nights: int, days: int) -> None:
+    request = RuleItineraryRequest(city=city, nights=nights, days=days)
+    response = RuleItineraryService().generate(request)
+
+    for item in response.items:
+        assert "!" not in item.notes, f"{item.place_name}: {item.notes!r}"
+
+
+def test_code_level_templates_contain_no_vague_phrase() -> None:
+    """금지 표현 목록은 "템플릿 전체에서 제거"(A-1-6) - 여기서 템플릿은
+    이 모듈이 코드로 들고 있는 문장(CATEGORY_REASON 등)을 뜻한다.
+    카탈로그 note_templates/summary는 장소 데이터라 이 저장소 규칙상
+    고치지 않는다(별도 데이터 작업 범위)."""
+    from app.domains.rule_planner.services import note_generator
+
+    for sentence in note_generator.CATEGORY_REASON.values():
+        assert "!" not in sentence
+        for phrase in _VAGUE_PHRASES:
+            assert phrase not in sentence, f"{sentence!r}"
+
+
+@pytest.mark.parametrize(
+    "city,nights,days",
+    [
+        ("seoul", 2, 3),
+        ("busan", 2, 3),
+        ("jeju", 3, 4),
+    ],
+)
+def test_generated_itinerary_notes_have_no_unresolved_particle_marker(city: str, nights: int, days: int) -> None:
+    """조사 처리(korean_particles)가 깨지지 않았는지 - 실제 카탈로그
+    데이터로 생성한 문장 어디에도 "와(과)" 같은 미해결 마커가 남아있지
+    않아야 한다(받침 유무·비한글 이름 처리 전부 포함)."""
+    request = RuleItineraryRequest(city=city, nights=nights, days=days)
+    response = RuleItineraryService().generate(request)
+
+    for item in response.items:
+        for marker in _PARTICLE_MARKERS:
+            assert marker not in item.notes, f"{item.place_name}: {item.notes!r}"

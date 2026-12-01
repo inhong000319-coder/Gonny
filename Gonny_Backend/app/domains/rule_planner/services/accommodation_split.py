@@ -354,9 +354,9 @@ def select_stay_plan(
 
     if not feasible:
         if nights <= 2:
-            note = "숙박일수가 2박 이하라 숙소를 한 곳으로 유지합니다."
+            note = "숙박일수가 2박 이하라 숙소를 한 곳으로 유지해요."
         else:
-            note = "서로 다른 숙소를 찾지 못해 분할 없이 한 곳으로 유지합니다."
+            note = "서로 다른 숙소를 찾지 못해 분할 없이 한 곳으로 유지해요."
         return single_plan, note
 
     # Deterministic tie-break: shortest total time, then fewer stays, then
@@ -376,6 +376,6 @@ def select_stay_plan(
         return best_plan, None
     note = (
         f"분할 시 이동시간 절감이 {gain_ratio:.0%}로 기준({AUTO_SPLIT_MIN_GAIN_RATIO:.0%}) 미달이라 "
-        "숙소를 한 곳으로 유지합니다."
+        "숙소를 한 곳으로 유지해요."
     )
     return single_plan, note

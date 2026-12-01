@@ -20,7 +20,7 @@ export function TripHeader({ trip }: TripHeaderProps) {
             {trip.title}
           </h1>
           <p className="section-subtitle" style={{ margin: 0, maxWidth: 680 }}>
-            날씨, 예산, 공유, 회고까지 여행 상세에서 한 흐름으로 볼 수 있도록 정리한 화면입니다.
+            날씨, 예산, 공유, 회고까지 여행 상세에서 한 흐름으로 볼 수 있도록 정리한 화면이에요.
           </p>
         </div>
         <div className="row">

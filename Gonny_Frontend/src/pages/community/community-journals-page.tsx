@@ -75,7 +75,7 @@ export function CommunityJournalsPage() {
           </label>
           <label className="field" style={{ minWidth: "200px" }}>
             <span>정렬 기준</span>
-            <select value={sort} onChange={(event) => setSort(event.target.value as "views" | "recommendations")}>
+            <select className="select" value={sort} onChange={(event) => setSort(event.target.value as "views" | "recommendations")}>
               <option value="views">조회수순</option>
               <option value="recommendations">추천순</option>
             </select>

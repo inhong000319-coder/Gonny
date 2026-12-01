@@ -55,6 +55,7 @@ export function ShareLinkModal({ tripId }: ShareLinkModalProps) {
         <label className="field">
           <span>만료 기간</span>
           <select
+            className="select"
             onChange={(event) => setExpiresIn(event.target.value as ExpiresIn)}
             value={expiresIn}
           >

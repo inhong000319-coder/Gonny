@@ -161,7 +161,7 @@ export function LandingPage() {
             <form className="lp-quickstart" onSubmit={handleQuickStart}>
               <label className="lp-quickstart-field">
                 <span>도시</span>
-                <select onChange={(event) => setCity(event.target.value)} value={city}>
+                <select className="select" onChange={(event) => setCity(event.target.value)} value={city}>
                   {CITY_OPTIONS.map((option) => (
                     <option key={option.value} value={option.value}>
                       {option.label}
@@ -171,7 +171,7 @@ export function LandingPage() {
               </label>
               <label className="lp-quickstart-field">
                 <span>기간</span>
-                <select onChange={(event) => setDuration(event.target.value)} value={duration}>
+                <select className="select" onChange={(event) => setDuration(event.target.value)} value={duration}>
                   {DURATION_OPTIONS.map((option) => (
                     <option key={option} value={option}>
                       {option}
@@ -181,7 +181,7 @@ export function LandingPage() {
               </label>
               <label className="lp-quickstart-field">
                 <span>동행</span>
-                <select onChange={(event) => setCompanion(event.target.value)} value={companion}>
+                <select className="select" onChange={(event) => setCompanion(event.target.value)} value={companion}>
                   {COMPANION_OPTIONS.map((option) => (
                     <option key={option.value} value={option.value}>
                       {option.label}

@@ -296,6 +296,7 @@ export function TripDetailPage() {
                               <label className="field">
                                 <span>시간대</span>
                                 <select
+                                  className="select"
                                   value={item.time_slot}
                                   onChange={(event) =>
                                     setEditableItems((prev) =>
@@ -424,6 +425,7 @@ export function TripDetailPage() {
                 <label className="field">
                   <span>시간대</span>
                   <select
+                    className="select"
                     value={newItem.time_slot}
                     onChange={(event) => setNewItem((prev) => ({ ...prev, time_slot: event.target.value }))}
                   >

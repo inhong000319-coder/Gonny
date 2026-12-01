@@ -202,7 +202,7 @@ export function TripMemoryTodoPage() {
             <form className="stack" onSubmit={handleSubmit}>
               <label className="field">
                 <span>날짜 선택</span>
-                <select value={String(todoDayNumber)} onChange={(event) => setTodoDayNumber(Number(event.target.value))}>
+                <select className="select" value={String(todoDayNumber)} onChange={(event) => setTodoDayNumber(Number(event.target.value))}>
                   {Array.from({ length: totalDays }, (_, index) => index + 1).map((dayNumber) => (
                     <option key={dayNumber} value={dayNumber}>
                       {dayLabels[dayNumber - 1] ?? `${dayNumber}일차`}

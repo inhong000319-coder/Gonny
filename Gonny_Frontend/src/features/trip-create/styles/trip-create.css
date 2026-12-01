@@ -61,7 +61,7 @@
 }
 
 .tc-shell-wide {
-  max-width: 1200px;
+  max-width: var(--container-max);
 }
 
 /* --- Result layout: left timeline / right sticky panel ----------------- */
@@ -170,6 +170,14 @@
   color: var(--tc-muted);
 }
 
+/* 색이 있는 안내 박스 대신 쓰는 작은 각주 한 줄(B-3) - 이동시간 추정치
+   안내처럼 매번 봐야 하는 경고는 아니지만 완전히 없앨 수도 없는 문구. */
+.tc-footnote {
+  margin: var(--space-4) 0 0;
+  font-size: var(--font-caption);
+  color: var(--tc-muted);
+}
+
 /* --- Progress bar -------------------------------------------------------
    "1/4 · 여행지" label + a 4-segment bar. Not clickable (a plain progress
    indicator, not the old 4-card step grid this replaces). */
@@ -223,6 +231,44 @@
   font-size: var(--font-small);
   font-weight: 700;
   color: var(--tc-muted);
+}
+
+/* 2단계 폼을 "①언제·누구와 ②시간 ③예산과 숙소 ④이동수단" 묶음으로
+   나눈다(B-5) - 카드를 중첩하지 않고 소제목 + 넉넉한 간격으로만
+   구분한다. */
+.tc-field-group {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.tc-field-group + .tc-field-group {
+  margin-top: var(--space-7);
+}
+
+.tc-field-group-title {
+  margin: 0;
+  font-size: var(--font-h3);
+  font-weight: 700;
+}
+
+.tc-field-group-cols {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 720px) {
+  .tc-field-group-cols {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* 날짜 빠른 선택 칩 - 달력이 기본 선택 수단이고 이 칩은 보조 수단이라
+   더 작게 둔다. */
+.tc-chip-row-compact .tc-chip {
+  min-height: 30px;
+  padding: 3px var(--space-3);
+  font-size: var(--font-caption);
 }
 
 .tc-date-input {
@@ -619,12 +665,36 @@
   margin-bottom: var(--space-4);
 }
 
+.tc-result-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
 .tc-result-title {
   margin: 0;
   font-size: var(--font-h1);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.2;
+}
+
+/* "조건 바꾸기" - 네이티브 버튼 기본 모양을 지우고 .text-link(a 태그용)와
+   같은 느낌으로 둔다 - 폼으로 돌아가는 동작이라 버튼이 맞지만, 생김새는
+   텍스트 링크여야 한다. */
+.tc-text-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-strong);
+  font-size: 0.9rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tc-text-link-button:hover {
+  text-decoration: underline;
 }
 
 .tc-result-meta {
@@ -820,7 +890,7 @@
 }
 
 .tc-stop-name {
-  font-size: var(--font-body);
+  font-size: var(--font-h3);
   font-weight: 700;
 }
 
@@ -863,6 +933,7 @@
   margin: 2px 0 0;
   font-size: var(--font-small);
   font-weight: 700;
+  color: var(--tc-muted);
 }
 
 .tc-stop-note-line {
@@ -1128,9 +1199,39 @@
 /* --- Result actions ---------------------------------------------------- */
 
 .tc-result-actions {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.tc-btn-block {
+  width: 100%;
+}
+
+/* "문서로 받기 · PDF로 받기" - 저장 버튼 아래 작은 텍스트 링크 한 줄(B-3,
+   꽉 찬 버튼 격자 대신). */
+.tc-result-download-row {
   display: flex;
-  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-3);
+  font-size: var(--font-small);
+}
+
+.tc-result-download-row a {
+  color: var(--brand-strong);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.tc-result-download-row a + a {
+  position: relative;
+}
+
+.tc-result-download-row a + a::before {
+  content: "·";
+  position: absolute;
+  left: calc(-1 * var(--space-3) / 2 - 2px);
+  color: var(--tc-muted);
+  text-decoration: none;
 }
 
 /* --- Dev-only raw response panel ---------------------------------------- */

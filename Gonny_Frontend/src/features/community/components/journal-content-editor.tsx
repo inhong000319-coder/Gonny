@@ -985,7 +985,7 @@ function ImageStudioModal({ block, canUndo, canRedo, onClose, onUndo, onRedo, on
               <label className="field">
                 <span>프레임 비율</span>
                 <select
-                  className="input"
+                  className="select"
                   value={block.aspect_ratio ?? "landscape"}
                   onChange={(event) => onBlockChange({ aspect_ratio: event.target.value as JournalEditorBlock["aspect_ratio"] })}
                 >

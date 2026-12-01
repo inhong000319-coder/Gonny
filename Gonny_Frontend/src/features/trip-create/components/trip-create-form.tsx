@@ -64,6 +64,7 @@ import {
   buildDurationLabel,
   feasibleArrivalsForDeparture,
   feasibleDeparturesForArrival,
+  formatDateRangeLabel,
   formatDurationLabel,
   isDayTripCombinationFeasible,
   toLocalISODate,
@@ -1897,8 +1898,21 @@ function SlotAlternativesPanel({
   onSelect: (alternative: RuleSlotAlternative) => void;
   onRevert: () => void;
 }) {
+  // 기본 접힘(B-4) - 장소마다 칩 3개가 항상 펼쳐져 있으면 화면이 2배로
+  // 길어진다. 이미 대안으로 바꾼 상태라면 지금 고른 걸 바로 보여주려고
+  // 펼친 채로 시작한다.
+  const [isExpanded, setIsExpanded] = useState(Boolean(activeAlternativePlaceId));
+
   if (alternatives.length === 0) {
     return null;
+  }
+
+  if (!isExpanded) {
+    return (
+      <button className="tc-text-link-button" onClick={() => setIsExpanded(true)} type="button">
+        다른 장소 보기
+      </button>
+    );
   }
 
   return (
@@ -1987,11 +2001,13 @@ function AccommodationAlternativesPanel({
 }
 
 const GONNY_INTRO_LINES = [
-  "선택하신 취향·동행·예산·여행 속도를 기준으로 장소를 고릅니다.",
+  "선택하신 취향·동행·예산·여행 속도를 기준으로 장소를 골라요.",
   "하루 안에서는 서로 가까운 장소를 묶고, 선택한 이동 수단 기준으로 이동 시간을 계산해요.",
   "각 장소 아래 태그는 그 장소를 고른 근거예요.",
   "이동 시간은 거리와 평균 속도로 추정한 값이라 실제와 다를 수 있어요.",
-  "AI 외부 서비스를 호출하지 않고 Gonny가 자체 규칙과 학습한 모델로 일정을 만듭니다.",
+  // 외부 AI API나 학습된 모델을 쓰지 않는다는 원칙(런타임엔 템플릿 +
+  // 변수 방식) 그대로 - "학습한 모델" 같은 부정확한 표현을 쓰지 않는다.
+  "AI 외부 서비스를 호출하지 않고 Gonny가 정해둔 규칙과 조건으로 일정을 만들어요.",
 ];
 
 function GonnyIntro({ isOpen, onToggle }: { isOpen: boolean; onToggle: () => void }) {
@@ -2433,6 +2449,14 @@ export function TripCreateForm() {
     [result],
   );
   const hasUnavailableWeatherDay = (result?.weather_status ?? []).some((status) => status.status === "unavailable");
+  // 날씨 요약 카드(오른쪽 패널)에 보여줄 유효한 날짜가 하나라도 있는지 -
+  // 하나도 없으면(전부 unavailable/out_of_range 등) 카드 안에 회색 한
+  // 줄만 보여준다(B-3, 별도 경고 박스 대신).
+  const hasAnyWeatherLine = result
+    ? Array.from({ length: result.days }, (_, index) => index + 1).some(
+        (dayNumber) => formatDayWeatherLine(weatherStatusByDay.get(dayNumber)) !== null,
+      )
+    : false;
   const daySummaryByDay = useMemo(
     () => new Map((result?.day_summaries ?? []).map((summary) => [summary.day_number, summary])),
     [result],
@@ -2765,7 +2789,7 @@ export function TripCreateForm() {
       setResult(nextResult);
       setLastGeneratePayload(payload);
       setCurrentStep(STEP_COUNT);
-      setMessage(`${toCityLabel(nextResult.city)} 기준으로 ${nextResult.items.length}개의 일정이 생성되었습니다.`);
+      // 결과가 이미 화면에 나와 있어 별도 안내 문구를 띄우지 않는다(B-3).
     } catch (generateError) {
       const nextError =
         generateError instanceof Error ? generateError.message : "일정을 만들지 못했어요. 잠시 후 다시 시도해 주세요.";
@@ -3073,270 +3097,281 @@ export function TripCreateForm() {
                   <div className="tc-stack">
                     <div>
                       <h2 className="tc-stage-title">기본 정보</h2>
-                      <p className="tc-stage-subtitle">기간과 인원, 예산 톤을 정하면 일정 밀도가 더 자연스럽게 맞춰집니다.</p>
+                      <p className="tc-stage-subtitle">기간과 인원, 예산 톤을 정하면 일정이 그에 맞게 짜여요.</p>
                     </div>
 
-                    <div className="tc-field">
-                      <span className="tc-field-label">여행 날짜</span>
-                      <div className="tc-chip-row" role="radiogroup" aria-label="여행 날짜 빠른 선택">
-                        {QUICK_DURATION_OPTIONS.map((option) => (
-                          <button
-                            aria-checked={selectedNights === option.nights}
-                            className={`tc-chip ${selectedNights === option.nights ? "is-selected" : ""}`}
-                            key={option.nights}
-                            onClick={() => updateField("duration_label", buildDurationLabel(option.nights))}
-                            role="radio"
-                            type="button"
-                          >
-                            {option.label}
-                          </button>
-                        ))}
-                      </div>
-                      <DateRangeCalendar nights={selectedNights} onChange={handleDateRangeChange} startDate={form.start_date} />
-                      <p className="tc-note">
-                        현재 선택: {formatDurationLabel(selectedNights)} · {form.start_date} ~ {endDate}
-                      </p>
-                      {selectedCatalogCity?.recommended_max_days && selectedNights + 1 > selectedCatalogCity.recommended_max_days ? (
-                        <p className="tc-note">
-                          {withTopicParticle(toCityLabel(selectedCatalogCity.city))} {selectedCatalogCity.recommended_max_days}
-                          일차까지 장소를 채울 수 있어요. 그 이후 날은 식사 중심이거나 비어 있을 수 있어요.
-                        </p>
-                      ) : null}
-                    </div>
-
-                    <div className="tc-field">
-                      <span className="tc-field-label">여행 인원</span>
-                      <div className="tc-chip-row" role="radiogroup" aria-label="여행 인원">
-                        {travelerOptions.map((option) => (
-                          <button
-                            aria-checked={form.travelers === option.value}
-                            className={`tc-chip ${form.travelers === option.value ? "is-selected" : ""}`}
-                            key={option.value}
-                            onClick={() => updateField("travelers", option.value)}
-                            role="radio"
-                            type="button"
-                          >
-                            {option.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="tc-field">
-                      <span className="tc-field-label">도착·출발 시간</span>
-                      <div className="tc-field">
-                        <span className="tc-field-sublabel">도착 시간</span>
-                        <div className="tc-chip-row" role="radiogroup" aria-label="도착 시간">
-                          {arrivalPeriodOptions.map((option) => {
-                            const isInfeasible =
-                              isDayTrip &&
-                              option !== null &&
-                              !feasibleArrivalsForDeparture(form.departure_period).includes(option);
-                            return (
+                    <section className="tc-field-group">
+                      <h3 className="tc-field-group-title">언제·누구와</h3>
+                      <div className="tc-field-group-cols">
+                        <div className="tc-field">
+                          <span className="tc-field-label">여행 날짜</span>
+                          <span className="tc-field-sublabel">빠른 선택</span>
+                          <div className="tc-chip-row tc-chip-row-compact" role="radiogroup" aria-label="여행 날짜 빠른 선택">
+                            {QUICK_DURATION_OPTIONS.map((option) => (
                               <button
-                                aria-checked={form.arrival_period === option}
-                                className={`tc-chip ${form.arrival_period === option ? "is-selected" : ""}`}
-                                disabled={isInfeasible}
-                                key={option ?? "none"}
-                                onClick={() => updateField("arrival_period", option)}
+                                aria-checked={selectedNights === option.nights}
+                                className={`tc-chip ${selectedNights === option.nights ? "is-selected" : ""}`}
+                                key={option.nights}
+                                onClick={() => updateField("duration_label", buildDurationLabel(option.nights))}
                                 role="radio"
-                                title={isInfeasible ? "당일치기는 도착 후 이어지는 시간대에만 출발할 수 있어요" : undefined}
                                 type="button"
                               >
-                                {labelArrivalPeriod(option)}
+                                {option.label}
                               </button>
-                            );
-                          })}
+                            ))}
+                          </div>
+                          <DateRangeCalendar nights={selectedNights} onChange={handleDateRangeChange} startDate={form.start_date} />
+                          <p className="tc-note">
+                            {formatDurationLabel(selectedNights)} · {formatDateRangeLabel(form.start_date, endDate)}
+                          </p>
+                          {selectedCatalogCity?.recommended_max_days && selectedNights + 1 > selectedCatalogCity.recommended_max_days ? (
+                            <p className="tc-note">
+                              {withTopicParticle(toCityLabel(selectedCatalogCity.city))} {selectedCatalogCity.recommended_max_days}
+                              일차까지 장소를 채울 수 있어요. 그 이후 날은 식사 중심이거나 비어 있을 수 있어요.
+                            </p>
+                          ) : null}
                         </div>
-                        <p className="tc-note">도착 시간에 맞춰 첫날 일정이 줄어들어요.</p>
-                        {isDayTrip ? (
-                          <p className="tc-note">당일치기는 도착 후 이어지는 시간대에만 출발할 수 있어요.</p>
+
+                        <div className="tc-field">
+                          <span className="tc-field-label">여행 인원</span>
+                          <div className="tc-chip-row" role="radiogroup" aria-label="여행 인원">
+                            {travelerOptions.map((option) => (
+                              <button
+                                aria-checked={form.travelers === option.value}
+                                className={`tc-chip ${form.travelers === option.value ? "is-selected" : ""}`}
+                                key={option.value}
+                                onClick={() => updateField("travelers", option.value)}
+                                role="radio"
+                                type="button"
+                              >
+                                {option.label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section className="tc-field-group">
+                      <h3 className="tc-field-group-title">시간</h3>
+                      <div className="tc-field">
+                        <span className="tc-field-label">도착·출발 시간</span>
+                        <div className="tc-field">
+                          <span className="tc-field-sublabel">도착 시간</span>
+                          <div className="tc-chip-row" role="radiogroup" aria-label="도착 시간">
+                            {arrivalPeriodOptions.map((option) => {
+                              const isInfeasible =
+                                isDayTrip &&
+                                option !== null &&
+                                !feasibleArrivalsForDeparture(form.departure_period).includes(option);
+                              return (
+                                <button
+                                  aria-checked={form.arrival_period === option}
+                                  className={`tc-chip ${form.arrival_period === option ? "is-selected" : ""}`}
+                                  disabled={isInfeasible}
+                                  key={option ?? "none"}
+                                  onClick={() => updateField("arrival_period", option)}
+                                  role="radio"
+                                  title={isInfeasible ? "당일치기는 도착 후 이어지는 시간대에만 출발할 수 있어요" : undefined}
+                                  type="button"
+                                >
+                                  {labelArrivalPeriod(option)}
+                                </button>
+                              );
+                            })}
+                          </div>
+                          <p className="tc-note">도착 시간에 맞춰 첫날 일정이 줄어들어요.</p>
+                          {isDayTrip ? (
+                            <p className="tc-note">당일치기는 도착 후 이어지는 시간대에만 출발할 수 있어요.</p>
+                          ) : null}
+                        </div>
+
+                        <div className="tc-field">
+                          <span className="tc-field-sublabel">출발 시간</span>
+                          <div className="tc-chip-row" role="radiogroup" aria-label="출발 시간">
+                            {departurePeriodOptions.map((option) => {
+                              const isInfeasible =
+                                isDayTrip &&
+                                option !== null &&
+                                !feasibleDeparturesForArrival(form.arrival_period).includes(option);
+                              return (
+                                <button
+                                  aria-checked={form.departure_period === option}
+                                  className={`tc-chip ${form.departure_period === option ? "is-selected" : ""}`}
+                                  disabled={isInfeasible}
+                                  key={option ?? "none"}
+                                  onClick={() => updateField("departure_period", option)}
+                                  role="radio"
+                                  title={isInfeasible ? "당일치기는 도착 후 이어지는 시간대에만 출발할 수 있어요" : undefined}
+                                  type="button"
+                                >
+                                  {labelDeparturePeriod(option)}
+                                </button>
+                              );
+                            })}
+                          </div>
+                          <p className="tc-note">출발 시간에 맞춰 마지막 날 일정이 줄어들어요.</p>
+                        </div>
+
+                        <label className="tc-toggle-row">
+                          <input
+                            checked={form.include_breakfast}
+                            onChange={(event) => updateField("include_breakfast", event.target.checked)}
+                            type="checkbox"
+                          />
+                          <span>아침 식사도 추천받기</span>
+                        </label>
+                        <p className="tc-note">
+                          아침에 문을 열 가능성이 높은 시장·카페 위주로 추천해요. 영업시간은 직접 확인이 필요해요.
+                        </p>
+                      </div>
+                    </section>
+
+                    <section className="tc-field-group">
+                      <h3 className="tc-field-group-title">예산과 숙소</h3>
+                      <div className="tc-field">
+                        <span className="tc-field-label">활동 예산 (숙소 제외)</span>
+                        <div className="tc-choice-grid tc-choice-grid-3">
+                          {budgetOptions.map((option) => (
+                            <button
+                              aria-checked={form.budget_band === option}
+                              className={`tc-choice-card ${form.budget_band === option ? "is-selected" : ""}`}
+                              key={option}
+                              onClick={() => updateField("budget_band", option)}
+                              role="radio"
+                              type="button"
+                            >
+                              <strong>{labelBudget(option)}</strong>
+                              <small>{budgetIntensityLabel(option)}</small>
+                              <span>{budgetHint(option)}</span>
+                            </button>
+                          ))}
+                        </div>
+                        <p className="tc-note">
+                          입장료·식사 등 활동 비용 기준이에요. 숙소 가격은 시기별로 달라 직접 확인해 주세요.
+                        </p>
+                      </div>
+
+                      {!isDayTrip && availableAccommodationTypes.length > 0 ? (
+                        <div className="tc-field">
+                          <span className="tc-field-label">숙소 유형 (선택, 여러 개 가능)</span>
+                          <div className="tc-chip-row">
+                            {availableAccommodationTypes.map((type) => (
+                              <button
+                                aria-pressed={form.accommodation_types.includes(type)}
+                                className={`tc-chip ${form.accommodation_types.includes(type) ? "is-selected" : ""}`}
+                                key={type}
+                                onClick={() => toggleAccommodationType(type)}
+                                type="button"
+                              >
+                                {type} {selectedCatalogCity?.accommodation_type_counts?.[type]}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
+
+                      {!isDayTrip ? (
+                        <div className="tc-field">
+                          <span className="tc-field-label">숙소 등급 (선택)</span>
+                          <p className="tc-note">가격이 아니라 등급을 골라요. 가격은 예약 사이트에서 확인해 주세요.</p>
+                          <div className="tc-choice-grid tc-choice-grid-4">
+                            {accommodationGradeOptions.map((option) => (
+                              <button
+                                aria-checked={form.accommodation_budget_band === option.value}
+                                className={`tc-choice-card ${form.accommodation_budget_band === option.value ? "is-selected" : ""}`}
+                                key={option.label}
+                                onClick={() => updateField("accommodation_budget_band", option.value)}
+                                role="radio"
+                                type="button"
+                              >
+                                <strong>{option.label}</strong>
+                                <small>{option.description}</small>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
+
+                      {selectedNights >= MIN_NIGHTS_FOR_ACCOMMODATION_SPLIT ? (
+                        <div className="tc-field">
+                          <span className="tc-field-label">숙소 구성 (선택)</span>
+                          <p className="tc-note">
+                            숙소를 옮기면 이동 거리가 줄 수 있어요. 가운데 숙소는 2박 이상 머물고, 3~4박은 최대
+                            2곳, 5박 이상은 최대 3곳까지 나뉘어요. "알아서"는 이동이 확실히 줄 때만 숙소를 나눠요.
+                            숙소 가격은 시기별로 차이가 커 여기서도 보여드리지 않아요.
+                          </p>
+                          <div className="tc-choice-grid tc-choice-grid-3">
+                            {accommodationSplitOptions.map((option) => (
+                              <button
+                                aria-checked={form.accommodation_split === option.value}
+                                className={`tc-choice-card ${form.accommodation_split === option.value ? "is-selected" : ""}`}
+                                key={option.value}
+                                onClick={() => updateField("accommodation_split", option.value)}
+                                role="radio"
+                                type="button"
+                              >
+                                <strong>{option.label}</strong>
+                                <small>{option.description}</small>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
+                    </section>
+
+                    <section className="tc-field-group">
+                      <h3 className="tc-field-group-title">이동수단</h3>
+                      <div className="tc-field">
+                        <span className="tc-field-label">이동수단 (최소 1개)</span>
+                        <div className="tc-chip-row">
+                          {(["transit", "car"] as DayTransportMode[]).map((mode) => (
+                            <button
+                              aria-pressed={form.transport_modes.includes(mode)}
+                              className={`tc-chip ${form.transport_modes.includes(mode) ? "is-selected" : ""}`}
+                              key={mode}
+                              onClick={() => toggleTransportMode(mode)}
+                              type="button"
+                            >
+                              {labelTransportModeChoice(mode)}
+                            </button>
+                          ))}
+                        </div>
+
+                        {form.transport_modes.length > 1 ? (
+                          <div className="tc-day-assign-list">
+                            {form.transport_by_day.map((assignedMode, dayIndex) => (
+                              <div className="tc-day-assign-row" key={dayIndex}>
+                                <span>{dayIndex + 1}일차</span>
+                                <div aria-label={`${dayIndex + 1}일차 이동수단`} className="tc-segment" role="group">
+                                  {form.transport_modes.map((mode) => (
+                                    <button
+                                      aria-pressed={assignedMode === mode}
+                                      className={`tc-segment-btn ${assignedMode === mode ? "is-selected" : ""}`}
+                                      key={mode}
+                                      onClick={() => setDayTransportMode(dayIndex, mode)}
+                                      type="button"
+                                    >
+                                      {labelTransportModeChoice(mode)}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        ) : null}
+
+                        {hasTransportAssignmentGap ? (
+                          <div className="tc-alert tc-alert-warning">
+                            선택한 이동수단({unusedSelectedTransportModes.map(labelTransportModeChoice).join(", ")})이
+                            하루도 배정되지 않았어요. 적어도 하루는 배정해야 일정을 생성할 수 있어요.
+                          </div>
+                        ) : null}
+                        {hasJejuTransitDay ? (
+                          <div className="tc-alert tc-alert-info">제주는 대중교통 이동에 시간이 오래 걸릴 수 있어요.</div>
                         ) : null}
                       </div>
-
-                      <div className="tc-field">
-                        <span className="tc-field-sublabel">출발 시간</span>
-                        <div className="tc-chip-row" role="radiogroup" aria-label="출발 시간">
-                          {departurePeriodOptions.map((option) => {
-                            const isInfeasible =
-                              isDayTrip &&
-                              option !== null &&
-                              !feasibleDeparturesForArrival(form.arrival_period).includes(option);
-                            return (
-                              <button
-                                aria-checked={form.departure_period === option}
-                                className={`tc-chip ${form.departure_period === option ? "is-selected" : ""}`}
-                                disabled={isInfeasible}
-                                key={option ?? "none"}
-                                onClick={() => updateField("departure_period", option)}
-                                role="radio"
-                                title={isInfeasible ? "당일치기는 도착 후 이어지는 시간대에만 출발할 수 있어요" : undefined}
-                                type="button"
-                              >
-                                {labelDeparturePeriod(option)}
-                              </button>
-                            );
-                          })}
-                        </div>
-                        <p className="tc-note">출발 시간에 맞춰 마지막 날 일정이 줄어들어요.</p>
-                      </div>
-
-                      <label className="tc-toggle-row">
-                        <input
-                          checked={form.include_breakfast}
-                          onChange={(event) => updateField("include_breakfast", event.target.checked)}
-                          type="checkbox"
-                        />
-                        <span>아침 식사도 추천받기</span>
-                      </label>
-                      <p className="tc-note">
-                        아침에 문을 열 가능성이 높은 시장·카페 위주로 추천해요. 영업시간은 직접 확인이 필요해요.
-                      </p>
-                    </div>
-
-                    <div className="tc-field">
-                      <span className="tc-field-label">활동 예산 (숙소 제외)</span>
-                      <div className="tc-choice-grid tc-choice-grid-3">
-                        {budgetOptions.map((option) => (
-                          <button
-                            aria-checked={form.budget_band === option}
-                            className={`tc-choice-card ${form.budget_band === option ? "is-selected" : ""}`}
-                            key={option}
-                            onClick={() => updateField("budget_band", option)}
-                            role="radio"
-                            type="button"
-                          >
-                            <strong>{labelBudget(option)}</strong>
-                            <small>{budgetIntensityLabel(option)}</small>
-                            <span>{budgetHint(option)}</span>
-                          </button>
-                        ))}
-                      </div>
-                      <p className="tc-note">
-                        입장료·식사 등 활동 비용 기준이에요. 숙소 가격은 시기별로 달라 직접 확인해 주세요.
-                      </p>
-                    </div>
-
-                    {!isDayTrip && availableAccommodationTypes.length > 0 ? (
-                      <div className="tc-field">
-                        <span className="tc-field-label">숙소 유형 (선택, 여러 개 가능)</span>
-                        <div className="tc-chip-row">
-                          {availableAccommodationTypes.map((type) => (
-                            <button
-                              aria-pressed={form.accommodation_types.includes(type)}
-                              className={`tc-chip ${form.accommodation_types.includes(type) ? "is-selected" : ""}`}
-                              key={type}
-                              onClick={() => toggleAccommodationType(type)}
-                              type="button"
-                            >
-                              {type} {selectedCatalogCity?.accommodation_type_counts?.[type]}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    ) : null}
-
-                    {!isDayTrip ? (
-                      <div className="tc-field">
-                        <span className="tc-field-label">숙소 등급 (선택)</span>
-                        <p className="tc-note">
-                          숙소 가격은 시기와 객실에 따라 차이가 커서 정확하게 안내드리기 어려워요. 가격은 예약
-                          사이트에서 직접 확인해 주세요. 아래 선택은 가격이 아니라 원하는 숙소 등급(실속·보통·고급)을
-                          고르는 거예요.
-                        </p>
-                        <div className="tc-choice-grid tc-choice-grid-4">
-                          {accommodationGradeOptions.map((option) => (
-                            <button
-                              aria-checked={form.accommodation_budget_band === option.value}
-                              className={`tc-choice-card ${form.accommodation_budget_band === option.value ? "is-selected" : ""}`}
-                              key={option.label}
-                              onClick={() => updateField("accommodation_budget_band", option.value)}
-                              role="radio"
-                              type="button"
-                            >
-                              <strong>{option.label}</strong>
-                              <small>{option.description}</small>
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    ) : null}
-
-                    {selectedNights >= MIN_NIGHTS_FOR_ACCOMMODATION_SPLIT ? (
-                      <div className="tc-field">
-                        <span className="tc-field-label">숙소 구성 (선택)</span>
-                        <p className="tc-note">
-                          숙소를 옮기면 이동 거리가 줄 수 있어요. 가운데 숙소는 2박 이상 머물고, 3~4박은 최대
-                          2곳, 5박 이상은 최대 3곳까지 나뉘어요. "알아서"는 이동이 확실히 줄 때만 숙소를 나눠요.
-                          숙소 가격은 시기별로 차이가 커 여기서도 보여드리지 않아요.
-                        </p>
-                        <div className="tc-choice-grid tc-choice-grid-3">
-                          {accommodationSplitOptions.map((option) => (
-                            <button
-                              aria-checked={form.accommodation_split === option.value}
-                              className={`tc-choice-card ${form.accommodation_split === option.value ? "is-selected" : ""}`}
-                              key={option.value}
-                              onClick={() => updateField("accommodation_split", option.value)}
-                              role="radio"
-                              type="button"
-                            >
-                              <strong>{option.label}</strong>
-                              <small>{option.description}</small>
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    ) : null}
-
-                    <div className="tc-field">
-                      <span className="tc-field-label">이동수단 (최소 1개)</span>
-                      <div className="tc-chip-row">
-                        {(["transit", "car"] as DayTransportMode[]).map((mode) => (
-                          <button
-                            aria-pressed={form.transport_modes.includes(mode)}
-                            className={`tc-chip ${form.transport_modes.includes(mode) ? "is-selected" : ""}`}
-                            key={mode}
-                            onClick={() => toggleTransportMode(mode)}
-                            type="button"
-                          >
-                            {labelTransportModeChoice(mode)}
-                          </button>
-                        ))}
-                      </div>
-
-                      {form.transport_modes.length > 1 ? (
-                        <div className="tc-day-assign-list">
-                          {form.transport_by_day.map((assignedMode, dayIndex) => (
-                            <div className="tc-day-assign-row" key={dayIndex}>
-                              <span>{dayIndex + 1}일차</span>
-                              <div aria-label={`${dayIndex + 1}일차 이동수단`} className="tc-segment" role="group">
-                                {form.transport_modes.map((mode) => (
-                                  <button
-                                    aria-pressed={assignedMode === mode}
-                                    className={`tc-segment-btn ${assignedMode === mode ? "is-selected" : ""}`}
-                                    key={mode}
-                                    onClick={() => setDayTransportMode(dayIndex, mode)}
-                                    type="button"
-                                  >
-                                    {labelTransportModeChoice(mode)}
-                                  </button>
-                                ))}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      ) : null}
-
-                      {hasTransportAssignmentGap ? (
-                        <div className="tc-alert tc-alert-warning">
-                          선택한 이동수단({unusedSelectedTransportModes.map(labelTransportModeChoice).join(", ")})이
-                          하루도 배정되지 않았어요. 적어도 하루는 배정해야 일정을 생성할 수 있어요.
-                        </div>
-                      ) : null}
-                      {hasJejuTransitDay ? (
-                        <div className="tc-alert tc-alert-info">제주는 대중교통 이동에 시간이 오래 걸릴 수 있어요.</div>
-                      ) : null}
-                    </div>
+                    </section>
                   </div>
                 ) : null}
 
@@ -3344,7 +3379,7 @@ export function TripCreateForm() {
                   <div className="tc-stack">
                     <div>
                       <h2 className="tc-stage-title">여행 스타일</h2>
-                      <p className="tc-stage-subtitle">원하는 분위기와 동행 유형에 맞춰 추천 기준을 바꿉니다.</p>
+                      <p className="tc-stage-subtitle">원하는 분위기와 동행 유형에 맞춰 추천 기준을 바꿔요.</p>
                     </div>
 
                     <div className="tc-field">
@@ -3386,7 +3421,7 @@ export function TripCreateForm() {
 
                     <div className="tc-field">
                       <span className="tc-field-label">누구와 함께 가나요?</span>
-                      <p className="tc-note">같은 도시라도 동행 유형에 따라 추천 장소와 페이스가 달라집니다.</p>
+                      <p className="tc-note">같은 도시라도 동행 유형에 따라 추천 장소와 페이스가 달라져요.</p>
                       <div className="tc-choice-grid tc-choice-grid-2" role="radiogroup" aria-label="동행 유형">
                         {companionOptions.map((option) => (
                           <button
@@ -3543,8 +3578,13 @@ export function TripCreateForm() {
           </>
         ) : (
           <>
-            <div className="tc-card tc-result-header">
-              <h1 className="tc-result-title">{toCityLabel(result.city)} 일정이 준비됐어요</h1>
+            <div className="tc-result-header">
+              <div className="tc-result-header-row">
+                <h1 className="tc-result-title">{toCityLabel(result.city)} 일정이 준비됐어요</h1>
+                <button className="tc-text-link-button" onClick={handleEditAgain} type="button">
+                  조건 바꾸기
+                </button>
+              </div>
               <p className="tc-result-meta">
                 {[
                   toCityLabel(result.city),
@@ -3556,18 +3596,6 @@ export function TripCreateForm() {
                   `${totalAreaCount}개 권역`,
                 ].join(" · ")}
               </p>
-              <div className="tc-summary-grid" style={{ marginTop: 16 }}>
-                <div className="tc-summary-item">
-                  <span className="tc-summary-label">기간과 인원</span>
-                  <span className="tc-summary-value">
-                    {formatDurationLabel(result.nights)} · {result.travelers}명
-                  </span>
-                </div>
-                <div className="tc-summary-item">
-                  <span className="tc-summary-label">동행 유형</span>
-                  <span className="tc-summary-value">{labelCompanion(result.companion_type)}</span>
-                </div>
-              </div>
             </div>
 
             <div className="tc-result-layout">
@@ -3577,20 +3605,10 @@ export function TripCreateForm() {
             <div className="tc-card">
               <h2 className="tc-stage-title">일차별 추천 동선</h2>
               <p className="tc-stage-subtitle">오전, 오후, 저녁 흐름으로 끊어서 보기 쉽게 정리했어요.</p>
-              {showTravelEstimateNotice ? (
-                <div className="tc-alert tc-alert-info" style={{ marginBottom: 16 }}>
-                  이동시간은 직선거리 기반 추정치예요. 실제 경로와 교통 상황에 따라 달라질 수 있어요.
-                </div>
-              ) : null}
               {outOfRangeWeatherDays.length > 0 ? (
                 <div className="tc-alert tc-alert-info" style={{ marginBottom: 16 }}>
                   {outOfRangeWeatherDays.map((day) => `${day}일차`).join("·")}는 아직 날씨 예보로 확인할 수 없어요.
                   출발 5일 전쯤 다시 확인해 보세요.
-                </div>
-              ) : null}
-              {hasUnavailableWeatherDay ? (
-                <div className="tc-alert tc-alert-info" style={{ marginBottom: 16 }}>
-                  날씨 정보를 불러오지 못했어요.
                 </div>
               ) : null}
               {hasAnySlotSwap(slotSwaps) || anyAccommodationSwapped || hasAnyMealSwap(mealSwaps) ? (
@@ -4076,6 +4094,12 @@ export function TripCreateForm() {
               onToggleScenarioDetail={handleToggleTransportCompareScenarioDetail}
               status={transportCompareStatus}
             />
+
+            {showTravelEstimateNotice ? (
+              <p className="tc-footnote">
+                이동시간은 직선거리 기반 추정치예요. 실제 경로와 교통 상황에 따라 달라질 수 있어요.
+              </p>
+            ) : null}
               </div>
 
               <aside className="tc-result-side">
@@ -4172,22 +4196,24 @@ export function TripCreateForm() {
                   </div>
                 ) : null}
 
-                {Array.from({ length: result.days }, (_, index) => index + 1).some(
-                  (dayNumber) => formatDayWeatherLine(weatherStatusByDay.get(dayNumber)) !== null,
-                ) ? (
+                {hasAnyWeatherLine || hasUnavailableWeatherDay ? (
                   <div className="tc-card">
                     <p className="tc-section-label">날씨 요약</p>
-                    <div className="tc-weather-summary">
-                      {Array.from({ length: result.days }, (_, index) => index + 1).map((dayNumber) => {
-                        const line = formatDayWeatherLine(weatherStatusByDay.get(dayNumber));
-                        return (
-                          <p className="tc-weather-summary-row" key={`weather-summary-${dayNumber}`}>
-                            <span>{dayNumber}일차</span>
-                            <span>{line ? line.replace("날씨 예보: ", "") : "아직 확인 불가"}</span>
-                          </p>
-                        );
-                      })}
-                    </div>
+                    {hasAnyWeatherLine ? (
+                      <div className="tc-weather-summary">
+                        {Array.from({ length: result.days }, (_, index) => index + 1).map((dayNumber) => {
+                          const line = formatDayWeatherLine(weatherStatusByDay.get(dayNumber));
+                          return (
+                            <p className="tc-weather-summary-row" key={`weather-summary-${dayNumber}`}>
+                              <span>{dayNumber}일차</span>
+                              <span>{line ? line.replace("날씨 예보: ", "") : "아직 확인 불가"}</span>
+                            </p>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <p className="tc-section-note">날씨 정보를 불러오지 못했어요.</p>
+                    )}
                   </div>
                 ) : null}
 
@@ -4200,33 +4226,27 @@ export function TripCreateForm() {
 
                 <div className="tc-result-actions">
                   <button
-                    className="tc-btn tc-btn-primary"
+                    className="tc-btn tc-btn-primary tc-btn-block"
                     disabled={isSavingTrip}
                     onClick={handleSaveTrip}
                     type="button"
                   >
                     {isSavingTrip ? "여행 저장 중..." : "이 일정으로 여행 저장"}
                   </button>
-                  {docDownload ? (
-                    <a className="tc-btn tc-btn-ghost" download={docDownload.filename} href={docDownload.href}>
-                      문서 파일 다운로드
-                    </a>
+                  {docDownload || printPreview ? (
+                    <div className="tc-result-download-row">
+                      {docDownload ? (
+                        <a download={docDownload.filename} href={docDownload.href}>
+                          문서로 받기
+                        </a>
+                      ) : null}
+                      {printPreview ? (
+                        <a href={printPreview.href} rel="noreferrer" target="_blank">
+                          PDF로 받기
+                        </a>
+                      ) : null}
+                    </div>
                   ) : null}
-                  {printPreview ? (
-                    <a className="tc-btn tc-btn-ghost" href={printPreview.href} rel="noreferrer" target="_blank">
-                      PDF로 저장
-                    </a>
-                  ) : null}
-                  <button className="tc-btn tc-btn-secondary" onClick={handleEditAgain} type="button">
-                    조건 다시 수정하기
-                  </button>
-                  <button
-                    className="tc-btn tc-btn-ghost"
-                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                    type="button"
-                  >
-                    상단으로 이동
-                  </button>
                 </div>
               </aside>
             </div>

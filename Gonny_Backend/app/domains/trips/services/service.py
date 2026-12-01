@@ -426,7 +426,7 @@ def _resolve_accommodation_snapshot(
     if accommodation is None:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=f"알 수 없는 숙소 id입니다: {accommodation_id}",
+            detail=f"알 수 없는 숙소 id예요: {accommodation_id}",
         )
     return accommodation.name, accommodation.accommodation_type
 
@@ -496,7 +496,7 @@ def _validate_and_resolve_stays(
     if requested_nights not in allowed_partitions(total_nights):
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=f"허용되지 않는 숙소 분할입니다: {list(requested_nights)}",
+            detail=f"허용되지 않는 숙소 분할이에요: {list(requested_nights)}",
         )
 
     resolved: list[ResolvedStay] = []
@@ -705,7 +705,7 @@ class TripService:
             if stay_index not in existing_stays:
                 raise HTTPException(
                     status_code=status.HTTP_404_NOT_FOUND,
-                    detail=f"존재하지 않는 stay_index입니다: {stay_index}",
+                    detail=f"존재하지 않는 stay_index예요: {stay_index}",
                 )
             neighbor_accommodation_ids = {
                 stay.accommodation_id
@@ -727,7 +727,7 @@ class TripService:
             if stay_index != 0:
                 raise HTTPException(
                     status_code=status.HTTP_404_NOT_FOUND,
-                    detail=f"존재하지 않는 stay_index입니다: {stay_index}",
+                    detail=f"존재하지 않는 stay_index예요: {stay_index}",
                 )
             total_nights = max((trip.end_date - trip.start_date).days, 1)
             db.add(

@@ -2,7 +2,7 @@
 // accommodation ids are already used by the stays immediately before/
 // after a given one, so its candidate picker can keep the user from even
 // selecting a choice the server would reject with 422 ("인접한 stay와
-// 같은 숙소로 바꿀 수 없습니다").
+// 같은 숙소로 바꿀 수 없어요.").
 export function getAdjacentAccommodationIds(
   stays: { accommodationId: string }[],
   stayIndex: number,

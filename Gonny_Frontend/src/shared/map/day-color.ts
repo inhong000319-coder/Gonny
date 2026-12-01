@@ -5,6 +5,13 @@ export function getDayColorVar(dayNumber: number): string {
   return `var(--day-${dayIndex})`;
 }
 
+// 핀 배경은 흰 글자(숫자) 대비가 필요해서 --day-N이 아니라 --day-N-text를
+// 쓴다 - 흰 글자 대 각 -text 색의 대비는 전부 4.5:1 이상이다(PR 참고).
+export function getDayTextColorVar(dayNumber: number): string {
+  const dayIndex = ((dayNumber - 1) % 6) + 1;
+  return `var(--day-${dayIndex}-text)`;
+}
+
 /** paint 표현식은 CSS 변수를 못 읽으므로, 실제 계산된 색 값(hex)을 읽어온다. */
 export function resolveCssVar(varName: string, fallback: string): string {
   if (typeof window === "undefined") return fallback;

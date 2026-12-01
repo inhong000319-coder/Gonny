@@ -1,9 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-// 여행 상세(S-09) 지도 - 실제 백엔드 + 저장된 여행이 있어야 한다.
-// trip-detail-page.tsx의 기본 tripId("101")를 그대로 썼다 - 로컬 개발
-// DB에 그 id의 여행이 없으면 이 테스트는 실패한다. 이 세션에서 백엔드
-// DB까지 함께 띄워 직접 확인하지 못했다 - "확인 못함".
+// 여행 상세(S-09) 지도 - 좌표 집계/번호 매기기 버그(요구사항 6)의 같은
+// 수정이 들어갔지만, 이 화면은 /trips/:id가 ProtectedRoute라 이
+// 세션에서 로그인 플로우 없이 GET /trips/{id} 응답만 가로채는 방식으로는
+// 확인하지 못했다 - localStorage에 토큰을 직접 심어도 auth-provider.tsx의
+// isAuthenticated가 useEffect로 한 박자 늦게 true가 되는 사이에
+// ProtectedRoute가 이미 /login으로 리다이렉트해 버린다(이 리다이렉트
+// 타이밍은 이번 작업 범위 밖이라 고치지 않았다). 같은 Set 기반 수정은
+// map-share.spec.ts에서 공유 화면(인증 불필요)으로 동등하게 확인했다 -
+// "확인 못함"으로 남긴다.
 test.describe("여행 상세 지도 (백엔드 필요)", () => {
   test("지도가 뜨고 일정 항목 추가/삭제 시 핀이 갱신된다", async ({ page }) => {
     await page.goto("/trips/101");

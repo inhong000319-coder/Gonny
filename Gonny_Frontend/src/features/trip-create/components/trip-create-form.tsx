@@ -1610,7 +1610,12 @@ function buildResultMapData(params: {
   const pins: MapPin[] = [];
   const lines: MapLine[] = [];
   const addedPinIds = new Set<string>();
-  let missingCoordinateCount = 0;
+  // 좌표 없는 "서로 다른 장소" 수를 세는 집합 - 숙소는 매일 시작/끝에서
+  // 두 번씩, 종일 일정 장소는 슬롯(아침/오후/저녁)마다 한 번씩 같은
+  // 항목을 다시 거쳐가므로, 발생 횟수를 그대로 더하면 실제보다 훨씬
+  // 많이 집계된다(요구사항 6). 숙소는 stay_index, 장소는 place_id(없으면
+  // 이름)로 키를 둔다.
+  const missingCoordinateKeys = new Set<string>();
 
   function addAccommodationPin(stay: AccommodationStay | null, stayLabel: string | null): [number, number] | null {
     const accommodation = stay?.accommodation
@@ -1618,7 +1623,7 @@ function buildResultMapData(params: {
       : null;
     if (!stay || !accommodation) return null;
     if (accommodation.latitude == null || accommodation.longitude == null) {
-      missingCoordinateCount += 1;
+      missingCoordinateKeys.add(`stay-${stay.stay_index}`);
       return null;
     }
     const id = `accommodation-${stay.stay_index}`;
@@ -1664,12 +1669,19 @@ function buildResultMapData(params: {
     if (startPoint) linePoints.push(startPoint);
 
     let activityOrder = 0;
+    // 종일 일정 장소는 슬롯(아침/오후/저녁)마다 entries에 따로 들어있지만
+    // 지도엔 핀 하나뿐이라, 바로 앞 항목과 같은 장소면 번호를 올리지
+    // 않는다(요구사항 6) - 핀 자체는 addedPinIds로 이미 중복 생성을 막고
+    // 있었지만 번호 카운터는 그 보호를 안 받고 있었다.
+    let previousItemPlaceKey: string | null = null;
     for (const entry of entries) {
       if (entry.type === "item") {
-        activityOrder += 1;
         const { item } = entry;
+        const placeKey = `place-${item.place_id ?? item.place_name}`;
+        if (placeKey !== previousItemPlaceKey) activityOrder += 1;
+        previousItemPlaceKey = placeKey;
         if (item.latitude == null || item.longitude == null) {
-          missingCoordinateCount += 1;
+          missingCoordinateKeys.add(placeKey);
           continue;
         }
         const id = `activity-${day}-${item.place_id ?? `${item.time_slot}-${item.place_name}`}`;
@@ -1690,7 +1702,7 @@ function buildResultMapData(params: {
       } else {
         const { meal } = entry;
         if (meal.latitude == null || meal.longitude == null) {
-          missingCoordinateCount += 1;
+          missingCoordinateKeys.add(`place-${meal.place_id ?? meal.place_name}`);
           continue;
         }
         const id = `meal-${day}-${meal.meal_type}`;
@@ -1733,7 +1745,7 @@ function buildResultMapData(params: {
     }
   }
 
-  return { pins, lines, missingCoordinateCount };
+  return { pins, lines, missingCoordinateCount: missingCoordinateKeys.size };
 }
 
 function DayTravelPanel({

@@ -18,7 +18,8 @@ import {
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import "./gonny-map.css";
 import { resolveMapStyleUrl } from "./map-style-url";
-import { dayColorIndex, getDayColorVar, resolveDayColorHexByIndex } from "./day-color";
+import { dayColorIndex, getDayTextColorVar, resolveDayColorHexByIndex } from "./day-color";
+import { GONNY_MAP_LOCALE } from "./locale";
 import type { GonnyMapProps, MapPin } from "./types";
 
 setWorkerUrl(maplibreWorkerUrl);
@@ -108,15 +109,21 @@ export default function GonnyMapCore({
       cooperativeGestures: interactive,
       interactive,
       localIdeographFontFamily: "'Pretendard Variable', sans-serif",
+      locale: GONNY_MAP_LOCALE,
     });
     mapRef.current = map;
 
+    // 출처 표기는 상호작용 여부와 무관하게 항상 붙인다(라이선스 요건) -
+    // 정적 지도(interactive=false)는 compact 토글 버튼을 누를 수 없으니
+    // 처음부터 펼친 상태(compact: false)로 보여준다. 확대/축소 버튼은
+    // 상호작용 지도에만.
+    map.addControl(new AttributionControl({ compact: interactive }), "bottom-right");
     if (interactive) {
-      map.addControl(new AttributionControl({ compact: true }), "bottom-right");
       map.addControl(new NavigationControl({ showCompass: false, showZoom: true }), "top-right");
     }
 
     let timedOut = false;
+    let hasLoaded = false;
     const timeoutId = window.setTimeout(() => {
       timedOut = true;
       onError("timeout");
@@ -124,6 +131,7 @@ export default function GonnyMapCore({
 
     map.on("load", () => {
       if (timedOut) return;
+      hasLoaded = true;
       window.clearTimeout(timeoutId);
       map.addSource(LINES_SOURCE_ID, { type: "geojson", data: linesToGeoJson([]) });
       const dayColors = resolveDayColorHexByIndex();
@@ -163,7 +171,16 @@ export default function GonnyMapCore({
       setMapLoaded(true);
     });
 
+    // load 이전(스타일 JSON 자체를 못 불러온 경우 등)은 지도를 아예 못
+    // 띄운다는 뜻이라 실패 문구로 바꾼다. load 이후엔 타일 하나·글꼴
+    // 조각 하나만 실패해도 MapLibre가 error를 내므로, 이미 뜬 지도를
+    // 그 때문에 꺼뜨리지 않고 경고만 남긴다.
     map.on("error", (event) => {
+      if (hasLoaded) {
+        // eslint-disable-next-line no-console
+        console.warn("GonnyMap tile/resource error (지도는 유지)", event?.error);
+        return;
+      }
       // eslint-disable-next-line no-console
       console.error("GonnyMap error", event?.error);
       onError("style-or-tile-error");
@@ -198,7 +215,9 @@ export default function GonnyMapCore({
         const el = document.createElement("button");
         el.type = "button";
         el.className = `gonny-map-pin gonny-map-pin--${pin.kind}`;
-        el.style.setProperty("--pin-day-color", getDayColorVar(pin.dayNumber));
+        // 핀 배경·선택 링은 흰 숫자와의 대비 때문에 --day-N이 아니라
+        // --day-N-text를 쓴다(요구사항 4) - 지도 선(점선)은 --day-N 그대로.
+        el.style.setProperty("--pin-day-color", getDayTextColorVar(pin.dayNumber));
         el.textContent = pinKindLabel(pin);
         el.setAttribute("aria-label", pin.ariaLabel);
         if (interactive) {

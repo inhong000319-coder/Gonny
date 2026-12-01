@@ -62,6 +62,29 @@ export function formatDurationLabel(nights: number): string {
   return nights === 0 ? "당일치기" : buildDurationLabel(nights);
 }
 
+const WEEKDAY_LABEL_KO = ["일", "월", "화", "수", "목", "금", "토"];
+
+// "11월 25일(수)" - B-5의 날짜 범위 한 줄 표기에 쓴다.
+function formatMonthDayWeekday(date: Date): string {
+  return `${date.getMonth() + 1}월 ${date.getDate()}일(${WEEKDAY_LABEL_KO[date.getDay()]})`;
+}
+
+// "2박 3일 · 11월 25일(수) ~ 27일(금)" - 당일치기(시작=끝)는 범위 없이
+// 날짜 하나만, 같은 달이면 끝 날짜에서 "월"을 생략한다.
+export function formatDateRangeLabel(startDate: string, endDate: string): string {
+  const start = parseLocalISODate(startDate);
+  const end = parseLocalISODate(endDate);
+  const startLabel = formatMonthDayWeekday(start);
+  if (isSameLocalDate(start, end)) {
+    return startLabel;
+  }
+  const endLabel =
+    start.getMonth() === end.getMonth()
+      ? `${end.getDate()}일(${WEEKDAY_LABEL_KO[end.getDay()]})`
+      : formatMonthDayWeekday(end);
+  return `${startLabel} ~ ${endLabel}`;
+}
+
 export type ArrivalPeriodLike = "morning" | "afternoon" | "evening" | "night";
 export type DeparturePeriodLike = "before_lunch" | "afternoon" | "evening_or_later";
 

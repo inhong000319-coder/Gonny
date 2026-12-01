@@ -9,7 +9,7 @@
    .journal-doc-editor's write-tool look via globals.css) - left alone or
    cleaned to tokens, not deleted. .trip-collection-toolbar family moved to
    trip-list.css (.tl-*) - 내 여행 목록(S-08) 토큰 정리. */
-.site-shell:not(.site-shell-public) .page-container,.site-shell:not(.site-shell-public) .topbar { width:min(1200px,calc(100% - 40px)); }
+.site-shell:not(.site-shell-public) .page-container,.site-shell:not(.site-shell-public) .topbar { width:min(var(--container-max),calc(100% - 40px)); }
 .topbar-profile { display:inline-flex; align-items:center; gap:7px; min-height:40px; padding:5px 10px 5px 6px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--text); font-size:.78rem; font-weight:800; }.topbar-profile:hover { background:var(--surface-strong); }.topbar-profile-avatar { display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--brand); color:var(--brand-contrast); font-size:.72rem; }
 .timeline-item,
 .metric { border-color:rgba(192,218,234,.9); border-radius:21px; background:rgba(255,255,255,.83); box-shadow:0 14px 30px rgba(57,103,137,.08); }.timeline-item:hover { transform:translateY(-2px); box-shadow:0 20px 35px rgba(57,103,137,.13); }
@@ -22,6 +22,6 @@
 .timeline-item.community-entry-card:hover { transform: none; box-shadow: none; }
 .input,.input-color { border-color:#cfdfeb; border-radius:14px; background:rgba(255,255,255,.92); }
 .site-shell .auth-layout { min-height:calc(100vh - 84px); }
-@media (max-width:840px) { .site-shell:not(.site-shell-public) .page-container,.site-shell:not(.site-shell-public) .topbar { width:min(100% - 24px,1200px); }.page-hero,
+@media (max-width:840px) { .site-shell:not(.site-shell-public) .page-container,.site-shell:not(.site-shell-public) .topbar { width:min(100% - 24px,var(--container-max)); }.page-hero,
 .card { padding:20px; } }
 @media (max-width:840px) { .topbar-profile { margin-left:auto; }.topbar-profile > span:last-child { display:none; } }

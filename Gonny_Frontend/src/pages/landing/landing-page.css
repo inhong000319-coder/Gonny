@@ -57,13 +57,8 @@
   color: var(--muted);
 }
 
-.lp-quickstart-field select {
-  padding: 10px 12px;
-  border: 1px solid var(--line-control);
-  border-radius: var(--radius-control);
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
+.lp-quickstart .button {
+  min-height: 48px;
 }
 
 .lp-hero-secondary-link {

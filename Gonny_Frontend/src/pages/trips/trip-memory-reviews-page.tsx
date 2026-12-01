@@ -666,6 +666,7 @@ export function TripMemoryReviewsPage() {
                 <label className="field">
                   <span>평점</span>
                   <select
+                    className="select"
                     value={reviewForm.rating}
                     onChange={(event) => setReviewForm((prev) => ({ ...prev, rating: event.target.value }))}
                   >
@@ -679,6 +680,7 @@ export function TripMemoryReviewsPage() {
                 <label className="field">
                   <span>방문 시간대</span>
                   <select
+                    className="select"
                     value={reviewForm.visit_time_slot}
                     onChange={(event) => setReviewForm((prev) => ({ ...prev, visit_time_slot: event.target.value }))}
                   >
@@ -695,6 +697,7 @@ export function TripMemoryReviewsPage() {
                 <label className="field">
                   <span>동행 유형</span>
                   <select
+                    className="select"
                     value={reviewForm.companion_type}
                     onChange={(event) => setReviewForm((prev) => ({ ...prev, companion_type: event.target.value }))}
                   >
@@ -841,6 +844,7 @@ export function TripMemoryReviewsPage() {
                   <label className="field">
                     <span>평점</span>
                     <select
+                      className="select"
                       value={detailForm.rating}
                       onChange={(event) => setDetailForm((prev) => ({ ...prev, rating: event.target.value }))}
                     >
@@ -854,6 +858,7 @@ export function TripMemoryReviewsPage() {
                   <label className="field">
                     <span>방문 시간대</span>
                     <select
+                      className="select"
                       value={detailForm.visit_time_slot}
                       onChange={(event) => setDetailForm((prev) => ({ ...prev, visit_time_slot: event.target.value }))}
                     >
@@ -870,6 +875,7 @@ export function TripMemoryReviewsPage() {
                   <label className="field">
                     <span>동행 유형</span>
                     <select
+                      className="select"
                       value={detailForm.companion_type}
                       onChange={(event) => setDetailForm((prev) => ({ ...prev, companion_type: event.target.value }))}
                     >

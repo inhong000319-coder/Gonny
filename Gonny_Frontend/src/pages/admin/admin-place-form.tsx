@@ -228,7 +228,7 @@ export function AdminPlaceForm({
 
               <label>
                 <span>예약 필요 여부</span>
-                <select value={editor.booking} onChange={(event) => onChange("booking", event.target.value)}>
+                <select className="select" value={editor.booking} onChange={(event) => onChange("booking", event.target.value)}>
                   <option value="">안내 없음</option>
                   <option value="recommended">예약 권장</option>
                   <option value="required">사전 예약 필요</option>
@@ -350,7 +350,7 @@ export function AdminPlaceForm({
                 </label>
                 <label>
                   <span>노출 수준</span>
-                  <select value={editor.mvp_tier} onChange={(event) => onChange("mvp_tier", event.target.value)}>
+                  <select className="select" value={editor.mvp_tier} onChange={(event) => onChange("mvp_tier", event.target.value)}>
                     {visibilityLevelOptions.map((option) => (
                       <option key={option.value} value={option.value}>
                         {option.label}

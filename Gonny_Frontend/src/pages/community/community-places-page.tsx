@@ -157,6 +157,7 @@ export function CommunityPlacesPage() {
           <label className="field" style={{ minWidth: "200px" }}>
             <span>지역</span>
             <select
+              className="select"
               value={selectedCity}
               onChange={(event) => {
                 setSelectedCity(event.target.value);

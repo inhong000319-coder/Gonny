@@ -20,7 +20,7 @@ export function OnboardingPage() {
         </label>
         <label className="field">
           <span>기본 동행자</span>
-          <select defaultValue="커플">
+          <select className="select" defaultValue="커플">
             <option>혼자</option>
             <option>커플</option>
             <option>친구</option>

@@ -644,9 +644,9 @@ function budgetIntensityLabel(value: BudgetBand) {
 }
 
 function budgetHint(value: BudgetBand) {
-  if (value === "low") return "가성비 좋은 동선으로 추천합니다.";
-  if (value === "medium") return "비용과 만족도를 함께 챙깁니다.";
-  return "조금 더 편안한 경험을 우선합니다.";
+  if (value === "low") return "가성비 좋은 동선으로 추천해요.";
+  if (value === "medium") return "비용과 만족도를 함께 챙겨요.";
+  return "조금 더 편안한 경험을 우선해요.";
 }
 
 function labelStyle(value: TripStyle) {
@@ -1191,12 +1191,12 @@ function isRuleTransportComparison(value: unknown): value is RuleTransportCompar
 // style as every other list field in normalizeGenerateResponse.
 function normalizeCompareTransportResponse(payload: unknown): RuleTransportComparisonResponse {
   if (!payload || typeof payload !== "object") {
-    throw new Error("비교 응답 형식이 올바르지 않습니다.");
+    throw new Error("비교 응답 형식이 올바르지 않아요.");
   }
 
   const data = payload as Record<string, unknown>;
   if (!isRuleTransportScenarioTotals(data.base)) {
-    throw new Error("비교 응답 형식이 올바르지 않습니다.");
+    throw new Error("비교 응답 형식이 올바르지 않아요.");
   }
 
   const comparisons = Array.isArray(data.comparisons) ? data.comparisons.filter(isRuleTransportComparison) : [];
@@ -1247,12 +1247,12 @@ function normalizeCatalogResponse(payload: unknown) {
 
 function normalizeGenerateResponse(payload: unknown): RuleItineraryResponse {
   if (!payload || typeof payload !== "object") {
-    throw new Error("일정 생성 응답 형식이 올바르지 않습니다.");
+    throw new Error("일정 생성 응답 형식이 올바르지 않아요.");
   }
 
   const data = payload as Partial<RuleItineraryResponse>;
   if (!Array.isArray(data.items)) {
-    throw new Error("생성된 일정 항목이 없습니다.");
+    throw new Error("생성된 일정 항목이 없어요.");
   }
 
   const items = data.items.filter(isRuleItineraryItem).map((item) => ({
@@ -1267,7 +1267,7 @@ function normalizeGenerateResponse(payload: unknown): RuleItineraryResponse {
     alternatives: Array.isArray(item.alternatives) ? item.alternatives.filter(isRuleSlotAlternative) : [],
   }));
   if (items.length === 0) {
-    throw new Error("생성된 일정 항목을 해석하지 못했습니다.");
+    throw new Error("생성된 일정 항목을 해석하지 못했어요.");
   }
 
   const nights = typeof data.nights === "number" ? data.nights : 0;
@@ -1841,23 +1841,43 @@ function TravelConnectorRow({
   );
 }
 
-// Server labels shown verbatim, in server order - never re-translated,
-// re-ranked, or scored here. Renders nothing (not even an empty row) when
-// there are no reasons, so no blank space shows up on a place with none.
-function ReasonChips({ reasons }: { reasons: RuleReason[] }) {
+// 장소당 배지를 하나만 보여준다(A-5) - 이 우선순위에 없는 코드(예:
+// concept_match, pace_fit, indoor_ok, community_good)는 뒤로 밀린다.
+// "비가 오면 indoor_ok를 time_fit보다 앞에" 요청은 날씨 상태를 이 함수가
+// 알 수 없어, indoor_ok를 평소에도 time_fit보다 앞에 둬서 만족시킨다.
+const REASON_PRIORITY = [
+  "near_previous",
+  "transit_friendly",
+  "indoor_ok",
+  "time_fit",
+  "companion_fit",
+  "budget_fit",
+];
+
+function pickPrimaryReason(reasons: RuleReason[]): RuleReason | null {
   if (reasons.length === 0) {
     return null;
   }
+  // Array.prototype.sort는 안정 정렬이라, 우선순위 목록에 없는 코드끼리는
+  // 서버가 보낸 순서 그대로 유지된다.
+  const ranked = [...reasons].sort((left, right) => {
+    const leftRank = REASON_PRIORITY.indexOf(left.code);
+    const rightRank = REASON_PRIORITY.indexOf(right.code);
+    return (leftRank === -1 ? REASON_PRIORITY.length : leftRank) - (rightRank === -1 ? REASON_PRIORITY.length : rightRank);
+  });
+  return ranked[0];
+}
 
-  return (
-    <div className="tc-reason-row">
-      {reasons.map((reason) => (
-        <span className="tc-reason-chip" key={reason.code}>
-          {reason.label}
-        </span>
-      ))}
-    </div>
-  );
+// 가장 구체적인 이유 하나만 "· 문구" 텍스트로 보여준다(A-5) - 서버
+// 라벨을 그대로 쓰되, 고르는 건 여기서 한다. 이유가 없으면 아무것도
+// 그리지 않는다(빈 줄도 남기지 않음).
+function ReasonChips({ reasons }: { reasons: RuleReason[] }) {
+  const primary = pickPrimaryReason(reasons);
+  if (!primary) {
+    return null;
+  }
+
+  return <p className="tc-reason-text">· {primary.label}</p>;
 }
 
 // "다른 추천" 칩 목록 - alternatives가 없으면(대안 없음, full-day 항목) 영역
@@ -1968,8 +1988,8 @@ function AccommodationAlternativesPanel({
 
 const GONNY_INTRO_LINES = [
   "선택하신 취향·동행·예산·여행 속도를 기준으로 장소를 고릅니다.",
-  "하루 안에서는 서로 가까운 장소를 묶고, 선택한 이동 수단 기준으로 이동 시간을 계산합니다.",
-  "각 장소 아래 태그는 그 장소를 고른 근거입니다.",
+  "하루 안에서는 서로 가까운 장소를 묶고, 선택한 이동 수단 기준으로 이동 시간을 계산해요.",
+  "각 장소 아래 태그는 그 장소를 고른 근거예요.",
   "이동 시간은 거리와 평균 속도로 추정한 값이라 실제와 다를 수 있어요.",
   "AI 외부 서비스를 호출하지 않고 Gonny가 자체 규칙과 학습한 모델로 일정을 만듭니다.",
 ];
@@ -2375,10 +2395,10 @@ export function TripCreateForm() {
         setCatalog(nextCatalog);
 
         if (nextCatalog.length === 0) {
-          setError("도시 목록을 아직 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
+          setError("도시 목록을 아직 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.");
         }
       } catch (loadError) {
-        const nextError = loadError instanceof Error ? loadError.message : "도시 목록을 불러오지 못했습니다.";
+        const nextError = loadError instanceof Error ? loadError.message : "도시 목록을 불러오지 못했어요.";
         setCatalog([]);
         setError(nextError);
       } finally {
@@ -2978,7 +2998,7 @@ export function TripCreateForm() {
     } catch (saveError) {
       const nextError = extractErrorDetail(
         saveError,
-        saveError instanceof Error ? saveError.message : "여행 저장에 실패했습니다.",
+        saveError instanceof Error ? saveError.message : "여행 저장에 실패했어요.",
       );
       setError(nextError);
     } finally {
@@ -3027,9 +3047,9 @@ export function TripCreateForm() {
                     </div>
 
                     {catalogLoading ? (
-                      <p className="tc-note">도시 목록을 불러오는 중입니다.</p>
+                      <p className="tc-note">도시 목록을 불러오고 있어요.</p>
                     ) : cities.length === 0 ? (
-                      <p className="tc-note">표시할 도시가 없습니다.</p>
+                      <p className="tc-note">표시할 도시가 없어요.</p>
                     ) : (
                       <div className="tc-city-grid" role="radiogroup" aria-label="여행지 선택">
                         {cities.map((option) => (
@@ -3346,7 +3366,7 @@ export function TripCreateForm() {
 
                     <div className="tc-field">
                       <span className="tc-field-label">일정 운영 방식</span>
-                      <p className="tc-note">동선을 얼마나 촘촘하게 짤지, 이동을 어떻게 다룰지 정합니다.</p>
+                      <p className="tc-note">동선을 얼마나 촘촘하게 짤지, 이동을 어떻게 다룰지 정해요.</p>
                       <div className="tc-choice-grid tc-choice-grid-2" role="radiogroup" aria-label="일정 운영 방식">
                         {styleOptions.map((option) => (
                           <button
@@ -3390,14 +3410,14 @@ export function TripCreateForm() {
                   <div className="tc-stack">
                     <div>
                       <h2 className="tc-stage-title">확인 후 일정 생성</h2>
-                      <p className="tc-stage-subtitle">입력한 조건을 마지막으로 확인하고 바로 생성할 수 있습니다.</p>
+                      <p className="tc-stage-subtitle">입력한 조건을 마지막으로 확인하고 바로 생성할 수 있어요.</p>
                     </div>
 
                     <div className="tc-summary-grid">
                       <div className="tc-summary-item">
                         <span className="tc-summary-label">여행지</span>
                         <span className="tc-summary-value">{form.city ? toCityLabel(form.city) : "자동 선택"}</span>
-                        <span className="tc-summary-note">선택한 도시 기준으로 일정을 생성합니다.</span>
+                        <span className="tc-summary-note">선택한 도시 기준으로 일정을 생성해요.</span>
                       </div>
 
                       <div className="tc-summary-item">
@@ -3405,7 +3425,7 @@ export function TripCreateForm() {
                         <span className="tc-summary-value">
                           {formatDurationLabel(selectedNights)} · {form.travelers === 5 ? "5인 이상" : `${form.travelers}명`}
                         </span>
-                        <span className="tc-summary-note">일정 길이에 맞춰 하루 단위로 나눠 생성합니다.</span>
+                        <span className="tc-summary-note">일정 길이에 맞춰 하루 단위로 나눠 생성해요.</span>
                       </div>
 
                       <div className="tc-summary-item">
@@ -3418,7 +3438,7 @@ export function TripCreateForm() {
                         <div className="tc-summary-item">
                           <span className="tc-summary-label">숙소 유형</span>
                           <span className="tc-summary-value">{form.accommodation_types.join(", ")}</span>
-                          <span className="tc-summary-note">선택한 유형 안에서 추천합니다.</span>
+                          <span className="tc-summary-note">선택한 유형 안에서 추천해요.</span>
                         </div>
                       ) : null}
 
@@ -3525,34 +3545,17 @@ export function TripCreateForm() {
           <>
             <div className="tc-card tc-result-header">
               <h1 className="tc-result-title">{toCityLabel(result.city)} 일정이 준비됐어요</h1>
-              <p className="tc-result-desc">
-                {toCityLabel(result.city)}에서{" "}
-                {result.nights === 0 ? "당일치기로" : `${result.nights}박 ${result.days}일 동안`}{" "}
-                {labelStyle(result.style)} 흐름으로 즐길 수 있게 정리했습니다.
+              <p className="tc-result-meta">
+                {[
+                  toCityLabel(result.city),
+                  result.nights === 0 ? "당일치기" : `${result.nights}박 ${result.days}일`,
+                  `${labelCompanion(result.companion_type)} ${result.travelers}명`,
+                  labelBudget(result.budget_band),
+                  ...result.concepts.map((concept) => labelTripConcept(concept)),
+                  `장소 ${result.items.length}곳`,
+                  `${totalAreaCount}개 권역`,
+                ].join(" · ")}
               </p>
-              <div className="tc-tag-row">
-                <span className="tc-tag">{labelCompanion(result.companion_type)}</span>
-                <span className="tc-tag">{labelBudget(result.budget_band)}</span>
-                {result.concepts.map((concept) => (
-                  <span className="tc-tag" key={concept}>
-                    {labelTripConcept(concept)}
-                  </span>
-                ))}
-              </div>
-              <div className="tc-glance-row">
-                <div className="tc-glance-item">
-                  <span>추천 장소</span>
-                  <strong>{result.items.length}곳</strong>
-                </div>
-                <div className="tc-glance-item">
-                  <span>이동 권역</span>
-                  <strong>{totalAreaCount}개</strong>
-                </div>
-                <div className="tc-glance-item">
-                  <span>대표 코스</span>
-                  <strong>{summarizeRoute(result.items)}</strong>
-                </div>
-              </div>
               <div className="tc-summary-grid" style={{ marginTop: 16 }}>
                 <div className="tc-summary-item">
                   <span className="tc-summary-label">기간과 인원</span>
@@ -3573,7 +3576,7 @@ export function TripCreateForm() {
 
             <div className="tc-card">
               <h2 className="tc-stage-title">일차별 추천 동선</h2>
-              <p className="tc-stage-subtitle">오전, 오후, 저녁 흐름으로 끊어서 보기 쉽게 정리했습니다.</p>
+              <p className="tc-stage-subtitle">오전, 오후, 저녁 흐름으로 끊어서 보기 쉽게 정리했어요.</p>
               {showTravelEstimateNotice ? (
                 <div className="tc-alert tc-alert-info" style={{ marginBottom: 16 }}>
                   이동시간은 직선거리 기반 추정치예요. 실제 경로와 교통 상황에 따라 달라질 수 있어요.
@@ -4091,15 +4094,19 @@ export function TripCreateForm() {
                   <div className="tc-card">
                     <p className="tc-section-label">추천 숙소</p>
                     <p className="tc-section-value">{effectiveAccommodationStays[0].accommodation.name}</p>
-                    <div className="tc-tag-row">
-                      <span className="tc-tag">{effectiveAccommodationStays[0].accommodation.accommodation_type}</span>
-                      {effectiveAccommodationStays[0].accommodation.checkin_time ? (
-                        <span className="tc-tag">체크인 {effectiveAccommodationStays[0].accommodation.checkin_time}</span>
-                      ) : null}
-                      {effectiveAccommodationStays[0].accommodation.checkout_time ? (
-                        <span className="tc-tag">체크아웃 {effectiveAccommodationStays[0].accommodation.checkout_time}</span>
-                      ) : null}
-                    </div>
+                    <p className="tc-section-note">
+                      {[
+                        effectiveAccommodationStays[0].accommodation.accommodation_type,
+                        effectiveAccommodationStays[0].accommodation.checkin_time
+                          ? `체크인 ${effectiveAccommodationStays[0].accommodation.checkin_time}`
+                          : null,
+                        effectiveAccommodationStays[0].accommodation.checkout_time
+                          ? `체크아웃 ${effectiveAccommodationStays[0].accommodation.checkout_time}`
+                          : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
                     <p className="tc-section-note" style={{ marginTop: 10 }}>
                       숙소 가격은 시기별로 차이가 커 보여드리지 않아요. 가격은 직접 확인해 주세요.
                     </p>
@@ -4118,15 +4125,15 @@ export function TripCreateForm() {
                       <div className="tc-card" key={stay.stayIndex}>
                         <p className="tc-section-label">{formatStayCardTitle(index + 1, result.accommodation_stays[index])}</p>
                         <p className="tc-section-value">{stay.accommodation.name}</p>
-                        <div className="tc-tag-row">
-                          <span className="tc-tag">{stay.accommodation.accommodation_type}</span>
-                          {stay.accommodation.checkin_time ? (
-                            <span className="tc-tag">체크인 {stay.accommodation.checkin_time}</span>
-                          ) : null}
-                          {stay.accommodation.checkout_time ? (
-                            <span className="tc-tag">체크아웃 {stay.accommodation.checkout_time}</span>
-                          ) : null}
-                        </div>
+                        <p className="tc-section-note">
+                          {[
+                            stay.accommodation.accommodation_type,
+                            stay.accommodation.checkin_time ? `체크인 ${stay.accommodation.checkin_time}` : null,
+                            stay.accommodation.checkout_time ? `체크아웃 ${stay.accommodation.checkout_time}` : null,
+                          ]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </p>
                         {index === effectiveAccommodationStays.length - 1 ? (
                           <p className="tc-section-note" style={{ marginTop: 10 }}>
                             숙소 가격은 시기별로 차이가 커 보여드리지 않아요. 가격은 직접 확인해 주세요.

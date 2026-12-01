@@ -60,7 +60,7 @@ def build_fixed_slots_lookup(
         if place is None:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"알 수 없는 장소 id입니다: {entry.place_id}",
+                detail=f"알 수 없는 장소 id예요: {entry.place_id}",
             )
         if not place.is_active:
             raise HTTPException(
@@ -76,7 +76,7 @@ def build_fixed_slots_lookup(
         if entry.day_number < 1 or entry.day_number > request.days:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"일정에 없는 일차입니다: {entry.day_number}일차",
+                detail=f"일정에 없는 일차예요: {entry.day_number}일차",
             )
 
         if entry.day_number not in allowed_slots_by_day:
@@ -89,7 +89,7 @@ def build_fixed_slots_lookup(
         if entry.time_slot not in allowed_slots_by_day[entry.day_number]:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"허용되지 않은 슬롯입니다: {entry.day_number}일차 {entry.time_slot}",
+                detail=f"허용되지 않은 슬롯이에요: {entry.day_number}일차 {entry.time_slot}",
             )
 
         key = (entry.day_number, entry.time_slot)
@@ -161,7 +161,7 @@ def build_fixed_slots_lookup(
         if day_weekday is not None and is_confirmed_closed_on(place.closed_days, day_weekday):
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"휴무로 확인된 요일의 장소입니다: {day_number}일차 {place.id}",
+                detail=f"휴무로 확인된 요일의 장소예요: {day_number}일차 {place.id}",
             )
 
     return resolved
@@ -201,7 +201,7 @@ def validate_stay_plan_request(
     if tuple(request.stay_nights) not in allowed_partitions(normalized.nights):
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=f"허용되지 않는 숙소 분할입니다: {request.stay_nights}",
+            detail=f"허용되지 않는 숙소 분할이에요: {request.stay_nights}",
         )
 
     if request.stay_accommodation_ids is None:
@@ -216,7 +216,7 @@ def validate_stay_plan_request(
         if accommodation_id is not None and accommodation_id not in known_accommodation_ids:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"알 수 없는 숙소 id입니다: {accommodation_id}",
+                detail=f"알 수 없는 숙소 id예요: {accommodation_id}",
             )
 
 
@@ -251,7 +251,7 @@ def build_fixed_meals_lookup(
         if place is None:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"알 수 없는 장소 id입니다: {entry.place_id}",
+                detail=f"알 수 없는 장소 id예요: {entry.place_id}",
             )
         if not place.is_active:
             raise HTTPException(
@@ -261,18 +261,18 @@ def build_fixed_meals_lookup(
         if "food" not in place.concept_tags or not place.meal_eligible:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"식사로 지정할 수 없는 장소입니다: {entry.place_id}",
+                detail=f"식사로 지정할 수 없는 장소예요: {entry.place_id}",
             )
         if entry.meal_type == "breakfast" and not is_breakfast_candidate(place):
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"아침 식사로 적합하지 않은 장소입니다: {entry.place_id}",
+                detail=f"아침 식사로 적합하지 않은 장소예요: {entry.place_id}",
             )
 
         if entry.day_number < 1 or entry.day_number > request.days:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"일정에 없는 일차입니다: {entry.day_number}일차",
+                detail=f"일정에 없는 일차예요: {entry.day_number}일차",
             )
 
         # day_slot_rules().breakfast_allowed only means "this day has a
@@ -294,7 +294,7 @@ def build_fixed_meals_lookup(
         if not meal_allowed_on_day:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"그 날 제공되지 않는 식사입니다: {entry.day_number}일차 {entry.meal_type}",
+                detail=f"그 날 제공되지 않는 식사예요: {entry.day_number}일차 {entry.meal_type}",
             )
 
         key = (entry.day_number, entry.meal_type)
@@ -316,7 +316,7 @@ def build_fixed_meals_lookup(
         if day_weekday is not None and is_confirmed_closed_on(place.closed_days, day_weekday):
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"휴무로 확인된 요일의 장소입니다: {entry.day_number}일차 {entry.place_id}",
+                detail=f"휴무로 확인된 요일의 장소예요: {entry.day_number}일차 {entry.place_id}",
             )
 
         resolved[key] = place

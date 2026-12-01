@@ -230,7 +230,7 @@ class RuleItineraryService:
             if request.accommodation_id not in known_accommodation_ids:
                 raise HTTPException(
                     status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                    detail=f"알 수 없는 숙소 id입니다: {request.accommodation_id}",
+                    detail=f"알 수 없는 숙소 id예요: {request.accommodation_id}",
                 )
         validate_stay_plan_request(request=request, normalized=normalized, city_catalog=city_catalog)
         fixed_meals = build_fixed_meals_lookup(

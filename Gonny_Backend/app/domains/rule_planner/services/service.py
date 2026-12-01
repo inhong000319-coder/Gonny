@@ -171,8 +171,12 @@ class RuleItineraryService:
             city=normalized.city,
             visible_only=True,
         )
+        # 본 일정 항목과 식사 추천이 같은 설명 문장(틀)을 반복하지
+        # 않도록 이 한 번의 생성 전체가 공유하는 집합 - _build_items와
+        # _assemble_response(-> _recommend_meals)에 그대로 넘긴다.
+        used_template_keys: set[str] = set()
         items, day_place_map, closed_day_exclusions, day_slot_places, feedback_signals, day_areas = self._build_items(
-            normalized, city_catalog
+            normalized, city_catalog, used_template_keys=used_template_keys
         )
         return self._assemble_response(
             normalized,
@@ -185,6 +189,7 @@ class RuleItineraryService:
             day_areas=day_areas,
             include_weather=include_weather,
             include_alternatives=include_alternatives,
+            used_template_keys=used_template_keys,
         )
 
     def recalculate(self, request: RuleItineraryRecalculateRequest) -> RuleItineraryResponse:
@@ -239,8 +244,9 @@ class RuleItineraryService:
             city_catalog=city_catalog,
             fixed_slots_lookup=fixed_slots,
         )
+        used_template_keys: set[str] = set()
         items, day_place_map, closed_day_exclusions, day_slot_places, feedback_signals, day_areas = self._build_items(
-            normalized, city_catalog, fixed_slots=fixed_slots
+            normalized, city_catalog, fixed_slots=fixed_slots, used_template_keys=used_template_keys
         )
         return self._assemble_response(
             normalized,
@@ -257,6 +263,7 @@ class RuleItineraryService:
             fixed_meals=fixed_meals,
             stay_nights=request.stay_nights,
             stay_accommodation_ids=request.stay_accommodation_ids,
+            used_template_keys=used_template_keys,
         )
 
     def _assemble_response(
@@ -276,6 +283,11 @@ class RuleItineraryService:
         fixed_meals: dict[tuple[int, str], PlaceData] | None = None,
         stay_nights: list[int] | None = None,
         stay_accommodation_ids: list[str | None] | None = None,
+        # _build_items와 공유하는, 이미 쓴 설명 문장 틀 집합 - 그대로
+        # _recommend_meals에 넘겨 식사 추천도 같은 틀을 반복하지 않게
+        # 한다. None이면(직접 호출하는 기존 테스트 등) 이 응답
+        # 조립에서만 쓰고 버릴 집합을 새로 만든다.
+        used_template_keys: set[str] | None = None,
     ) -> RuleItineraryResponse:
         """Everything generate() and recalculate() both do once item
         selection (greedy or fixed-slot replay) is finished - moved out of
@@ -335,6 +347,7 @@ class RuleItineraryService:
                 day_slot_places,
                 include_alternatives=include_alternatives,
                 fixed_meals=fixed_meals,
+                used_template_keys=used_template_keys,
             )
         )
         day_duration_warnings = self._build_day_duration_warnings(
@@ -553,6 +566,12 @@ class RuleItineraryService:
         # exact output (see Done-when #2 in local_only/reports/
         # recalculate_endpoint.md).
         fixed_slots: dict[tuple[int, str], PlaceData] | None = None,
+        # 이 일정(본 일정 항목 + 식사 추천) 전체가 공유하는, 이미 쓴
+        # 설명 문장 틀 집합 - generate()/recalculate()가 만들어 이
+        # 메서드와 _assemble_response(-> _recommend_meals)에 같은
+        # 객체를 넘긴다. None(직접 호출하는 기존 테스트 등)이면 이
+        # 메서드 안에서만 쓰고 버릴 집합을 새로 만든다.
+        used_template_keys: set[str] | None = None,
     ) -> tuple[
         list[RuleItineraryItem],
         dict[int, list[PlaceData]],
@@ -592,10 +611,11 @@ class RuleItineraryService:
         feedback_signals = load_place_feedback_signals([place.id for place in scored_places])
         used_ids: set[str] = set()
         used_day_areas: set[str] = set()
-        # 이 일정(본 일정 항목) 전체에서 이미 쓴 설명 문장 - note_generator가
-        # 같은 문장을 두 번 고르지 않게 한다(A-1-3). 대안/식사 추천은 이
-        # 집합을 공유하지 않는다(_build_note 기본값 None).
-        used_template_keys: set[str] = set()
+        # 이미 쓴 설명 문장 틀 집합 - note_generator가 같은 틀을 두 번
+        # 고르지 않게 한다. 대안(다른 추천)은 이 집합을 공유하지 않는다
+        # (_build_note 기본값 None).
+        if used_template_keys is None:
+            used_template_keys = set()
         items: list[RuleItineraryItem] = []
         day_place_map: dict[int, list[PlaceData]] = {}
         day_slot_places: dict[int, dict[str, PlaceData]] = {}
@@ -1165,6 +1185,11 @@ class RuleItineraryService:
         # same "accept the caller's placement as given" spirit as
         # _build_items's fixed_slots parameter.
         fixed_meals: dict[tuple[int, str], PlaceData] | None = None,
+        # _build_items와 공유하는, 이미 쓴 설명 문장 틀 집합 - 식사
+        # 추천(대안 제외)도 같은 틀을 반복하지 않게 한다. None이면
+        # (직접 호출하는 기존 테스트 등) 중복 검사 없이 기존처럼
+        # 동작한다.
+        used_template_keys: set[str] | None = None,
     ) -> tuple[
         list[RuleMealRecommendation],
         dict[int, list[PlaceData]],
@@ -1417,6 +1442,7 @@ class RuleItineraryService:
                     day_area=pending.day_area,
                     previous_place=pending.previous_place,
                     alternatives=alternatives,
+                    used_template_keys=used_template_keys,
                 )
             )
 
@@ -1843,6 +1869,10 @@ class RuleItineraryService:
         day_area: str | None,
         previous_place: PlaceData | None,
         alternatives: list[PlaceData] | None = None,
+        # 메인 식사 추천의 설명 문장만 이 집합을 공유한다(대안은
+        # 제외 - 아래 alternatives 목록의 _build_note 호출에는 넘기지
+        # 않는다).
+        used_template_keys: set[str] | None = None,
     ) -> RuleMealRecommendation:
         # Reuses the existing note generator rather than inventing meal-
         # specific templates - "morning"/"afternoon"/"evening" flavor the
@@ -1864,6 +1894,7 @@ class RuleItineraryService:
                 day_number=day_number,
                 day_area=day_area,
                 previous_place=previous_place,
+                used_template_keys=used_template_keys,
             ),
             travel_minutes_from_previous=(
                 estimate_travel_minutes_between(previous_place, place) if previous_place is not None else None

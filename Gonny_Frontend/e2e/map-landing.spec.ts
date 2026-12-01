@@ -9,9 +9,7 @@ test.describe("랜딩 히어로 지도", () => {
 
     const mapRoot = page.locator(".lp-mock-map .gonny-map-root");
     await expect(mapRoot).toBeVisible();
-    // 지도 청크(React.lazy) 로드 + 스타일/타일 load 이벤트까지 걸리는
-    // 시간 - 스크린샷 테스트의 동일한 대기와 맞춘다.
-    await page.waitForTimeout(1500);
+    await expect(mapRoot).toHaveAttribute("data-map-state", "ready", { timeout: 30000 });
 
     const pins = mapRoot.locator(".gonny-map-pin");
     await expect(pins).toHaveCount(4, { timeout: 15000 });
@@ -25,7 +23,7 @@ test.describe("랜딩 히어로 지도", () => {
     await page.goto("/");
     const mapRoot = page.locator(".lp-mock-map .gonny-map-root");
     await expect(mapRoot).toBeVisible();
-    await page.waitForTimeout(4000); // 타일 로드 여유
+    await expect(mapRoot).toHaveAttribute("data-map-state", "ready", { timeout: 30000 });
     await expect(page.locator(".lp-hero-mock")).toHaveScreenshot("landing-hero-map.png", { maxDiffPixelRatio: 0.05 });
   });
 });

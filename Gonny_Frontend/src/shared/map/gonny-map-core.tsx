@@ -28,6 +28,28 @@ const STYLE_LOAD_TIMEOUT_MS = 10000;
 const LINES_SOURCE_ID = "gonny-lines";
 const LINES_LAYER_ID = "gonny-lines-layer";
 
+// E2E가 실제 프로덕션 빌드(playwright.config.ts 참고)로 돌기 때문에
+// import.meta.env.DEV로는 못 가른다 - 테스트 빌드에서만 세팅하는 별도
+// 플래그로, 실제 배포 빌드(.env.example에 없음)에는 노출되지 않는다.
+const EXPOSE_MAP_DEBUG = import.meta.env.VITE_EXPOSE_MAP_DEBUG === "true";
+
+type GonnyMapDebugWindow = Window & { __gonnyMap?: MaplibreMap };
+
+// load 이벤트는 스타일 파싱까지만 보장하고, 화면에 보이는 타일이 전부
+// 그려졌는지는 보장하지 않는다 - idle(큐가 빈 상태)이 되고서도
+// areTilesLoaded()가 아직 false면(막 새 타일 요청이 들어간 경우) 다음
+// idle까지 다시 기다린다.
+function scheduleIdleReadyCheck(map: MaplibreMap, markReady: () => void) {
+  const check = () => {
+    if (map.areTilesLoaded()) {
+      markReady();
+    } else {
+      map.once("idle", check);
+    }
+  };
+  map.once("idle", check);
+}
+
 function prefersReducedMotion(): boolean {
   if (typeof window === "undefined") return false;
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -85,12 +107,14 @@ export default function GonnyMapCore({
   const hasFitInitialBounds = useRef(false);
   const [activeDay, setActiveDay] = useState<number | "all">("all");
   const [mapLoaded, setMapLoaded] = useState(false);
+  const [mapState, setMapState] = useState<"loading" | "ready" | "error">("loading");
 
   const dayNumbers = Array.from(new Set(pins.map((pin) => pin.dayNumber))).sort((a, b) => a - b);
 
   // --- 지도 생성(마운트 1회) ---
   useEffect(() => {
     if (!isWebglSupported()) {
+      setMapState("error");
       onError("webgl-unsupported");
       return;
     }
@@ -126,6 +150,7 @@ export default function GonnyMapCore({
     let hasLoaded = false;
     const timeoutId = window.setTimeout(() => {
       timedOut = true;
+      setMapState("error");
       onError("timeout");
     }, STYLE_LOAD_TIMEOUT_MS);
 
@@ -169,6 +194,10 @@ export default function GonnyMapCore({
         },
       });
       setMapLoaded(true);
+      if (EXPOSE_MAP_DEBUG) {
+        (window as GonnyMapDebugWindow).__gonnyMap = map;
+      }
+      scheduleIdleReadyCheck(map, () => setMapState("ready"));
     });
 
     // load 이전(스타일 JSON 자체를 못 불러온 경우 등)은 지도를 아예 못
@@ -183,6 +212,7 @@ export default function GonnyMapCore({
       }
       // eslint-disable-next-line no-console
       console.error("GonnyMap error", event?.error);
+      setMapState("error");
       onError("style-or-tile-error");
     });
 
@@ -190,6 +220,9 @@ export default function GonnyMapCore({
       window.clearTimeout(timeoutId);
       for (const marker of markersRef.current.values()) marker.remove();
       markersRef.current.clear();
+      if (EXPOSE_MAP_DEBUG && (window as GonnyMapDebugWindow).__gonnyMap === map) {
+        delete (window as GonnyMapDebugWindow).__gonnyMap;
+      }
       map.remove();
       mapRef.current = null;
     };
@@ -256,6 +289,10 @@ export default function GonnyMapCore({
           : ["case", ["==", ["get", "dayColorIndex"], dayColorIndex(activeDay)], 0.8, 0.3];
       map.setPaintProperty(LINES_LAYER_ID, "line-opacity", opacityExpr);
     }
+    // 선 데이터/페인트가 바뀌면 다시 렌더링해야 하니, 그 렌더가 끝나고
+    // 타일까지 다 떴는지 한 번 더 확인한다(data-map-state가 갱신 중에도
+    // "ready"로 고정돼 있지 않게).
+    scheduleIdleReadyCheck(map, () => setMapState("ready"));
   }, [lines, mapLoaded, activeDay]);
 
   // --- 최초 진입 시에만 전체 범위로 fitBounds ---
@@ -267,6 +304,8 @@ export default function GonnyMapCore({
     hasFitInitialBounds.current = true;
     // 처음 보여주는 범위라 애니메이션 없이 바로 맞춘다(움직임 민감 설정과 무관).
     map.fitBounds(bounds, { padding: 48, duration: 0, maxZoom: 16 });
+    // 카메라가 움직이면 새 타일이 필요할 수 있다 - 다시 idle을 기다린다.
+    scheduleIdleReadyCheck(map, () => setMapState("ready"));
   }, [pins, mapLoaded]);
 
   function handleSelectDay(day: number | "all") {
@@ -282,10 +321,15 @@ export default function GonnyMapCore({
     } else {
       map.fitBounds(bounds, { padding: 48, duration: 500 });
     }
+    scheduleIdleReadyCheck(map, () => setMapState("ready"));
   }
 
   return (
-    <div className={`gonny-map-root${className ? ` ${className}` : ""}`} style={{ height: heightPx }}>
+    <div
+      className={`gonny-map-root${className ? ` ${className}` : ""}`}
+      style={{ height: heightPx }}
+      data-map-state={mapState}
+    >
       <div ref={containerRef} className="gonny-map-canvas" />
       {interactive && dayNumbers.length > 1 ? (
         <div className="gonny-map-day-filter" role="group" aria-label="일차 필터">

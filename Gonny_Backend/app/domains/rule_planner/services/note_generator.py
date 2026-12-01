@@ -10,59 +10,17 @@ from .korean_particles import resolve_particles
 from .policies.city import jeju_zones
 
 
-TIME_SLOT_OPENING = {
-    "morning": "{place_name}, 오전 일정의 시작으로 넣기 좋아요!",
-    "afternoon": "{place_name}, 오후 일정에 자연스럽게 넣기 좋아요!",
-    "evening": "{place_name}, 저녁 일정으로 마무리하기 좋아요!",
-}
-
-TIME_SLOT_REASON = {
-    "morning": [
-        "오전에 가면 조금 더 차분한 분위기에서 여유 있게 둘러볼 수 있어요.",
-        "사람이 아주 몰리기 전 시간대라 첫 코스로 시작하기에 부담이 적어요.",
-        "하루를 천천히 열고 싶을 때 넣어두면 전체 흐름이 한결 편안해져요.",
-    ],
-    "afternoon": [
-        "오후에 들르면 하루 중간 흐름을 자연스럽게 이어가기 좋아요.",
-        "점심 이후에 가볍게 둘러보기 좋고, 다음 코스로 넘어가기도 수월해요.",
-        "한창 움직이던 시간대에 리듬을 크게 끊지 않고 이어가기 좋아요.",
-    ],
-    "evening": [
-        "저녁에 가면 하루 분위기를 조금 더 편하게 정리하기 좋아요.",
-        "해가 기울기 시작하는 시간대와 잘 어울려서 마무리 코스로 넣기 좋아요.",
-        "동선이 어느 정도 정리된 뒤 가볍게 들르기 좋은 시간대예요.",
-    ],
-}
-
-STYLE_REASON = {
-    "tight": "짧은 일정에서도 핵심만 빠르게 담기 좋은 편이에요.",
-    "easy": "무리하게 서두르지 않아도 흐름을 만들기 좋아요.",
-    "near-stay": "숙소 근처 위주로 움직이는 일정에도 붙이기 편해요.",
-    "mobility-first": "이동 부담을 크게 늘리지 않으면서 넣기 좋은 코스예요.",
-}
-
-COMPANION_REASON = {
-    "solo": "혼자 움직일 때도 속도를 스스로 조절하기 편해요.",
-    "couple": "둘이 함께 분위기를 즐기기 좋은 장면이 자연스럽게 생겨요.",
-    "friend": "같이 가볍게 이야기 나누며 둘러보기 좋은 장소예요.",
-    "family": "가족과 함께 움직일 때도 무리 없이 넣기 좋아요.",
-}
-
-BUDGET_REASON = {
-    "low": "비교적 가볍게 일정에 넣기 좋은 편이에요.",
-    "medium": "너무 과하지 않게 만족도를 챙기기 좋아요.",
-    "high": "조금 더 여유 있는 일정에도 자연스럽게 어울려요.",
-}
-
+# 장소 성향(스타일/동행/예산) 이유는 더 이상 설명 문장에 쓰지 않는다 -
+# 화면의 추천 이유 배지가 이미 보여주고 있어 중복이었다(A-1-1).
 CATEGORY_REASON = {
     "sightseeing": "도시의 대표적인 분위기를 가장 먼저 느끼기 좋은 장소예요.",
     "culture": "그 지역만의 결이나 분위기를 조금 더 또렷하게 느낄 수 있어요.",
     "food": "식사나 간식 자체가 일정의 재미가 되기 좋은 코스예요.",
     "shopping": "구경하는 재미가 있어서 일정 분위기를 바꿔주기 좋아요.",
-    "relax": "너무 바쁘게만 움직이지 않도록 하루 흐름에 여유를 더해줘요.",
+    "relax": "번잡하지 않게 쉴 수 있는 장소예요.",
     "nature": "도시적인 장면 사이에서 풍경으로 숨을 돌리기 좋아요.",
-    "photo": "사진으로 남겼을 때 만족도가 높은 장소예요.",
-    "activity": "직접 체험하는 재미가 있어서 일정에 생동감을 더해줘요.",
+    "photo": "사진이 잘 나오는 장소예요.",
+    "activity": "직접 체험할 거리가 있는 장소예요.",
     "nightlife": "저녁 이후 분위기를 살리기에 잘 맞는 편이에요.",
     "family": "연령대가 달라도 함께 둘러보기 편한 코스예요.",
 }
@@ -84,6 +42,13 @@ class RuleNoteContext:
     # (see _is_same_route_area). None for the day's first slot, same as
     # previous_place_name/previous_area_name.
     previous_place: PlaceData | None = None
+    # 본 일정(전체 일차) 안에서 이미 고른 문장을 모아두는 집합 - 같은
+    # 문장이 두 번 나오지 않게 한다(A-1-3). 호출부가 하나의 set()을
+    # 만들어 그 일정의 모든 장소에 같은 객체를 넘겨야 누적된다(frozen
+    # dataclass라도 set 내용물 자체는 바꿀 수 있다). None이면(식사
+    # 추천·대안 경로) 중복 검사 없이 기존처럼 동작한다 - 이 두 경로는
+    # 같은 화면에 접혀 있거나 별도 카드라 중복 검사 대상이 아니다.
+    used_template_keys: set[str] | None = None
 
 
 class BaseRuleNoteGenerator:
@@ -97,14 +62,10 @@ class TemplateRuleNoteGenerator(BaseRuleNoteGenerator):
         if full_day_note:
             return full_day_note
 
-        opening = self._build_opening(context)
-        details = [
-            self._build_time_sentence(context),
-            self._build_summary_sentence(context),
-            self._build_route_sentence(context),
-        ]
-        polished_lines = [self._polish_sentence(sentence) for sentence in details if sentence]
-        return "\n".join([opening, *polished_lines])
+        lead = self._build_lead_sentence(context)
+        route = self._build_route_sentence(context)
+        lines = [self._polish_sentence(sentence) for sentence in (lead, route) if sentence]
+        return "\n".join(lines)
 
     def _build_full_day_note(self, context: RuleNoteContext) -> str:
         if not context.place.full_day_recommended:
@@ -114,75 +75,80 @@ class TemplateRuleNoteGenerator(BaseRuleNoteGenerator):
         if not custom_lines:
             return ""
 
-        polished = [self._polish_sentence(line) for line in custom_lines[:4] if line]
-        if len(polished) < 4:
+        # 최대 2문장(A-1-7) - 과거엔 4줄 미만이면 포기하고 일반 문장으로
+        # 넘어갔지만, 2줄로 줄인 지금은 1줄만 있어도 그대로 쓴다.
+        polished = [self._polish_sentence(line) for line in custom_lines[:2] if line]
+        if not polished:
             return ""
 
         return "\n".join(polished)
 
-    def _build_opening(self, context: RuleNoteContext) -> str:
-        template = TIME_SLOT_OPENING.get(context.time_slot, "{place_name}, 이번 일정에 넣기 좋아요!")
-        return template.format(place_name=context.localized_place_name)
-
-    def _build_time_sentence(self, context: RuleNoteContext) -> str:
-        main_reason = self._pick(TIME_SLOT_REASON.get(context.time_slot, []), context, offset=1)
-        supporting_reason = self._pick_non_empty(
-            [
-                STYLE_REASON.get(context.request.style, ""),
-                COMPANION_REASON.get(context.request.companion_type, ""),
-                BUDGET_REASON.get(context.request.budget_band, ""),
-            ],
-            context,
-            offset=2,
-        )
-        return " ".join(part for part in [main_reason, supporting_reason] if part).strip()
-
-    def _build_summary_sentence(self, context: RuleNoteContext) -> str:
+    def _build_lead_sentence(self, context: RuleNoteContext) -> str:
+        """1문장(필수) - 이 장소가 무엇이고 왜 좋은지. 장소 고유 정보
+        (note_templates, summary, highlight_tags, mood_keywords) 우선,
+        전부 없으면 분류 기반 문장, 그것도 없으면 지역 기반 기본 문장."""
         templates = context.place.note_templates or []
         if templates:
-            template = self._pick(templates, context, offset=0)
-            return template.format(
-                place_name=context.localized_place_name,
-                area=context.localized_area_name,
-                day_number=context.day_number,
-                time_slot=context.time_slot,
-            )
+            formatted = [
+                template.format(
+                    place_name=context.localized_place_name,
+                    area=context.localized_area_name,
+                    day_number=context.day_number,
+                    time_slot=context.time_slot,
+                )
+                for template in templates
+            ]
+            picked = self._pick_unused(formatted, context, offset=0)
+            if picked:
+                return picked
 
         summary = self._normalize_summary(context.place.summary)
         if summary:
-            return summary
-
-        category_reason = self._build_category_sentence(context)
-        if category_reason:
-            return category_reason
-
-        return f"{context.localized_area_name} 쪽 동선에 넣었을 때 전체 흐름을 안정적으로 잡아주기 좋아요."
-
-    def _build_route_sentence(self, context: RuleNoteContext) -> str:
-        if context.previous_place_name and self._is_same_route_area(context):
-            subject = self._route_sentence_subject(context.previous_place_name)
-            return (
-                f"둘러본 뒤에도 {subject}와(과) 같은 권역에서 이어서 움직일 수 있어서 "
-                "하루 동선이 깔끔하게 이어져요."
-            )
-
-        if "walkable" in context.place.mobility and context.day_area_name:
-            return f"둘러본 뒤에도 {context.day_area_name} 쪽으로 자연스럽게 이어가기 좋아서 다음 코스 연결이 편해요."
-
-        if "nearby" in context.place.mobility and context.day_area_name:
-            return f"같은 날에는 {context.day_area_name} 주변 코스와 묶기 좋아서 일정이 산만해지지 않아요."
+            claimed = self._claim(summary, context)
+            if claimed:
+                return claimed
 
         tags = [self._polish_fragment(tag) for tag in context.place.highlight_tags or [] if tag]
         if tags:
-            picked_tag = self._pick(tags, context, offset=4)
-            return f"하루 코스에 {picked_tag} 같은 포인트를 더해줘서 일정이 단조롭게 느껴지지 않아요."
+            tag_sentences = [f"{tag} 같은 특징이 있는 장소예요." for tag in tags]
+            picked = self._pick_unused(tag_sentences, context, offset=1)
+            if picked:
+                return picked
 
         moods = [self._polish_fragment(tag) for tag in context.place.mood_keywords or [] if tag]
         if moods:
-            picked_mood = self._pick(moods, context, offset=5)
-            return f"하루 분위기를 {picked_mood} 쪽으로 정리해주기에도 잘 맞아요."
+            mood_sentences = [f"{mood} 분위기가 있는 장소예요." for mood in moods]
+            picked = self._pick_unused(mood_sentences, context, offset=2)
+            if picked:
+                return picked
 
-        return f"{context.localized_area_name} 일대 흐름을 자연스럽게 이어주기 좋아서 앞뒤 코스와도 잘 연결돼요."
+        category_reason = self._build_category_sentence(context)
+        if category_reason:
+            claimed = self._claim(category_reason, context)
+            if claimed:
+                return claimed
+
+        # 위 후보가 전부 소진됐을 때만 쓰는 마지막 기본 문장 - 1문장은
+        # 반드시 있어야 하므로 중복 검사에 걸려도 그냥 돌려준다(이 마지막
+        # 보루까지 막히는 경우는 아주 드물다).
+        fallback = f"{context.localized_area_name}에서 들러볼 만한 장소예요."
+        return self._claim(fallback, context) or fallback
+
+    def _build_route_sentence(self, context: RuleNoteContext) -> str:
+        """2문장(선택) - 이 일정에서의 동선 맥락. 실제로 연결되는 정보가
+        있을 때만 넣고, 없으면 생략한다(A-1-1)."""
+        candidate = ""
+        if context.previous_place_name and self._is_same_route_area(context):
+            subject = self._route_sentence_subject(context.previous_place_name)
+            candidate = f"{subject}와(과) 같은 권역이라 이동이 짧아요."
+        elif "walkable" in context.place.mobility and context.previous_place_name:
+            candidate = f"{context.previous_place_name}에서 걸어서 이동할 수 있어요."
+        elif "nearby" in context.place.mobility and context.day_area_name:
+            candidate = f"{context.day_area_name} 안에서 묶어 다니기 좋아요."
+
+        if not candidate:
+            return ""
+        return self._claim(candidate, context)
 
     def _build_category_sentence(self, context: RuleNoteContext) -> str:
         for category in context.place.concept_tags:
@@ -205,20 +171,22 @@ class TemplateRuleNoteGenerator(BaseRuleNoteGenerator):
 
         sentence = resolve_particles(sentence)
         sentence = sentence.replace("  ", " ")
+        # 느낌표는 어떤 경우에도 쓰지 않는다(A-1-5) - 자체 템플릿뿐 아니라
+        # 카탈로그 summary 등 외부에서 들어온 텍스트에도 적용한다.
+        sentence = sentence.replace("!", "")
         sentence = re.sub(r"[.]{2,}", ".", sentence)
-        sentence = re.sub(r"[!]{2,}", "!", sentence)
         sentence = sentence.rstrip()
 
-        if sentence.endswith(("요", "요.", "요!", "니다.", "니다!")):
+        if sentence.endswith(("요", "요.", "니다.")):
             if sentence.endswith("요"):
                 return sentence + "."
             return sentence
 
-        if sentence.endswith(("다", "다.", "다!")):
-            base = sentence[:-1] if sentence.endswith(("다.", "다!")) else sentence[:-1]
+        if sentence.endswith(("다", "다.")):
+            base = sentence[:-1] if sentence.endswith("다.") else sentence[:-1]
             return base + "요."
 
-        if sentence.endswith((".", "!")):
+        if sentence.endswith("."):
             sentence = sentence[:-1]
 
         return sentence + "요."
@@ -262,17 +230,33 @@ class TemplateRuleNoteGenerator(BaseRuleNoteGenerator):
             return name
         return f"{name} 쪽"
 
-    def _pick(self, options: list[str], context: RuleNoteContext, *, offset: int) -> str:
+    def _pick_unused(self, options: list[str], context: RuleNoteContext, *, offset: int) -> str:
+        """옵션 중 이 일정에서 아직 안 쓴 걸 하나 고른다. 고른 즉시
+        used_template_keys에 등록해 다음 장소가 같은 문장을 또 고르지
+        못하게 한다. used_template_keys가 없으면(식사 추천·대안 경로)
+        기존처럼 시드 기반으로 하나만 고른다."""
         if not options:
             return ""
-        index = self._seed(context, offset) % len(options)
-        return options[index]
+        start = self._seed(context, offset) % len(options)
+        if context.used_template_keys is None:
+            return options[start]
 
-    def _pick_non_empty(self, options: list[str], context: RuleNoteContext, *, offset: int) -> str:
-        filtered = [option for option in options if option]
-        if not filtered:
+        for step in range(len(options)):
+            candidate = options[(start + step) % len(options)]
+            if candidate not in context.used_template_keys:
+                context.used_template_keys.add(candidate)
+                return candidate
+        return ""
+
+    def _claim(self, text: str, context: RuleNoteContext) -> str:
+        """후보 문장 하나를 등록 시도한다 - 이미 나온 문장이면 빈
+        문자열을 돌려줘 호출부가 다음 우선순위로 넘어가게 한다."""
+        if context.used_template_keys is None:
+            return text
+        if text in context.used_template_keys:
             return ""
-        return self._pick(filtered, context, offset=offset)
+        context.used_template_keys.add(text)
+        return text
 
     def _seed(self, context: RuleNoteContext, offset: int) -> int:
         return sum(ord(char) for char in context.place.id) + context.day_number + offset

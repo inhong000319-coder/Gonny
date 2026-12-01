@@ -21,16 +21,8 @@ export function LoginPanel() {
         ← 이전 화면으로
       </Button>
       <div className="auth-copy">
-        <h1 className="auth-title">로그인하고 다음 여행을 바로 이어서 준비해보세요.</h1>
-        <p className="auth-description">
-          인증 화면도 메인과 같은 밝은 톤으로 맞춰두었습니다. 소셜 로그인을 통해 내 여행
-          기록, 공유 일정, 예산과 회고 정보까지 자연스럽게 이어집니다.
-        </p>
-        <div className="chip-list">
-          <span className="chip">내 여행 기록</span>
-          <span className="chip">공유 일정 확인</span>
-          <span className="chip">예산 · 회고 동기화</span>
-        </div>
+        <h1 className="auth-title">로그인하고 여행을 이어서 준비해요</h1>
+        <p className="auth-description">저장한 일정과 여행 기록을 어느 기기에서든 다시 볼 수 있어요.</p>
       </div>
 
       <div className="card stack">
@@ -38,8 +30,7 @@ export function LoginPanel() {
           소셜 로그인으로 계속하기
         </h2>
         <p className="section-subtitle" style={{ marginBottom: 8 }}>
-          현재는 데모 인증 흐름으로 연결되어 있지만, 화면은 실제 서비스처럼 보이도록
-          정리해두었습니다.
+          처음이면 자동으로 가입돼요.
         </p>
         <SocialLoginButton provider="kakao" onClick={handleLogin} />
         <SocialLoginButton provider="google" onClick={handleLogin} />

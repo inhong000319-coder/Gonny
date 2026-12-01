@@ -113,7 +113,7 @@ export function SharedTripPage() {
     return (
       <PublicLayout>
         <div className="card">
-          <h2 className="section-title">링크가 만료되었거나 존재하지 않습니다.</h2>
+          <h2 className="section-title">링크가 만료되었거나 존재하지 않아요.</h2>
           <p className="section-subtitle" style={{ marginBottom: 0 }}>
             공유한 분에게 새 링크를 요청해 주세요.
           </p>

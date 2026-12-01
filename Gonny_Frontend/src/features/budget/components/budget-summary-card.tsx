@@ -11,7 +11,7 @@ export function BudgetSummaryCard({ budget }: BudgetSummaryCardProps) {
       <div className="card">
         <h2 className="section-title">예산</h2>
         <p className="section-subtitle" style={{ marginBottom: 0 }}>
-          예산 정보를 준비 중입니다.
+          예산 정보를 준비하고 있어요.
         </p>
       </div>
     );

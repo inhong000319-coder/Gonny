@@ -98,7 +98,7 @@ export function AddExpenseForm({ tripId }: AddExpenseFormProps) {
         </datalist>
 
         {createExpenseMutation.isError ? (
-          <p className="planner-feedback error">지출을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.</p>
+          <p className="planner-feedback error">지출을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.</p>
         ) : null}
 
         <Button disabled={createExpenseMutation.isPending || !form.category.trim() || !form.amount} type="submit">

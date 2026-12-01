@@ -196,7 +196,7 @@ export function TripDetailPage() {
     try {
       await downloadTripPdf(tripId);
     } catch {
-      setPdfError("PDF 다운로드에 실패했습니다. 잠시 후 다시 시도해 주세요.");
+      setPdfError("PDF 다운로드에 실패했어요. 잠시 후 다시 시도해 주세요.");
     } finally {
       setIsPdfDownloading(false);
     }
@@ -209,7 +209,7 @@ export function TripDetailPage() {
           <LoadErrorCard
             description="네트워크 상태를 확인하고 다시 시도해 주세요."
             onRetry={() => refetchTripDetail()}
-            title="여행 정보를 불러오지 못했습니다."
+            title="여행 정보를 불러오지 못했어요."
           />
         </AppShell>
       );
@@ -218,7 +218,7 @@ export function TripDetailPage() {
     return (
       <AppShell>
         <div className="card">
-          <h2 className="section-title">여행 정보를 불러오는 중입니다.</h2>
+          <h2 className="section-title">여행 정보를 불러오고 있어요.</h2>
           <p className="section-subtitle">실제 저장된 일정과 기록 관리 화면을 준비하고 있어요.</p>
         </div>
       </AppShell>
@@ -393,7 +393,7 @@ export function TripDetailPage() {
               {!editableItems.length ? (
                 <div className="td-empty">
                   <strong>아직 저장된 일정이 없어요.</strong>
-                  <p>아래에서 새 일정을 직접 추가하면 사용자가 직접 만드는 여행 일정으로 시작할 수 있습니다.</p>
+                  <p>아래에서 새 일정을 직접 추가하면 사용자가 직접 만드는 여행 일정으로 시작할 수 있어요.</p>
                 </div>
               ) : null}
             </div>
@@ -522,13 +522,13 @@ export function TripDetailPage() {
           <LoadErrorCard
             description="네트워크 상태를 확인하고 다시 시도해 주세요."
             onRetry={() => refetchReport()}
-            title="여행 회고를 불러오지 못했습니다."
+            title="여행 회고를 불러오지 못했어요."
           />
         ) : !report ? null : !report.ready ? (
           <div className="card">
             <h2 className="section-title">여행 회고</h2>
             <p className="section-subtitle" style={{ marginBottom: 0 }}>
-              {report.message ?? "여행이 아직 종료되지 않았습니다."}
+              {report.message ?? "여행이 아직 종료되지 않았어요."}
             </p>
           </div>
         ) : (

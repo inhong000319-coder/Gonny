@@ -53,7 +53,7 @@ function isPopularDestinationItem(value: unknown): value is PopularDestinationIt
 
 function normalizeSeasonalFeedResponse(payload: unknown): SeasonalFeedResponse {
   if (!payload || typeof payload !== "object") {
-    throw new Error("시즌 정보 응답 형식이 올바르지 않습니다.");
+    throw new Error("시즌 정보 응답 형식이 올바르지 않아요.");
   }
 
   const data = payload as Partial<SeasonalFeedResponse>;

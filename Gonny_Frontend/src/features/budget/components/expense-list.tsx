@@ -10,7 +10,7 @@ export function ExpenseList({ expenses }: ExpenseListProps) {
       <div className="card">
         <h2 className="section-title">최근 지출</h2>
         <p className="section-subtitle" style={{ marginBottom: 0 }}>
-          지출 내역을 준비 중입니다.
+          지출 내역을 준비하고 있어요.
         </p>
       </div>
     );

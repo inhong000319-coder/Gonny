@@ -491,7 +491,7 @@ def _validate_and_resolve_stays(
     if sum(requested_nights) != total_nights:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=f"stays의 박수 합({sum(requested_nights)})이 여행 기간({total_nights}박)과 다릅니다.",
+            detail=f"stays의 박수 합({sum(requested_nights)})이 여행 기간({total_nights}박)과 달라요.",
         )
     if requested_nights not in allowed_partitions(total_nights):
         raise HTTPException(

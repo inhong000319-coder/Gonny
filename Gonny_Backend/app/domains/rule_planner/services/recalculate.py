@@ -196,7 +196,7 @@ def validate_stay_plan_request(
     if stay_nights_sum != normalized.nights:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=f"stay_nights의 합({stay_nights_sum})이 nights({normalized.nights})와 다릅니다.",
+            detail=f"stay_nights의 합({stay_nights_sum})이 nights({normalized.nights})와 달라요.",
         )
     if tuple(request.stay_nights) not in allowed_partitions(normalized.nights):
         raise HTTPException(

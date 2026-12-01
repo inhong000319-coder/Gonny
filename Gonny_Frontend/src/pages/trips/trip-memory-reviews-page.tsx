@@ -537,7 +537,7 @@ export function TripMemoryReviewsPage() {
         <div className="section-header">
           <div>
             <h2 className="section-title">기록된 장소 평가</h2>
-            <p className="section-subtitle">상세보기에서 수정과 삭제까지 바로 이어집니다.</p>
+            <p className="section-subtitle">상세보기에서 수정과 삭제까지 바로 이어져요.</p>
           </div>
           <div className="chip-list">
             <span className="chip">전체 {reviews.length}개</span>

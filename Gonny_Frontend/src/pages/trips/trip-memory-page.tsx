@@ -64,7 +64,7 @@ export function TripMemoryPage() {
       <AppShell>
         <div className="card">
           <h2 className="section-title">기록 관리 화면을 준비하고 있어요.</h2>
-          <p className="section-subtitle">잠시만 기다리면 해당 여행의 기록 메뉴를 불러옵니다.</p>
+          <p className="section-subtitle">잠시만 기다리면 해당 여행의 기록 메뉴를 불러와요.</p>
         </div>
       </AppShell>
     );

@@ -324,7 +324,7 @@ def _build_trip_pdf_bytes(
     elements.append(Paragraph("일정", heading_style))
 
     if not itinerary_items:
-        elements.append(Paragraph("저장된 일정이 없습니다.", body_style))
+        elements.append(Paragraph("저장된 일정이 없어요.", body_style))
     else:
         items_by_day: dict[int, list[ItineraryItem]] = {}
         for item in itinerary_items:
@@ -393,7 +393,7 @@ def _build_trip_pdf_bytes(
             elements.append(Spacer(1, 2 * mm))
             elements.append(Paragraph("* 숙박 지출은 위 예산 비교 대상에 포함되지 않아요.", meta_style))
     else:
-        elements.append(Paragraph("기록된 지출이 없습니다.", body_style))
+        elements.append(Paragraph("기록된 지출이 없어요.", body_style))
 
     buffer = io.BytesIO()
     doc = SimpleDocTemplate(
@@ -468,23 +468,23 @@ def _validate_and_resolve_stays(
     if (end_date - start_date).days == 0 and (accommodation_id is not None or stays is not None):
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="당일치기 여행에는 숙소를 지정할 수 없습니다.",
+            detail="당일치기 여행에는 숙소를 지정할 수 없어요.",
         )
     if stays is None:
         return None
     if accommodation_id is not None:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="accommodation_id와 stays를 동시에 보낼 수 없습니다.",
+            detail="accommodation_id와 stays를 동시에 보낼 수 없어요.",
         )
     if not stays:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="stays는 최소 1개 이상이어야 합니다.")
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="stays는 최소 1개 이상이어야 해요.")
 
     total_nights = (end_date - start_date).days
     if total_nights < 1:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="숙박일수가 0 이하인 여행은 숙소를 나눠 저장할 수 없습니다.",
+            detail="숙박일수가 0 이하인 여행은 숙소를 나눠 저장할 수 없어요.",
         )
 
     requested_nights = tuple(stay.nights for stay in stays)
@@ -506,12 +506,12 @@ def _validate_and_resolve_stays(
         if stay.accommodation_id is None:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"{index}번째 stay에 accommodation_id가 없습니다.",
+                detail=f"{index}번째 stay에 accommodation_id가 없어요.",
             )
         if stay.accommodation_id == previous_accommodation_id:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"인접한 stay가 같은 숙소일 수 없습니다: {stay.accommodation_id}",
+                detail=f"인접한 stay가 같은 숙소일 수 없어요: {stay.accommodation_id}",
             )
         name, accommodation_type = _resolve_accommodation_snapshot(destination, stay.accommodation_id)
         resolved.append(
@@ -715,7 +715,7 @@ class TripService:
             if payload.accommodation_id in neighbor_accommodation_ids:
                 raise HTTPException(
                     status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                    detail="인접한 stay와 같은 숙소로 바꿀 수 없습니다.",
+                    detail="인접한 stay와 같은 숙소로 바꿀 수 없어요.",
                 )
             target = existing_stays[stay_index]
             target.accommodation_id = payload.accommodation_id
@@ -782,9 +782,9 @@ class TripService:
     def get_trip_by_share_token(self, *, db: Session, token: str) -> Trip:
         trip = db.query(Trip).filter(Trip.share_token == token).first()
         if trip is None:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="공유 링크를 찾을 수 없습니다.")
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="공유 링크를 찾을 수 없어요.")
         if _is_share_link_expired(trip.share_expires_at):
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="링크가 만료되었습니다.")
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="링크가 만료됐어요.")
         return trip
 
     def update_trip_retrospective(
@@ -878,7 +878,7 @@ class TripService:
         trip = self.get_trip_or_404(db=db, trip_id=trip_id)
 
         if trip.end_date >= date.today():
-            return TripReportResponse(ready=False, message="여행이 아직 종료되지 않았습니다.")
+            return TripReportResponse(ready=False, message="여행이 아직 종료되지 않았어요.")
 
         expenses = db.query(Expense).filter(Expense.trip_id == trip_id).all()
         total_spent = sum(e.amount_krw for e in expenses if e.category != LODGING_EXPENSE_CATEGORY)

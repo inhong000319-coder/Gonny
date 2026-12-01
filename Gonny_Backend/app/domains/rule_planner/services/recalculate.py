@@ -65,12 +65,12 @@ def build_fixed_slots_lookup(
         if not place.is_active:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"비활성 장소는 지정할 수 없습니다: {entry.place_id}",
+                detail=f"비활성 장소는 지정할 수 없어요: {entry.place_id}",
             )
         if not place.is_activity_candidate:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"식당은 활동 슬롯에 지정할 수 없습니다: {entry.place_id}",
+                detail=f"식당은 활동 슬롯에 지정할 수 없어요: {entry.place_id}",
             )
 
         if entry.day_number < 1 or entry.day_number > request.days:
@@ -96,7 +96,7 @@ def build_fixed_slots_lookup(
         if key in seen_day_slots:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"같은 슬롯이 중복 지정되었습니다: {entry.day_number}일차 {entry.time_slot}",
+                detail=f"같은 슬롯이 중복 지정됐어요: {entry.day_number}일차 {entry.time_slot}",
             )
         seen_day_slots.add(key)
         resolved[key] = place
@@ -116,7 +116,7 @@ def build_fixed_slots_lookup(
             if (day_number, time_slot) not in resolved:
                 raise HTTPException(
                     status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                    detail=f"모든 슬롯을 지정해야 합니다: {day_number}일차 {time_slot}이(가) 빠졌습니다",
+                    detail=f"모든 슬롯을 지정해야 해요: {day_number}일차 {time_slot}이(가) 빠졌어요",
                 )
 
     # --- per-day repeated-place pattern: a day's pinned places must be
@@ -137,8 +137,8 @@ def build_fixed_slots_lookup(
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
                 detail=(
-                    f"{day_number}일차 안에서 일부 슬롯만 같은 장소로 지정됐습니다 - "
-                    "세 슬롯 모두 같은 장소(하루 전체)이거나 전부 다른 장소여야 합니다."
+                    f"{day_number}일차 안에서 일부 슬롯만 같은 장소로 지정됐어요 - "
+                    "세 슬롯 모두 같은 장소(하루 전체)이거나 전부 다른 장소여야 해요."
                 ),
             )
 
@@ -152,7 +152,7 @@ def build_fixed_slots_lookup(
         if len(day_numbers) > 1:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"같은 장소를 서로 다른 일차에 지정할 수 없습니다: {place_id}",
+                detail=f"같은 장소를 서로 다른 일차에 지정할 수 없어요: {place_id}",
             )
 
     # --- closed-day check (only meaningful with a start_date) -----------
@@ -182,12 +182,12 @@ def validate_stay_plan_request(
     if request.stay_accommodation_ids is not None and request.stay_nights is None:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="stay_accommodation_ids를 쓰려면 stay_nights가 있어야 합니다.",
+            detail="stay_accommodation_ids를 쓰려면 stay_nights가 있어야 해요.",
         )
     if request.stay_accommodation_ids is not None and request.accommodation_id is not None:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="accommodation_id와 stay_accommodation_ids를 동시에 지정할 수 없습니다.",
+            detail="accommodation_id와 stay_accommodation_ids를 동시에 지정할 수 없어요.",
         )
     if request.stay_nights is None:
         return
@@ -209,7 +209,7 @@ def validate_stay_plan_request(
     if len(request.stay_accommodation_ids) != len(request.stay_nights):
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="stay_accommodation_ids의 길이가 stay_nights와 달라야 합니다.",
+            detail="stay_accommodation_ids의 길이가 stay_nights와 달라야 해요.",
         )
     known_accommodation_ids = {accommodation.id for accommodation in load_city_accommodations(city_catalog.city)}
     for accommodation_id in request.stay_accommodation_ids:
@@ -256,7 +256,7 @@ def build_fixed_meals_lookup(
         if not place.is_active:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"비활성 장소는 지정할 수 없습니다: {entry.place_id}",
+                detail=f"비활성 장소는 지정할 수 없어요: {entry.place_id}",
             )
         if "food" not in place.concept_tags or not place.meal_eligible:
             raise HTTPException(
@@ -301,14 +301,14 @@ def build_fixed_meals_lookup(
         if key in seen_day_meal_types:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"같은 식사가 중복 지정되었습니다: {entry.day_number}일차 {entry.meal_type}",
+                detail=f"같은 식사가 중복 지정됐어요: {entry.day_number}일차 {entry.meal_type}",
             )
         seen_day_meal_types.add(key)
 
         if entry.place_id in activity_place_ids or entry.place_id in seen_place_ids:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"같은 장소를 다른 식사나 활동 슬롯에 지정할 수 없습니다: {entry.place_id}",
+                detail=f"같은 장소를 다른 식사나 활동 슬롯에 지정할 수 없어요: {entry.place_id}",
             )
         seen_place_ids.add(entry.place_id)
 

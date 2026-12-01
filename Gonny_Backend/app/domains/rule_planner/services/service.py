@@ -221,7 +221,7 @@ class RuleItineraryService:
         ):
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail="당일치기 일정에는 숙소를 지정할 수 없습니다.",
+                detail="당일치기 일정에는 숙소를 지정할 수 없어요.",
             )
         if request.accommodation_id is not None:
             known_accommodation_ids = {
@@ -592,6 +592,10 @@ class RuleItineraryService:
         feedback_signals = load_place_feedback_signals([place.id for place in scored_places])
         used_ids: set[str] = set()
         used_day_areas: set[str] = set()
+        # 이 일정(본 일정 항목) 전체에서 이미 쓴 설명 문장 - note_generator가
+        # 같은 문장을 두 번 고르지 않게 한다(A-1-3). 대안/식사 추천은 이
+        # 집합을 공유하지 않는다(_build_note 기본값 None).
+        used_template_keys: set[str] = set()
         items: list[RuleItineraryItem] = []
         day_place_map: dict[int, list[PlaceData]] = {}
         day_slot_places: dict[int, dict[str, PlaceData]] = {}
@@ -671,6 +675,7 @@ class RuleItineraryService:
                                 day_number=day_number,
                                 day_area=full_day_place.area,
                                 previous_place=full_day_place if slot != "morning" else None,
+                                used_template_keys=used_template_keys,
                             ),
                             # Every slot is the same place on a full-day
                             # itinerary item, so there's no real transition
@@ -753,6 +758,7 @@ class RuleItineraryService:
                             day_number=day_number,
                             day_area=day_area,
                             previous_place=previous_place,
+                            used_template_keys=used_template_keys,
                         ),
                         travel_minutes_from_previous=travel_minutes_from_previous,
                         average_cost_krw=chosen.average_cost_krw,
@@ -964,7 +970,7 @@ class RuleItineraryService:
                         place_name=place_name,
                         message=resolve_particles(
                             f"{place_name}은(는) {WEEKDAY_LABEL_KO[day_weekday]}에 휴무로 확인되어 "
-                            f"{day_number}일차 일정에서 제외했습니다."
+                            f"{day_number}일차 일정에서 제외했어요."
                         ),
                     )
                 )
@@ -1002,7 +1008,7 @@ class RuleItineraryService:
                         estimated_total_minutes=total_minutes,
                         message=(
                             f"{day_number}일차 예상 총 소요시간이 약 {total_minutes / 60:.1f}시간으로 "
-                            f"{DAY_DURATION_WARNING_THRESHOLD_HOURS}시간을 초과합니다."
+                            f"{DAY_DURATION_WARNING_THRESHOLD_HOURS}시간이 넘어요. 장소를 줄이는 걸 추천해요."
                         ),
                     )
                 )
@@ -2128,6 +2134,11 @@ class RuleItineraryService:
         day_number: int,
         day_area: str | None = None,
         previous_place: PlaceData | None = None,
+        # 본 일정(전체 일차) 안에서 이미 쓴 문장 집합 - _build_items의 본
+        # 일정 항목 생성 경로만 넘긴다. 식사 추천/대안(slot_alternatives.py
+        # 포함, build_note=self._build_note로 이 메서드를 그대로 쓴다)은
+        # 기본값 None 그대로라 중복 검사 없이 기존처럼 동작한다.
+        used_template_keys: set[str] | None = None,
     ) -> str:
         return self.note_generator.generate(
             RuleNoteContext(
@@ -2141,6 +2152,7 @@ class RuleItineraryService:
                 previous_place_name=self._localize_place_name(previous_place) if previous_place else None,
                 previous_area_name=self._localize_area(previous_place.area) if previous_place else None,
                 previous_place=previous_place,
+                used_template_keys=used_template_keys,
             )
         )
 

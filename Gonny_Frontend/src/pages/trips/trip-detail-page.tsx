@@ -102,7 +102,10 @@ export function TripDetailPage() {
   const tripMapData = useMemo(() => {
     const pins: MapPin[] = [];
     const lines: MapLine[] = [];
-    let missingCoordinateCount = 0;
+    // 좌표 없는 "서로 다른 장소" 수를 장소명 기준으로 센다 - 종일 일정
+    // 장소는 슬롯(아침/오후/저녁)마다 행이 따로 저장돼 있어, 발생 횟수를
+    // 그대로 더하면 실제보다 훨씬 많이 집계된다(요구사항 6).
+    const missingPlaceNames = new Set<string>();
     const timeSlotOrder: Record<string, number> = { morning: 0, afternoon: 1, evening: 2 };
 
     for (const [dayNumberKey, items] of Object.entries(itineraryByDay)) {
@@ -110,9 +113,16 @@ export function TripDetailPage() {
       const sorted = [...items].sort((a, b) => (timeSlotOrder[a.time_slot] ?? 99) - (timeSlotOrder[b.time_slot] ?? 99));
       const linePoints: [number, number][] = [];
       let activityOrder = 0;
+      // 종일 일정 장소는 슬롯마다 별도 행으로 저장돼 있지만 지도엔 핀
+      // 하나뿐이어야 한다 - 바로 앞 행과 같은 장소명이면 번호도 핀도
+      // 새로 만들지 않는다.
+      let previousPlaceName: string | null = null;
       for (const item of sorted) {
+        const isSamePlaceAsPrevious = item.place_name === previousPlaceName;
+        previousPlaceName = item.place_name;
+        if (isSamePlaceAsPrevious) continue;
         if (item.latitude == null || item.longitude == null) {
-          missingCoordinateCount += 1;
+          missingPlaceNames.add(item.place_name);
           continue;
         }
         const isMeal = item.category === "식사";
@@ -134,7 +144,7 @@ export function TripDetailPage() {
       }
     }
 
-    return { pins, lines, missingCoordinateCount };
+    return { pins, lines, missingCoordinateCount: missingPlaceNames.size };
   }, [itineraryByDay]);
 
   const createMutation = useMutation({

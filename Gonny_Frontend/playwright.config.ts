@@ -27,7 +27,10 @@ export default defineConfig({
   webServer: process.env.PLAYWRIGHT_BASE_URL
     ? undefined
     : {
-        command: "npm run build && npm run preview -- --port 5173",
+        // --mode test로 .env.test(VITE_EXPOSE_MAP_DEBUG=true)를 추가로 읽는다 -
+        // 한글 라벨 확인(e2e/map-korean-labels.spec.ts)에 필요한 window.__gonnyMap
+        // 노출은 이 테스트 빌드에만 있고 실제 배포 빌드(npm run build)에는 없다.
+        command: "npm run build -- --mode test && npm run preview -- --port 5173",
         url: "http://localhost:5173",
         reuseExistingServer: !process.env.CI,
         timeout: 60000,

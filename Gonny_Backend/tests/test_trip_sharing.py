@@ -22,6 +22,7 @@ import app.models.itinerary  # noqa: F401
 import app.models.place_review  # noqa: F401
 import app.models.travel_journal  # noqa: F401
 import app.models.trip_stay  # noqa: F401
+from app.domains.rule_planner.services.accommodation_scoring import load_city_accommodations
 from app.domains.trips.schemas import ShareLinkCreateRequest, TripCreate
 from app.domains.trips.services.service import (
     _compute_share_expires_at,
@@ -29,6 +30,7 @@ from app.domains.trips.services.service import (
     trip_service,
 )
 from app.models.itinerary import ItineraryItem
+from app.models.trip_stay import TripStay
 
 
 @pytest.fixture()
@@ -46,19 +48,18 @@ def db_session():
         engine.dispose()
 
 
-def create_trip(db: Session):
-    return trip_service.create_trip(
-        db=db,
-        request=TripCreate(
-            title="테스트 여행",
-            destination="seoul",
-            start_date=date(2026, 6, 1),
-            end_date=date(2026, 6, 3),
-            budget=500000,
-            travel_style="easy",
-            companion_type="friend",
-        ),
-    )
+def create_trip(db: Session, **overrides):
+    data = {
+        "title": "테스트 여행",
+        "destination": "seoul",
+        "start_date": date(2026, 6, 1),
+        "end_date": date(2026, 6, 3),
+        "budget": 500000,
+        "travel_style": "easy",
+        "companion_type": "friend",
+    }
+    data.update(overrides)
+    return trip_service.create_trip(db=db, request=TripCreate.model_validate(data))
 
 
 # _compute_share_expires_at() / _is_share_link_expired() - pure functions
@@ -168,6 +169,78 @@ def test_get_shared_trip_detail_backfills_coordinates_too(db_session: Session) -
 
     assert response.itinerary_items[0].latitude == pytest.approx(37.576030700049394)
     assert response.itinerary_items[0].longitude == pytest.approx(126.97672186606306)
+
+
+# --- A-3: 숙소 좌표 backfill (accommodation_id 기준, 장소와 달리 이름이 아니다) ---
+
+
+def test_get_trip_detail_backfills_single_stay_coordinates_by_accommodation_id(db_session: Session) -> None:
+    accommodation = load_city_accommodations("seoul")[0]
+    trip = create_trip(db_session, accommodation_id=accommodation.id)
+
+    response = trip_service.get_trip_detail(db=db_session, trip_id=trip.id)
+
+    assert len(response.stays) == 1
+    assert response.stays[0].latitude == pytest.approx(accommodation.latitude)
+    assert response.stays[0].longitude == pytest.approx(accommodation.longitude)
+
+
+def test_get_trip_detail_backfills_each_split_stay_by_its_own_accommodation_id(db_session: Session) -> None:
+    accommodations = load_city_accommodations("seoul")
+    assert len(accommodations) >= 2, "서울 숙소 데이터가 테스트 전제보다 적음"
+    first, second = accommodations[0], accommodations[1]
+    trip = create_trip(
+        db_session,
+        start_date=date(2026, 6, 1),
+        end_date=date(2026, 6, 4),
+        stays=[
+            {"nights": 1, "accommodation_id": first.id},
+            {"nights": 2, "accommodation_id": second.id},
+        ],
+    )
+
+    response = trip_service.get_trip_detail(db=db_session, trip_id=trip.id)
+
+    by_index = {stay.stay_index: stay for stay in response.stays}
+    assert by_index[0].latitude == pytest.approx(first.latitude)
+    assert by_index[0].longitude == pytest.approx(first.longitude)
+    assert by_index[1].latitude == pytest.approx(second.latitude)
+    assert by_index[1].longitude == pytest.approx(second.longitude)
+
+
+def test_get_trip_detail_stay_coordinates_null_when_accommodation_id_unknown_to_catalog(db_session: Session) -> None:
+    # 저장 API(accommodation_id)는 모르는 id를 422로 막지만, 레거시 저장
+    # (프리텍스트) 등으로 이미 DB에 들어간 행은 그대로 둔다 - 그런 경우
+    # 추측하지 않고 null을 유지해야 한다.
+    trip = create_trip(db_session)
+    db_session.add(
+        TripStay(
+            trip_id=trip.id,
+            stay_index=0,
+            start_night=1,
+            nights=2,
+            accommodation_id="does-not-exist-hotel",
+            accommodation_name="지운 숙소",
+            accommodation_type="hotel",
+        )
+    )
+    db_session.commit()
+
+    response = trip_service.get_trip_detail(db=db_session, trip_id=trip.id)
+
+    assert response.stays[0].latitude is None
+    assert response.stays[0].longitude is None
+
+
+def test_get_shared_trip_detail_backfills_stay_coordinates_too(db_session: Session) -> None:
+    accommodation = load_city_accommodations("seoul")[0]
+    trip = create_trip(db_session, accommodation_id=accommodation.id)
+    share = trip_service.create_share_link(db=db_session, trip_id=trip.id, payload=ShareLinkCreateRequest(expires_in="7d"))
+
+    response = trip_service.get_shared_trip_detail(db=db_session, token=share.token)
+
+    assert response.stays[0].latitude == pytest.approx(accommodation.latitude)
+    assert response.stays[0].longitude == pytest.approx(accommodation.longitude)
 
 
 def test_get_trip_by_share_token_404s_for_unknown_token(db_session: Session) -> None:

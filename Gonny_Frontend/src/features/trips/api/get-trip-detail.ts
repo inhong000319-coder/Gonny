@@ -11,6 +11,8 @@ function mapTripStay(dto: TripStayDto): TripStayOverview {
     accommodationId: dto.accommodation_id,
     accommodationName: dto.accommodation_name,
     accommodationType: dto.accommodation_type,
+    latitude: dto.latitude,
+    longitude: dto.longitude,
   };
 }
 

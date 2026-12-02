@@ -47,6 +47,13 @@
   font-size: var(--font-small);
 }
 
+/* 지도 핀 클릭 -> 스크롤된 항목 줄의 1초 강조(trip-create-form의 .tc-map-flash와 같은 톤). */
+.sp-map-flash {
+  background: var(--brand-soft);
+  transition: background var(--duration-slow) var(--ease-out);
+  border-radius: var(--radius-control);
+}
+
 .sp-item-time {
   margin-right: var(--space-2);
   color: var(--muted);

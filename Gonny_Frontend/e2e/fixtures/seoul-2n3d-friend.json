@@ -1,0 +1,1637 @@
+{
+  "continent": "asia",
+  "country": "korea",
+  "city": "seoul",
+  "travelers": 2,
+  "nights": 2,
+  "days": 3,
+  "budget_band": "medium",
+  "concepts": [
+    "sightseeing"
+  ],
+  "style": "easy",
+  "companion_type": "friend",
+  "featured_video": {
+    "video_id": "sr3O7ArQTYY",
+    "title": "SEOUL VACATION TRAVEL GUIDE | Expedia",
+    "channel": "Expedia",
+    "view_count_text": "조회수 3,516,149회",
+    "published": "8년 전",
+    "youtube_url": "https://www.youtube.com/watch?v=sr3O7ArQTYY",
+    "embed_url": "https://www.youtube.com/embed/sr3O7ArQTYY",
+    "thumbnail_url": "https://i.ytimg.com/vi/sr3O7ArQTYY/hqdefault.jpg"
+  },
+  "items": [
+    {
+      "day_number": 1,
+      "time_slot": "morning",
+      "place_id": "coex",
+      "place_name": "코엑스",
+      "category": "shopping",
+      "area": "강남",
+      "notes": "서울다운 분위기 같은 특징이 있는 장소예요.\n강남 안에서 묶어 다니기 좋아요.",
+      "travel_minutes_from_previous": null,
+      "average_cost_krw": 0,
+      "reasons": [
+        {
+          "code": "companion_fit",
+          "label": "친구 여행에 잘 맞아요"
+        },
+        {
+          "code": "time_fit",
+          "label": "오전에 가기 좋아요"
+        },
+        {
+          "code": "pace_fit",
+          "label": "원하신 여행 속도에 맞아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "bongeunsa-temple",
+          "place_name": "봉은사",
+          "category": "culture",
+          "area": "강남",
+          "notes": "봉은사는 강남 일정에서 쇼핑과 도심 템포를 조금 차분하게 풀어주고 싶을 때 잘 맞아요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.514861,
+          "longitude": 127.057317
+        },
+        {
+          "place_id": "seonjeongneung",
+          "place_name": "선정릉",
+          "category": "relax",
+          "area": "강남",
+          "notes": "선정릉은 강남 쪽에서 바쁜 도심 일정 사이에 산책과 역사 분위기를 조금 섞고 싶을 때 잘 맞아요.",
+          "average_cost_krw": 1000,
+          "booking": null,
+          "latitude": 37.50889,
+          "longitude": 127.04917
+        },
+        {
+          "place_id": "kmca-seoul",
+          "place_name": "K현대미술관",
+          "category": "culture",
+          "area": "강남",
+          "notes": "K현대미술관은 강남 일정에 도심 쇼핑 흐름 사이로 전시형 문화 결을 부드럽게 넣고 싶을 때 잘 어울려요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5244324498,
+          "longitude": 127.0391861299
+        }
+      ],
+      "booking": null,
+      "latitude": 37.5117453937,
+      "longitude": 127.0591541159
+    },
+    {
+      "day_number": 1,
+      "time_slot": "afternoon",
+      "place_id": "hyundai-motorstudio-seoul",
+      "place_name": "현대 모터스튜디오 서울",
+      "category": "culture",
+      "area": "강남",
+      "notes": "현대 모터스튜디오 서울은 강남 일정에 쇼핑과 식음만이 아니라 조금 더 감각적인 전시형 실내 공간을 넣고 싶을 때 잘 맞아요.\n코엑스와 같은 권역이라 이동이 짧아요.",
+      "travel_minutes_from_previous": 9,
+      "average_cost_krw": null,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "직전 장소에서 9분"
+        },
+        {
+          "code": "companion_fit",
+          "label": "친구 여행에 잘 맞아요"
+        },
+        {
+          "code": "time_fit",
+          "label": "오후에 가기 좋아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "bongeunsa-temple",
+          "place_name": "봉은사",
+          "category": "culture",
+          "area": "강남",
+          "notes": "봉은사는 강남 일정에서 쇼핑과 도심 템포를 조금 차분하게 풀어주고 싶을 때 잘 맞아요.\n코엑스와 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.514861,
+          "longitude": 127.057317
+        },
+        {
+          "place_id": "kmca-seoul",
+          "place_name": "K현대미술관",
+          "category": "culture",
+          "area": "강남",
+          "notes": "K현대미술관은 강남 일정에 도심 쇼핑 흐름 사이로 전시형 문화 결을 부드럽게 넣고 싶을 때 잘 어울려요.\n코엑스와 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5244324498,
+          "longitude": 127.0391861299
+        },
+        {
+          "place_id": "sewoon-plaza",
+          "place_name": "세운상가",
+          "category": "culture",
+          "area": "을지로",
+          "notes": "세운상가는 을지로 특유의 공업 감성과 도시 풍경을 함께 묶고 싶을 때 잘 어울려요.\n코엑스에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.5693347773,
+          "longitude": 126.9952555258
+        }
+      ],
+      "booking": null,
+      "latitude": 37.52129,
+      "longitude": 127.034314
+    },
+    {
+      "day_number": 1,
+      "time_slot": "evening",
+      "place_id": "insadong",
+      "place_name": "인사동 거리",
+      "category": "shopping",
+      "area": "종로",
+      "notes": "실속 있는 분위기가 있는 장소예요.\n현대 모터스튜디오 서울에서 걸어서 이동할 수 있어요.",
+      "travel_minutes_from_previous": 28,
+      "average_cost_krw": null,
+      "reasons": [
+        {
+          "code": "time_fit",
+          "label": "저녁에 가기 좋아요"
+        },
+        {
+          "code": "pace_fit",
+          "label": "원하신 여행 속도에 맞아요"
+        },
+        {
+          "code": "budget_fit",
+          "label": "예산 범위 안이에요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "namsan-tower",
+          "place_name": "N서울타워",
+          "category": "culture",
+          "area": "남산",
+          "notes": "서울다운 분위기 같은 특징이 있는 장소예요.",
+          "average_cost_krw": 29000,
+          "booking": null,
+          "latitude": 37.551216,
+          "longitude": 126.988276
+        },
+        {
+          "place_id": "daelim-sangga",
+          "place_name": "대림상가",
+          "category": "culture",
+          "area": "을지로",
+          "notes": "대림상가는 을지로 일정에 골목 감성만이 아니라 조금 더 실내형 구경거리를 함께 묶고 싶을 때 잘 맞아요.\n현대 모터스튜디오 서울에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.567512,
+          "longitude": 126.995422
+        },
+        {
+          "place_id": "sewoon-plaza",
+          "place_name": "세운상가",
+          "category": "culture",
+          "area": "을지로",
+          "notes": "세운상가는 을지로 특유의 공업 감성과 도시 풍경을 함께 묶고 싶을 때 잘 어울려요.\n현대 모터스튜디오 서울에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.5693347773,
+          "longitude": 126.9952555258
+        }
+      ],
+      "booking": null,
+      "latitude": 37.57374,
+      "longitude": 126.9853
+    },
+    {
+      "day_number": 2,
+      "time_slot": "morning",
+      "place_id": "gyeongbokgung",
+      "place_name": "경복궁",
+      "category": "culture",
+      "area": "종로",
+      "notes": "그 지역만의 결이나 분위기를 조금 더 또렷하게 느낄 수 있어요.",
+      "travel_minutes_from_previous": null,
+      "average_cost_krw": 3000,
+      "reasons": [
+        {
+          "code": "companion_fit",
+          "label": "친구 여행에 잘 맞아요"
+        },
+        {
+          "code": "time_fit",
+          "label": "오전에 가기 좋아요"
+        },
+        {
+          "code": "pace_fit",
+          "label": "원하신 여행 속도에 맞아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "heunginjimun-gate",
+          "place_name": "흥인지문",
+          "category": "culture",
+          "area": "동대문",
+          "notes": "흥인지문은 동대문 동선에서 서울의 오래된 결을 한 번 더 느끼고 싶을 때 잘 맞아요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.5712209291,
+          "longitude": 127.0097180432
+        },
+        {
+          "place_id": "myeongdong-cathedral",
+          "place_name": "명동성당",
+          "category": "culture",
+          "area": "명동",
+          "notes": "명동성당은 명동 동선에서 쇼핑 일변도의 흐름을 조금 차분하게 풀어주기 좋아요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.56367587,
+          "longitude": 126.9867758233
+        },
+        {
+          "place_id": "yeonnam-forest",
+          "place_name": "연남동 경의선숲길",
+          "category": "relax",
+          "area": "홍대",
+          "notes": "연남동 경의선숲길은 일정을 너무 빽빽하게 채우지 않고 조금 더 여유 있게 풀고 싶을 때 좋아요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.5585635,
+          "longitude": 126.9255684
+        }
+      ],
+      "booking": null,
+      "latitude": 37.576030700049394,
+      "longitude": 126.97672186606306
+    },
+    {
+      "day_number": 2,
+      "time_slot": "afternoon",
+      "place_id": "trick-eye-museum-seoul",
+      "place_name": "트릭아이미술관",
+      "category": "activity",
+      "area": "홍대",
+      "notes": "트릭아이미술관은 홍대 쪽에서 날씨 영향을 덜 받으면서도 사진과 체험 요소를 챙기고 싶을 때 좋아요.",
+      "travel_minutes_from_previous": 21,
+      "average_cost_krw": 15000,
+      "reasons": [
+        {
+          "code": "companion_fit",
+          "label": "친구 여행에 잘 맞아요"
+        },
+        {
+          "code": "time_fit",
+          "label": "오후에 가기 좋아요"
+        },
+        {
+          "code": "pace_fit",
+          "label": "원하신 여행 속도에 맞아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "sewoon-plaza",
+          "place_name": "세운상가",
+          "category": "culture",
+          "area": "을지로",
+          "notes": "세운상가는 을지로 특유의 공업 감성과 도시 풍경을 함께 묶고 싶을 때 잘 어울려요.\n경복궁에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.5693347773,
+          "longitude": 126.9952555258
+        },
+        {
+          "place_id": "daelim-sangga",
+          "place_name": "대림상가",
+          "category": "culture",
+          "area": "을지로",
+          "notes": "대림상가는 을지로 일정에 골목 감성만이 아니라 조금 더 실내형 구경거리를 함께 묶고 싶을 때 잘 맞아요.\n경복궁에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.567512,
+          "longitude": 126.995422
+        },
+        {
+          "place_id": "ak-plaza-hongdae",
+          "place_name": "AK플라자 홍대",
+          "category": "shopping",
+          "area": "홍대",
+          "notes": "AK플라자 홍대는 홍대 일정에 날씨 영향을 덜 받으면서도 트렌디한 실내 구경거리를 넣고 싶을 때 잘 어울려요.\n경복궁에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.557746,
+          "longitude": 126.926498
+        }
+      ],
+      "booking": null,
+      "latitude": 37.553525,
+      "longitude": 126.921704
+    },
+    {
+      "day_number": 2,
+      "time_slot": "evening",
+      "place_id": "rolling-hall",
+      "place_name": "롤링홀",
+      "category": "nightlife",
+      "area": "홍대",
+      "notes": "롤링홀은 홍대 일정에 저녁 라이브 분위기와 공연형 체험을 하나 더 넣고 싶을 때 잘 맞아요.",
+      "travel_minutes_from_previous": 11,
+      "average_cost_krw": null,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "직전 장소에서 11분"
+        },
+        {
+          "code": "time_fit",
+          "label": "저녁에 가기 좋아요"
+        },
+        {
+          "code": "budget_fit",
+          "label": "예산 범위 안이에요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "ak-plaza-hongdae",
+          "place_name": "AK플라자 홍대",
+          "category": "shopping",
+          "area": "홍대",
+          "notes": "AK플라자 홍대는 홍대 일정에 날씨 영향을 덜 받으면서도 트렌디한 실내 구경거리를 넣고 싶을 때 잘 어울려요.\n트릭아이미술관과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.557746,
+          "longitude": 126.926498
+        },
+        {
+          "place_id": "ktng-sangsangmadang-hongdae",
+          "place_name": "KT&G 상상마당 홍대",
+          "category": "culture",
+          "area": "홍대",
+          "notes": "KT&G 상상마당 홍대는 홍대 일정에 실내 문화 코스와 트렌디한 분위기를 함께 넣고 싶을 때 잘 어울려요.\n트릭아이미술관과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.5509355861,
+          "longitude": 126.9210433658
+        },
+        {
+          "place_id": "namsan-cable-car",
+          "place_name": "남산 케이블카",
+          "category": "activity",
+          "area": "남산",
+          "notes": "남산 케이블카는 남산 풍경을 조금 더 입체적으로 즐기고 싶을 때 넣기 좋아요.\n트릭아이미술관에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": 15000,
+          "booking": null,
+          "latitude": 37.5569426391,
+          "longitude": 126.984087841
+        }
+      ],
+      "booking": null,
+      "latitude": 37.548497883332466,
+      "longitude": 126.92011886986354
+    },
+    {
+      "day_number": 3,
+      "time_slot": "morning",
+      "place_id": "bukchon",
+      "place_name": "북촌한옥마을",
+      "category": "culture",
+      "area": "종로",
+      "notes": "종로에서 들러볼 만한 장소예요.",
+      "travel_minutes_from_previous": null,
+      "average_cost_krw": 0,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "숙소에서 13분"
+        },
+        {
+          "code": "companion_fit",
+          "label": "친구 여행에 잘 맞아요"
+        },
+        {
+          "code": "time_fit",
+          "label": "오전에 가기 좋아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "heunginjimun-gate",
+          "place_name": "흥인지문",
+          "category": "culture",
+          "area": "동대문",
+          "notes": "흥인지문은 동대문 동선에서 서울의 오래된 결을 한 번 더 느끼고 싶을 때 잘 맞아요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.5712209291,
+          "longitude": 127.0097180432
+        },
+        {
+          "place_id": "myeongdong-cathedral",
+          "place_name": "명동성당",
+          "category": "culture",
+          "area": "명동",
+          "notes": "명동성당은 명동 동선에서 쇼핑 일변도의 흐름을 조금 차분하게 풀어주기 좋아요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.56367587,
+          "longitude": 126.9867758233
+        },
+        {
+          "place_id": "bongeunsa-temple",
+          "place_name": "봉은사",
+          "category": "culture",
+          "area": "강남",
+          "notes": "봉은사는 강남 일정에서 쇼핑과 도심 템포를 조금 차분하게 풀어주고 싶을 때 잘 맞아요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.514861,
+          "longitude": 127.057317
+        }
+      ],
+      "booking": null,
+      "latitude": 37.5790529392,
+      "longitude": 126.9867060298
+    },
+    {
+      "day_number": 3,
+      "time_slot": "afternoon",
+      "place_id": "changdeokgung",
+      "place_name": "창덕궁과 후원",
+      "category": "culture",
+      "area": "종로",
+      "notes": "",
+      "travel_minutes_from_previous": 7,
+      "average_cost_krw": 8000,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "직전 장소에서 7분"
+        },
+        {
+          "code": "companion_fit",
+          "label": "친구 여행에 잘 맞아요"
+        },
+        {
+          "code": "time_fit",
+          "label": "오후에 가기 좋아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "sewoon-plaza",
+          "place_name": "세운상가",
+          "category": "culture",
+          "area": "을지로",
+          "notes": "세운상가는 을지로 특유의 공업 감성과 도시 풍경을 함께 묶고 싶을 때 잘 어울려요.\n북촌한옥마을에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.5693347773,
+          "longitude": 126.9952555258
+        },
+        {
+          "place_id": "daelim-sangga",
+          "place_name": "대림상가",
+          "category": "culture",
+          "area": "을지로",
+          "notes": "대림상가는 을지로 일정에 골목 감성만이 아니라 조금 더 실내형 구경거리를 함께 묶고 싶을 때 잘 맞아요.\n북촌한옥마을에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.567512,
+          "longitude": 126.995422
+        },
+        {
+          "place_id": "myeongdong-cathedral",
+          "place_name": "명동성당",
+          "category": "culture",
+          "area": "명동",
+          "notes": "명동성당은 명동 동선에서 쇼핑 일변도의 흐름을 조금 차분하게 풀어주기 좋아요.\n북촌한옥마을에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.56367587,
+          "longitude": 126.9867758233
+        }
+      ],
+      "booking": null,
+      "latitude": 37.5776507425,
+      "longitude": 126.990230631
+    },
+    {
+      "day_number": 3,
+      "time_slot": "evening",
+      "place_id": "ddp",
+      "place_name": "동대문디자인플라자",
+      "category": "culture",
+      "area": "동대문",
+      "notes": "동대문디자인플라자는 서울의 분위기와 결을 조금 더 깊게 느끼고 싶을 때 잘 맞아요.",
+      "travel_minutes_from_previous": 8,
+      "average_cost_krw": 0,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "직전 장소에서 8분"
+        },
+        {
+          "code": "time_fit",
+          "label": "저녁에 가기 좋아요"
+        },
+        {
+          "code": "pace_fit",
+          "label": "원하신 여행 속도에 맞아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "daelim-sangga",
+          "place_name": "대림상가",
+          "category": "culture",
+          "area": "을지로",
+          "notes": "대림상가는 을지로 일정에 골목 감성만이 아니라 조금 더 실내형 구경거리를 함께 묶고 싶을 때 잘 맞아요.\n창덕궁과 후원에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.567512,
+          "longitude": 126.995422
+        },
+        {
+          "place_id": "namsan-tower",
+          "place_name": "N서울타워",
+          "category": "culture",
+          "area": "남산",
+          "notes": "대표 명소 같은 특징이 있는 장소예요.",
+          "average_cost_krw": 29000,
+          "booking": null,
+          "latitude": 37.551216,
+          "longitude": 126.988276
+        },
+        {
+          "place_id": "sewoon-plaza",
+          "place_name": "세운상가",
+          "category": "culture",
+          "area": "을지로",
+          "notes": "세운상가는 을지로 특유의 공업 감성과 도시 풍경을 함께 묶고 싶을 때 잘 어울려요.\n창덕궁과 후원에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 37.5693347773,
+          "longitude": 126.9952555258
+        }
+      ],
+      "booking": null,
+      "latitude": 37.566107632,
+      "longitude": 127.0095709797
+    }
+  ],
+  "day_duration_warnings": [
+    {
+      "day_number": 2,
+      "estimated_total_minutes": 685,
+      "message": "2일차 예상 총 소요시간이 약 11.4시간으로 10시간이 넘어요. 장소를 줄이는 걸 추천해요."
+    },
+    {
+      "day_number": 3,
+      "estimated_total_minutes": 605,
+      "message": "3일차 예상 총 소요시간이 약 10.1시간으로 10시간이 넘어요. 장소를 줄이는 걸 추천해요."
+    }
+  ],
+  "closed_day_exclusions": [],
+  "weather_alerts": [],
+  "weather_status": [
+    {
+      "day_number": 1,
+      "date": null,
+      "status": "no_start_date",
+      "condition": null,
+      "min_temp_c": null,
+      "max_temp_c": null
+    },
+    {
+      "day_number": 2,
+      "date": null,
+      "status": "no_start_date",
+      "condition": null,
+      "min_temp_c": null,
+      "max_temp_c": null
+    },
+    {
+      "day_number": 3,
+      "date": null,
+      "status": "no_start_date",
+      "condition": null,
+      "min_temp_c": null,
+      "max_temp_c": null
+    }
+  ],
+  "accommodation_recommendation": {
+    "id": "3464880",
+    "name": "오라카이 인사동 스위츠",
+    "city": "seoul",
+    "area": "jongno",
+    "latitude": 37.5730019255,
+    "longitude": 126.9873450645,
+    "content_id": "3464880",
+    "accommodation_type": "콘도미니엄",
+    "amenities": [
+      "주차가능",
+      "세미나실",
+      "사우나",
+      "피트니스"
+    ],
+    "budget_level": [
+      "medium",
+      "high"
+    ],
+    "budget_level_estimated": true,
+    "suitable_for": [
+      "couple",
+      "family",
+      "friend"
+    ],
+    "checkin_time": "16:00",
+    "checkout_time": "11:00",
+    "view": null,
+    "average_price_krw": null
+  },
+  "accommodation_alternatives": [
+    {
+      "id": "3079777",
+      "name": "이비스 앰배서더 서울 인사동",
+      "city": "seoul",
+      "area": "jongno",
+      "latitude": 37.5742850481,
+      "longitude": 126.9893784422,
+      "content_id": "3079777",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium",
+        "high"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "14:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2592489",
+      "name": "복합한옥공간 곳",
+      "city": "seoul",
+      "area": "jongno",
+      "latitude": 37.5797528699,
+      "longitude": 126.9873670606,
+      "content_id": "2592489",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "음료서비스"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "142729",
+      "name": "더그랜드롯데 서울",
+      "city": "seoul",
+      "area": "euljiro",
+      "latitude": 37.5653471146,
+      "longitude": 126.9810295663,
+      "content_id": "142729",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium",
+        "high"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    }
+  ],
+  "accommodation_stays": [
+    {
+      "stay_index": 0,
+      "start_night": 1,
+      "nights": 2,
+      "day_numbers": [
+        1,
+        2,
+        3
+      ],
+      "accommodation": {
+        "id": "3464880",
+        "name": "오라카이 인사동 스위츠",
+        "city": "seoul",
+        "area": "jongno",
+        "latitude": 37.5730019255,
+        "longitude": 126.9873450645,
+        "content_id": "3464880",
+        "accommodation_type": "콘도미니엄",
+        "amenities": [
+          "주차가능",
+          "세미나실",
+          "사우나",
+          "피트니스"
+        ],
+        "budget_level": [
+          "medium",
+          "high"
+        ],
+        "budget_level_estimated": true,
+        "suitable_for": [
+          "couple",
+          "family",
+          "friend"
+        ],
+        "checkin_time": "16:00",
+        "checkout_time": "11:00",
+        "view": null,
+        "average_price_krw": null
+      },
+      "alternatives": [
+        {
+          "id": "3079777",
+          "name": "이비스 앰배서더 서울 인사동",
+          "city": "seoul",
+          "area": "jongno",
+          "latitude": 37.5742850481,
+          "longitude": 126.9893784422,
+          "content_id": "3079777",
+          "accommodation_type": "호텔",
+          "amenities": [
+            "주차가능"
+          ],
+          "budget_level": [
+            "medium",
+            "high"
+          ],
+          "budget_level_estimated": true,
+          "suitable_for": [
+            "solo",
+            "couple",
+            "friend",
+            "family"
+          ],
+          "checkin_time": "14:00",
+          "checkout_time": "12:00",
+          "view": null,
+          "average_price_krw": null
+        },
+        {
+          "id": "2592489",
+          "name": "복합한옥공간 곳",
+          "city": "seoul",
+          "area": "jongno",
+          "latitude": 37.5797528699,
+          "longitude": 126.9873670606,
+          "content_id": "2592489",
+          "accommodation_type": "펜션·민박",
+          "amenities": [
+            "주차가능",
+            "음료서비스"
+          ],
+          "budget_level": [
+            "medium"
+          ],
+          "budget_level_estimated": true,
+          "suitable_for": [
+            "couple",
+            "family",
+            "friend"
+          ],
+          "checkin_time": "15:00",
+          "checkout_time": "11:00",
+          "view": null,
+          "average_price_krw": null
+        },
+        {
+          "id": "142729",
+          "name": "더그랜드롯데 서울",
+          "city": "seoul",
+          "area": "euljiro",
+          "latitude": 37.5653471146,
+          "longitude": 126.9810295663,
+          "content_id": "142729",
+          "accommodation_type": "호텔",
+          "amenities": [
+            "주차가능"
+          ],
+          "budget_level": [
+            "medium",
+            "high"
+          ],
+          "budget_level_estimated": true,
+          "suitable_for": [
+            "solo",
+            "couple",
+            "friend",
+            "family"
+          ],
+          "checkin_time": "15:00",
+          "checkout_time": "11:00",
+          "view": null,
+          "average_price_krw": null
+        }
+      ]
+    }
+  ],
+  "accommodation_split_note": null,
+  "meal_recommendations": [
+    {
+      "day_number": 1,
+      "meal_type": "lunch",
+      "place_id": "seoul-restaurant-gangnam-buheung-jokbal",
+      "place_name": "부흥왕족발",
+      "area": "강남",
+      "notes": "",
+      "travel_minutes_from_previous": 6,
+      "hours_unverified": false,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "직전 장소에서 6분"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "seoul-restaurant-gangnam-sushi-sumire",
+          "place_name": "스시스미레",
+          "category": "food",
+          "area": "강남",
+          "notes": "코엑스와 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5245905,
+          "longitude": 127.0405571
+        },
+        {
+          "place_id": "seoul-restaurant-gangnam-yeongdong-seolleongtang",
+          "place_name": "영동설렁탕",
+          "category": "food",
+          "area": "강남",
+          "notes": "코엑스와 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5161224,
+          "longitude": 127.0174252
+        },
+        {
+          "place_id": "seoul-restaurant-gangnam-minamok",
+          "place_name": "미남옥",
+          "category": "food",
+          "area": "강남",
+          "notes": "코엑스와 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5227691,
+          "longitude": 127.0322725
+        }
+      ],
+      "latitude": 37.523128,
+      "longitude": 127.0487848
+    },
+    {
+      "day_number": 1,
+      "meal_type": "dinner",
+      "place_id": "seoul-restaurant-gangnam-hyundai-sundaeguk",
+      "place_name": "현대순대국",
+      "area": "강남",
+      "notes": "",
+      "travel_minutes_from_previous": 6,
+      "hours_unverified": false,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "직전 장소에서 6분"
+        },
+        {
+          "code": "time_fit",
+          "label": "저녁에 가기 좋아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "seoul-restaurant-gangnam-yeongdong-seolleongtang",
+          "place_name": "영동설렁탕",
+          "category": "food",
+          "area": "강남",
+          "notes": "현대 모터스튜디오 서울과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5161224,
+          "longitude": 127.0174252
+        },
+        {
+          "place_id": "seoul-restaurant-gangnam-minamok",
+          "place_name": "미남옥",
+          "category": "food",
+          "area": "강남",
+          "notes": "현대 모터스튜디오 서울과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5227691,
+          "longitude": 127.0322725
+        },
+        {
+          "place_id": "seoul-restaurant-gangnam-yeongdong-jangeo",
+          "place_name": "영동장어",
+          "category": "food",
+          "area": "강남",
+          "notes": "현대 모터스튜디오 서울과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5203179,
+          "longitude": 127.0353355
+        }
+      ],
+      "latitude": 37.5090108,
+      "longitude": 127.0242031
+    },
+    {
+      "day_number": 2,
+      "meal_type": "lunch",
+      "place_id": "ikseon-dong",
+      "place_name": "익선동 한옥거리",
+      "area": "종로",
+      "notes": "익선동 한옥거리는 종로 동선에서 먹거리와 분위기를 함께 즐기고 싶을 때 잘 어울려요.",
+      "travel_minutes_from_previous": 23,
+      "hours_unverified": false,
+      "reasons": [
+        {
+          "code": "time_fit",
+          "label": "오후에 가기 좋아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "seoul-restaurant-jongno-daeryeonjip",
+          "place_name": "대련집",
+          "category": "food",
+          "area": "종로",
+          "notes": "경복궁과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5684546,
+          "longitude": 126.9890652
+        },
+        {
+          "place_id": "seoul-restaurant-jongno-dallaengyi",
+          "place_name": "달랭이",
+          "category": "food",
+          "area": "종로",
+          "notes": "경복궁과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5735552,
+          "longitude": 126.9906947
+        },
+        {
+          "place_id": "seoul-restaurant-jongno-bangida",
+          "place_name": "반기다",
+          "category": "food",
+          "area": "종로",
+          "notes": "경복궁과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5736806,
+          "longitude": 126.9893168
+        }
+      ],
+      "latitude": 37.5734657272497,
+      "longitude": 126.989775703463
+    },
+    {
+      "day_number": 2,
+      "meal_type": "dinner",
+      "place_id": "seoul-restaurant-jongno-salon-sulla",
+      "place_name": "살롱순라",
+      "area": "종로",
+      "notes": "",
+      "travel_minutes_from_previous": 26,
+      "hours_unverified": false,
+      "reasons": [
+        {
+          "code": "time_fit",
+          "label": "저녁에 가기 좋아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "seoul-restaurant-jongno-bangida",
+          "place_name": "반기다",
+          "category": "food",
+          "area": "종로",
+          "notes": "트릭아이미술관에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5736806,
+          "longitude": 126.9893168
+        },
+        {
+          "place_id": "seoul-restaurant-jongno-yuklab",
+          "place_name": "육랩",
+          "category": "food",
+          "area": "종로",
+          "notes": "트릭아이미술관에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5694406,
+          "longitude": 126.9854029
+        },
+        {
+          "place_id": "seoul-restaurant-jongno-modern-shabu",
+          "place_name": "모던샤브하우스",
+          "category": "food",
+          "area": "종로",
+          "notes": "트릭아이미술관에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5709867,
+          "longitude": 126.97892
+        }
+      ],
+      "latitude": 37.5741573,
+      "longitude": 126.9916857
+    },
+    {
+      "day_number": 3,
+      "meal_type": "lunch",
+      "place_id": "seoul-restaurant-jongno-gwangjang-chapssal",
+      "place_name": "광장시장 찹쌀꽈배기",
+      "area": "종로",
+      "notes": "",
+      "travel_minutes_from_previous": 6,
+      "hours_unverified": false,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "직전 장소에서 6분"
+        },
+        {
+          "code": "time_fit",
+          "label": "오후에 가기 좋아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "seoul-restaurant-jongno-bangida",
+          "place_name": "반기다",
+          "category": "food",
+          "area": "종로",
+          "notes": "북촌한옥마을과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5736806,
+          "longitude": 126.9893168
+        },
+        {
+          "place_id": "seoul-restaurant-jongno-oncheonjip",
+          "place_name": "온천집",
+          "category": "food",
+          "area": "종로",
+          "notes": "북촌한옥마을과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5739866,
+          "longitude": 126.9896822
+        },
+        {
+          "place_id": "seoul-restaurant-jongno-modern-shabu",
+          "place_name": "모던샤브하우스",
+          "category": "food",
+          "area": "종로",
+          "notes": "북촌한옥마을과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5709867,
+          "longitude": 126.97892
+        }
+      ],
+      "latitude": 37.5707114,
+      "longitude": 127.0003582
+    },
+    {
+      "day_number": 3,
+      "meal_type": "dinner",
+      "place_id": "seoul-restaurant-jongno-iksun-dimibang",
+      "place_name": "익선디미방",
+      "area": "종로",
+      "notes": "",
+      "travel_minutes_from_previous": 8,
+      "hours_unverified": false,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "직전 장소에서 8분"
+        },
+        {
+          "code": "time_fit",
+          "label": "저녁에 가기 좋아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "seoul-restaurant-jongno-bangida",
+          "place_name": "반기다",
+          "category": "food",
+          "area": "종로",
+          "notes": "창덕궁과 후원과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5736806,
+          "longitude": 126.9893168
+        },
+        {
+          "place_id": "seoul-restaurant-jongno-oncheonjip",
+          "place_name": "온천집",
+          "category": "food",
+          "area": "종로",
+          "notes": "창덕궁과 후원과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5739866,
+          "longitude": 126.9896822
+        },
+        {
+          "place_id": "seoul-restaurant-jongno-modern-shabu",
+          "place_name": "모던샤브하우스",
+          "category": "food",
+          "area": "종로",
+          "notes": "창덕궁과 후원과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 37.5709867,
+          "longitude": 126.97892
+        }
+      ],
+      "latitude": 37.5740648,
+      "longitude": 126.9902931
+    }
+  ],
+  "estimated_cost": {
+    "min_krw": 52000,
+    "max_krw": 232000,
+    "priced_place_count": 6,
+    "unpriced_place_count": 3,
+    "accommodation_included": false,
+    "nights": 2,
+    "travelers": 2
+  },
+  "day_travel": [
+    {
+      "day_number": 1,
+      "legs": [
+        {
+          "day_number": 1,
+          "from_name": "오라카이 인사동 스위츠",
+          "to_name": "코엑스",
+          "from_kind": "accommodation",
+          "to_kind": "place",
+          "distance_km": 9.3,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 39
+            },
+            {
+              "mode": "car",
+              "minutes": 44
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 1,
+          "from_name": "코엑스",
+          "to_name": "부흥왕족발",
+          "from_kind": "place",
+          "to_kind": "meal",
+          "distance_km": 1.56,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 15
+            },
+            {
+              "mode": "car",
+              "minutes": 14
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 1,
+          "from_name": "부흥왕족발",
+          "to_name": "현대 모터스튜디오 서울",
+          "from_kind": "meal",
+          "to_kind": "place",
+          "distance_km": 1.29,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 14
+            },
+            {
+              "mode": "car",
+              "minutes": 13
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 1,
+          "from_name": "현대 모터스튜디오 서울",
+          "to_name": "현대순대국",
+          "from_kind": "place",
+          "to_kind": "meal",
+          "distance_km": 1.63,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 15
+            },
+            {
+              "mode": "car",
+              "minutes": 14
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 1,
+          "from_name": "현대순대국",
+          "to_name": "인사동 거리",
+          "from_kind": "meal",
+          "to_kind": "place",
+          "distance_km": 7.97,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 35
+            },
+            {
+              "mode": "car",
+              "minutes": 39
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 1,
+          "from_name": "인사동 거리",
+          "to_name": "오라카이 인사동 스위츠",
+          "from_kind": "place",
+          "to_kind": "accommodation",
+          "distance_km": 0.2,
+          "options": [
+            {
+              "mode": "walk",
+              "minutes": 4
+            },
+            {
+              "mode": "transit",
+              "minutes": 11
+            },
+            {
+              "mode": "car",
+              "minutes": 9
+            }
+          ],
+          "source": "estimate"
+        }
+      ],
+      "transit_total_minutes": 122,
+      "car_total_minutes": 128,
+      "expected_leg_count": 6,
+      "missing_leg_count": 0
+    },
+    {
+      "day_number": 2,
+      "legs": [
+        {
+          "day_number": 2,
+          "from_name": "오라카이 인사동 스위츠",
+          "to_name": "경복궁",
+          "from_kind": "accommodation",
+          "to_kind": "place",
+          "distance_km": 0.99,
+          "options": [
+            {
+              "mode": "walk",
+              "minutes": 19
+            },
+            {
+              "mode": "transit",
+              "minutes": 13
+            },
+            {
+              "mode": "car",
+              "minutes": 12
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 2,
+          "from_name": "경복궁",
+          "to_name": "익선동 한옥거리",
+          "from_kind": "place",
+          "to_kind": "meal",
+          "distance_km": 1.19,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 14
+            },
+            {
+              "mode": "car",
+              "minutes": 13
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 2,
+          "from_name": "익선동 한옥거리",
+          "to_name": "트릭아이미술관",
+          "from_kind": "meal",
+          "to_kind": "place",
+          "distance_km": 6.4,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 30
+            },
+            {
+              "mode": "car",
+              "minutes": 33
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 2,
+          "from_name": "트릭아이미술관",
+          "to_name": "살롱순라",
+          "from_kind": "place",
+          "to_kind": "meal",
+          "distance_km": 6.58,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 31
+            },
+            {
+              "mode": "car",
+              "minutes": 34
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 2,
+          "from_name": "살롱순라",
+          "to_name": "롤링홀",
+          "from_kind": "meal",
+          "to_kind": "place",
+          "distance_km": 6.92,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 32
+            },
+            {
+              "mode": "car",
+              "minutes": 35
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 2,
+          "from_name": "롤링홀",
+          "to_name": "오라카이 인사동 스위츠",
+          "from_kind": "place",
+          "to_kind": "accommodation",
+          "distance_km": 6.52,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 30
+            },
+            {
+              "mode": "car",
+              "minutes": 33
+            }
+          ],
+          "source": "estimate"
+        }
+      ],
+      "transit_total_minutes": 150,
+      "car_total_minutes": 160,
+      "expected_leg_count": 6,
+      "missing_leg_count": 0
+    },
+    {
+      "day_number": 3,
+      "legs": [
+        {
+          "day_number": 3,
+          "from_name": "오라카이 인사동 스위츠",
+          "to_name": "북촌한옥마을",
+          "from_kind": "accommodation",
+          "to_kind": "place",
+          "distance_km": 0.68,
+          "options": [
+            {
+              "mode": "walk",
+              "minutes": 13
+            },
+            {
+              "mode": "transit",
+              "minutes": 12
+            },
+            {
+              "mode": "car",
+              "minutes": 11
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 3,
+          "from_name": "북촌한옥마을",
+          "to_name": "광장시장 찹쌀꽈배기",
+          "from_kind": "place",
+          "to_kind": "meal",
+          "distance_km": 1.52,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 15
+            },
+            {
+              "mode": "car",
+              "minutes": 14
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 3,
+          "from_name": "광장시장 찹쌀꽈배기",
+          "to_name": "창덕궁과 후원",
+          "from_kind": "meal",
+          "to_kind": "place",
+          "distance_km": 1.18,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 14
+            },
+            {
+              "mode": "car",
+              "minutes": 13
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 3,
+          "from_name": "창덕궁과 후원",
+          "to_name": "익선디미방",
+          "from_kind": "place",
+          "to_kind": "meal",
+          "distance_km": 0.4,
+          "options": [
+            {
+              "mode": "walk",
+              "minutes": 8
+            },
+            {
+              "mode": "transit",
+              "minutes": 11
+            },
+            {
+              "mode": "car",
+              "minutes": 10
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 3,
+          "from_name": "익선디미방",
+          "to_name": "동대문디자인플라자",
+          "from_kind": "meal",
+          "to_kind": "place",
+          "distance_km": 1.92,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 16
+            },
+            {
+              "mode": "car",
+              "minutes": 15
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 3,
+          "from_name": "동대문디자인플라자",
+          "to_name": "오라카이 인사동 스위츠",
+          "from_kind": "place",
+          "to_kind": "accommodation",
+          "distance_km": 2.1,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 17
+            },
+            {
+              "mode": "car",
+              "minutes": 16
+            }
+          ],
+          "source": "estimate"
+        }
+      ],
+      "transit_total_minutes": 82,
+      "car_total_minutes": 77,
+      "expected_leg_count": 6,
+      "missing_leg_count": 0
+    }
+  ],
+  "transport_by_day": null,
+  "arrival_period": null,
+  "departure_period": null,
+  "include_breakfast": false,
+  "day_summaries": [
+    {
+      "day_number": 1,
+      "place_count": 3,
+      "area_count": 2,
+      "activity_minutes": 360,
+      "travel_minutes": 122,
+      "travel_is_partial": false,
+      "transport_mode": null
+    },
+    {
+      "day_number": 2,
+      "place_count": 3,
+      "area_count": 2,
+      "activity_minutes": 360,
+      "travel_minutes": 150,
+      "travel_is_partial": false,
+      "transport_mode": null
+    },
+    {
+      "day_number": 3,
+      "place_count": 3,
+      "area_count": 2,
+      "activity_minutes": 420,
+      "travel_minutes": 82,
+      "travel_is_partial": false,
+      "transport_mode": null
+    }
+  ]
+}

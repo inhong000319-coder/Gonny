@@ -131,6 +131,10 @@ def test_create_trip_endpoint_response_has_stays_structure(client_with_db: TestC
         "accommodation_id": id_a,
         "accommodation_name": body["stays"][0]["accommodation_name"],
         "accommodation_type": body["stays"][0]["accommodation_type"],
+        # POST /trips(생성)는 _attach_stay_coordinates를 거치지 않는다 -
+        # 좌표는 GET /trips/{id}·GET /share/{token}에서만 채운다(A-3).
+        "latitude": None,
+        "longitude": None,
     }
     assert body["stays"][1]["stay_index"] == 1
     assert body["stays"][1]["start_night"] == 2

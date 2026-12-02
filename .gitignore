@@ -218,3 +218,7 @@ __marimo__/
 
 # local_only
 Gonny_Backend/local_only/
+
+# 사용자가 올린 다이어리 사진(런타임에 app/main.py가 만드는 디렉터리,
+# app/uploads/) - 실행 중 생긴 실제 사용자 파일이라 커밋 대상이 아니다.
+Gonny_Backend/app/uploads/

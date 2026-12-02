@@ -170,6 +170,33 @@ def _attach_itinerary_coordinates(response: TripDetailResponse) -> TripDetailRes
     return response.model_copy(update={"itinerary_items": items})
 
 
+def _attach_stay_coordinates(response: TripDetailResponse) -> TripDetailResponse:
+    """Backfills latitude/longitude on each saved stay from the
+    destination city's accommodation catalog, matched by accommodation_id -
+    unlike _attach_itinerary_coordinates (name-based), ids are stable
+    catalog identifiers here, so an id-based lookup is both simpler and
+    more reliable. The DB itself stores no coordinates, so this runs at
+    read time only, on every GET /trips/{id} and GET /share/{token}
+    response. An accommodation_id the catalog no longer has (a since-
+    removed accommodation, a legacy free-text save) just keeps
+    latitude/longitude as None - never guessed."""
+    if not response.stays:
+        return response
+    coordinates = {
+        accommodation.id: (accommodation.latitude, accommodation.longitude)
+        for accommodation in load_city_accommodations(response.destination)
+    }
+    if not coordinates:
+        return response
+    stays = [
+        stay.model_copy(update={"latitude": point[0], "longitude": point[1]})
+        if (point := coordinates.get(stay.accommodation_id)) is not None
+        else stay
+        for stay in response.stays
+    ]
+    return response.model_copy(update={"stays": stays})
+
+
 def _compute_trip_distance(
     itinerary_items: list[ItineraryItem], city: str
 ) -> tuple[float | None, int, int]:
@@ -601,11 +628,13 @@ class TripService:
 
     def get_trip_detail(self, *, db: Session, trip_id: int) -> TripDetailResponse:
         trip = self.get_trip_or_404(db=db, trip_id=trip_id)
-        return _attach_itinerary_coordinates(TripDetailResponse.model_validate(trip))
+        response = _attach_itinerary_coordinates(TripDetailResponse.model_validate(trip))
+        return _attach_stay_coordinates(response)
 
     def get_shared_trip_detail(self, *, db: Session, token: str) -> TripDetailResponse:
         trip = self.get_trip_by_share_token(db=db, token=token)
-        return _attach_itinerary_coordinates(TripDetailResponse.model_validate(trip))
+        response = _attach_itinerary_coordinates(TripDetailResponse.model_validate(trip))
+        return _attach_stay_coordinates(response)
 
     def update_trip_favorite(
         self,

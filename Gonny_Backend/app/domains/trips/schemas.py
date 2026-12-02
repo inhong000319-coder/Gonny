@@ -46,6 +46,11 @@ class TripStayResponse(BaseModel):
     accommodation_id: str
     accommodation_name: str
     accommodation_type: str
+    # DB에는 좌표가 없다 - 읽을 때 destination 카탈로그에서 accommodation_id로
+    # 찾아 채운다(TripService._attach_stay_coordinates 참고). 카탈로그에
+    # 없으면(지운 숙소, 자유 입력 등) null로 둔다.
+    latitude: float | None = None
+    longitude: float | None = None
 
     model_config = ConfigDict(from_attributes=True)
 

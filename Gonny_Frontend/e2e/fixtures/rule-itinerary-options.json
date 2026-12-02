@@ -1,0 +1,57 @@
+{
+  "cities": [
+    {
+      "continent": "asia",
+      "country": "korea",
+      "city": "busan",
+      "aliases": [
+        "busan",
+        "pusan",
+        "부산"
+      ],
+      "accommodation_type_counts": {
+        "호텔": 26,
+        "콘도미니엄": 2,
+        "펜션·민박": 5,
+        "호스텔": 4,
+        "모텔": 1
+      },
+      "recommended_max_days": 54
+    },
+    {
+      "continent": "asia",
+      "country": "korea",
+      "city": "jeju",
+      "aliases": [
+        "jeju",
+        "jejudo",
+        "제주",
+        "제주도"
+      ],
+      "accommodation_type_counts": {
+        "호텔": 23,
+        "콘도미니엄": 9,
+        "펜션·민박": 12,
+        "호스텔": 6
+      },
+      "recommended_max_days": 16
+    },
+    {
+      "continent": "asia",
+      "country": "korea",
+      "city": "seoul",
+      "aliases": [
+        "seoul",
+        "서울"
+      ],
+      "accommodation_type_counts": {
+        "호텔": 43,
+        "펜션·민박": 5,
+        "호스텔": 12,
+        "모텔": 2,
+        "콘도미니엄": 1
+      },
+      "recommended_max_days": 14
+    }
+  ]
+}

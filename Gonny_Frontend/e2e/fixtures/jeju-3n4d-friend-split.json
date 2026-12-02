@@ -1,0 +1,2186 @@
+{
+  "continent": "asia",
+  "country": "korea",
+  "city": "jeju",
+  "travelers": 2,
+  "nights": 3,
+  "days": 4,
+  "budget_band": "medium",
+  "concepts": [
+    "sightseeing"
+  ],
+  "style": "easy",
+  "companion_type": "friend",
+  "featured_video": {
+    "video_id": "OWaQI-3pefA",
+    "title": "Ultimate Guide to JEJU Island (72HRS)",
+    "channel": "Doobydobap",
+    "view_count_text": "조회수 1,127,731회",
+    "published": "1년 전",
+    "youtube_url": "https://www.youtube.com/watch?v=OWaQI-3pefA",
+    "embed_url": "https://www.youtube.com/embed/OWaQI-3pefA",
+    "thumbnail_url": "https://i.ytimg.com/vi/OWaQI-3pefA/hqdefault.jpg"
+  },
+  "items": [
+    {
+      "day_number": 1,
+      "time_slot": "morning",
+      "place_id": "yeomiji-botanical-garden",
+      "place_name": "여미지식물원",
+      "category": "nature",
+      "area": "서귀포 서부",
+      "notes": "여미지식물원은 서귀포 서부 일정에 자연과 실내 관람을 함께 묶고 싶을 때 좋아요.",
+      "travel_minutes_from_previous": null,
+      "average_cost_krw": 10000,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "숙소에서 12분"
+        },
+        {
+          "code": "companion_fit",
+          "label": "친구 여행에 잘 맞아요"
+        },
+        {
+          "code": "time_fit",
+          "label": "오전에 가기 좋아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "bonte-museum",
+          "place_name": "본태박물관",
+          "category": "culture",
+          "area": "서귀포 서부",
+          "notes": "본태박물관은 안덕면에서 실내 전시를 보고 싶을 때 잘 맞아요. 상설전시 성인 요금이 30,000원이에요.",
+          "average_cost_krw": 30000,
+          "booking": null,
+          "latitude": 33.30401,
+          "longitude": 126.392545
+        },
+        {
+          "place_id": "saeyeongyo-saeseom",
+          "place_name": "새섬·새연교",
+          "category": "relax",
+          "area": "서귀포 서부",
+          "notes": "새섬·새연교는 서귀포에서 랜드마크 다리를 보고 싶을 때 잘 맞아요. 조명 시간은 달라질 수 있어요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2378293118,
+          "longitude": 126.559612034
+        },
+        {
+          "place_id": "lee-jungseob-residence",
+          "place_name": "이중섭 거주지",
+          "category": "culture",
+          "area": "서귀포 서부",
+          "notes": "이중섭 거주지는 서귀포 시내에서 역사 유적을 짧게 둘러보고 싶을 때 넣기 좋아요. 17:00까지 운영해요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2455757555,
+          "longitude": 126.5644169991
+        }
+      ],
+      "booking": null,
+      "latitude": 33.25205020409702,
+      "longitude": 126.4145703230215
+    },
+    {
+      "day_number": 1,
+      "time_slot": "afternoon",
+      "place_id": "jeju-teddy-bear-museum",
+      "place_name": "제주 테디베어뮤지엄",
+      "category": "culture",
+      "area": "서귀포 서부",
+      "notes": "제주 테디베어뮤지엄은 서귀포 서부 일정에서 날씨 영향을 덜 받는 가족형 코스를 하나 더 넣고 싶을 때 잘 맞아요.\n여미지식물원과 같은 권역이라 이동이 짧아요.",
+      "travel_minutes_from_previous": 6,
+      "average_cost_krw": 12000,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "직전 장소에서 6분"
+        },
+        {
+          "code": "companion_fit",
+          "label": "친구 여행에 잘 맞아요"
+        },
+        {
+          "code": "time_fit",
+          "label": "오후에 가기 좋아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "bonte-museum",
+          "place_name": "본태박물관",
+          "category": "culture",
+          "area": "서귀포 서부",
+          "notes": "본태박물관은 안덕면에서 실내 전시를 보고 싶을 때 잘 맞아요. 상설전시 성인 요금이 30,000원이에요.\n여미지식물원과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": 30000,
+          "booking": null,
+          "latitude": 33.30401,
+          "longitude": 126.392545
+        },
+        {
+          "place_id": "camellia-hill",
+          "place_name": "카멜리아힐",
+          "category": "nature",
+          "area": "서귀포 서부",
+          "notes": "카멜리아힐은 사진으로 남기기 좋은 장면을 일정에 더하고 싶을 때 만족도가 높아요.\n여미지식물원과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": 10000,
+          "booking": null,
+          "latitude": 33.2898683072143,
+          "longitude": 126.368254661009
+        },
+        {
+          "place_id": "lee-jungseob-residence",
+          "place_name": "이중섭 거주지",
+          "category": "culture",
+          "area": "서귀포 서부",
+          "notes": "이중섭 거주지는 서귀포 시내에서 역사 유적을 짧게 둘러보고 싶을 때 넣기 좋아요. 17:00까지 운영해요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2455757555,
+          "longitude": 126.5644169991
+        }
+      ],
+      "booking": null,
+      "latitude": 33.25002,
+      "longitude": 126.41215
+    },
+    {
+      "day_number": 1,
+      "time_slot": "evening",
+      "place_id": "jungmun-saekdal",
+      "place_name": "중문색달해변",
+      "category": "relax",
+      "area": "서귀포 서부",
+      "notes": "중문색달해변은 일정을 너무 빽빽하게 채우지 않고 조금 더 여유 있게 풀고 싶을 때 좋아요.",
+      "travel_minutes_from_previous": 10,
+      "average_cost_krw": 0,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "직전 장소에서 10분"
+        },
+        {
+          "code": "time_fit",
+          "label": "저녁에 가기 좋아요"
+        },
+        {
+          "code": "pace_fit",
+          "label": "원하신 여행 속도에 맞아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "saeyeongyo-saeseom",
+          "place_name": "새섬·새연교",
+          "category": "relax",
+          "area": "서귀포 서부",
+          "notes": "새섬·새연교는 서귀포에서 랜드마크 다리를 보고 싶을 때 잘 맞아요. 조명 시간은 달라질 수 있어요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2378293118,
+          "longitude": 126.559612034
+        },
+        {
+          "place_id": "saebyeol-oreum",
+          "place_name": "새별오름",
+          "category": "nature",
+          "area": "제주 서부",
+          "notes": "새별오름은 제주 서부 일정 끝에 풍경을 조금 더 크게 보고 싶을 때 마무리 카드로 잘 어울려요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 33.3663,
+          "longitude": 126.3576
+        },
+        {
+          "place_id": "cheonjiyeon-falls",
+          "place_name": "천지연폭포",
+          "category": "nature",
+          "area": "서귀포 서부",
+          "notes": "천지연폭포는 서귀포 시내에서 폭포를 보고 싶을 때 잘 맞아요. 저녁 시간대에도 방문할 수 있어요.",
+          "average_cost_krw": 2000,
+          "booking": null,
+          "latitude": 33.2447166744,
+          "longitude": 126.559550845
+        }
+      ],
+      "booking": null,
+      "latitude": 33.24543,
+      "longitude": 126.41121
+    },
+    {
+      "day_number": 2,
+      "time_slot": "morning",
+      "place_id": "seongsan-ilchulbong",
+      "place_name": "성산일출봉",
+      "category": "nature",
+      "area": "성산",
+      "notes": "핵심 관광 포인트 같은 특징이 있는 장소예요.",
+      "travel_minutes_from_previous": null,
+      "average_cost_krw": 5000,
+      "reasons": [
+        {
+          "code": "companion_fit",
+          "label": "친구 여행에 잘 맞아요"
+        },
+        {
+          "code": "time_fit",
+          "label": "오전에 가기 좋아요"
+        },
+        {
+          "code": "pace_fit",
+          "label": "원하신 여행 속도에 맞아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "gwangchigi-beach",
+          "place_name": "광치기해변",
+          "category": "nature",
+          "area": "성산",
+          "notes": "광치기해변은 성산 쪽에서 조금 더 편하게 바다 풍경을 즐기고 싶을 때 잘 맞아요.\n서귀포 서부 안에서 묶어 다니기 좋아요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 33.45151,
+          "longitude": 126.924636
+        },
+        {
+          "place_id": "snoopy-garden-jeju",
+          "place_name": "스누피가든",
+          "category": "culture",
+          "area": "제주 동부",
+          "notes": "스누피가든은 동제주 일정에 바다와 자연 코스만이 아니라 조금 더 감성적인 전시형 공간을 하나 넣고 싶을 때 잘 맞아요.",
+          "average_cost_krw": 19000,
+          "booking": null,
+          "latitude": 33.44337164886826,
+          "longitude": 126.77860501008234
+        },
+        {
+          "place_id": "jeju-rail-bike",
+          "place_name": "제주레일바이크",
+          "category": "activity",
+          "area": "제주 동부",
+          "notes": "제주레일바이크는 제주에서 구경만 하지 않고 직접 움직이며 풍경을 즐기고 싶을 때 잘 맞아요.",
+          "average_cost_krw": 30000,
+          "booking": null,
+          "latitude": 33.4643587312,
+          "longitude": 126.8366273253
+        }
+      ],
+      "booking": null,
+      "latitude": 33.4581111174,
+      "longitude": 126.9415156012
+    },
+    {
+      "day_number": 2,
+      "time_slot": "afternoon",
+      "place_id": "haenyeo-museum",
+      "place_name": "해녀박물관",
+      "category": "culture",
+      "area": "제주 동부",
+      "notes": "해녀박물관은 제주 동부 일정에 풍경 위주 코스만 두기보다 지역 문화와 이야기를 한 번 더 담고 싶을 때 잘 어울려요.",
+      "travel_minutes_from_previous": 40,
+      "average_cost_krw": 1100,
+      "reasons": [
+        {
+          "code": "companion_fit",
+          "label": "친구 여행에 잘 맞아요"
+        },
+        {
+          "code": "time_fit",
+          "label": "오후에 가기 좋아요"
+        },
+        {
+          "code": "pace_fit",
+          "label": "원하신 여행 속도에 맞아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "jeju-rail-bike",
+          "place_name": "제주레일바이크",
+          "category": "activity",
+          "area": "제주 동부",
+          "notes": "제주레일바이크는 제주에서 구경만 하지 않고 직접 움직이며 풍경을 즐기고 싶을 때 잘 맞아요.\n성산일출봉과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": 30000,
+          "booking": null,
+          "latitude": 33.4643587312,
+          "longitude": 126.8366273253
+        },
+        {
+          "place_id": "gwangchigi-beach",
+          "place_name": "광치기해변",
+          "category": "nature",
+          "area": "성산",
+          "notes": "광치기해변은 성산 쪽에서 조금 더 편하게 바다 풍경을 즐기고 싶을 때 잘 맞아요.\n성산일출봉과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 33.45151,
+          "longitude": 126.924636
+        },
+        {
+          "place_id": "snoopy-garden-jeju",
+          "place_name": "스누피가든",
+          "category": "culture",
+          "area": "제주 동부",
+          "notes": "스누피가든은 동제주 일정에 바다와 자연 코스만이 아니라 조금 더 감성적인 전시형 공간을 하나 넣고 싶을 때 잘 맞아요.",
+          "average_cost_krw": 19000,
+          "booking": null,
+          "latitude": 33.44337164886826,
+          "longitude": 126.77860501008234
+        }
+      ],
+      "booking": null,
+      "latitude": 33.5235518611,
+      "longitude": 126.8634366646
+    },
+    {
+      "day_number": 2,
+      "time_slot": "evening",
+      "place_id": "woljeongri",
+      "place_name": "월정리 해변",
+      "category": "relax",
+      "area": "제주 동부",
+      "notes": "여유로운 분위기가 있는 장소예요.",
+      "travel_minutes_from_previous": 27,
+      "average_cost_krw": null,
+      "reasons": [
+        {
+          "code": "time_fit",
+          "label": "저녁에 가기 좋아요"
+        },
+        {
+          "code": "budget_fit",
+          "label": "예산 범위 안이에요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "delmoondo-gimnyeong",
+          "place_name": "델문도 김녕",
+          "category": "relax",
+          "area": "제주 동부",
+          "notes": "델문도 김녕은 동제주 일정 끝에 너무 바쁘지 않게 쉬어가면서 바다 풍경을 즐기고 싶을 때 잘 어울려요.\n해녀박물관과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.5634107,
+          "longitude": 126.7684035
+        },
+        {
+          "place_id": "jeju-43-peace-park",
+          "place_name": "제주4·3평화공원",
+          "category": "culture",
+          "area": "제주 동부",
+          "notes": "제주4·3평화공원은 제주시에서 역사를 기억하는 공원을 둘러보고 싶을 때 좋아요. 기념관은 매월 첫째·셋째 월요일에 쉬어요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 33.4498231292,
+          "longitude": 126.6177472981
+        },
+        {
+          "place_id": "pyoseon-haevichi-beach",
+          "place_name": "표선 해비치 해변",
+          "category": "relax",
+          "area": "성산",
+          "notes": "표선 해비치 해변은 표선면에서 해변을 보고 싶을 때 잘 맞아요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 33.3256630271,
+          "longitude": 126.8424244429
+        }
+      ],
+      "booking": null,
+      "latitude": 33.5550461413,
+      "longitude": 126.7982299577
+    },
+    {
+      "day_number": 3,
+      "time_slot": "morning",
+      "place_id": "sanbanggulsa",
+      "place_name": "산방굴사(산방산)",
+      "category": "culture",
+      "area": "서귀포 서부",
+      "notes": "산방굴사(산방산)은 산방산 일대에서 해식동굴과 불교 유적을 함께 보고 싶을 때 잘 맞아요.",
+      "travel_minutes_from_previous": null,
+      "average_cost_krw": 1000,
+      "reasons": [
+        {
+          "code": "companion_fit",
+          "label": "친구 여행에 잘 맞아요"
+        },
+        {
+          "code": "time_fit",
+          "label": "오전에 가기 좋아요"
+        },
+        {
+          "code": "pace_fit",
+          "label": "원하신 여행 속도에 맞아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "camellia-hill",
+          "place_name": "카멜리아힐",
+          "category": "nature",
+          "area": "서귀포 서부",
+          "notes": "카멜리아힐은 사진으로 남기기 좋은 장면을 일정에 더하고 싶을 때 만족도가 높아요.",
+          "average_cost_krw": 10000,
+          "booking": null,
+          "latitude": 33.2898683072143,
+          "longitude": 126.368254661009
+        },
+        {
+          "place_id": "bonte-museum",
+          "place_name": "본태박물관",
+          "category": "culture",
+          "area": "서귀포 서부",
+          "notes": "본태박물관은 안덕면에서 실내 전시를 보고 싶을 때 잘 맞아요. 상설전시 성인 요금이 30,000원이에요.",
+          "average_cost_krw": 30000,
+          "booking": null,
+          "latitude": 33.30401,
+          "longitude": 126.392545
+        },
+        {
+          "place_id": "yongmeori-coast",
+          "place_name": "용머리해안",
+          "category": "nature",
+          "area": "서귀포 서부",
+          "notes": "용머리해안은 해안 절벽을 따라 걷는 코스예요. 날씨에 따라 출입이 통제될 수 있어서 방문 전에 확인하면 좋아요.",
+          "average_cost_krw": 2000,
+          "booking": null,
+          "latitude": 33.2317,
+          "longitude": 126.3151
+        }
+      ],
+      "booking": null,
+      "latitude": 33.2372263352,
+      "longitude": 126.3133359411
+    },
+    {
+      "day_number": 3,
+      "time_slot": "afternoon",
+      "place_id": "alddreu-airfield",
+      "place_name": "알뜨르비행장",
+      "category": "culture",
+      "area": "서귀포 서부",
+      "notes": "알뜨르비행장은 대정읍에서 근대 역사 유적을 둘러보고 싶을 때 좋아요.",
+      "travel_minutes_from_previous": 18,
+      "average_cost_krw": 0,
+      "reasons": [
+        {
+          "code": "companion_fit",
+          "label": "친구 여행에 잘 맞아요"
+        },
+        {
+          "code": "time_fit",
+          "label": "오후에 가기 좋아요"
+        },
+        {
+          "code": "pace_fit",
+          "label": "원하신 여행 속도에 맞아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "yongmeori-coast",
+          "place_name": "용머리해안",
+          "category": "nature",
+          "area": "서귀포 서부",
+          "notes": "용머리해안은 해안 절벽을 따라 걷는 코스예요. 날씨에 따라 출입이 통제될 수 있어서 방문 전에 확인하면 좋아요.\n산방굴사(산방산) 쪽과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": 2000,
+          "booking": null,
+          "latitude": 33.2317,
+          "longitude": 126.3151
+        },
+        {
+          "place_id": "camellia-hill",
+          "place_name": "카멜리아힐",
+          "category": "nature",
+          "area": "서귀포 서부",
+          "notes": "카멜리아힐은 사진으로 남기기 좋은 장면을 일정에 더하고 싶을 때 만족도가 높아요.",
+          "average_cost_krw": 10000,
+          "booking": null,
+          "latitude": 33.2898683072143,
+          "longitude": 126.368254661009
+        },
+        {
+          "place_id": "bonte-museum",
+          "place_name": "본태박물관",
+          "category": "culture",
+          "area": "서귀포 서부",
+          "notes": "본태박물관은 안덕면에서 실내 전시를 보고 싶을 때 잘 맞아요. 상설전시 성인 요금이 30,000원이에요.",
+          "average_cost_krw": 30000,
+          "booking": null,
+          "latitude": 33.30401,
+          "longitude": 126.392545
+        }
+      ],
+      "booking": null,
+      "latitude": 33.2091,
+      "longitude": 126.2785
+    },
+    {
+      "day_number": 3,
+      "time_slot": "evening",
+      "place_id": "songaksan",
+      "place_name": "송악산",
+      "category": "nature",
+      "area": "서귀포 서부",
+      "notes": "송악산은 대정읍 일대에서 자연경관을 즐기고 싶을 때 좋아요. 바람이 센 편이라 겉옷을 챙기면 좋아요.",
+      "travel_minutes_from_previous": 6,
+      "average_cost_krw": 0,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "직전 장소에서 6분"
+        },
+        {
+          "code": "time_fit",
+          "label": "저녁에 가기 좋아요"
+        },
+        {
+          "code": "budget_fit",
+          "label": "예산 범위 안이에요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "saebyeol-oreum",
+          "place_name": "새별오름",
+          "category": "nature",
+          "area": "제주 서부",
+          "notes": "새별오름은 제주 서부 일정 끝에 풍경을 조금 더 크게 보고 싶을 때 마무리 카드로 잘 어울려요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 33.3663,
+          "longitude": 126.3576
+        },
+        {
+          "place_id": "saeyeongyo-saeseom",
+          "place_name": "새섬·새연교",
+          "category": "relax",
+          "area": "서귀포 서부",
+          "notes": "새섬·새연교는 서귀포에서 랜드마크 다리를 보고 싶을 때 잘 맞아요. 조명 시간은 달라질 수 있어요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2378293118,
+          "longitude": 126.559612034
+        },
+        {
+          "place_id": "hyeopjae-beach",
+          "place_name": "협재해수욕장",
+          "category": "relax",
+          "area": "제주 서부",
+          "notes": "협재해수욕장은 일정을 너무 빽빽하게 채우지 않고 조금 더 여유 있게 풀고 싶을 때 좋아요.\n서귀포 서부 안에서 묶어 다니기 좋아요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 33.393776477,
+          "longitude": 126.239441896
+        }
+      ],
+      "booking": null,
+      "latitude": 33.1989,
+      "longitude": 126.2903
+    },
+    {
+      "day_number": 4,
+      "time_slot": "morning",
+      "place_id": "osulloc",
+      "place_name": "오설록 티뮤지엄",
+      "category": "culture",
+      "area": "서귀포 서부",
+      "notes": "오설록 티뮤지엄은 서귀포 서부 동선에서 먹거리와 분위기를 함께 즐기고 싶을 때 잘 어울려요.\n서귀포 서부 안에서 묶어 다니기 좋아요.",
+      "travel_minutes_from_previous": null,
+      "average_cost_krw": null,
+      "reasons": [
+        {
+          "code": "companion_fit",
+          "label": "친구 여행에 잘 맞아요"
+        },
+        {
+          "code": "time_fit",
+          "label": "오전에 가기 좋아요"
+        },
+        {
+          "code": "pace_fit",
+          "label": "원하신 여행 속도에 맞아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "bonte-museum",
+          "place_name": "본태박물관",
+          "category": "culture",
+          "area": "서귀포 서부",
+          "notes": "본태박물관은 안덕면에서 실내 전시를 보고 싶을 때 잘 맞아요. 상설전시 성인 요금이 30,000원이에요.",
+          "average_cost_krw": 30000,
+          "booking": null,
+          "latitude": 33.30401,
+          "longitude": 126.392545
+        },
+        {
+          "place_id": "camellia-hill",
+          "place_name": "카멜리아힐",
+          "category": "nature",
+          "area": "서귀포 서부",
+          "notes": "카멜리아힐은 사진으로 남기기 좋은 장면을 일정에 더하고 싶을 때 만족도가 높아요.",
+          "average_cost_krw": 10000,
+          "booking": null,
+          "latitude": 33.2898683072143,
+          "longitude": 126.368254661009
+        },
+        {
+          "place_id": "hallim-park",
+          "place_name": "한림공원",
+          "category": "nature",
+          "area": "제주 서부",
+          "notes": "한림공원은 제주 일정에 자연 풍경을 부드럽게 섞고 싶을 때 잘 맞아요.",
+          "average_cost_krw": 15000,
+          "booking": null,
+          "latitude": 33.3886659647,
+          "longitude": 126.2415557152
+        }
+      ],
+      "booking": null,
+      "latitude": 33.3060818422347,
+      "longitude": 126.289392182586
+    },
+    {
+      "day_number": 4,
+      "time_slot": "afternoon",
+      "place_id": "jeju-glass-castle",
+      "place_name": "제주 유리의성",
+      "category": "culture",
+      "area": "제주 서부",
+      "notes": "제주 유리의성은 제주 서부에서 날씨 영향을 덜 받는 코스를 하나 더 넣고 싶을 때 잘 맞아요.",
+      "travel_minutes_from_previous": 7,
+      "average_cost_krw": 9000,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "직전 장소에서 7분"
+        },
+        {
+          "code": "companion_fit",
+          "label": "친구 여행에 잘 맞아요"
+        },
+        {
+          "code": "time_fit",
+          "label": "오후에 가기 좋아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "bonte-museum",
+          "place_name": "본태박물관",
+          "category": "culture",
+          "area": "서귀포 서부",
+          "notes": "본태박물관은 안덕면에서 실내 전시를 보고 싶을 때 잘 맞아요. 상설전시 성인 요금이 30,000원이에요.",
+          "average_cost_krw": 30000,
+          "booking": null,
+          "latitude": 33.30401,
+          "longitude": 126.392545
+        },
+        {
+          "place_id": "camellia-hill",
+          "place_name": "카멜리아힐",
+          "category": "nature",
+          "area": "서귀포 서부",
+          "notes": "카멜리아힐은 사진으로 남기기 좋은 장면을 일정에 더하고 싶을 때 만족도가 높아요.",
+          "average_cost_krw": 10000,
+          "booking": null,
+          "latitude": 33.2898683072143,
+          "longitude": 126.368254661009
+        },
+        {
+          "place_id": "saebyeol-oreum",
+          "place_name": "새별오름",
+          "category": "nature",
+          "area": "제주 서부",
+          "notes": "새별오름은 제주 서부 일정 끝에 풍경을 조금 더 크게 보고 싶을 때 마무리 카드로 잘 어울려요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 33.3663,
+          "longitude": 126.3576
+        }
+      ],
+      "booking": null,
+      "latitude": 33.31458,
+      "longitude": 126.27366
+    },
+    {
+      "day_number": 4,
+      "time_slot": "evening",
+      "place_id": "arte-museum-jeju",
+      "place_name": "ARTE Museum Jeju",
+      "category": "culture",
+      "area": "제주 서부",
+      "notes": "ARTE Museum Jeju는 제주 서부 일정에 실내 체험과 사진 포인트를 함께 넣고 싶을 때 잘 어울려요.",
+      "travel_minutes_from_previous": 44,
+      "average_cost_krw": 18000,
+      "reasons": [
+        {
+          "code": "time_fit",
+          "label": "저녁에 가기 좋아요"
+        },
+        {
+          "code": "pace_fit",
+          "label": "원하신 여행 속도에 맞아요"
+        },
+        {
+          "code": "budget_fit",
+          "label": "예산 범위 안이에요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "saebyeol-oreum",
+          "place_name": "새별오름",
+          "category": "nature",
+          "area": "제주 서부",
+          "notes": "새별오름은 제주 서부 일정 끝에 풍경을 조금 더 크게 보고 싶을 때 마무리 카드로 잘 어울려요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 33.3663,
+          "longitude": 126.3576
+        },
+        {
+          "place_id": "hyeopjae-beach",
+          "place_name": "협재해수욕장",
+          "category": "relax",
+          "area": "제주 서부",
+          "notes": "협재해수욕장은 일정을 너무 빽빽하게 채우지 않고 조금 더 여유 있게 풀고 싶을 때 좋아요.\n서귀포 서부 안에서 묶어 다니기 좋아요.",
+          "average_cost_krw": 0,
+          "booking": null,
+          "latitude": 33.393776477,
+          "longitude": 126.239441896
+        },
+        {
+          "place_id": "aewol-cafe",
+          "place_name": "애월 카페거리",
+          "category": "relax",
+          "area": "제주 서부",
+          "notes": "애월 카페거리는 제주 서부 동선에서 먹거리와 분위기를 함께 즐기고 싶을 때 잘 어울려요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.4592,
+          "longitude": 126.3106
+        }
+      ],
+      "booking": null,
+      "latitude": 33.39669,
+      "longitude": 126.34498
+    }
+  ],
+  "day_duration_warnings": [
+    {
+      "day_number": 2,
+      "estimated_total_minutes": 1067,
+      "message": "2일차 예상 총 소요시간이 약 17.8시간으로 10시간이 넘어요. 장소를 줄이는 걸 추천해요."
+    },
+    {
+      "day_number": 3,
+      "estimated_total_minutes": 621,
+      "message": "3일차 예상 총 소요시간이 약 10.3시간으로 10시간이 넘어요. 장소를 줄이는 걸 추천해요."
+    },
+    {
+      "day_number": 4,
+      "estimated_total_minutes": 686,
+      "message": "4일차 예상 총 소요시간이 약 11.4시간으로 10시간이 넘어요. 장소를 줄이는 걸 추천해요."
+    }
+  ],
+  "closed_day_exclusions": [],
+  "weather_alerts": [],
+  "weather_status": [
+    {
+      "day_number": 1,
+      "date": null,
+      "status": "no_start_date",
+      "condition": null,
+      "min_temp_c": null,
+      "max_temp_c": null
+    },
+    {
+      "day_number": 2,
+      "date": null,
+      "status": "no_start_date",
+      "condition": null,
+      "min_temp_c": null,
+      "max_temp_c": null
+    },
+    {
+      "day_number": 3,
+      "date": null,
+      "status": "no_start_date",
+      "condition": null,
+      "min_temp_c": null,
+      "max_temp_c": null
+    },
+    {
+      "day_number": 4,
+      "date": null,
+      "status": "no_start_date",
+      "condition": null,
+      "min_temp_c": null,
+      "max_temp_c": null
+    }
+  ],
+  "accommodation_recommendation": {
+    "id": "2626708",
+    "name": "해성파크텔",
+    "city": "jeju",
+    "area": "jungmun-andeok",
+    "latitude": 33.2523116402,
+    "longitude": 126.4213570284,
+    "content_id": "2626708",
+    "accommodation_type": "호스텔",
+    "amenities": [
+      "주차가능",
+      "취사가능",
+      "바비큐"
+    ],
+    "budget_level": [
+      "low",
+      "medium"
+    ],
+    "budget_level_estimated": true,
+    "suitable_for": [
+      "solo",
+      "friend"
+    ],
+    "checkin_time": "15:00",
+    "checkout_time": "12:00",
+    "view": null,
+    "average_price_krw": null
+  },
+  "accommodation_alternatives": [
+    {
+      "id": "143025",
+      "name": "롯데호텔 제주",
+      "city": "jeju",
+      "area": "jungmun-andeok",
+      "latitude": 33.2486848734,
+      "longitude": 126.4105127718,
+      "content_id": "143025",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium",
+        "high"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2819964",
+      "name": "그랜드 조선 제주",
+      "city": "jeju",
+      "area": "jungmun-andeok",
+      "latitude": 33.2524,
+      "longitude": 126.4081,
+      "content_id": "2819964",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium",
+        "high"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2498637",
+      "name": "용산 제주유스호스텔",
+      "city": "jeju",
+      "area": "jungmun-andeok",
+      "latitude": 33.2434191225,
+      "longitude": 126.4509341451,
+      "content_id": "2498637",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "주차가능",
+        "취사가능"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    }
+  ],
+  "accommodation_stays": [
+    {
+      "stay_index": 0,
+      "start_night": 1,
+      "nights": 1,
+      "day_numbers": [
+        1,
+        2
+      ],
+      "accommodation": {
+        "id": "2626708",
+        "name": "해성파크텔",
+        "city": "jeju",
+        "area": "jungmun-andeok",
+        "latitude": 33.2523116402,
+        "longitude": 126.4213570284,
+        "content_id": "2626708",
+        "accommodation_type": "호스텔",
+        "amenities": [
+          "주차가능",
+          "취사가능",
+          "바비큐"
+        ],
+        "budget_level": [
+          "low",
+          "medium"
+        ],
+        "budget_level_estimated": true,
+        "suitable_for": [
+          "solo",
+          "friend"
+        ],
+        "checkin_time": "15:00",
+        "checkout_time": "12:00",
+        "view": null,
+        "average_price_krw": null
+      },
+      "alternatives": [
+        {
+          "id": "143025",
+          "name": "롯데호텔 제주",
+          "city": "jeju",
+          "area": "jungmun-andeok",
+          "latitude": 33.2486848734,
+          "longitude": 126.4105127718,
+          "content_id": "143025",
+          "accommodation_type": "호텔",
+          "amenities": [
+            "주차가능"
+          ],
+          "budget_level": [
+            "medium",
+            "high"
+          ],
+          "budget_level_estimated": true,
+          "suitable_for": [
+            "solo",
+            "couple",
+            "friend",
+            "family"
+          ],
+          "checkin_time": "15:00",
+          "checkout_time": "11:00",
+          "view": null,
+          "average_price_krw": null
+        },
+        {
+          "id": "2819964",
+          "name": "그랜드 조선 제주",
+          "city": "jeju",
+          "area": "jungmun-andeok",
+          "latitude": 33.2524,
+          "longitude": 126.4081,
+          "content_id": "2819964",
+          "accommodation_type": "호텔",
+          "amenities": [
+            "주차가능"
+          ],
+          "budget_level": [
+            "medium",
+            "high"
+          ],
+          "budget_level_estimated": true,
+          "suitable_for": [
+            "solo",
+            "couple",
+            "friend",
+            "family"
+          ],
+          "checkin_time": "15:00",
+          "checkout_time": "11:00",
+          "view": null,
+          "average_price_krw": null
+        },
+        {
+          "id": "2498637",
+          "name": "용산 제주유스호스텔",
+          "city": "jeju",
+          "area": "jungmun-andeok",
+          "latitude": 33.2434191225,
+          "longitude": 126.4509341451,
+          "content_id": "2498637",
+          "accommodation_type": "호스텔",
+          "amenities": [
+            "주차가능",
+            "취사가능"
+          ],
+          "budget_level": [
+            "low",
+            "medium"
+          ],
+          "budget_level_estimated": true,
+          "suitable_for": [
+            "solo",
+            "friend"
+          ],
+          "checkin_time": "15:00",
+          "checkout_time": "12:00",
+          "view": null,
+          "average_price_krw": null
+        }
+      ]
+    },
+    {
+      "stay_index": 1,
+      "start_night": 2,
+      "nights": 2,
+      "day_numbers": [
+        2,
+        3,
+        4
+      ],
+      "accommodation": {
+        "id": "2561909",
+        "name": "제주신화월드 호텔 앤 리조트 메리어트관",
+        "city": "jeju",
+        "area": "jungmun-andeok",
+        "latitude": 33.30723203976931,
+        "longitude": 126.31973665348082,
+        "content_id": "2561909",
+        "accommodation_type": "호텔",
+        "amenities": [
+          "주차가능",
+          "음료서비스",
+          "피트니스"
+        ],
+        "budget_level": [
+          "medium",
+          "high"
+        ],
+        "budget_level_estimated": true,
+        "suitable_for": [
+          "solo",
+          "couple",
+          "friend",
+          "family"
+        ],
+        "checkin_time": "15:00",
+        "checkout_time": "11:00",
+        "view": null,
+        "average_price_krw": null
+      },
+      "alternatives": [
+        {
+          "id": "2561880",
+          "name": "제주신화월드 호텔 앤 리조트 랜딩관",
+          "city": "jeju",
+          "area": "jungmun-andeok",
+          "latitude": 33.3056620785,
+          "longitude": 126.3175384996,
+          "content_id": "2561880",
+          "accommodation_type": "호텔",
+          "amenities": [
+            "주차가능"
+          ],
+          "budget_level": [
+            "medium",
+            "high"
+          ],
+          "budget_level_estimated": true,
+          "suitable_for": [
+            "solo",
+            "couple",
+            "friend",
+            "family"
+          ],
+          "checkin_time": "15:00",
+          "checkout_time": "11:00",
+          "view": null,
+          "average_price_krw": null
+        },
+        {
+          "id": "1894943",
+          "name": "포도호텔",
+          "city": "jeju",
+          "area": "seogwipo-west",
+          "latitude": 33.3178733106,
+          "longitude": 126.3875196113,
+          "content_id": "1894943",
+          "accommodation_type": "호텔",
+          "amenities": [
+            "주차가능"
+          ],
+          "budget_level": [
+            "high"
+          ],
+          "budget_level_estimated": true,
+          "suitable_for": [
+            "solo",
+            "couple",
+            "friend",
+            "family"
+          ],
+          "checkin_time": "15:00",
+          "checkout_time": "11:00",
+          "view": null,
+          "average_price_krw": null
+        },
+        {
+          "id": "3084988",
+          "name": "아덴힐리조트&골프",
+          "city": "jeju",
+          "area": "west-jeju",
+          "latitude": 33.348127981,
+          "longitude": 126.3672651377,
+          "content_id": "3084988",
+          "accommodation_type": "콘도미니엄",
+          "amenities": [
+            "주차가능",
+            "취사가능",
+            "체육시설",
+            "사우나",
+            "음료서비스",
+            "노래방",
+            "대중목욕탕"
+          ],
+          "budget_level": [
+            "medium",
+            "high"
+          ],
+          "budget_level_estimated": true,
+          "suitable_for": [
+            "couple",
+            "family",
+            "friend"
+          ],
+          "checkin_time": "15:00",
+          "checkout_time": "11:00",
+          "view": null,
+          "average_price_krw": null
+        }
+      ]
+    }
+  ],
+  "accommodation_split_note": null,
+  "meal_recommendations": [
+    {
+      "day_number": 1,
+      "meal_type": "lunch",
+      "place_id": "jeju-restaurant-seogwipowest-south-bounder",
+      "place_name": "사우스바운더",
+      "area": "서귀포 서부",
+      "notes": "",
+      "travel_minutes_from_previous": 5,
+      "hours_unverified": false,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "직전 장소에서 5분"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "jeju-restaurant-seogwipowest-gozipdolwuruk",
+          "place_name": "고집돌우럭 중문점",
+          "category": "food",
+          "area": "서귀포 서부",
+          "notes": "여미지식물원과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2579173,
+          "longitude": 126.4168242
+        },
+        {
+          "place_id": "jeju-restaurant-seogwipowest-theparkview",
+          "place_name": "더파크뷰",
+          "category": "food",
+          "area": "서귀포 서부",
+          "notes": "여미지식물원과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2471631,
+          "longitude": 126.4079553
+        },
+        {
+          "place_id": "jeju-restaurant-seogwipowest-jungmun-doldam-heukdwaeji",
+          "place_name": "중문돌담흑돼지",
+          "category": "food",
+          "area": "서귀포 서부",
+          "notes": "여미지식물원과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2577671,
+          "longitude": 126.4132332
+        }
+      ],
+      "latitude": 33.2565309,
+      "longitude": 126.4026394
+    },
+    {
+      "day_number": 1,
+      "meal_type": "dinner",
+      "place_id": "jeju-restaurant-seogwipowest-jungmun-sudu-ribomal",
+      "place_name": "중문수두리보말칼국수",
+      "area": "서귀포 서부",
+      "notes": "",
+      "travel_minutes_from_previous": 5,
+      "hours_unverified": false,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "직전 장소에서 5분"
+        },
+        {
+          "code": "time_fit",
+          "label": "저녁에 가기 좋아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "jeju-restaurant-seogwipowest-gozipdolwuruk",
+          "place_name": "고집돌우럭 중문점",
+          "category": "food",
+          "area": "서귀포 서부",
+          "notes": "제주 테디베어뮤지엄과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2579173,
+          "longitude": 126.4168242
+        },
+        {
+          "place_id": "jeju-restaurant-seogwipowest-theparkview",
+          "place_name": "더파크뷰",
+          "category": "food",
+          "area": "서귀포 서부",
+          "notes": "제주 테디베어뮤지엄과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2471631,
+          "longitude": 126.4079553
+        },
+        {
+          "place_id": "jeju-restaurant-seogwipowest-jungmun-doldam-heukdwaeji",
+          "place_name": "중문돌담흑돼지",
+          "category": "food",
+          "area": "서귀포 서부",
+          "notes": "제주 테디베어뮤지엄과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2577671,
+          "longitude": 126.4132332
+        }
+      ],
+      "latitude": 33.2515765,
+      "longitude": 126.4251078
+    },
+    {
+      "day_number": 2,
+      "meal_type": "lunch",
+      "place_id": "jeju-restaurant-seongsan-geuriunbada",
+      "place_name": "그리운바다성산포",
+      "area": "성산",
+      "notes": "",
+      "travel_minutes_from_previous": 7,
+      "hours_unverified": false,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "직전 장소에서 7분"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "jeju-restaurant-seongsan-willala",
+          "place_name": "윌랄라",
+          "category": "food",
+          "area": "성산",
+          "notes": "성산일출봉과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.4628445,
+          "longitude": 126.9329878
+        },
+        {
+          "place_id": "jeju-restaurant-seongsan-matna-sikdang",
+          "place_name": "맛나식당",
+          "category": "food",
+          "area": "성산",
+          "notes": "성산일출봉과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.4485794,
+          "longitude": 126.9160712
+        },
+        {
+          "place_id": "jeju-restaurant-seongsan-godeungeo-ssambap",
+          "place_name": "고등어쌈밥",
+          "category": "food",
+          "area": "성산",
+          "notes": "성산일출봉과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.4643345,
+          "longitude": 126.9358292
+        }
+      ],
+      "latitude": 33.4698032,
+      "longitude": 126.9299962
+    },
+    {
+      "day_number": 2,
+      "meal_type": "dinner",
+      "place_id": "jeju-restaurant-seongsan-bokjassi-yeontan",
+      "place_name": "복자씨연탄구이",
+      "area": "성산",
+      "notes": "해녀박물관에서 걸어서 이동할 수 있어요.",
+      "travel_minutes_from_previous": 31,
+      "hours_unverified": false,
+      "reasons": [
+        {
+          "code": "time_fit",
+          "label": "저녁에 가기 좋아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "jeju-restaurant-seongsan-willala",
+          "place_name": "윌랄라",
+          "category": "food",
+          "area": "성산",
+          "notes": "해녀박물관에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.4628445,
+          "longitude": 126.9329878
+        },
+        {
+          "place_id": "jeju-restaurant-seongsan-matna-sikdang",
+          "place_name": "맛나식당",
+          "category": "food",
+          "area": "성산",
+          "notes": "해녀박물관에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.4485794,
+          "longitude": 126.9160712
+        },
+        {
+          "place_id": "jeju-restaurant-seongsan-godeungeo-ssambap",
+          "place_name": "고등어쌈밥",
+          "category": "food",
+          "area": "성산",
+          "notes": "해녀박물관에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.4643345,
+          "longitude": 126.9358292
+        }
+      ],
+      "latitude": 33.4692355,
+      "longitude": 126.9198688
+    },
+    {
+      "day_number": 3,
+      "meal_type": "lunch",
+      "place_id": "jeju-restaurant-tour-2783376",
+      "place_name": "순천미향 제주산방산본점",
+      "area": "서귀포 서부",
+      "notes": "",
+      "travel_minutes_from_previous": 4,
+      "hours_unverified": false,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "직전 장소에서 4분"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "jeju-restaurant-tour-4071129",
+          "place_name": "코바라멘",
+          "category": "food",
+          "area": "서귀포 서부",
+          "notes": "산방굴사(산방산) 쪽과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2338148223,
+          "longitude": 126.3103562507
+        },
+        {
+          "place_id": "jeju-restaurant-tour-2847791",
+          "place_name": "사계의시간",
+          "category": "food",
+          "area": "서귀포 서부",
+          "notes": "산방굴사(산방산) 쪽과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2322454224,
+          "longitude": 126.3089977789
+        },
+        {
+          "place_id": "jeju-restaurant-seogwipowest-gozipdolwuruk",
+          "place_name": "고집돌우럭 중문점",
+          "category": "food",
+          "area": "서귀포 서부",
+          "notes": "산방굴사(산방산)에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2579173,
+          "longitude": 126.4168242
+        }
+      ],
+      "latitude": 33.235700651,
+      "longitude": 126.312494621
+    },
+    {
+      "day_number": 3,
+      "meal_type": "dinner",
+      "place_id": "jeju-restaurant-tour-404180",
+      "place_name": "진미명가",
+      "area": "서귀포 서부",
+      "notes": "",
+      "travel_minutes_from_previous": 13,
+      "hours_unverified": false,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "직전 장소에서 13분"
+        },
+        {
+          "code": "time_fit",
+          "label": "저녁에 가기 좋아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "jeju-restaurant-tour-4071129",
+          "place_name": "코바라멘",
+          "category": "food",
+          "area": "서귀포 서부",
+          "notes": "알뜨르비행장과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2338148223,
+          "longitude": 126.3103562507
+        },
+        {
+          "place_id": "jeju-restaurant-tour-2847791",
+          "place_name": "사계의시간",
+          "category": "food",
+          "area": "서귀포 서부",
+          "notes": "알뜨르비행장과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2322454224,
+          "longitude": 126.3089977789
+        },
+        {
+          "place_id": "jeju-restaurant-seogwipowest-gozipdolwuruk",
+          "place_name": "고집돌우럭 중문점",
+          "category": "food",
+          "area": "서귀포 서부",
+          "notes": "알뜨르비행장에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2579173,
+          "longitude": 126.4168242
+        }
+      ],
+      "latitude": 33.2283217239,
+      "longitude": 126.3076061164
+    },
+    {
+      "day_number": 4,
+      "meal_type": "lunch",
+      "place_id": "jeju-restaurant-tour-2871897",
+      "place_name": "뱅인타코 제주본점",
+      "area": "서귀포 서부",
+      "notes": "",
+      "travel_minutes_from_previous": 8,
+      "hours_unverified": false,
+      "reasons": [
+        {
+          "code": "near_previous",
+          "label": "직전 장소에서 8분"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "jeju-restaurant-tour-4071129",
+          "place_name": "코바라멘",
+          "category": "food",
+          "area": "서귀포 서부",
+          "notes": "오설록 티뮤지엄과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2338148223,
+          "longitude": 126.3103562507
+        },
+        {
+          "place_id": "jeju-restaurant-tour-2847791",
+          "place_name": "사계의시간",
+          "category": "food",
+          "area": "서귀포 서부",
+          "notes": "오설록 티뮤지엄과 같은 권역이라 이동이 짧아요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2322454224,
+          "longitude": 126.3089977789
+        },
+        {
+          "place_id": "jeju-restaurant-seogwipowest-gozipdolwuruk",
+          "place_name": "고집돌우럭 중문점",
+          "category": "food",
+          "area": "서귀포 서부",
+          "notes": "오설록 티뮤지엄에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2579173,
+          "longitude": 126.4168242
+        }
+      ],
+      "latitude": 33.2886026732,
+      "longitude": 126.2826099295
+    },
+    {
+      "day_number": 4,
+      "meal_type": "dinner",
+      "place_id": "jeju-restaurant-tour-2837142",
+      "place_name": "동광메밀짬뽕",
+      "area": "서귀포 서부",
+      "notes": "",
+      "travel_minutes_from_previous": 28,
+      "hours_unverified": false,
+      "reasons": [
+        {
+          "code": "time_fit",
+          "label": "저녁에 가기 좋아요"
+        }
+      ],
+      "alternatives": [
+        {
+          "place_id": "jeju-restaurant-seogwipowest-jungmun-doldam-heukdwaeji",
+          "place_name": "중문돌담흑돼지",
+          "category": "food",
+          "area": "서귀포 서부",
+          "notes": "제주 유리의성에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2577671,
+          "longitude": 126.4132332
+        },
+        {
+          "place_id": "jeju-restaurant-seogwipowest-gozipdolwuruk",
+          "place_name": "고집돌우럭 중문점",
+          "category": "food",
+          "area": "서귀포 서부",
+          "notes": "제주 유리의성에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2579173,
+          "longitude": 126.4168242
+        },
+        {
+          "place_id": "jeju-restaurant-seogwipowest-theparkview",
+          "place_name": "더파크뷰",
+          "category": "food",
+          "area": "서귀포 서부",
+          "notes": "제주 유리의성에서 걸어서 이동할 수 있어요.",
+          "average_cost_krw": null,
+          "booking": null,
+          "latitude": 33.2471631,
+          "longitude": 126.4079553
+        }
+      ],
+      "latitude": 33.3105401917,
+      "longitude": 126.3497119467
+    }
+  ],
+  "estimated_cost": {
+    "min_krw": 112200,
+    "max_krw": 232200,
+    "priced_place_count": 10,
+    "unpriced_place_count": 2,
+    "accommodation_included": false,
+    "nights": 3,
+    "travelers": 2
+  },
+  "day_travel": [
+    {
+      "day_number": 1,
+      "legs": [
+        {
+          "day_number": 1,
+          "from_name": "해성파크텔",
+          "to_name": "여미지식물원",
+          "from_kind": "accommodation",
+          "to_kind": "place",
+          "distance_km": 0.63,
+          "options": [
+            {
+              "mode": "walk",
+              "minutes": 12
+            },
+            {
+              "mode": "transit",
+              "minutes": 13
+            },
+            {
+              "mode": "car",
+              "minutes": 9
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 1,
+          "from_name": "여미지식물원",
+          "to_name": "사우스바운더",
+          "from_kind": "place",
+          "to_kind": "meal",
+          "distance_km": 1.22,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 16
+            },
+            {
+              "mode": "car",
+              "minutes": 9
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 1,
+          "from_name": "사우스바운더",
+          "to_name": "제주 테디베어뮤지엄",
+          "from_kind": "meal",
+          "to_kind": "place",
+          "distance_km": 1.14,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 16
+            },
+            {
+              "mode": "car",
+              "minutes": 9
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 1,
+          "from_name": "제주 테디베어뮤지엄",
+          "to_name": "중문수두리보말칼국수",
+          "from_kind": "place",
+          "to_kind": "meal",
+          "distance_km": 1.22,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 16
+            },
+            {
+              "mode": "car",
+              "minutes": 9
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 1,
+          "from_name": "중문수두리보말칼국수",
+          "to_name": "중문색달해변",
+          "from_kind": "meal",
+          "to_kind": "place",
+          "distance_km": 1.46,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 18
+            },
+            {
+              "mode": "car",
+              "minutes": 10
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 1,
+          "from_name": "중문색달해변",
+          "to_name": "해성파크텔",
+          "from_kind": "place",
+          "to_kind": "accommodation",
+          "distance_km": 1.21,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 16
+            },
+            {
+              "mode": "car",
+              "minutes": 9
+            }
+          ],
+          "source": "estimate"
+        }
+      ],
+      "transit_total_minutes": 94,
+      "car_total_minutes": 55,
+      "expected_leg_count": 6,
+      "missing_leg_count": 0
+    },
+    {
+      "day_number": 2,
+      "legs": [
+        {
+          "day_number": 2,
+          "from_name": "해성파크텔",
+          "to_name": "성산일출봉",
+          "from_kind": "accommodation",
+          "to_kind": "place",
+          "distance_km": 53.46,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 288
+            },
+            {
+              "mode": "car",
+              "minutes": 72
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 2,
+          "from_name": "성산일출봉",
+          "to_name": "그리운바다성산포",
+          "from_kind": "place",
+          "to_kind": "meal",
+          "distance_km": 1.68,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 19
+            },
+            {
+              "mode": "car",
+              "minutes": 10
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 2,
+          "from_name": "그리운바다성산포",
+          "to_name": "해녀박물관",
+          "from_kind": "meal",
+          "to_kind": "place",
+          "distance_km": 8.59,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 55
+            },
+            {
+              "mode": "car",
+              "minutes": 18
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 2,
+          "from_name": "해녀박물관",
+          "to_name": "복자씨연탄구이",
+          "from_kind": "place",
+          "to_kind": "meal",
+          "distance_km": 7.99,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 52
+            },
+            {
+              "mode": "car",
+              "minutes": 18
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 2,
+          "from_name": "복자씨연탄구이",
+          "to_name": "월정리 해변",
+          "from_kind": "meal",
+          "to_kind": "place",
+          "distance_km": 14.77,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 87
+            },
+            {
+              "mode": "car",
+              "minutes": 26
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 2,
+          "from_name": "월정리 해변",
+          "to_name": "제주신화월드 호텔 앤 리조트 메리어트관",
+          "from_kind": "place",
+          "to_kind": "accommodation",
+          "distance_km": 52.26,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 282
+            },
+            {
+              "mode": "car",
+              "minutes": 71
+            }
+          ],
+          "source": "estimate"
+        }
+      ],
+      "transit_total_minutes": 783,
+      "car_total_minutes": 215,
+      "expected_leg_count": 6,
+      "missing_leg_count": 0
+    },
+    {
+      "day_number": 3,
+      "legs": [
+        {
+          "day_number": 3,
+          "from_name": "제주신화월드 호텔 앤 리조트 메리어트관",
+          "to_name": "산방굴사(산방산)",
+          "from_kind": "accommodation",
+          "to_kind": "place",
+          "distance_km": 7.81,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 51
+            },
+            {
+              "mode": "car",
+              "minutes": 17
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 3,
+          "from_name": "산방굴사(산방산)",
+          "to_name": "순천미향 제주산방산본점",
+          "from_kind": "place",
+          "to_kind": "meal",
+          "distance_km": 0.19,
+          "options": [
+            {
+              "mode": "walk",
+              "minutes": 4
+            },
+            {
+              "mode": "transit",
+              "minutes": 11
+            },
+            {
+              "mode": "car",
+              "minutes": 8
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 3,
+          "from_name": "순천미향 제주산방산본점",
+          "to_name": "알뜨르비행장",
+          "from_kind": "meal",
+          "to_kind": "place",
+          "distance_km": 4.33,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 33
+            },
+            {
+              "mode": "car",
+              "minutes": 13
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 3,
+          "from_name": "알뜨르비행장",
+          "to_name": "진미명가",
+          "from_kind": "place",
+          "to_kind": "meal",
+          "distance_km": 3.45,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 28
+            },
+            {
+              "mode": "car",
+              "minutes": 12
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 3,
+          "from_name": "진미명가",
+          "to_name": "송악산",
+          "from_kind": "meal",
+          "to_kind": "place",
+          "distance_km": 3.65,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 29
+            },
+            {
+              "mode": "car",
+              "minutes": 12
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 3,
+          "from_name": "송악산",
+          "to_name": "제주신화월드 호텔 앤 리조트 메리어트관",
+          "from_kind": "place",
+          "to_kind": "accommodation",
+          "distance_km": 12.35,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 74
+            },
+            {
+              "mode": "car",
+              "minutes": 23
+            }
+          ],
+          "source": "estimate"
+        }
+      ],
+      "transit_total_minutes": 219,
+      "car_total_minutes": 81,
+      "expected_leg_count": 6,
+      "missing_leg_count": 0
+    },
+    {
+      "day_number": 4,
+      "legs": [
+        {
+          "day_number": 4,
+          "from_name": "제주신화월드 호텔 앤 리조트 메리어트관",
+          "to_name": "오설록 티뮤지엄",
+          "from_kind": "accommodation",
+          "to_kind": "place",
+          "distance_km": 2.82,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 25
+            },
+            {
+              "mode": "car",
+              "minutes": 11
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 4,
+          "from_name": "오설록 티뮤지엄",
+          "to_name": "뱅인타코 제주본점",
+          "from_kind": "place",
+          "to_kind": "meal",
+          "distance_km": 2.04,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 21
+            },
+            {
+              "mode": "car",
+              "minutes": 10
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 4,
+          "from_name": "뱅인타코 제주본점",
+          "to_name": "제주 유리의성",
+          "from_kind": "meal",
+          "to_kind": "place",
+          "distance_km": 3.01,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 26
+            },
+            {
+              "mode": "car",
+              "minutes": 12
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 4,
+          "from_name": "제주 유리의성",
+          "to_name": "동광메밀짬뽕",
+          "from_kind": "place",
+          "to_kind": "meal",
+          "distance_km": 7.08,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 47
+            },
+            {
+              "mode": "car",
+              "minutes": 16
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 4,
+          "from_name": "동광메밀짬뽕",
+          "to_name": "ARTE Museum Jeju",
+          "from_kind": "meal",
+          "to_kind": "place",
+          "distance_km": 9.59,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 60
+            },
+            {
+              "mode": "car",
+              "minutes": 20
+            }
+          ],
+          "source": "estimate"
+        },
+        {
+          "day_number": 4,
+          "from_name": "ARTE Museum Jeju",
+          "to_name": "제주신화월드 호텔 앤 리조트 메리어트관",
+          "from_kind": "place",
+          "to_kind": "accommodation",
+          "distance_km": 10.22,
+          "options": [
+            {
+              "mode": "transit",
+              "minutes": 63
+            },
+            {
+              "mode": "car",
+              "minutes": 20
+            }
+          ],
+          "source": "estimate"
+        }
+      ],
+      "transit_total_minutes": 242,
+      "car_total_minutes": 89,
+      "expected_leg_count": 6,
+      "missing_leg_count": 0
+    }
+  ],
+  "transport_by_day": null,
+  "arrival_period": null,
+  "departure_period": null,
+  "include_breakfast": false,
+  "day_summaries": [
+    {
+      "day_number": 1,
+      "place_count": 3,
+      "area_count": 1,
+      "activity_minutes": 360,
+      "travel_minutes": 94,
+      "travel_is_partial": false,
+      "transport_mode": null
+    },
+    {
+      "day_number": 2,
+      "place_count": 3,
+      "area_count": 2,
+      "activity_minutes": 420,
+      "travel_minutes": 783,
+      "travel_is_partial": false,
+      "transport_mode": null
+    },
+    {
+      "day_number": 3,
+      "place_count": 3,
+      "area_count": 1,
+      "activity_minutes": 360,
+      "travel_minutes": 219,
+      "travel_is_partial": false,
+      "transport_mode": null
+    },
+    {
+      "day_number": 4,
+      "place_count": 3,
+      "area_count": 2,
+      "activity_minutes": 360,
+      "travel_minutes": 242,
+      "travel_is_partial": false,
+      "transport_mode": null
+    }
+  ]
+}

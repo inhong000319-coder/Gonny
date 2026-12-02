@@ -6,7 +6,10 @@ import { expect, type Page, test } from "@playwright/test";
 //
 // 아래 셀렉터(.tc-result-layout 등)는 trip-create-form.tsx 코드를 보고
 // 짠 것으로, 이 세션에서 백엔드까지 함께 띄워 직접 실행/스크린샷까지
-// 확인하지는 못했다 - PR에 "확인 못함"으로 남긴다.
+// 확인하지는 못했다 - PR에 "확인 못함"으로 남긴다. 단, A-2/A-4와 분할
+// 숙소 시나리오는 map-results-fixture.spec.ts(응답 가로채기, 백엔드
+// 불필요)에서 실제로 통과를 확인했다 - 여기 남겨둔 버전은 "진짜 생성
+// 알고리즘이 돌아간 결과"로도 같은 동작을 한 번 더 확인하려는 목적이다.
 
 async function generateItinerary(page: Page, city: "seoul" | "busan" | "jeju", durationLabel: string) {
   await page.goto("/");
@@ -131,6 +134,10 @@ test.describe("결과 화면 지도 (백엔드 필요)", () => {
     // .gonny-map-pin-badge 텍스트가 "1"/"2"로 겹치지 않는지, 숙소가 바뀌는
     // 날의 선 구간(A-4)이 회색인지(map-share.spec.ts의 응답 가로채기
     // 버전으로는 핀/배지까지는 이미 확인함 - 실제 생성 플로우만 못함).
-    test.skip(true, "분할 숙소 트리거 UI를 이 세션에서 백엔드와 함께 확인하지 못함");
+    test.skip(
+      true,
+      "분할 숙소 트리거 UI를 이 세션에서 백엔드와 함께 확인하지 못함 - " +
+        "accommodation_split=\"two\" 응답으로는 map-results-fixture.spec.ts에서 핀/배지까지 확인함",
+    );
   });
 });

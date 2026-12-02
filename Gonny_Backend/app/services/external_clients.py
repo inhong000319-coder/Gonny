@@ -623,6 +623,46 @@ class TourApiClient:
             items = [items]
         return (items[0] if items else None), "ok"
 
+    def fetch_detail_image2(self, content_id: str) -> tuple[list[dict] | None, str]:
+        """Raw detailImage2 items (originimgurl, cpyrhtDivCd, imgname, ...)
+        for a content_id. Each image carries its OWN cpyrhtDivCd, which can
+        differ from detailCommon2's top-level firstimage/cpyrhtDivCd pair -
+        verified live (2026-12-03, contentId=126435/성산일출봉): common-level
+        cpyrhtDivCd was "Type1" but every detailImage2 image was "Type3".
+        Callers must check cpyrhtDivCd per image, never assume the
+        common-level value applies to every photo. Returns (items, status)."""
+        if not self.api_key:
+            return None, "api_error"
+
+        url = f"{self.base_url}/detailImage2"
+        params = {
+            "serviceKey": self.api_key,
+            "numOfRows": 10,
+            "pageNo": 1,
+            "MobileOS": "ETC",
+            "MobileApp": "Gonny",
+            "_type": "json",
+            "contentId": content_id,
+            "imageYN": "Y",
+        }
+        try:
+            with httpx.Client(timeout=8.0) as client:
+                resp = client.get(url, params=params)
+            if self._QUOTA_EXCEEDED_MARKER in resp.text:
+                return None, "quota_exceeded"
+            resp.raise_for_status()
+            payload = resp.json()["response"]
+            if payload["header"]["resultCode"] != "0000":
+                return None, "api_error"
+            body = payload["body"]["items"]
+            items = body["item"] if body else []
+        except Exception:
+            return None, "api_error"
+
+        if not isinstance(items, list):
+            items = [items]
+        return items, "ok"
+
     def fetch_lodging_candidates(self, city: str, num_rows: int = 50) -> list[dict] | None:
         """Browse-by-region listing of contentTypeId=32 (숙박) items for a
         city via areaBasedList2. Returns raw TourAPI items (title,

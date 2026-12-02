@@ -67,7 +67,7 @@
 }
 
 /* 피처드 포스트 - "하나를 크게" 보여주는 에디토리얼 카드. 장식 블롭/그라디언트
-   제거, 사진 대신 넓은 여백과 큰 제목으로 비중을 준다. */
+   제거, 대표 이미지가 없으면 넓은 여백과 큰 제목으로 비중을 준다. */
 .cm-feature-card {
   display: grid;
   gap: var(--space-3);
@@ -75,6 +75,48 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-surface);
   background: var(--surface);
+}
+
+/* 대표 이미지가 있을 때만 좌 텍스트/우 이미지 2단 - 사진 위에 글자를
+   얹지 않고 나란히 둔다. */
+.cm-feature-card--with-image {
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.cm-feature-body {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.cm-feature-card--with-image .cm-feature-body {
+  padding: var(--space-6);
+}
+
+.cm-feature-media {
+  align-self: stretch;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.cm-feature-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 1023px) {
+  .cm-feature-card--with-image {
+    grid-template-columns: 1fr;
+  }
+
+  .cm-feature-media {
+    aspect-ratio: 16 / 9;
+  }
 }
 
 .cm-feature-rank {
@@ -166,6 +208,26 @@
   text-align: center;
 }
 
+/* 인기글·새 기록·핫한 장소가 모두 비어 있을 때(A-3) - 세 섹션 틀 대신
+   화면 상단에 하나만. 박스 없이 왼쪽 정렬. */
+.cm-all-empty {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding: var(--space-6) 0;
+}
+
+.cm-all-empty h1 {
+  margin: 0;
+  font-size: var(--font-h1);
+  color: var(--text);
+}
+
+.cm-all-empty p {
+  margin: 0;
+  color: var(--muted);
+}
+
 /* 핫플레이스 - 1개는 크게, 나머지 3개는 작게(비대칭 타일). */
 .cm-place-grid {
   display: grid;
@@ -234,6 +296,16 @@
   color: var(--text);
   text-align: left;
   cursor: pointer;
+}
+
+/* 대표 이미지가 있는 행에만 붙는 72px 정사각 썸네일 - 없는 행은 grid의
+   auto 칸이 그냥 비어 있다. */
+.cm-latest-thumb {
+  width: 72px;
+  height: 72px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-panel);
+  object-fit: cover;
 }
 
 .cm-latest-list > button:last-child {

@@ -91,6 +91,10 @@ test.describe("공유 화면 지도 - 좌표 집계/번호 매기기 (응답 가
     await page.goto("/share/test-token-stays");
     const mapRoot = page.locator(".gonny-map-root.sp-map");
     await expect(mapRoot).toBeVisible({ timeout: 15000 });
+    // 핀은 지도 load 이후 별도 effect에서 붙는다 - "떠 있다"만으로는
+    // 아직 핀이 안 붙었을 수 있어 ready까지 기다려야 안정적이다(플레이키
+    // 발견, 세션 중 가끔 0개로 실패하는 것을 확인함).
+    await expect(mapRoot).toHaveAttribute("data-map-state", "ready", { timeout: 30000 });
 
     const accommodationPins = mapRoot.locator(".gonny-map-pin--accommodation");
     await expect(accommodationPins).toHaveCount(2);
@@ -126,6 +130,7 @@ test.describe("공유 화면 지도 - 좌표 집계/번호 매기기 (응답 가
     await page.goto("/share/test-token-single-stay");
     const mapRoot = page.locator(".gonny-map-root.sp-map");
     await expect(mapRoot).toBeVisible({ timeout: 15000 });
+    await expect(mapRoot).toHaveAttribute("data-map-state", "ready", { timeout: 30000 });
 
     const accommodationPin = mapRoot.locator(".gonny-map-pin--accommodation");
     await expect(accommodationPin).toHaveCount(1);

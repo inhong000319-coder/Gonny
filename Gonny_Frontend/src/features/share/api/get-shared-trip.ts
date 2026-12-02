@@ -21,6 +21,11 @@ export type SharedTripStay = {
   nights: number;
   accommodation_name: string;
   accommodation_type: string;
+  // 지도 숙소 핀 좌표 - 백엔드가 응답 시점에 accommodation_id로 숙소
+  // 카탈로그에서 채운다(isSharedTripStay는 이 필드를 검사하지 않으므로
+  // 원본 값이 그대로 통과한다). 못 찾으면 null.
+  latitude?: number | null;
+  longitude?: number | null;
 };
 
 export type SharedTripDetail = {

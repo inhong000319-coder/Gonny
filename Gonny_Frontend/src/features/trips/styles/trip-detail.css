@@ -75,6 +75,13 @@
   padding-bottom: 0;
 }
 
+/* 지도 핀 클릭 -> 스크롤된 항목의 1초 강조(결과 화면 .tc-map-flash와 같은 톤). */
+.td-map-flash {
+  background: var(--brand-soft);
+  transition: background var(--duration-slow) var(--ease-out);
+  border-radius: var(--radius-control);
+}
+
 .td-item-head {
   display: flex;
   align-items: baseline;

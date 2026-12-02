@@ -25,6 +25,7 @@ import { findStayForDay } from "../../features/trips/utils/day-accommodation";
 import { useTripDetailQuery } from "../../features/trips/hooks/use-trip-detail-query";
 import { LoadErrorCard } from "../../shared/components/ui/load-error-card";
 import { useDocumentTitle } from "../../shared/hooks/use-document-title";
+import type { TripStayOverview } from "../../shared/types/domain";
 
 type EditableItineraryItem = {
   id: number;
@@ -46,6 +47,12 @@ const timeSlotOptions = [
 
 const categoryOptions = ["관광", "식사", "카페", "쇼핑", "산책", "휴식", "체험"];
 
+// 지도 핀 id(공백 포함 가능)를 항목 카드의 id 속성으로 쓸 수 있게 한다
+// (trip-create-form.tsx의 같은 이름 헬퍼와 동일한 규칙).
+function htmlIdForMapPin(pinId: string): string {
+  return `map-pin-${pinId.replace(/\s+/g, "-")}`;
+}
+
 export function TripDetailPage() {
   const { tripId = "101" } = useParams();
   const queryClient = useQueryClient();
@@ -58,6 +65,11 @@ export function TripDetailPage() {
   const [editableItems, setEditableItems] = useState<EditableItineraryItem[]>([]);
   const [isPdfDownloading, setIsPdfDownloading] = useState(false);
   const [pdfError, setPdfError] = useState<string | null>(null);
+  // 지도 - 항목 hover로 핀을 강조하고(hoveredMapPinId), 핀 클릭으로 그
+  // 항목으로 스크롤+잠깐 강조한다(flashedMapPinId) - 결과 화면(A-3)과
+  // 같은 연동 규칙.
+  const [hoveredMapPinId, setHoveredMapPinId] = useState<string | null>(null);
+  const [flashedMapPinId, setFlashedMapPinId] = useState<string | null>(null);
   const [newItem, setNewItem] = useState<EditableItineraryItem>({
     id: 0,
     day_number: 1,
@@ -96,22 +108,60 @@ export function TripDetailPage() {
   }, [editableItems]);
 
   // 지도 핀 - "식사" 카테고리만 식사 핀(작은 원, 숫자 없음)으로 그리고
-  // 나머지는 활동 핀(일차색 원 + 그날 방문 순번)으로 그린다. 이 화면엔
-  // 숙소 좌표가 응답에 없어(저장된 여행은 accommodation_name만 들고
-  // 있음) 숙소 핀은 그리지 않는다.
+  // 나머지는 활동 핀(일차색 원 + 그날 방문 순번)으로 그린다. 숙소 핀은
+  // GET /trips/{id}가 accommodation_id로 채워주는 stays[].latitude/
+  // longitude(A-3)로 그린다 - 카탈로그에 없으면(지운 숙소 등) 좌표가
+  // 없어 핀도 못 그린다.
+  const stays = tripDetail?.overview.stays ?? [];
+  const showStayLabels = stays.length > 1;
   const tripMapData = useMemo(() => {
     const pins: MapPin[] = [];
     const lines: MapLine[] = [];
-    // 좌표 없는 "서로 다른 장소" 수를 장소명 기준으로 센다 - 종일 일정
-    // 장소는 슬롯(아침/오후/저녁)마다 행이 따로 저장돼 있어, 발생 횟수를
-    // 그대로 더하면 실제보다 훨씬 많이 집계된다(요구사항 6).
-    const missingPlaceNames = new Set<string>();
+    // 좌표 없는 "서로 다른 장소/숙소" 수를 센다 - 종일 일정 장소는
+    // 슬롯(아침/오후/저녁)마다 행이 따로 저장돼 있고 숙소는 매일
+    // 시작/끝에서 두 번씩 거쳐가므로, 발생 횟수를 그대로 더하면 실제보다
+    // 훨씬 많이 집계된다(요구사항 6). 숙소는 stay_index, 장소는
+    // 장소명으로 키를 둔다.
+    const missingCoordinateKeys = new Set<string>();
+    const addedAccommodationIndexes = new Set<number>();
     const timeSlotOrder: Record<string, number> = { morning: 0, afternoon: 1, evening: 2 };
+
+    function addAccommodationPin(stay: TripStayOverview | null): [number, number] | null {
+      if (!stay) return null;
+      if (stay.latitude == null || stay.longitude == null) {
+        missingCoordinateKeys.add(`stay-${stay.stayIndex}`);
+        return null;
+      }
+      if (!addedAccommodationIndexes.has(stay.stayIndex)) {
+        addedAccommodationIndexes.add(stay.stayIndex);
+        const stayLabel = showStayLabels ? String(stay.stayIndex + 1) : null;
+        pins.push({
+          id: `accommodation-${stay.stayIndex}`,
+          latitude: stay.latitude,
+          longitude: stay.longitude,
+          kind: "accommodation",
+          dayNumber: 0,
+          stayLabel: stayLabel ?? undefined,
+          ariaLabel: stayLabel ? `숙소 ${stayLabel}, ${stay.accommodationName}` : `숙소, ${stay.accommodationName}`,
+          placeName: stay.accommodationName,
+        });
+      }
+      return [stay.longitude, stay.latitude];
+    }
 
     for (const [dayNumberKey, items] of Object.entries(itineraryByDay)) {
       const dayNumber = Number(dayNumberKey);
       const sorted = [...items].sort((a, b) => (timeSlotOrder[a.time_slot] ?? 99) - (timeSlotOrder[b.time_slot] ?? 99));
       const linePoints: [number, number][] = [];
+      // 전날 밤(dayNumber-1박째) 묵은 숙소에서 출발 - 첫날(1일차)은 바로
+      // 전날 밤이 없어 시작 숙소가 없다.
+      const startStay = dayNumber > 1 ? findStayForDay(stays, dayNumber - 1) : null;
+      // 오늘 밤(dayNumber박째) 묵을 숙소로 복귀 - 마지막 날(체크아웃 날)은
+      // 그날 밤이 없어 findStayForDay가 null을 돌려준다.
+      const endStay = findStayForDay(stays, dayNumber);
+      const startPoint = addAccommodationPin(startStay);
+      if (startPoint) linePoints.push(startPoint);
+
       let activityOrder = 0;
       // 종일 일정 장소는 슬롯마다 별도 행으로 저장돼 있지만 지도엔 핀
       // 하나뿐이어야 한다 - 바로 앞 행과 같은 장소명이면 번호도 핀도
@@ -122,7 +172,7 @@ export function TripDetailPage() {
         previousPlaceName = item.place_name;
         if (isSamePlaceAsPrevious) continue;
         if (item.latitude == null || item.longitude == null) {
-          missingPlaceNames.add(item.place_name);
+          missingCoordinateKeys.add(item.place_name);
           continue;
         }
         const isMeal = item.category === "식사";
@@ -139,13 +189,30 @@ export function TripDetailPage() {
         });
         linePoints.push([item.longitude, item.latitude]);
       }
+
+      const endPoint = addAccommodationPin(endStay);
+      if (endPoint) linePoints.push(endPoint);
+
       if (linePoints.length >= 2) {
         lines.push({ id: `day-${dayNumber}`, dayNumber, points: linePoints });
       }
     }
 
-    return { pins, lines, missingCoordinateCount: missingPlaceNames.size };
-  }, [itineraryByDay]);
+    return { pins, lines, missingCoordinateCount: missingCoordinateKeys.size };
+  }, [itineraryByDay, stays, showStayLabels]);
+
+  // 지도 핀 클릭 -> 그 항목 카드로 스크롤 + 1초 강조(결과 화면과 같은 패턴).
+  const handleMapPinClick = (pinId: string) => {
+    const element = document.getElementById(htmlIdForMapPin(pinId));
+    element?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "center",
+    });
+    setFlashedMapPinId(pinId);
+    window.setTimeout(() => {
+      setFlashedMapPinId((current) => (current === pinId ? null : current));
+    }, 1000);
+  };
 
   const createMutation = useMutation({
     mutationFn: () =>
@@ -265,8 +332,16 @@ export function TripDetailPage() {
                       </div>
 
                       <div className="td-day-items">
-                        {itineraryByDay[dayNumber].map((item) => (
-                          <div key={item.id} className="td-item">
+                        {itineraryByDay[dayNumber].map((item) => {
+                          const itemMapPinId = `item-${item.id}`;
+                          return (
+                          <div
+                            key={item.id}
+                            id={htmlIdForMapPin(itemMapPinId)}
+                            className={`td-item${flashedMapPinId === itemMapPinId ? " td-map-flash" : ""}`}
+                            onMouseEnter={() => setHoveredMapPinId(itemMapPinId)}
+                            onMouseLeave={() => setHoveredMapPinId(null)}
+                          >
                             <div className="td-item-head">
                               <span className="td-item-time">
                                 {timeSlotOptions.find((option) => option.value === item.time_slot)?.label ??
@@ -385,7 +460,8 @@ export function TripDetailPage() {
                               </button>
                             </div>
                           </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </div>
                   );
@@ -478,6 +554,8 @@ export function TripDetailPage() {
           <GonnyMap
             pins={tripMapData.pins}
             lines={tripMapData.lines}
+            selectedPinId={hoveredMapPinId}
+            onPinClick={handleMapPinClick}
             heightPx={420}
             missingCoordinateCount={tripMapData.missingCoordinateCount}
           />

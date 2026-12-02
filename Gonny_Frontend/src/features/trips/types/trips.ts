@@ -7,6 +7,10 @@ export type TripStayDto = {
   accommodation_id: string;
   accommodation_name: string;
   accommodation_type: string;
+  // 저장 당시엔 좌표를 안 들고 있다 - 응답 시점에 숙소 카탈로그에서
+  // accommodation_id로 찾아 채운다(백엔드 get_trip_detail). 못 찾으면 null.
+  latitude?: number | null;
+  longitude?: number | null;
 };
 
 export type TripsListItemDto = {

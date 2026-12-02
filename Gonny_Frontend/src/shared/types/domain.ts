@@ -14,6 +14,9 @@ export type TripStayOverview = {
   accommodationId: string;
   accommodationName: string;
   accommodationType: string;
+  // 숙소 카탈로그에서 못 찾으면 null(추측하지 않음) - 지도 숙소 핀에 쓴다.
+  latitude?: number | null;
+  longitude?: number | null;
 };
 
 export type TripSummaryItem = {

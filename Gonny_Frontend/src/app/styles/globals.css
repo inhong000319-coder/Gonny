@@ -54,24 +54,27 @@ h3 {
   gap: var(--space-5);
 }
 
+/* 박스·장식 점선 없이 왼쪽 정렬된 제목 + 한 줄 설명(+ 버튼) - 박스
+   안(부모가 .card를 두는 경우)과 섹션 전체 모두에서 자연스럽게 보이게
+   여백은 토큰으로만 둔다. */
 .empty-state {
   display: grid;
-  gap: var(--space-3);
-}
-
-.empty-state-route {
-  display: flex;
-  align-items: center;
   gap: var(--space-2);
-  width: 56px;
+  padding: var(--space-5) 0;
+  text-align: left;
 }
 
-.empty-state-route-dot {
-  flex: 0 0 auto;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--line);
+.empty-state-title {
+  margin: 0;
+  font-size: var(--font-h3);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.empty-state-description {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
 }
 
 .empty-state-action {

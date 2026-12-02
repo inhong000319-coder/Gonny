@@ -1,7 +1,7 @@
 import axios from "axios";
 import { getAccessToken } from "./token";
 
-function resolveApiBaseUrl() {
+export function resolveApiBaseUrl() {
   const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL;
   if (configuredBaseUrl) {
     return configuredBaseUrl;

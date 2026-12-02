@@ -2,9 +2,10 @@ import { FormEvent, type CSSProperties, useEffect, useRef, useState } from "reac
 import { Link, useNavigate } from "react-router-dom";
 import { PublicLayout } from "../../app/layouts/public-layout";
 import { Button } from "../../shared/components/ui/button";
-import { EmptyState } from "../../shared/components/feedback/empty-state";
 import { useCommunityJournalsQuery } from "../../features/community/hooks/use-community-journals-query";
+import { SafeImage } from "../../shared/components/media/safe-image";
 import { GonnyMap, type MapLine, type MapPin } from "../../shared/map";
+import { getJournalPreviewImageUrl } from "../../shared/media-url";
 import "./landing-page.css";
 
 // 실제 서울 카탈로그 장소 3곳 + 숙소 1곳의 좌표 - "그림"처럼만 쓰는
@@ -134,6 +135,8 @@ export function LandingPage() {
     keyword: "",
   });
   const journals = journalData?.items ?? [];
+  // 대표 이미지 로드 실패 시 그 카드만 텍스트 전용으로 접는다(A-1).
+  const [failedJournalThumbIds, setFailedJournalThumbIds] = useState<Set<number>>(new Set());
 
   const handleQuickStart = (event: FormEvent) => {
     event.preventDefault();
@@ -282,20 +285,38 @@ export function LandingPage() {
               </div>
             ) : journals.length ? (
               <div className="lp-journal-list">
-                {journals.map((journal) => (
-                  <Link className="lp-journal-card" key={journal.id} to="/community/journals">
-                    <strong>{journal.title || journal.trip_title}</strong>
-                    <p>
-                      {journal.destination} · 추천 {journal.recommendation_count}
-                    </p>
-                  </Link>
-                ))}
+                {journals.map((journal) => {
+                  const thumbUrl = failedJournalThumbIds.has(journal.id) ? null : getJournalPreviewImageUrl(journal);
+                  return (
+                    <Link className="lp-journal-card" key={journal.id} to="/community/journals">
+                      {thumbUrl ? (
+                        <SafeImage
+                          alt=""
+                          className="lp-journal-thumb"
+                          onError={() => setFailedJournalThumbIds((previous) => new Set(previous).add(journal.id))}
+                          src={thumbUrl}
+                        />
+                      ) : null}
+                      <div className="lp-journal-card-body">
+                        <strong>{journal.title || journal.trip_title}</strong>
+                        <p>
+                          {journal.destination} · 추천 {journal.recommendation_count}
+                        </p>
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
             ) : (
-              <EmptyState
-                description="가장 먼저 다녀온 여행을 기록해 보세요."
-                title="아직 공개된 여행기록이 없어요."
-              />
+              <div className="lp-journal-example">
+                <span className="lp-journal-example-label">이런 모습으로 남아요</span>
+                <div className="lp-journal-card lp-journal-card-example">
+                  <div className="lp-journal-card-body">
+                    <strong>제주 2박 3일, 가족과 다녀왔어요</strong>
+                    <p>제주 · 가족과 함께</p>
+                  </div>
+                </div>
+              </div>
             )}
           </div>
         </section>

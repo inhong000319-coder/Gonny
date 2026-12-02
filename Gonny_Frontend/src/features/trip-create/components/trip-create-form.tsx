@@ -1,6 +1,8 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { apiClient } from "../../../shared/api/client";
+import { SafeImage } from "../../../shared/components/media/safe-image";
+import { toHttpsImageUrl } from "../../../shared/media-url";
 import { PRICE_REFERENCE_PERIOD, formatApproxManwon, formatApproxManwonRange } from "../../../shared/pricing";
 import { createItineraryItem } from "../../itinerary/api/create-itinerary-item";
 import { WeatherBanner } from "../../itinerary/components/weather-banner";
@@ -120,6 +122,16 @@ type RuleReason = {
   label: string;
 };
 
+// 장소 사진 한 장 - offline으로 수집된 TourAPI 사진(scripts/fetch_place_images.py,
+// Gonny_Backend/docs/place_images.md 참고)만 들어온다. license는 공공누리
+// 1/3유형("kogl1"/"kogl3") - 유형을 확인할 수 없는 사진은 백엔드가 애초에
+// 수집하지 않으므로 그 외 값은 없다.
+type RulePlaceImage = {
+  url: string;
+  license: "kogl1" | "kogl3";
+  source: string;
+};
+
 // One other place that could fill this same slot instead - see the
 // backend's RuleSlotAlternative (PR #104). Always a non-empty place_id
 // (unlike RuleItineraryItem, which has no id), since the slot-swap feature
@@ -138,6 +150,9 @@ type RuleSlotAlternative = {
   // 좌표가 없는 장소는 null.
   latitude?: number | null;
   longitude?: number | null;
+  // 구버전 응답(캐시 등)에는 없을 수 있어 옵셔널 - 사진이 없는 장소는
+  // null(자리표시 박스를 만들지 않는다, SlotAlternativesPanel 참고).
+  image?: RulePlaceImage | null;
 };
 
 type RuleItineraryItem = {
@@ -855,6 +870,14 @@ function isRuleReason(value: unknown): value is RuleReason {
   return typeof reason.code === "string" && typeof reason.label === "string";
 }
 
+function isRulePlaceImage(value: unknown): value is RulePlaceImage {
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+  const image = value as Record<string, unknown>;
+  return typeof image.url === "string" && (image.license === "kogl1" || image.license === "kogl3");
+}
+
 function isRuleSlotAlternative(value: unknown): value is RuleSlotAlternative {
   if (!value || typeof value !== "object") {
     return false;
@@ -867,7 +890,8 @@ function isRuleSlotAlternative(value: unknown): value is RuleSlotAlternative {
     typeof alternative.category === "string" &&
     typeof alternative.area === "string" &&
     typeof alternative.notes === "string" &&
-    (alternative.booking === undefined || alternative.booking === null || typeof alternative.booking === "string")
+    (alternative.booking === undefined || alternative.booking === null || typeof alternative.booking === "string") &&
+    (alternative.image === undefined || alternative.image === null || isRulePlaceImage(alternative.image))
   );
 }
 
@@ -1942,6 +1966,10 @@ function SlotAlternativesPanel({
   // 길어진다. 이미 대안으로 바꾼 상태라면 지금 고른 걸 바로 보여주려고
   // 펼친 채로 시작한다.
   const [isExpanded, setIsExpanded] = useState(Boolean(activeAlternativePlaceId));
+  // 사진 로드가 실패한 대안은 썸네일 영역째로 접는다(자리표시 박스를
+  // 남기지 않음) - SafeImage 자체는 자기 자신만 숨기므로, 칩의 레이아웃
+  // (사진 있음 스타일)까지 되돌리는 건 여기서 추적한다.
+  const [failedImagePlaceIds, setFailedImagePlaceIds] = useState<Set<string>>(new Set());
 
   if (alternatives.length === 0) {
     return null;
@@ -1962,21 +1990,39 @@ function SlotAlternativesPanel({
         {alternatives.map((alternative) => {
           const isActive = alternative.place_id === activeAlternativePlaceId;
           const isDisabled = !isActive && isNameUsedElsewhere(alternative.place_name);
+          const image =
+            alternative.image && !failedImagePlaceIds.has(alternative.place_id) ? alternative.image : null;
+          const imageUrl = image ? toHttpsImageUrl(image.url) : null;
           return (
             <button
               aria-pressed={isActive}
-              className={`tc-chip tc-alt-chip ${isActive ? "is-selected" : ""}`}
+              className={`tc-chip tc-alt-chip ${imageUrl ? "tc-alt-chip-with-image" : ""} ${isActive ? "is-selected" : ""}`}
               disabled={isDisabled}
               key={alternative.place_id}
               onClick={() => onSelect(alternative)}
               title={isDisabled ? "이미 다른 일정에 쓰이고 있어요" : undefined}
               type="button"
             >
-              {alternative.place_name}
-              <span className="tc-alt-chip-area"> · {alternative.area}</span>
-              {labelBookingHint(alternative.booking) ? (
-                <span className="tc-alt-chip-area"> · {labelBookingHint(alternative.booking)}</span>
+              {imageUrl ? (
+                <SafeImage
+                  alt=""
+                  className="tc-alt-chip-thumb"
+                  onError={() =>
+                    setFailedImagePlaceIds((previous) => new Set(previous).add(alternative.place_id))
+                  }
+                  src={imageUrl}
+                />
               ) : null}
+              <span className="tc-alt-chip-text">
+                <span>
+                  {alternative.place_name}
+                  <span className="tc-alt-chip-area"> · {alternative.area}</span>
+                  {labelBookingHint(alternative.booking) ? (
+                    <span className="tc-alt-chip-area"> · {labelBookingHint(alternative.booking)}</span>
+                  ) : null}
+                </span>
+                {image ? <span className="tc-alt-chip-source">사진: {image.source}</span> : null}
+              </span>
             </button>
           );
         })}

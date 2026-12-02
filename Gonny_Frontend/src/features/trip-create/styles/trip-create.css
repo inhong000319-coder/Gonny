@@ -1004,6 +1004,38 @@
   font-size: var(--font-small);
 }
 
+/* 사진이 있는 대안 - offline 수집된 TourAPI 사진(한국관광공사). 자리표시
+   박스는 쓰지 않는다 - 사진이 없는 대안은 그냥 .tc-alt-chip 그대로다. */
+.tc-alt-chip-with-image {
+  min-height: 64px;
+  padding: var(--space-2);
+  border-radius: var(--tc-radius-sm);
+  gap: var(--space-3);
+}
+
+.tc-alt-chip-thumb {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: var(--tc-radius-sm);
+  object-fit: cover;
+}
+
+.tc-alt-chip-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  white-space: normal;
+}
+
+.tc-alt-chip-source {
+  font-size: var(--font-caption);
+  font-weight: 400;
+  color: var(--tc-muted);
+}
+
 .tc-alt-chip-area {
   font-weight: 400;
   opacity: 0.8;

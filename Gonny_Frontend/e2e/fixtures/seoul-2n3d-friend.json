@@ -56,7 +56,12 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.514861,
-          "longitude": 127.057317
+          "longitude": 127.057317,
+          "image": {
+            "url": "https://tong.visitkorea.or.kr/cms/resource/31/3493331_image2_1.jpg",
+            "license": "kogl1",
+            "source": "한국관광공사"
+          }
         },
         {
           "place_id": "seonjeongneung",
@@ -67,7 +72,8 @@
           "average_cost_krw": 1000,
           "booking": null,
           "latitude": 37.50889,
-          "longitude": 127.04917
+          "longitude": 127.04917,
+          "image": null
         },
         {
           "place_id": "kmca-seoul",
@@ -78,7 +84,12 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5244324498,
-          "longitude": 127.0391861299
+          "longitude": 127.0391861299,
+          "image": {
+            "url": "https://tong.visitkorea.or.kr/cms/resource/84/2778984_image2_1.jpg",
+            "license": "kogl3",
+            "source": "한국관광공사"
+          }
         }
       ],
       "booking": null,
@@ -119,7 +130,12 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.514861,
-          "longitude": 127.057317
+          "longitude": 127.057317,
+          "image": {
+            "url": "https://tong.visitkorea.or.kr/cms/resource/31/3493331_image2_1.jpg",
+            "license": "kogl1",
+            "source": "한국관광공사"
+          }
         },
         {
           "place_id": "kmca-seoul",
@@ -130,7 +146,12 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5244324498,
-          "longitude": 127.0391861299
+          "longitude": 127.0391861299,
+          "image": {
+            "url": "https://tong.visitkorea.or.kr/cms/resource/84/2778984_image2_1.jpg",
+            "license": "kogl3",
+            "source": "한국관광공사"
+          }
         },
         {
           "place_id": "sewoon-plaza",
@@ -141,7 +162,12 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.5693347773,
-          "longitude": 126.9952555258
+          "longitude": 126.9952555258,
+          "image": {
+            "url": "https://tong.visitkorea.or.kr/cms/resource/61/3569461_image2_1.jpg",
+            "license": "kogl1",
+            "source": "한국관광공사"
+          }
         }
       ],
       "booking": null,
@@ -182,7 +208,8 @@
           "average_cost_krw": 29000,
           "booking": null,
           "latitude": 37.551216,
-          "longitude": 126.988276
+          "longitude": 126.988276,
+          "image": null
         },
         {
           "place_id": "daelim-sangga",
@@ -193,7 +220,8 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.567512,
-          "longitude": 126.995422
+          "longitude": 126.995422,
+          "image": null
         },
         {
           "place_id": "sewoon-plaza",
@@ -204,7 +232,12 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.5693347773,
-          "longitude": 126.9952555258
+          "longitude": 126.9952555258,
+          "image": {
+            "url": "https://tong.visitkorea.or.kr/cms/resource/61/3569461_image2_1.jpg",
+            "license": "kogl1",
+            "source": "한국관광공사"
+          }
         }
       ],
       "booking": null,
@@ -245,7 +278,12 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.5712209291,
-          "longitude": 127.0097180432
+          "longitude": 127.0097180432,
+          "image": {
+            "url": "https://tong.visitkorea.or.kr/cms/resource/79/4126479_image2_1.jpg",
+            "license": "kogl1",
+            "source": "한국관광공사"
+          }
         },
         {
           "place_id": "myeongdong-cathedral",
@@ -256,7 +294,12 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.56367587,
-          "longitude": 126.9867758233
+          "longitude": 126.9867758233,
+          "image": {
+            "url": "https://tong.visitkorea.or.kr/cms/resource_photo/47/4135047_image2_1.jpg",
+            "license": "kogl1",
+            "source": "한국관광공사"
+          }
         },
         {
           "place_id": "yeonnam-forest",
@@ -267,7 +310,8 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.5585635,
-          "longitude": 126.9255684
+          "longitude": 126.9255684,
+          "image": null
         }
       ],
       "booking": null,
@@ -308,7 +352,12 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.5693347773,
-          "longitude": 126.9952555258
+          "longitude": 126.9952555258,
+          "image": {
+            "url": "https://tong.visitkorea.or.kr/cms/resource/61/3569461_image2_1.jpg",
+            "license": "kogl1",
+            "source": "한국관광공사"
+          }
         },
         {
           "place_id": "daelim-sangga",
@@ -319,7 +368,8 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.567512,
-          "longitude": 126.995422
+          "longitude": 126.995422,
+          "image": null
         },
         {
           "place_id": "ak-plaza-hongdae",
@@ -330,7 +380,8 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.557746,
-          "longitude": 126.926498
+          "longitude": 126.926498,
+          "image": null
         }
       ],
       "booking": null,
@@ -371,7 +422,8 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.557746,
-          "longitude": 126.926498
+          "longitude": 126.926498,
+          "image": null
         },
         {
           "place_id": "ktng-sangsangmadang-hongdae",
@@ -382,7 +434,12 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.5509355861,
-          "longitude": 126.9210433658
+          "longitude": 126.9210433658,
+          "image": {
+            "url": "https://tong.visitkorea.or.kr/cms/resource/18/3526618_image2_1.jpg",
+            "license": "kogl1",
+            "source": "한국관광공사"
+          }
         },
         {
           "place_id": "namsan-cable-car",
@@ -393,7 +450,12 @@
           "average_cost_krw": 15000,
           "booking": null,
           "latitude": 37.5569426391,
-          "longitude": 126.984087841
+          "longitude": 126.984087841,
+          "image": {
+            "url": "https://tong.visitkorea.or.kr/cms/resource/47/3590447_image2_1.jpg",
+            "license": "kogl1",
+            "source": "한국관광공사"
+          }
         }
       ],
       "booking": null,
@@ -434,7 +496,12 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.5712209291,
-          "longitude": 127.0097180432
+          "longitude": 127.0097180432,
+          "image": {
+            "url": "https://tong.visitkorea.or.kr/cms/resource/79/4126479_image2_1.jpg",
+            "license": "kogl1",
+            "source": "한국관광공사"
+          }
         },
         {
           "place_id": "myeongdong-cathedral",
@@ -445,7 +512,12 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.56367587,
-          "longitude": 126.9867758233
+          "longitude": 126.9867758233,
+          "image": {
+            "url": "https://tong.visitkorea.or.kr/cms/resource_photo/47/4135047_image2_1.jpg",
+            "license": "kogl1",
+            "source": "한국관광공사"
+          }
         },
         {
           "place_id": "bongeunsa-temple",
@@ -456,7 +528,12 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.514861,
-          "longitude": 127.057317
+          "longitude": 127.057317,
+          "image": {
+            "url": "https://tong.visitkorea.or.kr/cms/resource/31/3493331_image2_1.jpg",
+            "license": "kogl1",
+            "source": "한국관광공사"
+          }
         }
       ],
       "booking": null,
@@ -497,7 +574,12 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.5693347773,
-          "longitude": 126.9952555258
+          "longitude": 126.9952555258,
+          "image": {
+            "url": "https://tong.visitkorea.or.kr/cms/resource/61/3569461_image2_1.jpg",
+            "license": "kogl1",
+            "source": "한국관광공사"
+          }
         },
         {
           "place_id": "daelim-sangga",
@@ -508,7 +590,8 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.567512,
-          "longitude": 126.995422
+          "longitude": 126.995422,
+          "image": null
         },
         {
           "place_id": "myeongdong-cathedral",
@@ -519,7 +602,12 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.56367587,
-          "longitude": 126.9867758233
+          "longitude": 126.9867758233,
+          "image": {
+            "url": "https://tong.visitkorea.or.kr/cms/resource_photo/47/4135047_image2_1.jpg",
+            "license": "kogl1",
+            "source": "한국관광공사"
+          }
         }
       ],
       "booking": null,
@@ -560,7 +648,8 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.567512,
-          "longitude": 126.995422
+          "longitude": 126.995422,
+          "image": null
         },
         {
           "place_id": "namsan-tower",
@@ -571,7 +660,8 @@
           "average_cost_krw": 29000,
           "booking": null,
           "latitude": 37.551216,
-          "longitude": 126.988276
+          "longitude": 126.988276,
+          "image": null
         },
         {
           "place_id": "sewoon-plaza",
@@ -582,7 +672,12 @@
           "average_cost_krw": 0,
           "booking": null,
           "latitude": 37.5693347773,
-          "longitude": 126.9952555258
+          "longitude": 126.9952555258,
+          "image": {
+            "url": "https://tong.visitkorea.or.kr/cms/resource/61/3569461_image2_1.jpg",
+            "license": "kogl1",
+            "source": "한국관광공사"
+          }
         }
       ],
       "booking": null,
@@ -899,7 +994,8 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5245905,
-          "longitude": 127.0405571
+          "longitude": 127.0405571,
+          "image": null
         },
         {
           "place_id": "seoul-restaurant-gangnam-yeongdong-seolleongtang",
@@ -910,7 +1006,8 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5161224,
-          "longitude": 127.0174252
+          "longitude": 127.0174252,
+          "image": null
         },
         {
           "place_id": "seoul-restaurant-gangnam-minamok",
@@ -921,7 +1018,8 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5227691,
-          "longitude": 127.0322725
+          "longitude": 127.0322725,
+          "image": null
         }
       ],
       "latitude": 37.523128,
@@ -956,7 +1054,8 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5161224,
-          "longitude": 127.0174252
+          "longitude": 127.0174252,
+          "image": null
         },
         {
           "place_id": "seoul-restaurant-gangnam-minamok",
@@ -967,7 +1066,8 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5227691,
-          "longitude": 127.0322725
+          "longitude": 127.0322725,
+          "image": null
         },
         {
           "place_id": "seoul-restaurant-gangnam-yeongdong-jangeo",
@@ -978,7 +1078,8 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5203179,
-          "longitude": 127.0353355
+          "longitude": 127.0353355,
+          "image": null
         }
       ],
       "latitude": 37.5090108,
@@ -1009,7 +1110,8 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5684546,
-          "longitude": 126.9890652
+          "longitude": 126.9890652,
+          "image": null
         },
         {
           "place_id": "seoul-restaurant-jongno-dallaengyi",
@@ -1020,7 +1122,8 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5735552,
-          "longitude": 126.9906947
+          "longitude": 126.9906947,
+          "image": null
         },
         {
           "place_id": "seoul-restaurant-jongno-bangida",
@@ -1031,7 +1134,8 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5736806,
-          "longitude": 126.9893168
+          "longitude": 126.9893168,
+          "image": null
         }
       ],
       "latitude": 37.5734657272497,
@@ -1062,7 +1166,8 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5736806,
-          "longitude": 126.9893168
+          "longitude": 126.9893168,
+          "image": null
         },
         {
           "place_id": "seoul-restaurant-jongno-yuklab",
@@ -1073,7 +1178,8 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5694406,
-          "longitude": 126.9854029
+          "longitude": 126.9854029,
+          "image": null
         },
         {
           "place_id": "seoul-restaurant-jongno-modern-shabu",
@@ -1084,7 +1190,8 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5709867,
-          "longitude": 126.97892
+          "longitude": 126.97892,
+          "image": null
         }
       ],
       "latitude": 37.5741573,
@@ -1119,7 +1226,8 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5736806,
-          "longitude": 126.9893168
+          "longitude": 126.9893168,
+          "image": null
         },
         {
           "place_id": "seoul-restaurant-jongno-oncheonjip",
@@ -1130,7 +1238,8 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5739866,
-          "longitude": 126.9896822
+          "longitude": 126.9896822,
+          "image": null
         },
         {
           "place_id": "seoul-restaurant-jongno-modern-shabu",
@@ -1141,7 +1250,8 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5709867,
-          "longitude": 126.97892
+          "longitude": 126.97892,
+          "image": null
         }
       ],
       "latitude": 37.5707114,
@@ -1176,7 +1286,8 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5736806,
-          "longitude": 126.9893168
+          "longitude": 126.9893168,
+          "image": null
         },
         {
           "place_id": "seoul-restaurant-jongno-oncheonjip",
@@ -1187,7 +1298,8 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5739866,
-          "longitude": 126.9896822
+          "longitude": 126.9896822,
+          "image": null
         },
         {
           "place_id": "seoul-restaurant-jongno-modern-shabu",
@@ -1198,7 +1310,8 @@
           "average_cost_krw": null,
           "booking": null,
           "latitude": 37.5709867,
-          "longitude": 126.97892
+          "longitude": 126.97892,
+          "image": null
         }
       ],
       "latitude": 37.5740648,

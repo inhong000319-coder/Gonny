@@ -26,4 +26,26 @@ test.describe("여행 상세 지도 (백엔드 필요)", () => {
     expect(after).toBeGreaterThanOrEqual(0);
     void before;
   });
+
+  // A-3 - 숙소 핀(집 아이콘) + 숙소<->장소 점선, 항목 hover -> 핀 강조,
+  // 핀 클릭 -> 항목으로 스크롤+잠깐 강조(.td-map-flash). 이 화면도 위
+  // 테스트와 같은 이유(ProtectedRoute 리다이렉트)로 이 세션에서 실행하지
+  // 못했다 - "확인 못함".
+  test("A-3: 숙소 핀이 뜨고 항목 hover/핀 클릭 연동이 동작한다", async ({ page }) => {
+    await page.goto("/trips/101");
+    const mapRoot = page.locator(".td-side .gonny-map-root");
+    await expect(mapRoot).toBeVisible({ timeout: 15000 });
+
+    const accommodationPin = mapRoot.locator(".gonny-map-pin--accommodation").first();
+    await expect(accommodationPin).toBeVisible();
+    await expect(accommodationPin.locator("svg")).toHaveCount(1);
+
+    const firstItem = page.locator(".td-item").first();
+    await firstItem.hover();
+    await expect(mapRoot.locator(".gonny-map-pin--selected")).toHaveCount(1);
+
+    const firstActivityPin = mapRoot.locator(".gonny-map-pin--activity").first();
+    await firstActivityPin.click();
+    await expect(page.locator(".td-map-flash")).toHaveCount(1);
+  });
 });

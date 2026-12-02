@@ -48,6 +48,103 @@ test.describe("공유 화면 지도 - 좌표 집계/번호 매기기 (응답 가
     // (예전 버그는 3곳으로 셌을 것).
     await expect(page.getByText("좌표가 없는 장소 1곳은 지도에 표시되지 않아요.")).toBeVisible();
   });
+
+  // A-3 - 숙소 좌표가 응답에 실려 오면(백엔드가 accommodation_id로
+  // 채운 값) 공유 화면도 숙소 핀(집 아이콘)과 숙소<->장소 점선을
+  // 그려야 한다. 분할 숙소(2곳)면 숫자 배지도 붙는다. 공유 화면은
+  // 읽기 전용이라 핀 클릭 -> 스크롤만 확인한다(hover 연동 없음).
+  test("숙소 좌표가 있으면 집 아이콘 핀과 점선이 그려지고, 분할 숙소는 배지가 붙는다", async ({ page }) => {
+    const fixture = {
+      ...SHARED_TRIP_FIXTURE,
+      // 숙소1(1박째)->숙소2(2박째) 전환이라 2일차에도 항목이 있어야
+      // 2일차 처리에서 "시작 숙소"로 숙소1, "복귀 숙소"로 숙소2가 모두
+      // 잡힌다(day-accommodation.ts의 "d일차 밤은 d박째 숙소" 규칙).
+      itinerary_items: [
+        SHARED_TRIP_FIXTURE.itinerary_items[0],
+        { id: 101, day_number: 2, time_slot: "morning", place_name: "다른 장소", category: "관광", notes: "", latitude: 37.6, longitude: 126.99 },
+      ],
+      stays: [
+        {
+          stay_index: 0,
+          start_night: 1,
+          nights: 1,
+          accommodation_name: "테스트 호텔 1",
+          accommodation_type: "hotel",
+          latitude: 37.58,
+          longitude: 126.98,
+        },
+        {
+          stay_index: 1,
+          start_night: 2,
+          nights: 1,
+          accommodation_name: "테스트 호텔 2",
+          accommodation_type: "hotel",
+          latitude: 37.57,
+          longitude: 126.97,
+        },
+      ],
+    };
+    await page.route(/:8000\/share\/test-token-stays$/, (route) =>
+      route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(fixture) }),
+    );
+
+    await page.goto("/share/test-token-stays");
+    const mapRoot = page.locator(".gonny-map-root.sp-map");
+    await expect(mapRoot).toBeVisible({ timeout: 15000 });
+
+    const accommodationPins = mapRoot.locator(".gonny-map-pin--accommodation");
+    await expect(accommodationPins).toHaveCount(2);
+    // 집 아이콘(인라인 svg) - 텍스트가 아니다.
+    await expect(accommodationPins.first().locator("svg")).toHaveCount(1);
+    // 분할 숙소(2곳)라 순번 배지가 붙는다.
+    const badgeTexts = await accommodationPins.locator(".gonny-map-pin-badge").evaluateAll((els) =>
+      els.map((el) => el.textContent),
+    );
+    expect([...badgeTexts].sort()).toEqual(["1", "2"]);
+  });
+
+  test("숙소가 한 곳이면 배지가 없다", async ({ page }) => {
+    const fixture = {
+      ...SHARED_TRIP_FIXTURE,
+      itinerary_items: [SHARED_TRIP_FIXTURE.itinerary_items[0]],
+      stays: [
+        {
+          stay_index: 0,
+          start_night: 1,
+          nights: 2,
+          accommodation_name: "테스트 호텔",
+          accommodation_type: "hotel",
+          latitude: 37.58,
+          longitude: 126.98,
+        },
+      ],
+    };
+    await page.route(/:8000\/share\/test-token-single-stay$/, (route) =>
+      route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(fixture) }),
+    );
+
+    await page.goto("/share/test-token-single-stay");
+    const mapRoot = page.locator(".gonny-map-root.sp-map");
+    await expect(mapRoot).toBeVisible({ timeout: 15000 });
+
+    const accommodationPin = mapRoot.locator(".gonny-map-pin--accommodation");
+    await expect(accommodationPin).toHaveCount(1);
+    await expect(accommodationPin.locator(".gonny-map-pin-badge")).toHaveCount(0);
+  });
+
+  test("핀 클릭 -> 그 항목 줄이 스크롤되고 잠깐 강조된다", async ({ page }) => {
+    await page.route(/:8000\/share\/test-token-click$/, (route) =>
+      route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(SHARED_TRIP_FIXTURE) }),
+    );
+
+    await page.goto("/share/test-token-click");
+    const mapRoot = page.locator(".gonny-map-root.sp-map");
+    await expect(mapRoot).toBeVisible({ timeout: 15000 });
+
+    const firstPin = mapRoot.locator(".gonny-map-pin--activity").first();
+    await firstPin.click();
+    await expect(page.locator(".sp-map-flash")).toHaveCount(1);
+  });
 });
 
 // 공유 화면(S-07) 지도 - 실제 백엔드 + 유효한 공유 토큰이 있어야 한다.

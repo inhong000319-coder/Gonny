@@ -1,0 +1,225 @@
+from __future__ import annotations
+
+import json
+import re
+import sys
+import time
+from pathlib import Path
+
+# On Windows, stdout defaults to the console codepage (cp949) rather than
+# UTF-8 when redirected to a file, corrupting Korean output. Force UTF-8
+# explicitly so `python fetch_place_images.py > log.txt` is readable.
+sys.stdout.reconfigure(encoding="utf-8")
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = PROJECT_ROOT.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from app.core.settings import Settings
+from app.services.external_clients import TOUR_API_ADDRESS_PREFIX_BY_CITY, TourApiClient
+
+DESTINATIONS_DIR = PROJECT_ROOT / "app" / "data" / "destinations"
+OUTPUT_DIR = PROJECT_ROOT / "app" / "data" / "place_images"
+ENV_FILE = REPO_ROOT / ".env"
+REQUEST_INTERVAL_SECONDS = 0.2  # be polite to the public API rate limit
+MAX_RETRIES_ON_API_ERROR = 3
+RETRY_BACKOFF_SECONDS = 2.0
+
+# docs/place_images.md(B-1 실측)에서 확인한 매핑 - cpyrhtDivCd의 실제 TourAPI
+# 값("Type1"/"Type3")을 과제 스펙이 쓰는 내부 저장 표기("kogl1"/"kogl3")로
+# 바꾼다. 이 두 유형이 아니거나 필드 자체가 없으면 그 이미지는 쓰지 않는다.
+LICENSE_BY_CPYRHT_DIV_CD = {"Type1": "kogl1", "Type3": "kogl3"}
+
+
+def load_tour_api_key_from_env_file() -> str | None:
+    """Scripts don't run through docker-compose's env_file loading, so read
+    TOUR_API_KEY out of the repo-root .env directly. This is a one-off
+    bootstrap for this script only - not a general dotenv loader."""
+    if not ENV_FILE.exists():
+        return None
+    match = re.search(r"^TOUR_API_KEY=(.*)$", ENV_FILE.read_text(encoding="utf-8"), re.MULTILINE)
+    return match.group(1).strip() or None if match else None
+
+
+def to_https(url: str) -> str:
+    if url.startswith("http://"):
+        return "https://" + url[len("http://") :]
+    return url
+
+
+def load_city_places(city: str) -> list[dict]:
+    path = DESTINATIONS_DIR / f"{city}.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return payload["places"]
+
+
+def load_json_dict(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_json_list(path: Path) -> list:
+    if not path.exists():
+        return []
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save_json(path: Path, data: dict | list) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as file:
+        json.dump(data, file, ensure_ascii=False, indent=2)
+        file.write("\n")
+
+
+class QuotaExceeded(Exception):
+    pass
+
+
+def pick_licensed_image_from_list(images: list[dict]) -> dict | None:
+    """detailImage2가 돌려준 이미지 목록을 순서대로 보며, cpyrhtDivCd가
+    1·3유형인 첫 이미지를 고른다. 각 이미지는 자기 cpyrhtDivCd를 따로
+    갖고 있어 detailCommon2의 대표 이미지 유형과 다를 수 있다(성산일출봉
+    실측 사례, docs/place_images.md) - 그래서 이미지 단위로 개별 검사한다."""
+    for image in images:
+        license_code = LICENSE_BY_CPYRHT_DIV_CD.get(image.get("cpyrhtDivCd"))
+        url = image.get("originimgurl") or image.get("smallimageurl")
+        if license_code and url:
+            return {"url": to_https(url), "license": license_code}
+    return None
+
+
+def fetch_licensed_image_with_retry(client: TourApiClient, content_id: str) -> tuple[dict | None, str]:
+    """Returns ({"url", "license"}, "ok") | (None, "no_license") |
+    (None, "quota_exceeded"). Retries only on "api_error" (transient
+    network/HTTP/parse failure, same convention as
+    scripts/fetch_place_coordinates.py) - a real "no_license" result is
+    never retried."""
+    images: list[dict] | None = None
+    image_status = "api_error"
+    for attempt in range(MAX_RETRIES_ON_API_ERROR):
+        images, image_status = client.fetch_detail_image2(content_id)
+        if image_status != "api_error":
+            break
+        time.sleep(RETRY_BACKOFF_SECONDS * (attempt + 1))
+
+    if image_status == "quota_exceeded":
+        return None, "quota_exceeded"
+
+    if image_status == "ok" and images:
+        picked = pick_licensed_image_from_list(images)
+        if picked:
+            return picked, "ok"
+
+    # detailImage2가 빈 목록이거나(또는 반복된 api_error), 있는 이미지
+    # 전부 1·3유형이 아니면 detailCommon2의 대표 이미지로 폴백한다.
+    time.sleep(REQUEST_INTERVAL_SECONDS)
+    common_item: dict | None = None
+    common_status = "api_error"
+    for attempt in range(MAX_RETRIES_ON_API_ERROR):
+        common_item, common_status = client.fetch_detail_common2(content_id)
+        if common_status != "api_error":
+            break
+        time.sleep(RETRY_BACKOFF_SECONDS * (attempt + 1))
+
+    if common_status == "quota_exceeded":
+        return None, "quota_exceeded"
+
+    if common_status == "ok" and common_item:
+        license_code = LICENSE_BY_CPYRHT_DIV_CD.get(common_item.get("cpyrhtDivCd"))
+        url = common_item.get("firstimage") or common_item.get("firstimage2")
+        if license_code and url:
+            return {"url": to_https(url), "license": license_code}, "ok"
+
+    return None, "no_license"
+
+
+def fetch_images_for_city(client: TourApiClient, city: str) -> dict:
+    """place_id별 커버리지 요약을 돌려준다. content_id가 없는 장소는
+    대상에서 애초에 뺀다(이름 추측 연결 금지 - 과제 constraint).
+    기존 app/data/place_images/{city}.json(이미 받은 이미지)과
+    {city}.skipped.json(라이선스 없음으로 이미 확정된 place_id)을 먼저
+    읽어 재시작 시 건너뛴다."""
+    output_path = OUTPUT_DIR / f"{city}.json"
+    skipped_path = OUTPUT_DIR / f"{city}.skipped.json"
+    images_by_place_id = load_json_dict(output_path)
+    skipped_place_ids = set(load_json_list(skipped_path))
+
+    places = load_city_places(city)
+    eligible = [p for p in places if p.get("content_id")]
+    # 우선순위 높은 장소를 먼저 처리한다 - 하루 호출 한도에 걸려
+    # 중간에 멈추더라도 더 중요한 장소가 먼저 확보되게 한다.
+    eligible.sort(key=lambda p: -p.get("priority", 0))
+
+    quota_hit = False
+    for place in eligible:
+        place_id = place["id"]
+        if place_id in images_by_place_id or place_id in skipped_place_ids:
+            continue
+
+        result, status = fetch_licensed_image_with_retry(client, place["content_id"])
+        time.sleep(REQUEST_INTERVAL_SECONDS)
+
+        if status == "quota_exceeded":
+            print(f"  [{city}] {place_id}: 호출 한도 초과 - 지금까지 결과를 저장하고 중단한다.")
+            quota_hit = True
+            break
+        if status == "ok" and result:
+            images_by_place_id[place_id] = result
+            save_json(output_path, images_by_place_id)
+        else:
+            skipped_place_ids.add(place_id)
+            save_json(skipped_path, sorted(skipped_place_ids))
+
+    without_content_id = len(places) - len(eligible)
+    high_priority_eligible = [p for p in eligible if p.get("priority", 0) >= 8]
+    high_priority_resolved = sum(1 for p in high_priority_eligible if p["id"] in images_by_place_id)
+
+    return {
+        "city": city,
+        "total": len(places),
+        "without_content_id": without_content_id,
+        "eligible": len(eligible),
+        "resolved": len(images_by_place_id),
+        "skipped_no_license": len(skipped_place_ids),
+        "high_priority_eligible": len(high_priority_eligible),
+        "high_priority_resolved": high_priority_resolved,
+        "quota_hit": quota_hit,
+    }
+
+
+def main() -> None:
+    api_key = load_tour_api_key_from_env_file()
+    if not api_key:
+        print("TOUR_API_KEY not found in .env - aborting without touching any files.")
+        return
+
+    settings = Settings(tour_api_key=api_key)
+    client = TourApiClient(settings)
+
+    summaries = []
+    for city in TOUR_API_ADDRESS_PREFIX_BY_CITY:
+        print(f"{city} 처리 중...")
+        summary = fetch_images_for_city(client, city)
+        summaries.append(summary)
+        print(
+            f"{city}: {summary['resolved']}/{summary['eligible']} resolved "
+            f"(content_id 없음 {summary['without_content_id']}곳 제외, "
+            f"라이선스 없어 제외 {summary['skipped_no_license']}곳)"
+        )
+        if summary["quota_hit"]:
+            print("호출 한도에 걸려 나머지 도시는 처리하지 않았다 - 다음 실행 시 이미 받은 항목은 건너뛴다.")
+            break
+
+    print("\n도시·우선순위별 커버리지:")
+    print(f"{'city':8} {'전체':>6} {'대상(content_id)':>16} {'확보':>6} {'우선순위>=8 대상':>16} {'우선순위>=8 확보':>16}")
+    for s in summaries:
+        print(
+            f"{s['city']:8} {s['total']:>6} {s['eligible']:>16} {s['resolved']:>6} "
+            f"{s['high_priority_eligible']:>16} {s['high_priority_resolved']:>16}"
+        )
+
+
+if __name__ == "__main__":
+    main()

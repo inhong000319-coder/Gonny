@@ -1,8 +1,15 @@
+import { useState } from "react";
 import { AppShell } from "../../app/layouts/app-shell";
 import { useSeasonalFeedQuery } from "../../features/inspiration/hooks/use-seasonal-feed-query";
 import { Season } from "../../features/inspiration/api/get-seasonal-feed";
 import "./inspiration-page.css";
+import { SafeImage } from "../../shared/components/media/safe-image";
 import { useDocumentTitle } from "../../shared/hooks/use-document-title";
+import { toHttpsImageUrl } from "../../shared/media-url";
+
+// 사진이 있는 항목이 이보다 적으면 카드 그리드 대신 기존 텍스트 목록으로
+// 보여준다(사진 몇 장만 덜렁 놓이는 화면을 막는다).
+const MIN_PHOTOS_FOR_GRID = 4;
 
 const seasonLabelKo: Record<Season, string> = {
   spring: "봄",
@@ -21,10 +28,37 @@ function toCityLabel(city: string) {
   return cityLabelKo[city] ?? city;
 }
 
+// 공공누리 1·3유형 표기 - 사진을 쓰는 섹션에는 항상 이 줄을 둔다. 링크는
+// site-footer.tsx의 TourAPI 출처 표기와 같은 URL/속성을 쓴다.
+function PhotoSourceLine() {
+  return (
+    <p className="ip-photo-source">
+      사진 출처:{" "}
+      <a href="https://www.data.go.kr" rel="noopener noreferrer" target="_blank">
+        한국관광공사 TourAPI
+      </a>
+      (공공누리 제1·3유형)
+    </p>
+  );
+}
+
 export function InspirationPage() {
   useDocumentTitle("탐색");
   const seasonalFeedQuery = useSeasonalFeedQuery();
   const seasonalFeed = seasonalFeedQuery.data;
+  const [failedDestinationKeys, setFailedDestinationKeys] = useState<Set<string>>(new Set());
+  const [failedFestivalKeys, setFailedFestivalKeys] = useState<Set<string>>(new Set());
+
+  const destinations = seasonalFeed?.popular_destinations.slice(0, 8) ?? [];
+  const destinationsWithPhotos = destinations
+    .map((destination, index) => ({ ...destination, key: `${destination.city}-${destination.title}-${index}` }))
+    .filter((destination) => destination.image_url && !failedDestinationKeys.has(destination.key));
+  const showDestinationGrid = destinationsWithPhotos.length >= MIN_PHOTOS_FOR_GRID;
+
+  const festivals = seasonalFeed?.festivals.slice(0, 5) ?? [];
+  const anyFestivalPhotoShown = festivals.some(
+    (festival, index) => festival.image_url && !failedFestivalKeys.has(`${festival.city}-${festival.title}-${index}`),
+  );
 
   return (
     <AppShell>
@@ -46,16 +80,49 @@ export function InspirationPage() {
                 지금은 {seasonLabelKo[seasonalFeed.season]}이에요. 서울·부산·제주에서 지금 인기 있는 여행지를
                 모아봤어요.
               </p>
-              {seasonalFeed.popular_destinations.length > 0 ? (
+              {destinations.length === 0 ? (
+                <p>지금 보여드릴 인기 여행지가 아직 없어요.</p>
+              ) : showDestinationGrid ? (
+                <>
+                  <div className="ip-destination-grid">
+                    {destinations.map((destination, index) => {
+                      const key = `${destination.city}-${destination.title}-${index}`;
+                      const photoUrl =
+                        destination.image_url && !failedDestinationKeys.has(key)
+                          ? toHttpsImageUrl(destination.image_url)
+                          : null;
+                      if (!photoUrl) {
+                        return null;
+                      }
+                      return (
+                        <article className="ip-destination-card" key={key}>
+                          <div className="ip-destination-photo">
+                            <SafeImage
+                              alt={destination.title}
+                              onError={() => setFailedDestinationKeys((previous) => new Set(previous).add(key))}
+                              src={photoUrl}
+                            />
+                          </div>
+                          <div className="ip-destination-body">
+                            <strong>
+                              {toCityLabel(destination.city)} · {destination.title}
+                            </strong>
+                            {destination.address ? <span>{destination.address}</span> : null}
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                  <PhotoSourceLine />
+                </>
+              ) : (
                 <div className="chip-list">
-                  {seasonalFeed.popular_destinations.slice(0, 8).map((destination, index) => (
+                  {destinations.map((destination, index) => (
                     <span className="chip" key={`${destination.city}-${destination.title}-${index}`}>
                       {toCityLabel(destination.city)} · {destination.title}
                     </span>
                   ))}
                 </div>
-              ) : (
-                <p>지금 보여드릴 인기 여행지가 아직 없어요.</p>
               )}
             </>
           )}
@@ -67,17 +134,35 @@ export function InspirationPage() {
             <p>축제 정보를 불러오는 중이에요.</p>
           ) : seasonalFeedQuery.isError || !seasonalFeed ? (
             <p>지금은 축제 정보를 불러오지 못했어요.</p>
-          ) : seasonalFeed.festivals.length > 0 ? (
-            <div className="ip-festival-list">
-              {seasonalFeed.festivals.slice(0, 5).map((festival, index) => (
-                <div className="ip-festival-row" key={`${festival.city}-${festival.title}-${index}`}>
-                  <strong>{festival.title}</strong>
-                  <span>
-                    {toCityLabel(festival.city)} · {festival.start_date} ~ {festival.end_date}
-                  </span>
-                </div>
-              ))}
-            </div>
+          ) : festivals.length > 0 ? (
+            <>
+              <div className="ip-festival-list">
+                {festivals.map((festival, index) => {
+                  const key = `${festival.city}-${festival.title}-${index}`;
+                  const photoUrl =
+                    festival.image_url && !failedFestivalKeys.has(key) ? toHttpsImageUrl(festival.image_url) : null;
+                  return (
+                    <div className="ip-festival-row" key={key}>
+                      {photoUrl ? (
+                        <SafeImage
+                          alt=""
+                          className="ip-festival-thumb"
+                          onError={() => setFailedFestivalKeys((previous) => new Set(previous).add(key))}
+                          src={photoUrl}
+                        />
+                      ) : null}
+                      <div>
+                        <strong>{festival.title}</strong>
+                        <span>
+                          {toCityLabel(festival.city)} · {festival.start_date} ~ {festival.end_date}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              {anyFestivalPhotoShown ? <PhotoSourceLine /> : null}
+            </>
           ) : (
             <p>서울·부산·제주에 이번 달 등록된 축제 정보가 아직 없어요.</p>
           )}

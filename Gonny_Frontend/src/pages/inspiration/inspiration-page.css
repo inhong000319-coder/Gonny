@@ -51,9 +51,65 @@
   text-wrap: pretty;
 }
 
+/* 사진 4장 이상일 때만 쓰는 카드 그리드(A-2) - 미만이면 기존 칩 목록. */
+.ip-destination-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.ip-destination-card {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.ip-destination-photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--surface-strong);
+}
+
+.ip-destination-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ip-destination-body strong {
+  display: block;
+  color: var(--text);
+}
+
+.ip-destination-body span {
+  color: var(--muted);
+  font-size: var(--font-small);
+}
+
+.ip-photo-source {
+  margin: var(--space-3) 0 0;
+  color: var(--muted);
+  font-size: var(--font-caption);
+}
+
 .ip-festival-list {
   display: grid;
   gap: var(--space-3);
+}
+
+.ip-festival-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ip-festival-thumb {
+  flex: 0 0 auto;
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-panel);
+  object-fit: cover;
 }
 
 .ip-festival-row strong {
@@ -64,6 +120,12 @@
 .ip-festival-row span {
   color: var(--muted);
   font-size: var(--font-small);
+}
+
+@media (max-width: 639px) {
+  .ip-destination-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 1023px) {

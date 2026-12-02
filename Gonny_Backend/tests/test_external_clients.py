@@ -175,3 +175,69 @@ def test_fetch_area_based_list2_ldong_regn_cd_takes_priority_over_area_code() ->
     sent_params = mock_get.call_args.kwargs["params"]
     assert sent_params["lDongRegnCd"] == "26"
     assert "areaCode" not in sent_params
+
+
+# --- TourApiClient.fetch_detail_image2 ---------------------------------
+
+
+def build_detail_image2_payload(items: list[dict]) -> dict:
+    return {
+        "response": {
+            "header": {"resultCode": "0000", "resultMsg": "OK"},
+            "body": {"totalCount": len(items), "items": {"item": items} if items else ""},
+        }
+    }
+
+
+def test_fetch_detail_image2_returns_items_with_per_image_cpyrht_div_cd() -> None:
+    # 성산일출봉(126435) 실측 사례 재현 - detailCommon2의 대표 이미지
+    # 유형(Type1)과 detailImage2 개별 이미지 유형(Type3)이 다를 수 있으므로,
+    # 이 메서드는 각 이미지의 cpyrhtDivCd를 그대로 보존해 돌려줘야 한다.
+    client = build_tour_api_client()
+    images = [
+        {"originimgurl": "https://tong.visitkorea.or.kr/cms/resource/87/2653587_image2_1.jpg", "cpyrhtDivCd": "Type3", "imgname": "성산일출봉"},
+        {"originimgurl": "https://tong.visitkorea.or.kr/cms/resource/86/2653586_image2_1.jpg", "cpyrhtDivCd": "Type3", "imgname": "성산일출봉"},
+    ]
+    mock_get = MagicMock(return_value=_mock_response(build_detail_image2_payload(images)))
+
+    with patch("httpx.Client.get", mock_get):
+        items, status = client.fetch_detail_image2("126435")
+
+    assert status == "ok"
+    assert items is not None
+    assert [item["cpyrhtDivCd"] for item in items] == ["Type3", "Type3"]
+    sent_params = mock_get.call_args.kwargs["params"]
+    assert sent_params["contentId"] == "126435"
+    assert sent_params["imageYN"] == "Y"
+
+
+def test_fetch_detail_image2_returns_empty_list_when_no_images() -> None:
+    client = build_tour_api_client()
+    mock_get = MagicMock(return_value=_mock_response(build_detail_image2_payload([])))
+
+    with patch("httpx.Client.get", mock_get):
+        items, status = client.fetch_detail_image2("999999")
+
+    assert status == "ok"
+    assert items == []
+
+
+def test_fetch_detail_image2_reports_quota_exceeded() -> None:
+    client = build_tour_api_client()
+    response = MagicMock()
+    response.text = "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR"
+
+    with patch("httpx.Client.get", return_value=response):
+        items, status = client.fetch_detail_image2("126435")
+
+    assert items is None
+    assert status == "quota_exceeded"
+
+
+def test_fetch_detail_image2_returns_api_error_without_api_key() -> None:
+    client = TourApiClient(Settings(tour_api_key=None))
+
+    items, status = client.fetch_detail_image2("126435")
+
+    assert items is None
+    assert status == "api_error"

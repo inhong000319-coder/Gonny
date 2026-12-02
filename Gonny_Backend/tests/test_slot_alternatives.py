@@ -362,3 +362,53 @@ def test_compare_transport_endpoint_response_shape_is_unchanged():
     assert "total_travel_minutes" in body["base"]
     for comparison in body["comparisons"]:
         assert "scenario" in comparison and "days" in comparison
+
+
+# --- B-3: 대안의 image 필드 (offline 수집된 place_images/{city}.json 반영) --------
+
+
+def test_alternatives_carry_image_when_place_images_catalog_has_one(tmp_path, monkeypatch):
+    import json
+
+    from app.domains.rule_planner.services import place_images as place_images_module
+
+    # delta(필러 중 priority가 낮은 쪽)는 메인으로는 안 뽑히고 대안으로
+    # 남는다 - alpha/bravo 등 최상위 priority 필러만 메인으로 뽑힌다
+    # (test_alternatives_respect_all_rules_at_once에서도 같은 고정 catalog
+    # 사용, 매 호출 결정적인 것을 별도로 확인함).
+    (tmp_path / "testcity.json").write_text(
+        json.dumps({"delta": {"url": "https://tong.visitkorea.or.kr/delta.jpg", "license": "kogl1"}}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(place_images_module, "PLACE_IMAGES_DIR", tmp_path)
+
+    places = _rule_set_catalog()
+    request = _build_request(start_date=A_TUESDAY)
+    response = _generate(places, request)
+
+    alternatives_by_id = {alt.place_id: alt for item in response.items for alt in item.alternatives}
+    assert "delta" in alternatives_by_id, "fixture should produce 'delta' as an alternative somewhere"
+    delta_alt = alternatives_by_id["delta"]
+    assert delta_alt.image is not None
+    assert delta_alt.image.url == "https://tong.visitkorea.or.kr/delta.jpg"
+    assert delta_alt.image.license == "kogl1"
+    assert delta_alt.image.source == "한국관광공사"
+
+    # 카탈로그에 없는 다른 대안들은 image=None - 추측하지 않는다.
+    for place_id, alt in alternatives_by_id.items():
+        if place_id != "delta":
+            assert alt.image is None
+
+
+def test_alternatives_image_is_none_when_place_images_catalog_file_is_missing(tmp_path, monkeypatch):
+    from app.domains.rule_planner.services import place_images as place_images_module
+
+    monkeypatch.setattr(place_images_module, "PLACE_IMAGES_DIR", tmp_path)
+
+    places = _rule_set_catalog()
+    request = _build_request(start_date=A_TUESDAY)
+    response = _generate(places, request)
+
+    for item in response.items:
+        for alt in item.alternatives:
+            assert alt.image is None

@@ -171,6 +171,65 @@ def test_get_shared_trip_detail_backfills_coordinates_too(db_session: Session) -
     assert response.itinerary_items[0].longitude == pytest.approx(126.97672186606306)
 
 
+# --- B-3: 장소 사진(offline 수집된 app/data/place_images/{city}.json) backfill ---
+
+
+def test_get_trip_detail_backfills_image_from_the_offline_place_photo_catalog(db_session: Session) -> None:
+    # 저장된 ItineraryItem에는 사진 컬럼이 없다 - GET /trips/{id}가
+    # destination(seoul) 카탈로그 + app/data/place_images/seoul.json을
+    # 장소명으로 매칭해 응답 시점에 채워 넣는지 확인한다. 공백/대소문자
+    # 차이도 매칭돼야 한다(좌표 backfill과 같은 기준).
+    trip = create_trip(db_session)
+    db_session.add_all(
+        [
+            ItineraryItem(trip_id=trip.id, day_number=1, time_slot="morning", place_name="Gyeongbokgung Palace", category="culture"),
+            ItineraryItem(trip_id=trip.id, day_number=1, time_slot="afternoon", place_name="  gyeongbokgung palace  ", category="culture"),
+            ItineraryItem(trip_id=trip.id, day_number=1, time_slot="evening", place_name="존재하지않는장소", category="culture"),
+        ]
+    )
+    db_session.commit()
+
+    response = trip_service.get_trip_detail(db=db_session, trip_id=trip.id)
+
+    by_slot = {item.time_slot: item for item in response.itinerary_items}
+    assert by_slot["morning"].image is not None
+    assert by_slot["morning"].image.url.startswith("https://")
+    assert by_slot["morning"].image.license in ("kogl1", "kogl3")
+    assert by_slot["morning"].image.source == "한국관광공사"
+    # 공백/대소문자만 다른 이름도 같은 사진으로 매칭된다.
+    assert by_slot["afternoon"].image == by_slot["morning"].image
+    # 카탈로그에 없는 이름은 추측하지 않고 null.
+    assert by_slot["evening"].image is None
+
+
+def test_get_shared_trip_detail_backfills_image_too(db_session: Session) -> None:
+    trip = create_trip(db_session)
+    db_session.add(
+        ItineraryItem(trip_id=trip.id, day_number=1, time_slot="morning", place_name="Gyeongbokgung Palace", category="culture")
+    )
+    db_session.commit()
+    share = trip_service.create_share_link(db=db_session, trip_id=trip.id, payload=ShareLinkCreateRequest(expires_in="7d"))
+
+    response = trip_service.get_shared_trip_detail(db=db_session, token=share.token)
+
+    assert response.itinerary_items[0].image is not None
+    assert response.itinerary_items[0].image.license in ("kogl1", "kogl3")
+
+
+def test_itinerary_image_is_none_when_place_images_catalog_is_missing_for_the_city(db_session: Session) -> None:
+    # busan/jeju처럼 destinations 카탈로그는 있지만 place_images 파일이
+    # 아예 없는(또는 이 장소가 커버되지 않은) 경우 - 추측하지 않고 null.
+    trip = create_trip(db_session, destination="does-not-exist-city")
+    db_session.add(
+        ItineraryItem(trip_id=trip.id, day_number=1, time_slot="morning", place_name="아무 장소", category="culture")
+    )
+    db_session.commit()
+
+    response = trip_service.get_trip_detail(db=db_session, trip_id=trip.id)
+
+    assert response.itinerary_items[0].image is None
+
+
 # --- A-3: 숙소 좌표 backfill (accommodation_id 기준, 장소와 달리 이름이 아니다) ---
 
 

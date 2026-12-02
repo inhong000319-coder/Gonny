@@ -41,6 +41,7 @@ from app.domains.trips.schemas import (
     TripRetrospectiveUpdate,
     TripStayInput,
 )
+from app.schemas.itinerary import ItineraryItemImage
 from app.models.expense import Expense
 from app.models.itinerary import ItineraryItem
 from app.models.trip import Trip
@@ -49,6 +50,8 @@ from app.models.trip_stay import TripStay
 SHARE_TOKEN_BYTES = 32
 
 DESTINATIONS_DIR = Path(__file__).resolve().parents[4] / "app" / "data" / "destinations"
+PLACE_IMAGES_DIR = Path(__file__).resolve().parents[4] / "app" / "data" / "place_images"
+_VALID_PLACE_IMAGE_LICENSES = {"kogl1", "kogl3"}
 TIME_SLOT_ORDER = {"morning": 0, "afternoon": 1, "evening": 2}
 TIME_SLOT_LABELS = {"morning": "오전", "afternoon": "오후", "evening": "저녁"}
 # Fewer than this many matched-and-adjacent legs isn't enough to call a
@@ -164,6 +167,59 @@ def _attach_itinerary_coordinates(response: TripDetailResponse) -> TripDetailRes
     items = [
         item.model_copy(update={"latitude": point[0], "longitude": point[1]})
         if (point := coordinates.get(_normalize_place_name(item.place_name))) is not None
+        else item
+        for item in response.itinerary_items
+    ]
+    return response.model_copy(update={"itinerary_items": items})
+
+
+def _load_city_place_images(city: str) -> dict[str, ItineraryItemImage]:
+    """Best-effort {normalized_name: ItineraryItemImage} for one
+    destination_catalog city, merging destinations/{city}.json (place_id
+    -> name) with place_images/{city}.json (place_id -> photo) - the
+    latter collected OFFLINE by scripts/fetch_place_images.py (TourAPI
+    detailImage2/detailCommon2, read-only - see docs/place_images.md).
+    TourAPI is never called here or at any other read time. Returns {}
+    if either file is missing or fails to parse - same best-effort,
+    never-raises contract as _load_city_place_coordinates."""
+    destinations_path = DESTINATIONS_DIR / f"{city}.json"
+    images_path = PLACE_IMAGES_DIR / f"{city}.json"
+    if not destinations_path.exists() or not images_path.exists():
+        return {}
+    try:
+        destinations_payload = json.loads(destinations_path.read_text(encoding="utf-8"))
+        images_by_place_id = json.loads(images_path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+    images_by_name: dict[str, ItineraryItemImage] = {}
+    for place in destinations_payload.get("places", []):
+        name = place.get("name")
+        entry = images_by_place_id.get(place.get("id"))
+        if not name or not entry:
+            continue
+        url = entry.get("url")
+        license_code = entry.get("license")
+        if not url or license_code not in _VALID_PLACE_IMAGE_LICENSES:
+            continue
+        images_by_name[_normalize_place_name(name)] = ItineraryItemImage(url=url, license=license_code)
+    return images_by_name
+
+
+def _attach_itinerary_images(response: TripDetailResponse) -> TripDetailResponse:
+    """Backfills `image` on each saved itinerary item from the offline-
+    collected place photo catalog, by place name (same best-effort
+    lookup _attach_itinerary_coordinates uses) - the DB stores no photo
+    data, so this runs at read time only, on every GET /trips/{id} and
+    GET /share/{token} response. A place name without a licensed photo
+    (not covered yet, or genuinely has none) just keeps image=None -
+    never a placeholder."""
+    images = _load_city_place_images(response.destination)
+    if not images:
+        return response
+    items = [
+        item.model_copy(update={"image": image})
+        if (image := images.get(_normalize_place_name(item.place_name))) is not None
         else item
         for item in response.itinerary_items
     ]
@@ -629,11 +685,13 @@ class TripService:
     def get_trip_detail(self, *, db: Session, trip_id: int) -> TripDetailResponse:
         trip = self.get_trip_or_404(db=db, trip_id=trip_id)
         response = _attach_itinerary_coordinates(TripDetailResponse.model_validate(trip))
+        response = _attach_itinerary_images(response)
         return _attach_stay_coordinates(response)
 
     def get_shared_trip_detail(self, *, db: Session, token: str) -> TripDetailResponse:
         trip = self.get_trip_by_share_token(db=db, token=token)
         response = _attach_itinerary_coordinates(TripDetailResponse.model_validate(trip))
+        response = _attach_itinerary_images(response)
         return _attach_stay_coordinates(response)
 
     def update_trip_favorite(

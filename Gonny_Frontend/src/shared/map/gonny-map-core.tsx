@@ -65,10 +65,19 @@ function isWebglSupported(): boolean {
 }
 
 function pinKindLabel(pin: MapPin): string {
-  if (pin.kind === "accommodation") return pin.stayLabel ?? "";
   if (pin.kind === "activity") return pin.order != null ? String(pin.order) : "";
   return "";
 }
+
+// 숙소 핀 전용 집 아이콘 - 고정된 정적 마크업이라 el.innerHTML에 그대로
+// 써도 안전하다(사용자 데이터를 끼워 넣지 않음). 다른 UI 아이콘과 선
+// 굵기를 맞춰 stroke-width 1.6, 끝은 둥글게.
+const ACCOMMODATION_PIN_ICON =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" ' +
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<path d="M4 11.5 12 4l8 7.5" />' +
+  '<path d="M6 10.5V19a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-8.5" />' +
+  "</svg>";
 
 function buildBounds(pins: MapPin[]): LngLatBounds | null {
   if (pins.length === 0) return null;
@@ -251,7 +260,17 @@ export default function GonnyMapCore({
         // 핀 배경·선택 링은 흰 숫자와의 대비 때문에 --day-N이 아니라
         // --day-N-text를 쓴다(요구사항 4) - 지도 선(점선)은 --day-N 그대로.
         el.style.setProperty("--pin-day-color", getDayTextColorVar(pin.dayNumber));
-        el.textContent = pinKindLabel(pin);
+        if (pin.kind === "accommodation") {
+          el.innerHTML = ACCOMMODATION_PIN_ICON;
+          if (pin.stayLabel) {
+            const badge = document.createElement("span");
+            badge.className = "gonny-map-pin-badge";
+            badge.textContent = pin.stayLabel;
+            el.appendChild(badge);
+          }
+        } else {
+          el.textContent = pinKindLabel(pin);
+        }
         el.setAttribute("aria-label", pin.ariaLabel);
         if (interactive) {
           el.addEventListener("mouseenter", () => onPinHover?.(pin.id));

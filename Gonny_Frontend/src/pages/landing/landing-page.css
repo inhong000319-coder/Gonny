@@ -214,7 +214,9 @@
 }
 
 .lp-journal-card {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
   padding: var(--space-4);
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
@@ -222,11 +224,23 @@
   color: var(--text);
 }
 
-.lp-journal-card strong {
+.lp-journal-thumb {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-control);
+  object-fit: cover;
+}
+
+.lp-journal-card-body {
+  min-width: 0;
+}
+
+.lp-journal-card-body strong {
   display: block;
 }
 
-.lp-journal-card p {
+.lp-journal-card-body p {
   margin: 4px 0 0;
   color: var(--muted);
   font-size: var(--font-small);
@@ -235,6 +249,23 @@
 .lp-journal-card-loading {
   height: 64px;
   background: var(--surface-strong);
+}
+
+/* 공개된 기록이 없을 때만 보이는 정적 목업(A-3) - 조회수·추천수 같은
+   지어낸 숫자는 넣지 않고, 라벨로 예시임을 분명히 한다. */
+.lp-journal-example {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.lp-journal-example-label {
+  color: var(--muted);
+  font-size: var(--font-caption);
+  font-weight: 700;
+}
+
+.lp-journal-card-example {
+  opacity: 0.8;
 }
 
 .lp-companion-mock {

@@ -1661,13 +1661,11 @@ function buildResultMapData(params: {
     if (entries.length === 0) continue;
 
     const { start: startStay, end: endStay } = getDayAccommodationStays(accommodationStays, totalNights, day);
-    const linePoints: [number, number][] = [];
 
     const startPoint = addAccommodationPin(
       startStay,
       showStayLabels && startStay ? String(accommodationStays.indexOf(startStay) + 1) : null,
     );
-    if (startPoint) linePoints.push(startPoint);
 
     let activityOrder = 0;
     // 종일 일정 장소는 슬롯(아침/오후/저녁)마다 entries에 따로 들어있지만
@@ -1675,7 +1673,41 @@ function buildResultMapData(params: {
     // 않는다(요구사항 6) - 핀 자체는 addedPinIds로 이미 중복 생성을 막고
     // 있었지만 번호 카운터는 그 보호를 안 받고 있었다.
     let previousItemPlaceKey: string | null = null;
-    for (const entry of entries) {
+
+    // 구간별 "재계산 안 됨"(A-4) - 타임라인의 hideIncomingTravel(교체한
+    // 항목으로 들어오는/나가는 구간)과 숙소 경계 stale 판정(accommodation-
+    // swap.ts)을 그대로 재사용해, 그날 선 전체가 아니라 실제로 낡은
+    // 구간만 회색이 되게 한다.
+    const timelineRows: TimelineRow[] = entries.map((entry) =>
+      entry.type === "item"
+        ? { kind: "item", dayNumber: day, timeSlot: entry.item.time_slot }
+        : { kind: "meal", dayNumber: day, mealType: entry.meal.meal_type },
+    );
+    const travelHints = computeTimelineTravelHints(timelineRows, slotSwaps, mealSwaps);
+    const startStaySwapped = startStay != null && isStaySwapped(accommodationSwaps, startStay.stay_index);
+    const endStaySwapped = endStay != null && isStaySwapped(accommodationSwaps, endStay.stay_index);
+
+    const segmentPoints: [number, number][] = [];
+    const segmentStale: boolean[] = [];
+    // 좌표가 없어 점을 못 찍은 행의 교체 여부는 다음 점이 찍히는 구간에
+    // 이어서 합친다 - 좌표 없는 행이 중간에 끼어도 그 교체 신호가
+    // 사라지지 않게.
+    let pendingCarryStale = false;
+    let firstTimelinePointPushed = false;
+
+    function pushSegmentPoint(point: [number, number], staleIncoming: boolean) {
+      if (segmentPoints.length > 0) {
+        segmentStale.push(staleIncoming);
+      }
+      segmentPoints.push(point);
+    }
+
+    if (startPoint) pushSegmentPoint(startPoint, false);
+
+    entries.forEach((entry, index) => {
+      const hint = travelHints[index];
+      let point: [number, number] | null = null;
+
       if (entry.type === "item") {
         const { item } = entry;
         const placeKey = `place-${item.place_id ?? item.place_name}`;
@@ -1683,65 +1715,73 @@ function buildResultMapData(params: {
         previousItemPlaceKey = placeKey;
         if (item.latitude == null || item.longitude == null) {
           missingCoordinateKeys.add(placeKey);
-          continue;
+        } else {
+          const id = `activity-${day}-${item.place_id ?? `${item.time_slot}-${item.place_name}`}`;
+          if (!addedPinIds.has(id)) {
+            addedPinIds.add(id);
+            pins.push({
+              id,
+              latitude: item.latitude,
+              longitude: item.longitude,
+              kind: "activity",
+              dayNumber: day,
+              order: activityOrder,
+              ariaLabel: `${day}일차 ${activityOrder}번째, ${item.place_name}`,
+              placeName: item.place_name,
+            });
+          }
+          point = [item.longitude, item.latitude];
         }
-        const id = `activity-${day}-${item.place_id ?? `${item.time_slot}-${item.place_name}`}`;
-        if (!addedPinIds.has(id)) {
-          addedPinIds.add(id);
-          pins.push({
-            id,
-            latitude: item.latitude,
-            longitude: item.longitude,
-            kind: "activity",
-            dayNumber: day,
-            order: activityOrder,
-            ariaLabel: `${day}일차 ${activityOrder}번째, ${item.place_name}`,
-            placeName: item.place_name,
-          });
-        }
-        linePoints.push([item.longitude, item.latitude]);
       } else {
         const { meal } = entry;
         if (meal.latitude == null || meal.longitude == null) {
           missingCoordinateKeys.add(`place-${meal.place_id ?? meal.place_name}`);
-          continue;
+        } else {
+          const id = `meal-${day}-${meal.meal_type}`;
+          if (!addedPinIds.has(id)) {
+            addedPinIds.add(id);
+            pins.push({
+              id,
+              latitude: meal.latitude,
+              longitude: meal.longitude,
+              kind: "meal",
+              dayNumber: day,
+              ariaLabel: `${day}일차 ${MEAL_TYPE_LABEL[meal.meal_type]}, ${meal.place_name}`,
+              placeName: meal.place_name,
+            });
+          }
+          point = [meal.longitude, meal.latitude];
         }
-        const id = `meal-${day}-${meal.meal_type}`;
-        if (!addedPinIds.has(id)) {
-          addedPinIds.add(id);
-          pins.push({
-            id,
-            latitude: meal.latitude,
-            longitude: meal.longitude,
-            kind: "meal",
-            dayNumber: day,
-            ariaLabel: `${day}일차 ${MEAL_TYPE_LABEL[meal.meal_type]}, ${meal.place_name}`,
-            placeName: meal.place_name,
-          });
-        }
-        linePoints.push([meal.longitude, meal.latitude]);
       }
-    }
+
+      if (point) {
+        let staleIncoming = hint.hideIncomingTravel || pendingCarryStale;
+        if (!firstTimelinePointPushed && startPoint) staleIncoming = staleIncoming || startStaySwapped;
+        pushSegmentPoint(point, staleIncoming);
+        pendingCarryStale = false;
+        firstTimelinePointPushed = true;
+      } else {
+        pendingCarryStale = pendingCarryStale || hint.hideIncomingTravel;
+      }
+    });
 
     const endPoint = addAccommodationPin(
       endStay,
       showStayLabels && endStay ? String(accommodationStays.indexOf(endStay) + 1) : null,
     );
-    if (endPoint) linePoints.push(endPoint);
+    if (endPoint) {
+      const lastEntry = entries[entries.length - 1];
+      const lastRowSwapped =
+        lastEntry.type === "item" ? isSlotSwapped(slotSwaps, lastEntry.item) : isMealSwapped(mealSwaps, lastEntry.meal);
+      pushSegmentPoint(endPoint, endStaySwapped || lastRowSwapped || pendingCarryStale);
+    }
 
-    if (linePoints.length >= 2) {
-      const daySlotSwapped = rawItems.some((item) => isSlotSwapped(slotSwaps, item));
-      const dayMealSwapped = [rawDayMeals?.breakfast, rawDayMeals?.lunch, rawDayMeals?.dinner].some(
-        (meal) => meal && isMealSwapped(mealSwaps, meal),
-      );
-      const dayAccommodationSwapped =
-        (startStay != null && isStaySwapped(accommodationSwaps, startStay.stay_index)) ||
-        (endStay != null && isStaySwapped(accommodationSwaps, endStay.stay_index));
+    for (let segmentIndex = 0; segmentIndex < segmentPoints.length - 1; segmentIndex += 1) {
       lines.push({
-        id: `day-${day}`,
+        id: `day-${day}-seg-${segmentIndex}`,
         dayNumber: day,
-        points: linePoints,
-        stale: daySlotSwapped || dayMealSwapped || dayAccommodationSwapped,
+        points: [segmentPoints[segmentIndex], segmentPoints[segmentIndex + 1]],
+        stale: segmentStale[segmentIndex],
       });
     }
   }

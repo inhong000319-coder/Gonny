@@ -38,6 +38,11 @@ export function DateRangeCalendar({ startDate, nights, onChange }: DateRangeCale
   const confirmedEnd = useMemo(() => addDays(confirmedStart, nights), [confirmedStart, nights]);
 
   const [pendingStart, setPendingStart] = useState<Date | null>(null);
+  // 안내 문구 3단계(B-1) - 마운트 직후(아직 한 번도 안 눌러봄)와 선택을
+  // 끝낸 뒤(이미 둘 다 고름)를 구분하려고 둔다. startDate/nights는 항상
+  // 유효한 기본값(오늘, "2박 3일")을 들고 있어서 그 값만으로는 "아직
+  // 한 번도 안 눌러봄"을 구분할 수 없다.
+  const [hasChosenOnce, setHasChosenOnce] = useState(false);
   const [viewMonth, setViewMonth] = useState<Date>(() => startOfMonth(confirmedStart));
   const [focusedDate, setFocusedDate] = useState<Date>(confirmedStart);
   const buttonRefs = useRef(new Map<string, HTMLButtonElement>());
@@ -111,6 +116,7 @@ export function DateRangeCalendar({ startDate, nights, onChange }: DateRangeCale
     if (isSameLocalDate(clicked, pendingStart)) {
       onChange(toLocalISODate(pendingStart), 0);
       setPendingStart(null);
+      setHasChosenOnce(true);
       return;
     }
 
@@ -124,6 +130,7 @@ export function DateRangeCalendar({ startDate, nights, onChange }: DateRangeCale
     const selectedNights = diffNights(toLocalISODate(pendingStart), toLocalISODate(clicked));
     onChange(toLocalISODate(pendingStart), Math.min(selectedNights, MAX_NIGHTS));
     setPendingStart(null);
+    setHasChosenOnce(true);
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -246,7 +253,9 @@ export function DateRangeCalendar({ startDate, nights, onChange }: DateRangeCale
           ? isOverMaxNightsNotice
             ? "종료일을 선택해 주세요(같은 날을 다시 누르면 당일치기). 최대 30박까지 선택할 수 있어요."
             : "종료일을 선택해 주세요(같은 날을 다시 누르면 당일치기)."
-          : "시작일을 선택해 주세요."}
+          : hasChosenOnce
+            ? "다시 고르려면 시작일을 눌러 주세요."
+            : "시작일을 선택해 주세요."}
       </p>
     </div>
   );

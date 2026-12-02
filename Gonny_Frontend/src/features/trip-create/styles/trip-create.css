@@ -697,6 +697,27 @@
   text-decoration: underline;
 }
 
+/* "다른 장소 보기" 접힘 토글(B-4) - 설명 문장과 같은 시작선에 조용한
+   톤으로. .tc-text-link-button(굵고 눈에 띄는 브랜드색 링크)과는 결이
+   달라 별도 클래스로 둔다. .tc-stop-body(grid)의 자식이라 기본으로
+   폭이 늘어나므로, 텍스트 자체를 왼쪽 정렬해야 설명 문장과 시작선이
+   맞는다(버튼의 user-agent 기본값은 text-align: center). */
+.tc-alt-reveal-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tc-muted);
+  font-size: var(--font-small);
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tc-alt-reveal-toggle:hover {
+  color: var(--tc-text);
+  text-decoration: underline;
+}
+
 .tc-result-meta {
   margin: 0;
   font-size: var(--font-small);
@@ -726,21 +747,21 @@
 
 /* --- Day timeline ---------------------------------------------------- */
 
+/* 카드 껍데기(제목 있는 .tc-card) 없이 페이지 배경 위에 바로 놓는다
+   (B-3) - 일차 사이 구분은 간격과 일차 색 세로선만으로 한다. */
 .tc-day-card {
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--tc-line);
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--day-color, var(--tc-line));
 }
 
-.tc-day-card:first-child {
-  padding-top: 0;
-  border-top: 0;
+.tc-day-card + .tc-day-card {
+  margin-top: var(--space-7);
 }
 
-/* 숙소를 옮기는 날 - 경계가 또렷하게 보이도록 상단 구분선을 그 날의
-   색으로 두껍게 그린다(#140 스타일 전면 재설계, 2단계). */
+/* 숙소를 옮기는 날 - 경계가 또렷하게 보이도록 세로선을 더 두껍게 그린다
+   (#140 스타일 전면 재설계, 2단계 - B-3에서 상단 선 대신 좌측 선으로 옮김). */
 .tc-day-card.is-stay-boundary {
-  border-top-width: 3px;
-  border-top-color: var(--day-color, var(--tc-line));
+  border-left-width: 5px;
 }
 
 .tc-day-head {
@@ -1044,12 +1065,38 @@
   }
 }
 
-/* --- "Gonny는 이렇게 일정을 짜요" intro (collapsed by default) ------------ */
+/* --- "Gonny가 일정을 짜는 방식" intro (일정 맨 아래, 박스 없는 텍스트
+   버튼으로 엶 - B-3, collapsed by default) ------------------------------- */
 
-.tc-intro-card {
-  padding: 0;
+.tc-intro {
+  margin-top: var(--space-7);
 }
 
+.tc-intro-text-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tc-muted);
+  font-size: var(--font-small);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tc-intro-text-toggle:hover {
+  color: var(--tc-text);
+  text-decoration: underline;
+}
+
+.tc-intro-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) 0 0;
+  list-style: none;
+}
+
+/* "이동 수단을 바꾸면?" 비교 카드는 그대로 박스 + 이 토글 버튼을 쓴다
+   (B-3이 바꾼 건 Gonny 소개 하나뿐). */
 .tc-intro-toggle {
   display: flex;
   width: 100%;
@@ -1073,14 +1120,6 @@
   color: var(--tc-primary);
   font-size: var(--font-small);
   font-weight: 700;
-}
-
-.tc-intro-list {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0 var(--space-5) var(--space-4);
-  list-style: none;
 }
 
 .tc-intro-list li {

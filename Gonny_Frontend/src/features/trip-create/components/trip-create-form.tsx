@@ -1909,7 +1909,7 @@ function SlotAlternativesPanel({
 
   if (!isExpanded) {
     return (
-      <button className="tc-text-link-button" onClick={() => setIsExpanded(true)} type="button">
+      <button className="tc-alt-reveal-toggle" onClick={() => setIsExpanded(true)} type="button">
         다른 장소 보기
       </button>
     );
@@ -2012,10 +2012,9 @@ const GONNY_INTRO_LINES = [
 
 function GonnyIntro({ isOpen, onToggle }: { isOpen: boolean; onToggle: () => void }) {
   return (
-    <div className="tc-card tc-intro-card">
-      <button aria-expanded={isOpen} className="tc-intro-toggle" onClick={onToggle} type="button">
-        <span>Gonny는 이렇게 일정을 짜요</span>
-        <span aria-hidden="true">{isOpen ? "접기" : "더 보기"}</span>
+    <div className="tc-intro">
+      <button aria-expanded={isOpen} className="tc-intro-text-toggle" onClick={onToggle} type="button">
+        Gonny가 일정을 짜는 방식
       </button>
       {isOpen ? (
         <ul className="tc-intro-list">
@@ -3155,9 +3154,8 @@ export function TripCreateForm() {
                     <section className="tc-field-group">
                       <h3 className="tc-field-group-title">시간</h3>
                       <div className="tc-field">
-                        <span className="tc-field-label">도착·출발 시간</span>
                         <div className="tc-field">
-                          <span className="tc-field-sublabel">도착 시간</span>
+                          <span className="tc-field-label">도착 시간</span>
                           <div className="tc-chip-row" role="radiogroup" aria-label="도착 시간">
                             {arrivalPeriodOptions.map((option) => {
                               const isInfeasible =
@@ -3187,7 +3185,7 @@ export function TripCreateForm() {
                         </div>
 
                         <div className="tc-field">
-                          <span className="tc-field-sublabel">출발 시간</span>
+                          <span className="tc-field-label">출발 시간</span>
                           <div className="tc-chip-row" role="radiogroup" aria-label="출발 시간">
                             {departurePeriodOptions.map((option) => {
                               const isInfeasible =
@@ -3600,11 +3598,6 @@ export function TripCreateForm() {
 
             <div className="tc-result-layout">
               <div className="tc-result-main">
-                <GonnyIntro isOpen={isIntroOpen} onToggle={() => setIsIntroOpen((previous) => !previous)} />
-
-            <div className="tc-card">
-              <h2 className="tc-stage-title">일차별 추천 동선</h2>
-              <p className="tc-stage-subtitle">오전, 오후, 저녁 흐름으로 끊어서 보기 쉽게 정리했어요.</p>
               {outOfRangeWeatherDays.length > 0 ? (
                 <div className="tc-alert tc-alert-info" style={{ marginBottom: 16 }}>
                   {outOfRangeWeatherDays.map((day) => `${day}일차`).join("·")}는 아직 날씨 예보로 확인할 수 없어요.
@@ -4083,7 +4076,8 @@ export function TripCreateForm() {
                 </div>
                 );
               })}
-            </div>
+
+              <GonnyIntro isOpen={isIntroOpen} onToggle={() => setIsIntroOpen((previous) => !previous)} />
 
             <TransportCompareCard
               data={transportCompareData}

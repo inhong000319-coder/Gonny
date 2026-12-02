@@ -27,6 +27,7 @@ from app.domains.rule_planner.schemas import NormalizedRuleRequest, RuleItinerar
 from .closed_days import is_confirmed_closed_on
 from .community_feedback import PlaceFeedbackSignal
 from .constants import ACTIVITY_CATEGORIES, TIME_SLOTS
+from .place_images import load_city_place_images, resolve_place_image
 from .place_pool import is_in_season
 from .slot_scoring import day_phase, slot_score
 
@@ -156,6 +157,7 @@ def rank_slot_candidates(
         key=lambda place: (-_ranking_score(place), place.id),
     )
 
+    place_images = load_city_place_images(request.city)
     return [
         RuleSlotAlternative(
             place_id=place.id,
@@ -174,6 +176,7 @@ def rank_slot_candidates(
             booking=place.booking,
             latitude=place.latitude,
             longitude=place.longitude,
+            image=resolve_place_image(place_images, place.id),
         )
         for place in ranked[:limit]
     ]

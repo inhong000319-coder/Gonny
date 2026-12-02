@@ -144,6 +144,42 @@ def test_meal_recommendation_and_alternatives_copy_coordinates_from_place_data()
     assert seen_no_coords, "fixture should surface the coordinate-less restaurant somewhere (meal or alternative)"
 
 
+def test_meal_alternative_carries_image_when_place_images_catalog_has_one(tmp_path, monkeypatch):
+    # B-3: 식사 대안도 offline 수집된 place_images/{city}.json을 그대로
+    # 반영한다(선택된 메인 식사 자체는 image 필드가 없다 - "사진은 고르는
+    # 순간에만", RuleSlotAlternative 쪽만 노출). 어느 food-i가 메인으로
+    # 뽑히고 어느 게 대안으로 남는지는 스코어링에 달려 있어 고정하지
+    # 않는다 - 그래서 모든 food-i에 이미지를 주고, 실제로 대안으로
+    # 나타나는 것들이 자기 자신의 place_id에 맞는 이미지를 들고 있는지만
+    # 확인한다.
+    import json
+
+    from app.domains.rule_planner.services import place_images as place_images_module
+
+    fillers = [_place(f"culture-{i}", priority=9, activity_type=["문화·역사"]) for i in range(20)]
+    food_places = [_place(f"food-{i}", priority=5, activity_type=["미식"]) for i in range(7)]
+
+    images_payload = {
+        place.id: {"url": f"https://tong.visitkorea.or.kr/{place.id}.jpg", "license": "kogl1"}
+        for place in food_places
+    }
+    (tmp_path / "testcity.json").write_text(json.dumps(images_payload), encoding="utf-8")
+    monkeypatch.setattr(place_images_module, "PLACE_IMAGES_DIR", tmp_path)
+
+    response = _generate([*food_places, *fillers], days=3)
+
+    assert response.meal_recommendations
+    saw_alternative = False
+    for meal in response.meal_recommendations:
+        assert not hasattr(meal, "image")
+        for alt in meal.alternatives:
+            saw_alternative = True
+            assert alt.image is not None
+            assert alt.image.url == f"https://tong.visitkorea.or.kr/{alt.place_id}.jpg"
+            assert alt.image.license == "kogl1"
+    assert saw_alternative, "fixture should produce at least one meal alternative"
+
+
 def test_full_day_place_still_gets_lunch_and_dinner():
     # "activity" concept + a full_day_recommended place makes day 2 of a
     # 3-day trip (the "middle" phase) a full-day day - see

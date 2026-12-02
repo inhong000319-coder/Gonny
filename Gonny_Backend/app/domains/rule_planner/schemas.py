@@ -164,6 +164,22 @@ class RuleReason(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
 
+class RulePlaceImage(BaseModel):
+    """One licensed photo for a place, collected OFFLINE by
+    scripts/fetch_place_images.py (TourAPI detailImage2/detailCommon2,
+    read-only - see docs/place_images.md). Never fetched from TourAPI at
+    request time - see services/place_images.py's load_city_place_images.
+    license is "kogl1"/"kogl3" (공공누리 1유형/3유형) - a photo whose
+    copyright type couldn't be confirmed is never collected, so there's
+    no "unknown license" case to represent here."""
+
+    url: str
+    license: Literal["kogl1", "kogl3"]
+    source: Literal["한국관광공사"] = "한국관광공사"
+
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+
 class RuleSlotAlternative(BaseModel):
     """One other place that could have filled this same slot - see
     services/slot_alternatives.py. Computed as a read-only post-process
@@ -185,6 +201,13 @@ class RuleSlotAlternative(BaseModel):
     # Additive, backward compatible; None for any place without coordinates.
     latitude: float | None = None
     longitude: float | None = None
+    # Backfilled from the offline-collected place photo catalog (see
+    # services/place_images.py) by place_id - "사진은 고르는 순간에만"
+    # (shown only when choosing among alternatives, never on the item
+    # already picked) - so only RuleSlotAlternative gets this field, not
+    # RuleItineraryItem/RuleMealRecommendation themselves. None whenever
+    # no licensed photo is available for this place.
+    image: RulePlaceImage | None = None
 
     model_config = ConfigDict(str_strip_whitespace=True)
 

@@ -65,6 +65,7 @@ from .constants import (
     TIME_SLOTS,
 )
 from .note_generator import RuleNoteContext, build_rule_note_generator
+from .place_images import load_city_place_images, resolve_place_image
 from .place_pool import is_in_season, is_main_pool_member
 from .policies.city import pick_day_area, preferred_area_order
 from .reasons import build_activity_reason_candidates, build_meal_reason_candidates, select_day_reasons
@@ -1881,6 +1882,7 @@ class RuleItineraryService:
         # for any other time_slot value anyway, so this never produces
         # something odd).
         note_time_slot = self._MEAL_NOTE_TIME_SLOT[meal_type]
+        place_images = load_city_place_images(request.city)
         return RuleMealRecommendation(
             day_number=day_number,
             meal_type=meal_type,
@@ -1926,6 +1928,7 @@ class RuleItineraryService:
                     booking=alternative.booking,
                     latitude=alternative.latitude,
                     longitude=alternative.longitude,
+                    image=resolve_place_image(place_images, alternative.id),
                 )
                 for alternative in (alternatives or [])
             ],

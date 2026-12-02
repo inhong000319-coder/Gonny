@@ -1980,7 +1980,7 @@
         false
       ],
       "layout": {
-        "symbol-placement": "line",
+        "symbol-placement": "line-center",
         "symbol-spacing": 400,
         "text-max-angle": 20,
         "text-field": [
@@ -1997,7 +1997,7 @@
         "text-font": [
           "Noto Sans Regular"
         ],
-        "text-rotation-alignment": "map",
+        "text-rotation-alignment": "viewport",
         "text-size": [
           "interpolate",
           [

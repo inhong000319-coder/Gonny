@@ -18,10 +18,10 @@ async function goToStep2(page: Page) {
   await expect(page.getByText("언제·누구와")).toBeVisible({ timeout: 10000 });
 }
 
-test.describe("폼 2단계 - 달력 안내 문구 3단계(B-1)", () => {
-  test("아무것도 안 고르면 '시작일을 선택해 주세요.'", async ({ page }) => {
+test.describe("폼 2단계 - 달력 안내 문구(B-1)", () => {
+  test("기본값(이미 날짜 범위가 선택된 상태)엔 '다른 날짜로 바꾸려면 시작일을 눌러 주세요.'", async ({ page }) => {
     await goToStep2(page);
-    await expect(page.getByText("시작일을 선택해 주세요.", { exact: true })).toBeVisible();
+    await expect(page.getByText("다른 날짜로 바꾸려면 시작일을 눌러 주세요.")).toBeVisible();
   });
 
   test("시작일만 고르면 종료일 안내로 바뀐다", async ({ page }) => {
@@ -31,15 +31,14 @@ test.describe("폼 2단계 - 달력 안내 문구 3단계(B-1)", () => {
     await expect(page.getByText("종료일을 선택해 주세요", { exact: false })).toBeVisible();
   });
 
-  test("둘 다 고르면 '다시 고르려면 시작일을 눌러 주세요.'로 바뀐다", async ({ page }) => {
+  test("둘 다 고르면 다시 '다른 날짜로 바꾸려면 시작일을 눌러 주세요.'로 돌아온다", async ({ page }) => {
     await goToStep2(page);
     const enabledDays = page.locator(".tc-calendar-grid button:not(:disabled)");
     await enabledDays.first().click();
     // 시작일 다음으로 활성화된 날짜(2일 뒤)를 눌러 범위를 완성한다.
     await enabledDays.nth(2).click();
-    await expect(page.getByText("시작일을 선택해 주세요.", { exact: true })).toHaveCount(0);
     await expect(page.getByText("종료일을 선택해 주세요", { exact: false })).toHaveCount(0);
-    await expect(page.getByText("다시 고르려면 시작일을 눌러 주세요.")).toBeVisible();
+    await expect(page.getByText("다른 날짜로 바꾸려면 시작일을 눌러 주세요.")).toBeVisible();
   });
 });
 

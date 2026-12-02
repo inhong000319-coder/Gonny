@@ -20,8 +20,10 @@ import { useTripDetailQuery } from "../../features/trips/hooks/use-trip-detail-q
 import { apiClient } from "../../shared/api/client";
 import { queryKeys } from "../../shared/api/query-keys";
 import { Button } from "../../shared/components/ui/button";
+import { SafeImage } from "../../shared/components/media/safe-image";
 import { ModalOverlay } from "../../shared/components/ui/modal-overlay";
 import { useDocumentTitle } from "../../shared/hooks/use-document-title";
+import { getJournalPreviewImageUrl } from "../../shared/media-url";
 
 const ratingOptions = [1, 2, 3, 4, 5];
 const reactionOptions = [
@@ -198,15 +200,6 @@ function hasRenderableBlocks(blocks: JournalEditorBlock[]) {
     }
     return Boolean(block.url || block.localPreviewUrl || block.file);
   });
-}
-
-function buildJournalPreviewImage(journal: TravelJournal) {
-  const imageBlock = journal.content_blocks.find((block) => block.type === "image" && block.url);
-  const imageUrl = imageBlock?.url || journal.image_urls[0];
-  if (!imageUrl) {
-    return null;
-  }
-  return imageUrl.startsWith("http") ? imageUrl : `http://localhost:8000${imageUrl}`;
 }
 
 function buildDetailForm(journal: TravelJournal): JournalFormState {
@@ -676,7 +669,7 @@ export function TripMemoryDiaryPage() {
                 </div>
                 <div className="memory-list-scroll">
                   {group.items.map((journal) => {
-                    const previewImageUrl = buildJournalPreviewImage(journal);
+                    const previewImageUrl = getJournalPreviewImageUrl(journal);
                     return (
                       <article className="timeline-item community-entry-card stack" key={journal.id}>
                         <div className="section-header">
@@ -692,7 +685,7 @@ export function TripMemoryDiaryPage() {
                         {previewImageUrl ? (
                           <div className="journal-image-block layout-medium">
                             <div className="journal-image-frame aspect-landscape">
-                              <img alt={journal.title} className="journal-image-thumb" src={previewImageUrl} />
+                              <SafeImage alt={journal.title} className="journal-image-thumb" src={previewImageUrl} />
                             </div>
                           </div>
                         ) : null}

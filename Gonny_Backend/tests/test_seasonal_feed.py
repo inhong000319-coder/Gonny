@@ -9,6 +9,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+import app.domains.seasonal_feed.service as seasonal_feed_service_module
 from app.core.settings import Settings
 from app.domains.seasonal_feed.service import SeasonalFeedService, determine_current_season
 from app.services.external_clients import TourApiClient
@@ -50,13 +51,17 @@ class FakeTourApiClient:
         self._common_by_content_id = common_by_content_id or {}
         self.image_calls: list[str] = []
         self.common_calls: list[str] = []
+        self.festival_calls: list[str] = []
+        self.destination_calls: list[str] = []
 
     def fetch_festivals_this_month(self, city: str, num_rows: int = 10):
+        self.festival_calls.append(city)
         if self._raise_error:
             raise RuntimeError("simulated failure")
         return self._festivals_by_city.get(city)
 
     def fetch_popular_destinations(self, city: str, num_rows: int = 6):
+        self.destination_calls.append(city)
         if self._raise_error:
             raise RuntimeError("simulated failure")
         items = self._destinations_by_city.get(city)
@@ -347,18 +352,202 @@ def test_seasonal_feed_caches_image_lookup_by_content_id() -> None:
 
 
 def test_seasonal_feed_only_resolves_images_for_items_actually_shown() -> None:
-    # 화면에 쓰이는 개수(destinations.slice(0, 8))를 넘어서는 항목에는
-    # TourAPI를 호출하지 않는다 - 9번째(전체 9곳 중 마지막)는 호출 안 됨.
+    # 화면에 쓰이는 개수(festivals.slice(0, 5))를 넘어서는 항목에는
+    # TourAPI를 호출하지 않는다 - 서울 축제 7개 중 6·7번째는 호출 안 됨.
     fake_client = FakeTourApiClient(
-        destinations_by_city={
-            "seoul": [{"title": f"서울{i}", "contentid": f"s{i}"} for i in range(3)],
-            "busan": [{"title": f"부산{i}", "contentid": f"b{i}"} for i in range(3)],
-            "jeju": [{"title": f"제주{i}", "contentid": f"j{i}"} for i in range(3)],
+        festivals_by_city={
+            "seoul": [
+                {
+                    "title": f"축제{i}",
+                    "contentid": f"f{i}",
+                    "eventstartdate": "20260901",
+                    "eventenddate": "20260910",
+                }
+                for i in range(7)
+            ],
         }
     )
     service = SeasonalFeedService(tour_api_client=fake_client)
 
     service.get_seasonal_feed()
 
-    assert len(fake_client.image_calls) == 8
-    assert "j2" not in fake_client.image_calls
+    assert len(fake_client.image_calls) == 5
+    assert "f5" not in fake_client.image_calls
+    assert "f6" not in fake_client.image_calls
+
+
+# --- 피드 전체 캐시(stale-while-revalidate) -----------------------------------
+
+
+def test_seasonal_feed_two_requests_within_ttl_do_not_call_tour_api_again(monkeypatch) -> None:
+    fake_time = [1000.0]
+    monkeypatch.setattr(seasonal_feed_service_module.time, "monotonic", lambda: fake_time[0])
+
+    fake_client = FakeTourApiClient(
+        destinations_by_city={"seoul": [{"title": "경복궁", "contentid": "126"}]},
+    )
+    service = SeasonalFeedService(tour_api_client=fake_client)
+
+    service.get_seasonal_feed()
+    service.get_seasonal_feed()
+
+    assert fake_client.destination_calls.count("seoul") == 1
+    assert fake_client.image_calls.count("126") == 1
+
+
+def test_seasonal_feed_failed_image_lookup_is_not_cached_and_retries() -> None:
+    # fetch_detail_image2/fetch_detail_common2 둘 다 조회에 실패하는
+    # content_id - "1유형 없음"으로 캐시되면 안 되고, 다음에 다시 시도돼야
+    # 한다(버그 수정 전에는 실패도 6시간 캐시됐다).
+    fake_client = FakeTourApiClient(
+        image_by_content_id={"1": (None, "api_error")},
+        common_by_content_id={"1": (None, "api_error")},
+    )
+    service = SeasonalFeedService(tour_api_client=fake_client)
+
+    service._resolve_type1_images(["1"])
+    service._resolve_type1_images(["1"])
+
+    assert fake_client.image_calls == ["1", "1"], "조회 실패는 캐시되지 않아 매번 다시 호출돼야 한다"
+
+
+def test_seasonal_feed_confirmed_no_license_is_cached() -> None:
+    # 둘 다 ok로 응답했지만 1유형이 없다고 확인된 경우(Type3만 있음)는
+    # 캐시해서 다시 호출하지 않아야 한다.
+    fake_client = FakeTourApiClient(
+        image_by_content_id={"1": ([{"originimgurl": "https://x/a.jpg", "cpyrhtDivCd": "Type3"}], "ok")},
+        common_by_content_id={"1": ({"firstimage": "https://x/a.jpg", "cpyrhtDivCd": "Type3"}, "ok")},
+    )
+    service = SeasonalFeedService(tour_api_client=fake_client)
+
+    service._resolve_type1_images(["1"])
+    service._resolve_type1_images(["1"])
+
+    assert fake_client.image_calls == ["1"], "1유형 없음이 ok로 확인됐으면 캐시돼야 한다"
+
+
+def test_seasonal_feed_quota_exceeded_stops_remaining_image_lookups() -> None:
+    class AlwaysQuotaExceededClient(FakeTourApiClient):
+        def fetch_detail_image2(self, content_id: str):
+            self.image_calls.append(content_id)
+            return None, "quota_exceeded"
+
+    fake_client = AlwaysQuotaExceededClient()
+    service = SeasonalFeedService(tour_api_client=fake_client)
+
+    content_ids = [str(i) for i in range(20)]
+    service._resolve_type1_images(content_ids)
+
+    # 동시에 _IMAGE_LOOKUP_MAX_WORKERS(4)개까지만 돌 수 있고, 그 중 하나라도
+    # 한도 초과로 끝나면 이후 작업은 호출 자체를 건너뛴다 - 실제 스레드
+    # 스케줄링 순서는 보장되지 않으므로(가짜 호출이라 즉시 끝나 1개만 돌고
+    # 나머지가 전부 건너뛰어질 수도 있다), 20개를 전부 부르지 않았다는
+    # 것만 확인한다.
+    assert 1 <= len(fake_client.image_calls) <= seasonal_feed_service_module._IMAGE_LOOKUP_MAX_WORKERS
+
+
+def test_seasonal_feed_serves_stale_cache_and_refreshes_once_in_background(monkeypatch) -> None:
+    fake_time = [1000.0]
+    monkeypatch.setattr(seasonal_feed_service_module.time, "monotonic", lambda: fake_time[0])
+
+    fake_client = FakeTourApiClient(
+        destinations_by_city={"seoul": [{"title": "경복궁", "contentid": "126"}]},
+    )
+    service = SeasonalFeedService(tour_api_client=fake_client)
+
+    first = service.get_seasonal_feed()
+    assert first.popular_destinations[0].title == "경복궁"
+    assert fake_client.destination_calls.count("seoul") == 1
+
+    fake_time[0] += seasonal_feed_service_module._FEED_CACHE_TTL_SECONDS + 1
+    fake_client._destinations_by_city["seoul"] = [{"title": "N서울타워", "contentid": "345"}]
+
+    second = service.get_seasonal_feed()
+    assert second.popular_destinations[0].title == "경복궁", "만료 직후엔 이전 캐시를 바로 돌려줘야 한다"
+
+    service._wait_for_background_refresh()
+    # 만료된 뒤 바로 다시 요청해도 갱신은 한 번만 일어나야 한다.
+    service.get_seasonal_feed()
+    service.get_seasonal_feed()
+
+    third = service.get_seasonal_feed()
+    assert third.popular_destinations[0].title == "N서울타워"
+    assert fake_client.destination_calls.count("seoul") == 2, "갱신은 한 번만 TourAPI를 다시 불러야 한다"
+
+
+def test_seasonal_feed_keeps_previous_cache_when_background_refresh_fails_entirely(monkeypatch) -> None:
+    fake_time = [1000.0]
+    monkeypatch.setattr(seasonal_feed_service_module.time, "monotonic", lambda: fake_time[0])
+
+    fake_client = FakeTourApiClient(
+        destinations_by_city={"seoul": [{"title": "경복궁", "contentid": "126"}]},
+    )
+    service = SeasonalFeedService(tour_api_client=fake_client)
+
+    first = service.get_seasonal_feed()
+    assert first.popular_destinations[0].title == "경복궁"
+
+    fake_time[0] += seasonal_feed_service_module._FEED_CACHE_TTL_SECONDS + 1
+    fake_client._raise_error = True  # 갱신에서 전부 실패하게 만든다.
+
+    second = service.get_seasonal_feed()  # stale 서빙 + 백그라운드 갱신 트리거
+    service._wait_for_background_refresh()
+
+    third = service.get_seasonal_feed()
+    assert second.popular_destinations[0].title == "경복궁"
+    assert third.popular_destinations[0].title == "경복궁", "갱신이 전부 실패하면 이전 캐시를 버리면 안 된다"
+
+
+def test_seasonal_feed_returns_uncached_failure_on_first_request_when_everything_fails() -> None:
+    fake_client = FakeTourApiClient(raise_error=True)
+    service = SeasonalFeedService(tour_api_client=fake_client)
+
+    feed = service.get_seasonal_feed()
+
+    assert feed.festivals == []
+    assert feed.popular_destinations == []
+    # 캐시되지 않았어야 한다 - 다음 요청에서도 다시 시도한다.
+    assert service._feed_cache == {}
+
+
+def test_seasonal_feed_cache_is_invalidated_when_month_changes(monkeypatch) -> None:
+    fake_date = [date(2026, 1, 15)]
+    monkeypatch.setattr(seasonal_feed_service_module, "_today", lambda: fake_date[0])
+
+    fake_client = FakeTourApiClient(
+        destinations_by_city={"seoul": [{"title": "경복궁", "contentid": "126"}]},
+    )
+    service = SeasonalFeedService(tour_api_client=fake_client)
+
+    service.get_seasonal_feed()
+    service.get_seasonal_feed()
+    assert fake_client.destination_calls.count("seoul") == 1
+
+    fake_date[0] = date(2026, 2, 1)
+    service.get_seasonal_feed()
+    assert fake_client.destination_calls.count("seoul") == 2
+
+
+def test_seasonal_feed_partial_city_failure_responds_with_available_data_and_short_ttl(monkeypatch) -> None:
+    fake_time = [1000.0]
+    monkeypatch.setattr(seasonal_feed_service_module.time, "monotonic", lambda: fake_time[0])
+
+    fake_client = FakeTourApiClient(
+        festivals_by_city={"seoul": [], "busan": [], "jeju": []},
+        destinations_by_city={
+            "seoul": [{"title": "경복궁", "contentid": "126"}],
+            "busan": [{"title": "해운대", "contentid": "99"}],
+            # jeju는 빠져 있다 - fetch_popular_destinations가 None(실패)을 돌려준다.
+        },
+    )
+    service = SeasonalFeedService(tour_api_client=fake_client)
+
+    feed = service.get_seasonal_feed()
+    assert {d.city for d in feed.popular_destinations} == {"seoul", "busan"}
+
+    # 일부 도시 실패 -> 짧은 TTL(5분). 6시간보다 훨씬 전에 다시 갱신을
+    # 트리거해야 한다(만료 직후엔 stale을 돌려주고 백그라운드로 갱신한다).
+    fake_time[0] += seasonal_feed_service_module._FEED_CACHE_SHORT_TTL_SECONDS + 1
+    service.get_seasonal_feed()
+    service._wait_for_background_refresh()
+    assert fake_client.destination_calls.count("seoul") == 2

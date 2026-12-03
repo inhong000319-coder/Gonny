@@ -72,6 +72,27 @@ test.describe("탐색 사진 카드(응답 가로채기 - 백엔드 불필요)",
     await expect(page).toHaveScreenshot("inspiration-with-photos.png", { maxDiffPixelRatio: 0.05 });
   });
 
+  test("사진이 3의 배수가 아니면 끝에서 잘라 마지막 줄을 비우지 않는다", async ({ page }) => {
+    await routeSeasonalFeed(page, {
+      season: "winter",
+      popular_destinations: [
+        destination("seoul", "경복궁", true),
+        destination("seoul", "남산타워", true),
+        destination("busan", "해운대", true),
+        destination("jeju", "성산일출봉", true),
+      ],
+      festivals: [],
+    });
+    await page.goto("/inspiration");
+
+    // 사진 있는 곳이 4곳이지만 3의 배수(3)로 잘라서 보여준다.
+    await expect(page.locator(".ip-destination-card")).toHaveCount(3);
+    await expect(page.getByText("경복궁")).toBeVisible();
+    await expect(page.getByText("남산타워")).toBeVisible();
+    await expect(page.getByText("해운대")).toBeVisible();
+    await expect(page.getByText("성산일출봉")).toHaveCount(0);
+  });
+
   test("사진이 3곳 미만이면 기존 칩 목록으로 보인다(사진 몇 장만 덜렁 놓이지 않는다)", async ({ page }) => {
     await routeSeasonalFeed(page, {
       season: "winter",

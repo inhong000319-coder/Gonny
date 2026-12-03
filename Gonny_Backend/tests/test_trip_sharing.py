@@ -132,13 +132,14 @@ def test_get_trip_by_share_token_returns_the_trip(db_session: Session) -> None:
 def test_get_trip_detail_backfills_coordinates_from_the_destination_catalog(db_session: Session) -> None:
     # 저장된 ItineraryItem에는 좌표 컬럼이 없다 - GET /trips/{id}(get_trip_detail)가
     # destination(seoul) 카탈로그에서 장소명으로 좌표를 찾아 응답 시점에
-    # 채워 넣는지 확인한다. 공백/대소문자 차이도 매칭돼야 한다
-    # (_normalize_place_name과 같은 기준).
+    # 채워 넣는지 확인한다. 공백 차이도 매칭돼야 한다(_normalize_place_name과
+    # 같은 기준 - 대소문자 구분은 test_trip_report.py의 영문 이름 케이스로
+    # 따로 확인한다).
     trip = create_trip(db_session)
     db_session.add_all(
         [
-            ItineraryItem(trip_id=trip.id, day_number=1, time_slot="morning", place_name="Gyeongbokgung Palace", category="culture"),
-            ItineraryItem(trip_id=trip.id, day_number=1, time_slot="afternoon", place_name="  gyeongbokgung palace  ", category="culture"),
+            ItineraryItem(trip_id=trip.id, day_number=1, time_slot="morning", place_name="경복궁", category="culture"),
+            ItineraryItem(trip_id=trip.id, day_number=1, time_slot="afternoon", place_name="경 복 궁", category="culture"),
             ItineraryItem(trip_id=trip.id, day_number=1, time_slot="evening", place_name="존재하지않는장소", category="culture"),
         ]
     )
@@ -149,7 +150,7 @@ def test_get_trip_detail_backfills_coordinates_from_the_destination_catalog(db_s
     by_slot = {item.time_slot: item for item in response.itinerary_items}
     assert by_slot["morning"].latitude == pytest.approx(37.576030700049394)
     assert by_slot["morning"].longitude == pytest.approx(126.97672186606306)
-    # 공백/대소문자만 다른 이름도 같은 좌표로 매칭된다.
+    # 공백만 다른 이름도 같은 좌표로 매칭된다.
     assert by_slot["afternoon"].latitude == by_slot["morning"].latitude
     assert by_slot["afternoon"].longitude == by_slot["morning"].longitude
     # 카탈로그에 없는 이름은 추측하지 않고 null.
@@ -160,7 +161,7 @@ def test_get_trip_detail_backfills_coordinates_from_the_destination_catalog(db_s
 def test_get_shared_trip_detail_backfills_coordinates_too(db_session: Session) -> None:
     trip = create_trip(db_session)
     db_session.add(
-        ItineraryItem(trip_id=trip.id, day_number=1, time_slot="morning", place_name="Gyeongbokgung Palace", category="culture")
+        ItineraryItem(trip_id=trip.id, day_number=1, time_slot="morning", place_name="경복궁", category="culture")
     )
     db_session.commit()
     share = trip_service.create_share_link(db=db_session, trip_id=trip.id, payload=ShareLinkCreateRequest(expires_in="7d"))
@@ -177,13 +178,13 @@ def test_get_shared_trip_detail_backfills_coordinates_too(db_session: Session) -
 def test_get_trip_detail_backfills_image_from_the_offline_place_photo_catalog(db_session: Session) -> None:
     # 저장된 ItineraryItem에는 사진 컬럼이 없다 - GET /trips/{id}가
     # destination(seoul) 카탈로그 + app/data/place_images/seoul.json을
-    # 장소명으로 매칭해 응답 시점에 채워 넣는지 확인한다. 공백/대소문자
-    # 차이도 매칭돼야 한다(좌표 backfill과 같은 기준).
+    # 장소명으로 매칭해 응답 시점에 채워 넣는지 확인한다. 공백 차이도
+    # 매칭돼야 한다(좌표 backfill과 같은 기준).
     trip = create_trip(db_session)
     db_session.add_all(
         [
-            ItineraryItem(trip_id=trip.id, day_number=1, time_slot="morning", place_name="Gyeongbokgung Palace", category="culture"),
-            ItineraryItem(trip_id=trip.id, day_number=1, time_slot="afternoon", place_name="  gyeongbokgung palace  ", category="culture"),
+            ItineraryItem(trip_id=trip.id, day_number=1, time_slot="morning", place_name="경복궁", category="culture"),
+            ItineraryItem(trip_id=trip.id, day_number=1, time_slot="afternoon", place_name="경 복 궁", category="culture"),
             ItineraryItem(trip_id=trip.id, day_number=1, time_slot="evening", place_name="존재하지않는장소", category="culture"),
         ]
     )
@@ -196,7 +197,7 @@ def test_get_trip_detail_backfills_image_from_the_offline_place_photo_catalog(db
     assert by_slot["morning"].image.url.startswith("https://")
     assert by_slot["morning"].image.license == "kogl1"
     assert by_slot["morning"].image.source == "한국관광공사"
-    # 공백/대소문자만 다른 이름도 같은 사진으로 매칭된다.
+    # 공백만 다른 이름도 같은 사진으로 매칭된다.
     assert by_slot["afternoon"].image == by_slot["morning"].image
     # 카탈로그에 없는 이름은 추측하지 않고 null.
     assert by_slot["evening"].image is None
@@ -208,7 +209,7 @@ def test_get_trip_detail_never_leaks_a_leftover_kogl3_entry(db_session: Session)
     # 못 갔을 때) 응답에는 절대 나가면 안 된다 - image는 null이어야 한다.
     trip = create_trip(db_session)
     db_session.add(
-        ItineraryItem(trip_id=trip.id, day_number=1, time_slot="morning", place_name="Lotte World Adventure", category="culture")
+        ItineraryItem(trip_id=trip.id, day_number=1, time_slot="morning", place_name="롯데월드 어드벤처", category="culture")
     )
     db_session.commit()
 
@@ -220,7 +221,7 @@ def test_get_trip_detail_never_leaks_a_leftover_kogl3_entry(db_session: Session)
 def test_get_shared_trip_detail_backfills_image_too(db_session: Session) -> None:
     trip = create_trip(db_session)
     db_session.add(
-        ItineraryItem(trip_id=trip.id, day_number=1, time_slot="morning", place_name="Gyeongbokgung Palace", category="culture")
+        ItineraryItem(trip_id=trip.id, day_number=1, time_slot="morning", place_name="경복궁", category="culture")
     )
     db_session.commit()
     share = trip_service.create_share_link(db=db_session, trip_id=trip.id, payload=ShareLinkCreateRequest(expires_in="7d"))

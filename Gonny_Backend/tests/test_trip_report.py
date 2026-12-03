@@ -67,9 +67,9 @@ def build_item(**overrides) -> ItineraryItem:
 
 def test_compute_trip_distance_matches_real_catalog_places() -> None:
     items = [
-        build_item(id=1, day_number=1, time_slot="morning", place_name="Gyeongbokgung Palace"),
-        build_item(id=2, day_number=1, time_slot="afternoon", place_name="Myeongdong"),
-        build_item(id=3, day_number=1, time_slot="evening", place_name="Bukchon Hanok Village"),
+        build_item(id=1, day_number=1, time_slot="morning", place_name="경복궁"),
+        build_item(id=2, day_number=1, time_slot="afternoon", place_name="명동"),
+        build_item(id=3, day_number=1, time_slot="evening", place_name="북촌한옥마을"),
     ]
 
     total_km, matched_count, total_count = _compute_trip_distance(items, "seoul")
@@ -84,11 +84,13 @@ def test_compute_trip_distance_ignores_case_and_whitespace_differences() -> None
     # 3 items -> 2 segments, clearing MIN_DISTANCE_SEGMENTS - with only 2
     # items (1 possible segment) the result would be None regardless of
     # whether matching works, so this needs a third point to actually
-    # exercise the case/whitespace normalization.
+    # exercise the case/whitespace normalization. "seoul-sky"는 2026-12-04
+    # 한글화 대상에서 "확인 필요"로 남겨 둔 영문 이름이라 대소문자 구분을,
+    # "북촌한옥마을"(한글화됨)은 내부 공백 구분을 각각 확인한다.
     items = [
-        build_item(id=1, day_number=1, time_slot="morning", place_name="  gyeongbokgung palace "),
-        build_item(id=2, day_number=1, time_slot="afternoon", place_name="MYEONGDONG"),
-        build_item(id=3, day_number=1, time_slot="evening", place_name="bukchon hanok village"),
+        build_item(id=1, day_number=1, time_slot="morning", place_name="  seoul sky "),
+        build_item(id=2, day_number=1, time_slot="afternoon", place_name="SEOUL SKY"),
+        build_item(id=3, day_number=1, time_slot="evening", place_name="북촌 한옥 마을"),
     ]
 
     total_km, matched_count, _ = _compute_trip_distance(items, "seoul")
@@ -99,7 +101,7 @@ def test_compute_trip_distance_ignores_case_and_whitespace_differences() -> None
 
 def test_compute_trip_distance_none_when_fewer_than_two_segments() -> None:
     # Only one item can ever match (there's no consecutive pair at all).
-    items = [build_item(id=1, day_number=1, time_slot="morning", place_name="Gyeongbokgung Palace")]
+    items = [build_item(id=1, day_number=1, time_slot="morning", place_name="경복궁")]
 
     total_km, matched_count, total_count = _compute_trip_distance(items, "seoul")
 
@@ -123,8 +125,8 @@ def test_compute_trip_distance_none_when_names_dont_match_catalog() -> None:
 
 def test_compute_trip_distance_none_for_unknown_city() -> None:
     items = [
-        build_item(id=1, place_name="Gyeongbokgung Palace"),
-        build_item(id=2, place_name="Myeongdong"),
+        build_item(id=1, place_name="경복궁"),
+        build_item(id=2, place_name="명동"),
     ]
 
     total_km, matched_count, total_count = _compute_trip_distance(items, "atlantis")
@@ -135,13 +137,13 @@ def test_compute_trip_distance_none_for_unknown_city() -> None:
 
 
 def test_compute_trip_distance_skips_unmatched_gap_but_still_counts_matched_pair() -> None:
-    # Gyeongbokgung -> (unmatched) -> Myeongdong: only one leg has both
-    # ends matched, and that's still below MIN_DISTANCE_SEGMENTS (2), so
-    # the result must stay None even though matched_count is 2.
+    # 경복궁 -> (unmatched) -> 명동: only one leg has both ends matched,
+    # and that's still below MIN_DISTANCE_SEGMENTS (2), so the result must
+    # stay None even though matched_count is 2.
     items = [
-        build_item(id=1, day_number=1, time_slot="morning", place_name="Gyeongbokgung Palace"),
+        build_item(id=1, day_number=1, time_slot="morning", place_name="경복궁"),
         build_item(id=2, day_number=1, time_slot="afternoon", place_name="이름이 다른 미매칭 장소"),
-        build_item(id=3, day_number=1, time_slot="evening", place_name="Myeongdong"),
+        build_item(id=3, day_number=1, time_slot="evening", place_name="명동"),
     ]
 
     total_km, matched_count, total_count = _compute_trip_distance(items, "seoul")

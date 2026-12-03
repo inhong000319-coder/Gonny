@@ -903,3 +903,283 @@ def test_parse_args_list_only_and_skip_detail_flags() -> None:
 
     args2 = cpc.parse_args(["--skip-detail"])
     assert args2.skip_detail is True
+
+
+def test_parse_args_accepts_seoul_city_and_max_per_type() -> None:
+    args = cpc.parse_args(["--city", "seoul", "--max-per-type", "12=600,14=400"])
+    assert args.city == "seoul"
+    assert args.max_per_type == "12=600,14=400"
+
+
+# =============================================================================
+# 서울 확장 (2026-12-04) - --city busan 동작/산출물은 위 테스트들이 전부
+# 수정 없이 그대로 통과함으로써 "한 글자도 바뀌지 않음"을 보장한다.
+# =============================================================================
+
+
+SEOUL_EXISTING_PLACES = [
+    {
+        "id": "gyeongbokgung",
+        "name": "경복궁",
+        "content_id": None,
+        "latitude": 37.579617,
+        "longitude": 126.977041,
+    },
+]
+
+
+def build_seoul_raw_item(**overrides) -> dict:
+    item = {
+        "contentid": "7000001",
+        "contenttypeid": "12",
+        "title": "성수 생활사박물관",
+        "addr1": "서울특별시 성동구 성수동1가 656-660",
+        "addr2": "",
+        "mapx": "127.0557000",
+        "mapy": "37.5447000",
+        "cat1": "A02",
+        "cat2": "A0206",
+        "cat3": "A02060100",
+        "firstimage": "https://example.com/image.jpg",
+        "lDongSignguCd": "560",
+        "lclsSystm1": "NA",
+        "lclsSystm2": "NA01",
+        "lclsSystm3": "NA010200",
+    }
+    item.update(overrides)
+    return item
+
+
+# --- parse_max_per_type_arg ---------------------------------------------------
+
+
+def test_parse_max_per_type_arg_parses_pairs() -> None:
+    assert cpc.parse_max_per_type_arg("12=600,14=400") == {"12": 600, "14": 400}
+
+
+def test_parse_max_per_type_arg_empty_or_none_returns_empty_dict() -> None:
+    assert cpc.parse_max_per_type_arg(None) == {}
+    assert cpc.parse_max_per_type_arg("") == {}
+
+
+# --- get_detail_cache_path (도시별 캐시 경로) ----------------------------------
+
+
+def test_get_detail_cache_path_busan_reads_the_live_global(monkeypatch, tmp_path) -> None:
+    custom_path = tmp_path / "custom_busan_cache.json"
+    monkeypatch.setattr(cpc, "DETAIL_CACHE_PATH", custom_path)
+    assert cpc.get_detail_cache_path("busan") == custom_path
+
+
+def test_get_detail_cache_path_seoul_is_a_separate_path() -> None:
+    assert cpc.get_detail_cache_path("seoul") == cpc.SEOUL_DETAIL_CACHE_PATH
+    assert cpc.get_detail_cache_path("seoul") != cpc.DETAIL_CACHE_PATH
+
+
+# --- filter_by_coordinates / is_within_city_bounds (서울 좌표 범위) -----------
+
+
+def test_filter_by_coordinates_seoul_keeps_a_valid_seoul_item() -> None:
+    item = cpc.normalize_raw_item(build_seoul_raw_item(), "12", "seoul")
+    kept, excluded = cpc.filter_by_coordinates([item], "seoul")
+    assert len(kept) == 1
+    assert excluded == []
+
+
+def test_filter_by_coordinates_seoul_excludes_out_of_seoul_bounds() -> None:
+    # 부산 좌표 - 서울 범위 밖
+    item = cpc.normalize_raw_item(build_seoul_raw_item(mapx="129.1600000", mapy="35.1590000"), "12", "seoul")
+    kept, excluded = cpc.filter_by_coordinates([item], "seoul")
+    assert kept == []
+    assert excluded[0]["exclude_reason"] == "서울 대략 범위 밖"
+
+
+def test_filter_by_coordinates_default_city_is_still_busan() -> None:
+    # city 인자를 생략한 기존 호출부가 여전히 부산 범위로 판정하는지 재확인.
+    seoul_coords_item = cpc.normalize_raw_item(build_seoul_raw_item(), "12")
+    kept, excluded = cpc.filter_by_coordinates([seoul_coords_item])
+    assert kept == []
+    assert excluded[0]["exclude_reason"] == "부산 대략 범위 밖"
+
+
+# --- extract_seoul_gu ----------------------------------------------------------
+
+
+def test_extract_seoul_gu_extracts_the_gu_token() -> None:
+    assert cpc.extract_seoul_gu("서울특별시 종로구 세종로 1-1") == "종로구"
+    assert cpc.extract_seoul_gu("서울특별시 관악구 신림동 100") == "관악구"
+
+
+def test_extract_seoul_gu_returns_unknown_when_no_gu_token() -> None:
+    assert cpc.extract_seoul_gu("서울특별시 세종로 1-1") == "unknown"
+    assert cpc.extract_seoul_gu("") == "unknown"
+
+
+# --- suggest_area_seoul (주소 키워드만 사용, 시군구 코드 안 씀) --------------
+
+
+def test_suggest_area_seoul_matches_a_known_keyword() -> None:
+    area, note, suggested_gu = cpc.suggest_area_seoul("서울특별시 성동구 성수동1가 656-660")
+    assert area == "seongsu"
+    assert note is None
+    assert suggested_gu == "성동구"
+
+
+def test_suggest_area_seoul_unmatched_address_flags_for_review_but_still_reports_gu() -> None:
+    area, note, suggested_gu = cpc.suggest_area_seoul("서울특별시 관악구 신림동 100")
+    assert area is None
+    assert note == cpc.AREA_NEEDS_REVIEW_NOTE
+    assert suggested_gu == "관악구"
+
+
+def test_suggest_area_seoul_multi_keyword_areas() -> None:
+    assert cpc.suggest_area_seoul("서울특별시 용산구 이태원동 1")[0] == "itaewon"
+    assert cpc.suggest_area_seoul("서울특별시 마포구 서교동 1")[0] == "hongdae"
+    assert cpc.suggest_area_seoul("서울특별시 강남구 압구정동 1")[0] == "gangnam"
+
+
+# --- compute_quality_flags / normalize_raw_item (서울 전용 품질 플래그) -----
+
+
+def test_compute_quality_flags_seoul_extra_pattern_flags_library() -> None:
+    assert "non_tourist_suspect" in cpc.compute_quality_flags("동작도서관", city="seoul")
+
+
+def test_compute_quality_flags_busan_default_city_unaffected_by_seoul_only_patterns() -> None:
+    # "도서관"은 서울 전용 추가 패턴이다 - city를 안 주면(기본값 busan)
+    # 플래그가 붙지 않아야 한다(부산 산출물 불변 보장).
+    assert cpc.compute_quality_flags("동작도서관") == []
+    assert cpc.compute_quality_flags("동작도서관", city="busan") == []
+
+
+def test_normalize_raw_item_seoul_city_flags_library_but_busan_city_does_not() -> None:
+    raw = build_seoul_raw_item(title="동작도서관")
+    seoul_item = cpc.normalize_raw_item(raw, "14", "seoul")
+    busan_item = cpc.normalize_raw_item(raw, "14", "busan")
+    assert "non_tourist_suspect" in seoul_item["flags"]
+    assert busan_item["flags"] == []
+
+
+# --- collect_place_candidates(city="seoul") 오케스트레이션 ------------------
+
+
+def test_collect_place_candidates_seoul_uses_ldong_regn_cd_11(monkeypatch) -> None:
+    no_sleep(monkeypatch)
+    disable_detail_cache_io(monkeypatch)
+    monkeypatch.setattr(cpc, "load_existing_places", lambda city: [])
+    pages_by_type = four_empty_types(**{"12": type_page([build_seoul_raw_item(contentid="1")])})
+    client = FakeTourApiClient(pages_by_type=pages_by_type)
+
+    cpc.collect_place_candidates(client, "seoul", skip_detail=True)
+
+    assert client.area_based_list_calls[0][4] == "11"
+
+
+def test_collect_place_candidates_seoul_default_max_per_type_caps_collection(monkeypatch) -> None:
+    """요구사항 4: 서울 관광지(12) 기본 상한 600 - totalCount가 더 커도
+    한 번에 받기 호출의 num_rows가 600으로 깎여야 한다."""
+    no_sleep(monkeypatch)
+    disable_detail_cache_io(monkeypatch)
+    monkeypatch.setattr(cpc, "load_existing_places", lambda city: [])
+    seoul_cap = cpc.CITY_COLLECTION_CONFIG["seoul"]["default_max_per_type"]
+    items_600 = [build_seoul_raw_item(contentid=str(i)) for i in range(600)]
+    pages_by_type = {
+        "12": [([build_seoul_raw_item(contentid="probe")], 2000, "ok"), (items_600, 2000, "ok")],
+        "14": [([], 0, "ok")],
+        "28": [([], 0, "ok")],
+        "38": [([], 0, "ok")],
+    }
+    client = FakeTourApiClient(pages_by_type=pages_by_type)
+
+    result = cpc.collect_place_candidates(
+        client, "seoul", skip_detail=True, max_per_type_by_content_type=dict(seoul_cap)
+    )
+
+    big_call = client.area_based_list_calls[1]
+    assert big_call[0] == "12"
+    assert big_call[3] == 600  # num_rows
+    assert result["summary"]["collected_by_type"]["관광지"] == 600
+
+
+def test_collect_place_candidates_seoul_builds_gu_distribution_and_name_match_examples(monkeypatch) -> None:
+    no_sleep(monkeypatch)
+    disable_detail_cache_io(monkeypatch)
+    monkeypatch.setattr(cpc, "load_existing_places", lambda city: list(SEOUL_EXISTING_PLACES))
+
+    duplicate_item = build_seoul_raw_item(
+        contentid="9999999",
+        title="경복궁",
+        addr1="서울특별시 종로구 세종로 1-1",
+        mapx="126.977041",
+        mapy="37.579617",
+    )
+    new_item_known_area = build_seoul_raw_item(contentid="1111111", title="성수 생활사박물관")
+    new_item_unmatched_gu = build_seoul_raw_item(
+        contentid="2222222",
+        title="관악산 둘레길",
+        addr1="서울특별시 관악구 신림동 100",
+        mapx="126.9516000",
+        mapy="37.4781000",
+    )
+    pages_by_type = four_empty_types(
+        **{"12": type_page([duplicate_item, new_item_known_area, new_item_unmatched_gu])}
+    )
+    client = FakeTourApiClient(pages_by_type=pages_by_type)
+
+    result = cpc.collect_place_candidates(client, "seoul", skip_detail=True)
+
+    assert "seoul_extra" in result["summary"]
+    extra = result["summary"]["seoul_extra"]
+    assert extra["name_match_duplicate_count"] == 1
+    assert extra["name_match_duplicate_examples"][0]["matched_name"] == "경복궁"
+    assert extra["name_match_duplicate_examples"][0]["candidate_title"] == "경복궁"
+    assert extra["new_candidates_by_suggested_gu"] == {"성동구": 1, "관악구": 1}
+    assert extra["new_candidates_missing_area_by_suggested_gu"] == {"관악구": 1}
+    assert extra["new_candidates_missing_area_total"] == 1
+    assert extra["candidates_by_suggested_gu_before_catalog_dedup"] == {
+        "종로구": 1,
+        "성동구": 1,
+        "관악구": 1,
+    }
+    # 신규 후보 자체에도 suggested_gu/sigungu_name이 들어있는지 확인.
+    by_id = {c["contentid"]: c for c in result["candidates"]}
+    assert by_id["1111111"]["suggested_gu"] == "성동구"
+    assert by_id["1111111"]["suggested_area"] == "seongsu"
+    assert by_id["2222222"]["suggested_gu"] == "관악구"
+    assert by_id["2222222"]["suggested_area"] is None
+    assert by_id["2222222"]["area_note"] == cpc.AREA_NEEDS_REVIEW_NOTE
+
+
+def test_collect_place_candidates_busan_summary_has_no_seoul_only_keys(monkeypatch) -> None:
+    """요구사항 8(a) 재확인: 부산 산출물 summary 모양이 서울 확장 이전과
+    완전히 같아야 한다(새 키가 섞여 들어가면 안 됨)."""
+    no_sleep(monkeypatch)
+    disable_detail_cache_io(monkeypatch)
+    pages_by_type = four_empty_types(
+        **{"12": type_page([build_raw_item(contentid="8888888", title="새로운 장소", addr1="부산광역시 해운대구")])}
+    )
+    client = FakeTourApiClient(pages_by_type=pages_by_type)
+    monkeypatch.setattr(cpc, "load_existing_places", lambda city: list(EXISTING_PLACES))
+
+    result = cpc.collect_place_candidates(client, "busan")
+
+    assert "seoul_extra" not in result["summary"]
+    assert set(result["summary"].keys()) == {
+        "collected_by_type",
+        "total_count_by_type",
+        "duplicates_removed_by_type",
+        "duplicates_removed_total",
+        "excluded_total",
+        "excluded_by_reason",
+        "already_in_catalog_total",
+        "new_candidates_total",
+        "new_candidates_by_suggested_area",
+        "new_candidates_by_sigungu",
+        "new_candidates_by_lcls_systm2",
+        "new_candidates_by_flag",
+        "stage1_api_call_count",
+        "stage2_api_call_count",
+        "api_call_count_total",
+        "partial_due_to_quota",
+    }
+    assert "suggested_gu" not in result["candidates"][0]

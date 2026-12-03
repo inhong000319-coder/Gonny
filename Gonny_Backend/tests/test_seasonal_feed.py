@@ -30,10 +30,26 @@ def _ok_payload(items: list[dict]) -> dict:
 
 
 class FakeTourApiClient:
-    def __init__(self, festivals_by_city=None, destinations_by_city=None, raise_error=False):
+    """image_by_content_id / common_by_content_id: {content_id: (result,
+    status)} - 탐색 사진의 1유형 확인(detailImage2/detailCommon2)을 가짜로
+    돌리는 테스트에서 쓴다. image_calls는 캐시가 실제로 호출을 줄이는지
+    확인하는 데 쓴다."""
+
+    def __init__(
+        self,
+        festivals_by_city=None,
+        destinations_by_city=None,
+        raise_error=False,
+        image_by_content_id=None,
+        common_by_content_id=None,
+    ):
         self._festivals_by_city = festivals_by_city or {}
         self._destinations_by_city = destinations_by_city or {}
         self._raise_error = raise_error
+        self._image_by_content_id = image_by_content_id or {}
+        self._common_by_content_id = common_by_content_id or {}
+        self.image_calls: list[str] = []
+        self.common_calls: list[str] = []
 
     def fetch_festivals_this_month(self, city: str, num_rows: int = 10):
         if self._raise_error:
@@ -43,7 +59,16 @@ class FakeTourApiClient:
     def fetch_popular_destinations(self, city: str, num_rows: int = 6):
         if self._raise_error:
             raise RuntimeError("simulated failure")
-        return self._destinations_by_city.get(city)
+        items = self._destinations_by_city.get(city)
+        return items if items is None else items[:num_rows]
+
+    def fetch_detail_image2(self, content_id: str):
+        self.image_calls.append(content_id)
+        return self._image_by_content_id.get(content_id, ([], "ok"))
+
+    def fetch_detail_common2(self, content_id: str):
+        self.common_calls.append(content_id)
+        return self._common_by_content_id.get(content_id, (None, "ok"))
 
 
 # determine_current_season()
@@ -215,3 +240,125 @@ def test_seasonal_feed_stays_safe_when_client_raises() -> None:
 
     assert feed.festivals == []
     assert feed.popular_destinations == []
+
+
+def test_seasonal_feed_balances_popular_destinations_across_cities() -> None:
+    # 2026-12-03: 도시당 6곳을 이어 붙여 프런트가 앞 8개만 쓰면 서울 6 +
+    # 부산 2 + 제주 0으로 쏠렸다 - 도시당 3곳(총 9곳)으로 맞춘다.
+    fake_client = FakeTourApiClient(
+        destinations_by_city={
+            "seoul": [{"title": f"서울{i}", "contentid": f"s{i}"} for i in range(6)],
+            "busan": [{"title": f"부산{i}", "contentid": f"b{i}"} for i in range(6)],
+            "jeju": [{"title": f"제주{i}", "contentid": f"j{i}"} for i in range(6)],
+        }
+    )
+    service = SeasonalFeedService(tour_api_client=fake_client)
+
+    feed = service.get_seasonal_feed()
+
+    by_city = {"seoul": 0, "busan": 0, "jeju": 0}
+    for destination in feed.popular_destinations:
+        by_city[destination.city] += 1
+    assert by_city == {"seoul": 3, "busan": 3, "jeju": 3}
+
+
+def test_seasonal_feed_destination_image_url_is_a_confirmed_type1_photo() -> None:
+    fake_client = FakeTourApiClient(
+        destinations_by_city={"seoul": [{"title": "경복궁", "contentid": "126"}]},
+        image_by_content_id={
+            "126": (
+                [
+                    {"originimgurl": "https://tong.visitkorea.or.kr/type3.jpg", "cpyrhtDivCd": "Type3"},
+                    {"originimgurl": "https://tong.visitkorea.or.kr/type1.jpg", "cpyrhtDivCd": "Type1"},
+                ],
+                "ok",
+            )
+        },
+    )
+    service = SeasonalFeedService(tour_api_client=fake_client)
+
+    feed = service.get_seasonal_feed()
+
+    assert feed.popular_destinations[0].image_url == "https://tong.visitkorea.or.kr/type1.jpg"
+
+
+def test_seasonal_feed_destination_image_url_falls_back_to_detail_common2_type1() -> None:
+    fake_client = FakeTourApiClient(
+        destinations_by_city={"seoul": [{"title": "경복궁", "contentid": "126"}]},
+        common_by_content_id={
+            "126": ({"firstimage": "https://tong.visitkorea.or.kr/common.jpg", "cpyrhtDivCd": "Type1"}, "ok")
+        },
+    )
+    service = SeasonalFeedService(tour_api_client=fake_client)
+
+    feed = service.get_seasonal_feed()
+
+    assert feed.popular_destinations[0].image_url == "https://tong.visitkorea.or.kr/common.jpg"
+
+
+def test_seasonal_feed_destination_image_url_is_null_when_only_type3_everywhere() -> None:
+    fake_client = FakeTourApiClient(
+        destinations_by_city={"seoul": [{"title": "경복궁", "contentid": "126"}]},
+        image_by_content_id={
+            "126": ([{"originimgurl": "https://tong.visitkorea.or.kr/a.jpg", "cpyrhtDivCd": "Type3"}], "ok")
+        },
+        common_by_content_id={
+            "126": ({"firstimage": "https://tong.visitkorea.or.kr/a.jpg", "cpyrhtDivCd": "Type3"}, "ok")
+        },
+    )
+    service = SeasonalFeedService(tour_api_client=fake_client)
+
+    feed = service.get_seasonal_feed()
+
+    assert feed.popular_destinations[0].image_url is None
+
+
+def test_seasonal_feed_never_crashes_when_image_lookup_raises() -> None:
+    class RaisingImageClient(FakeTourApiClient):
+        def fetch_detail_image2(self, content_id: str):
+            raise RuntimeError("boom")
+
+    fake_client = RaisingImageClient(destinations_by_city={"seoul": [{"title": "경복궁", "contentid": "126"}]})
+    service = SeasonalFeedService(tour_api_client=fake_client)
+
+    feed = service.get_seasonal_feed()
+
+    assert feed.popular_destinations[0].image_url is None
+
+
+def test_seasonal_feed_caches_image_lookup_by_content_id() -> None:
+    fake_client = FakeTourApiClient(
+        destinations_by_city={
+            "seoul": [
+                {"title": "경복궁", "contentid": "126"},
+                {"title": "경복궁(중복 등장)", "contentid": "126"},
+            ]
+        },
+        image_by_content_id={
+            "126": ([{"originimgurl": "https://tong.visitkorea.or.kr/type1.jpg", "cpyrhtDivCd": "Type1"}], "ok")
+        },
+    )
+    service = SeasonalFeedService(tour_api_client=fake_client)
+
+    service.get_seasonal_feed()
+    service.get_seasonal_feed()
+
+    assert fake_client.image_calls == ["126"], "같은 contentid는 캐시 TTL 안에서 다시 호출하지 않아야 한다"
+
+
+def test_seasonal_feed_only_resolves_images_for_items_actually_shown() -> None:
+    # 화면에 쓰이는 개수(destinations.slice(0, 8))를 넘어서는 항목에는
+    # TourAPI를 호출하지 않는다 - 9번째(전체 9곳 중 마지막)는 호출 안 됨.
+    fake_client = FakeTourApiClient(
+        destinations_by_city={
+            "seoul": [{"title": f"서울{i}", "contentid": f"s{i}"} for i in range(3)],
+            "busan": [{"title": f"부산{i}", "contentid": f"b{i}"} for i in range(3)],
+            "jeju": [{"title": f"제주{i}", "contentid": f"j{i}"} for i in range(3)],
+        }
+    )
+    service = SeasonalFeedService(tour_api_client=fake_client)
+
+    service.get_seasonal_feed()
+
+    assert len(fake_client.image_calls) == 8
+    assert "j2" not in fake_client.image_calls

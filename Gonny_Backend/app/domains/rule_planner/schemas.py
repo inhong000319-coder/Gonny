@@ -169,12 +169,13 @@ class RulePlaceImage(BaseModel):
     scripts/fetch_place_images.py (TourAPI detailImage2/detailCommon2,
     read-only - see docs/place_images.md). Never fetched from TourAPI at
     request time - see services/place_images.py's load_city_place_images.
-    license is "kogl1"/"kogl3" (공공누리 1유형/3유형) - a photo whose
-    copyright type couldn't be confirmed is never collected, so there's
-    no "unknown license" case to represent here."""
+    license is always "kogl1" (공공누리 제1유형, 출처표시 - 변형 허용) -
+    2026-12-03 결정으로 3유형은 제외했다(변형이 허용되지 않아 crop조차
+    문제가 될 수 있음). 유형을 확인할 수 없는 사진은 수집 자체를 하지
+    않으므로 그 외 값은 없다."""
 
     url: str
-    license: Literal["kogl1", "kogl3"]
+    license: Literal["kogl1"]
     source: Literal["한국관광공사"] = "한국관광공사"
 
     model_config = ConfigDict(str_strip_whitespace=True)

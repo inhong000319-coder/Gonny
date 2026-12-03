@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { TripCard } from "./trip-card";
 import { TripSummaryItem } from "../../../shared/types/domain";
 import { Button } from "../../../shared/components/ui/button";
@@ -46,7 +45,6 @@ export function TripList({ trips, onToggleFavorite, pendingTripId }: TripListPro
       </div>
       {!trips.length ? (
         <EmptyState
-          action={<Link to="/trips/recommend"><Button variant="secondary">새 여행 만들기</Button></Link>}
           description="첫 번째 여행을 만들면 이곳에 일정과 기록이 쌓여요."
           title="아직 만든 여행이 없어요."
         />

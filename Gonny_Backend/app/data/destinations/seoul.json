@@ -10,7 +10,7 @@
   "places": [
     {
       "id": "gyeongbokgung",
-      "name": "Gyeongbokgung Palace",
+      "name": "경복궁",
       "activity_type": [
         "문화·역사"
       ],
@@ -80,7 +80,7 @@
     },
     {
       "id": "bukchon",
-      "name": "Bukchon Hanok Village",
+      "name": "북촌한옥마을",
       "activity_type": [
         "문화·역사"
       ],
@@ -143,7 +143,7 @@
     },
     {
       "id": "insadong",
-      "name": "Insadong Street",
+      "name": "인사동 거리",
       "activity_type": [
         "쇼핑",
         "문화·역사",
@@ -202,7 +202,7 @@
     },
     {
       "id": "myeongdong",
-      "name": "Myeongdong",
+      "name": "명동",
       "activity_type": [
         "쇼핑",
         "미식"
@@ -261,7 +261,7 @@
     },
     {
       "id": "namsan-tower",
-      "name": "N Seoul Tower",
+      "name": "N서울타워",
       "activity_type": [
         "문화·역사",
         "휴양·힐링"
@@ -323,7 +323,7 @@
     },
     {
       "id": "hongdae",
-      "name": "Hongdae",
+      "name": "홍대",
       "activity_type": [
         "쇼핑",
         "미식",
@@ -379,7 +379,7 @@
     },
     {
       "id": "yeouido-hangang",
-      "name": "Yeouido Hangang Park",
+      "name": "여의도 한강공원",
       "activity_type": [
         "휴양·힐링",
         "자연·트레킹"
@@ -445,7 +445,7 @@
     },
     {
       "id": "gangnam",
-      "name": "Gangnam Station Area",
+      "name": "강남역 일대",
       "activity_type": [
         "쇼핑",
         "미식",
@@ -499,7 +499,7 @@
     },
     {
       "id": "coex",
-      "name": "COEX Mall and Starfield Library",
+      "name": "코엑스",
       "activity_type": [
         "쇼핑",
         "문화·역사"
@@ -1160,7 +1160,7 @@
     },
     {
       "id": "lotte-world-adventure",
-      "name": "Lotte World Adventure",
+      "name": "롯데월드 어드벤처",
       "activity_type": [
         "액티비티"
       ],
@@ -1249,7 +1249,7 @@
     },
     {
       "id": "e-land-hangang-cruise",
-      "name": "Eland Hangang Cruise",
+      "name": "이랜드 한강 크루즈",
       "activity_type": [
         "액티비티",
         "휴양·힐링"

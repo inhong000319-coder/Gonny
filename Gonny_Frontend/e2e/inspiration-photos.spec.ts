@@ -60,7 +60,7 @@ test.describe("탐색 사진 카드(응답 가로채기 - 백엔드 불필요)",
     await expect(cards).toHaveCount(3);
     await waitForImageLoaded(page, ".ip-destination-photo img");
     await expect(page.getByText("문화·역사")).toBeVisible();
-    await expect(page.getByText("사진 출처:")).toBeVisible();
+    await expect(page.locator(".ip-photo-source")).toBeVisible();
     await expect(page.locator(".chip-list")).toHaveCount(0);
 
     await expect(page).toHaveScreenshot("inspiration-with-photos.png", { maxDiffPixelRatio: 0.05 });
@@ -80,7 +80,7 @@ test.describe("탐색 사진 카드(응답 가로채기 - 백엔드 불필요)",
     await expect(page.locator(".ip-destination-card")).toHaveCount(0);
     await expect(page.locator(".chip-list .chip")).toHaveCount(3);
     // 사진을 하나도 안 보여줬으니 출처 표기가 없다.
-    await expect(page.getByText("사진 출처:")).toHaveCount(0);
+    await expect(page.locator(".ip-photo-source")).toHaveCount(0);
     await expect(page.locator("img")).toHaveCount(0);
 
     await expect(page).toHaveScreenshot("inspiration-without-photos.png", { maxDiffPixelRatio: 0.05 });
@@ -105,7 +105,7 @@ test.describe("탐색 사진 카드(응답 가로채기 - 백엔드 불필요)",
     await expect(page.getByRole("heading", { name: "제주", exact: true })).toBeVisible();
     await expect(page.locator(".ip-destination-card")).toHaveCount(3);
     await expect(page.locator(".chip-list .chip")).toHaveCount(2);
-    await expect(page.getByText("사진 출처:")).toHaveCount(1);
+    await expect(page.locator(".ip-photo-source")).toHaveCount(1);
   });
 
   test("장소가 없는 도시는 섹션 자체가 없다", async ({ page }) => {

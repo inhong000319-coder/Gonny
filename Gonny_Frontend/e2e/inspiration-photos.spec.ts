@@ -51,12 +51,11 @@ async function routeSeasonalFeed(page: Page, body: unknown) {
 }
 
 test.describe("탐색 사진 카드(응답 가로채기 - 백엔드 불필요)", () => {
-  test("사진이 4곳 이상이면 카드 그리드 + 출처 표기가 보인다", async ({ page }) => {
+  test("사진이 3곳 이상이면 3열 카드 그리드 + 출처 표기가 보인다", async ({ page }) => {
     await routeSeasonalFeed(page, {
       season: "winter",
       popular_destinations: [
         destination("seoul", "경복궁", true),
-        destination("seoul", "남산타워", true),
         destination("busan", "해운대", true),
         destination("jeju", "성산일출봉", true),
       ],
@@ -65,7 +64,7 @@ test.describe("탐색 사진 카드(응답 가로채기 - 백엔드 불필요)",
     await page.goto("/inspiration");
 
     const cards = page.locator(".ip-destination-card");
-    await expect(cards).toHaveCount(4);
+    await expect(cards).toHaveCount(3);
     await waitForImageLoaded(page, ".ip-destination-photo img");
     await expect(page.getByText("사진 출처:")).toBeVisible();
     await expect(page.locator(".chip-list")).toHaveCount(0);
@@ -73,7 +72,7 @@ test.describe("탐색 사진 카드(응답 가로채기 - 백엔드 불필요)",
     await expect(page).toHaveScreenshot("inspiration-with-photos.png", { maxDiffPixelRatio: 0.05 });
   });
 
-  test("사진이 4곳 미만이면 기존 칩 목록으로 보인다(사진 몇 장만 덜렁 놓이지 않는다)", async ({ page }) => {
+  test("사진이 3곳 미만이면 기존 칩 목록으로 보인다(사진 몇 장만 덜렁 놓이지 않는다)", async ({ page }) => {
     await routeSeasonalFeed(page, {
       season: "winter",
       popular_destinations: [

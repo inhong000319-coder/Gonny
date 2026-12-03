@@ -8,8 +8,9 @@ import { useDocumentTitle } from "../../shared/hooks/use-document-title";
 import { toHttpsImageUrl } from "../../shared/media-url";
 
 // 사진이 있는 항목이 이보다 적으면 카드 그리드 대신 기존 텍스트 목록으로
-// 보여준다(사진 몇 장만 덜렁 놓이는 화면을 막는다).
-const MIN_PHOTOS_FOR_GRID = 4;
+// 보여준다(사진 몇 장만 덜렁 놓이는 화면을 막는다). 3열 그리드(.ip-destination-grid)
+// 에 맞춰 한 줄을 채울 수 있는 최소 장수로 뒀다.
+const MIN_PHOTOS_FOR_GRID = 3;
 
 const seasonLabelKo: Record<Season, string> = {
   spring: "봄",
@@ -28,8 +29,9 @@ function toCityLabel(city: string) {
   return cityLabelKo[city] ?? city;
 }
 
-// 공공누리 1·3유형 표기 - 사진을 쓰는 섹션에는 항상 이 줄을 둔다. 링크는
-// site-footer.tsx의 TourAPI 출처 표기와 같은 URL/속성을 쓴다.
+// 공공누리 제1유형 표기 - 사진을 쓰는 섹션에는 항상 이 줄을 둔다(탐색 사진은
+// 이제 1유형이 확인된 것만 쓴다 - 2026-12-03 결정). 링크는 site-footer.tsx의
+// TourAPI 출처 표기와 같은 URL/속성을 쓴다.
 function PhotoSourceLine() {
   return (
     <p className="ip-photo-source">
@@ -37,7 +39,7 @@ function PhotoSourceLine() {
       <a href="https://www.data.go.kr" rel="noopener noreferrer" target="_blank">
         한국관광공사 TourAPI
       </a>
-      (공공누리 제1·3유형)
+      (공공누리 제1유형)
     </p>
   );
 }

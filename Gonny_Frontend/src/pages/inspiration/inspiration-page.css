@@ -51,10 +51,10 @@
   text-wrap: pretty;
 }
 
-/* 사진 4장 이상일 때만 쓰는 카드 그리드(A-2) - 미만이면 기존 칩 목록. */
+/* 사진 3장 이상일 때만 쓰는 3열 카드 그리드(A-2) - 미만이면 기존 칩 목록. */
 .ip-destination-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
 }
 

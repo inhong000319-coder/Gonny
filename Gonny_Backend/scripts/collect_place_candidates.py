@@ -1,5 +1,5 @@
-"""부산(기본) TourAPI 관광 활동 후보 장소를 읽기 전용으로 수집해 중간
-산출물(JSON)을 local_only/reports/에 만든다 - destinations/*.json
+"""부산(기본)·서울 TourAPI 관광 활동 후보 장소를 읽기 전용으로 수집해
+중간 산출물(JSON)을 local_only/reports/에 만든다 - destinations/*.json
 카탈로그는 이 스크립트에서 전혀 수정하지 않는다. 수집·중간 산출물
 생성까지만 하는 1단계 스크립트다.
 
@@ -7,6 +7,14 @@
 (compute_recommended_max_days 참고). 이 스크립트가 만든 결과(신규 후보/
 기존 중복/제외 사유/area 제안/품질 플래그)는 사람이 검토한 뒤 실제
 카탈로그 반영 여부를 결정하는 원재료다.
+
+서울(2026-12-04 추가)은 --list-only로 유형별 totalCount와 구별 후보
+분포부터 먼저 보는 탐색 단계다. 좌표 범위(SEOUL_BOUNDS)·area 제안
+(SEOUL_AREA_SUGGESTION_KEYWORDS, 시군구 코드 없이 addr1 키워드만 씀)·
+품질 플래그(서울 전용 비관광 패턴 추가)·유형별 수집 상한
+(CITY_COLLECTION_CONFIG["seoul"]["default_max_per_type"])이 부산과
+다르다 - 자세한 내용은 각 상수·함수의 docstring 참고. 도시별 설정은
+CITY_COLLECTION_CONFIG 한 곳에 모여 있다.
 
 지역 파라미터: areaCode가 아니라 lDongRegnCd(법정동 시도 코드)를 쓴다 -
 scripts/diagnose_area_based_list.py로 실제 호출해 확인한 결과, 부산
@@ -35,6 +43,8 @@ Usage:
     python scripts/collect_place_candidates.py --city busan
     python scripts/collect_place_candidates.py --city busan --list-only
     python scripts/collect_place_candidates.py --city busan --out local_only/reports/my_run.json
+    python scripts/collect_place_candidates.py --city seoul --list-only
+    python scripts/collect_place_candidates.py --city seoul --max-per-type "12=600,14=400,28=150,38=100"
 """
 from __future__ import annotations
 
@@ -189,6 +199,100 @@ LCLS_SYSTM2_FLAG_RULES: list[tuple[str, str, str]] = [
     ("14", "VE09", "public_facility"),  # 문화시설 - 도서관
 ]
 
+# --- 서울 확장 (2026-12-04) --------------------------------------------------
+# 서울 대략 범위 - 작업 지시 Context 기준. 이 범위 밖 좌표는 부산과 같은
+# 방식으로 제외한다(exclude_reason만 도시별 문구로 구분).
+SEOUL_BOUNDS = {"lat_min": 37.41, "lat_max": 37.72, "lng_min": 126.76, "lng_max": 127.19}
+
+# addr1 키워드 -> 기존 destinations/seoul.json의 13개 area 제안용 매핑표.
+# 서울은 부산과 달리 lDongSignguCd(시군구 코드)를 기억에서 하드코딩하지
+# 않는다(작업 지시 요구사항 3) - 이 표가 서울의 유일한 area 제안 경로다.
+# 키워드로 안 잡히면 suggested_area=None, area_note=AREA_NEEDS_REVIEW_NOTE로
+# 남는다(관악/광진처럼 아직 키워드가 없는 area도 마찬가지). 우선순위는
+# 딕셔너리 순서(먼저 일치하는 키를 쓴다).
+SEOUL_AREA_SUGGESTION_KEYWORDS: dict[str, list[str]] = {
+    "seongsu": ["성수"],
+    "itaewon": ["이태원", "한남"],
+    "hongdae": ["홍대", "연남", "서교"],
+    "jamsil": ["잠실", "신천"],
+    "yeouido": ["여의도"],
+    "gangnam": ["삼성", "대치", "역삼", "논현", "청담", "압구정"],
+    "jongno": ["종로", "인사", "삼청", "북촌"],
+    "euljiro": ["을지", "충무로"],
+    "myeongdong": ["명동"],
+    "dongdaemun": ["동대문", "창신"],
+    "namsan": ["남산"],
+}
+
+# 서울에서만 더 보는 비관광 시설 제목 패턴(요구사항 5) - 삭제가 아니라
+# non_tourist_suspect 플래그에 "서울에서만" 더 얹는 식으로 적용한다. 부산
+# 산출물을 바꾸면 안 되므로 기존 QUALITY_FLAG_PATTERNS에는 절대 합치지
+# 않고, compute_quality_flags가 city로 분기해서만 쓴다.
+SEOUL_EXTRA_NON_TOURIST_SUSPECT_PATTERNS = [
+    "도서관", "주민센터", "구청", "시청", "학교", "대학교", "교회", "성당", "아파트", "공연장",
+]
+CITY_EXTRA_QUALITY_FLAG_PATTERNS: dict[str, dict[str, list[str]]] = {
+    "seoul": {"non_tourist_suspect": SEOUL_EXTRA_NON_TOURIST_SUSPECT_PATTERNS},
+}
+
+# 서울 유형별 수집 상한(요구사항 4) - resolve_target_count의 기존 로직
+# (자연 목표와 max_cap 중 작은 쪽) 그대로, max_cap 값만 도시별로 다르게
+# 넣는다. --max-per-type으로 덮어쓸 수 있다.
+SEOUL_DEFAULT_MAX_PER_TYPE: dict[str, int] = {"12": 600, "14": 400, "28": 150, "38": 100}
+
+SEOUL_DEFAULT_OUT_PATH = PROJECT_ROOT / "local_only" / "reports" / "place_candidates_seoul_raw.json"
+SEOUL_DETAIL_CACHE_PATH = PROJECT_ROOT / "local_only" / "reports" / "place_detail_cache_seoul.json"
+
+# 요구사항 1 - 도시별 설정을 한 곳에 모은다. 부산 값은 기존 상수를 그대로
+# 가리킨다(값 복제가 아니라 참조라서, 기존 상수를 바꾸는 코드가 있다면
+# 여기도 자동으로 같이 바뀐다). "default_max_per_type"가 None이면
+# --max-per-type이 없는 한 상한을 걸지 않는다(부산의 기존 동작).
+CITY_COLLECTION_CONFIG: dict[str, dict] = {
+    "busan": {
+        "bounds": BUSAN_BOUNDS,
+        "bounds_exclude_reason": "부산 대략 범위 밖",
+        "area_suggestion_keywords": BUSAN_AREA_SUGGESTION_KEYWORDS,
+        "out_path": DEFAULT_OUT_PATH,
+        "default_max_per_type": None,
+    },
+    "seoul": {
+        "bounds": SEOUL_BOUNDS,
+        "bounds_exclude_reason": "서울 대략 범위 밖",
+        "area_suggestion_keywords": SEOUL_AREA_SUGGESTION_KEYWORDS,
+        "out_path": SEOUL_DEFAULT_OUT_PATH,
+        "default_max_per_type": SEOUL_DEFAULT_MAX_PER_TYPE,
+    },
+}
+
+
+def get_detail_cache_path(city: str) -> Path:
+    """도시별 상세 캐시 경로. 부산은 기존 전역 DETAIL_CACHE_PATH를 매번
+    다시 읽는다(기존 동작·기존 테스트의 monkeypatch 방식을 그대로 유지하기
+    위함 - get_detail_cache_path 자체가 매 호출 전역을 다시 보므로 패치가
+    그대로 반영된다). 서울은 별도 경로를 쓴다."""
+    return DETAIL_CACHE_PATH if city == "busan" else SEOUL_DETAIL_CACHE_PATH
+
+
+def extract_seoul_gu(addr1: str) -> str:
+    """(요구사항 3) addr1 토큰 중 "OO구"로 끝나는 첫 토큰을 구 이름으로
+    본다("서울특별시"처럼 "시"로 끝나는 토큰은 애초에 대상이 아니다). 못
+    찾으면 'unknown'."""
+    for token in addr1.split():
+        if token.endswith("구"):
+            return token
+    return "unknown"
+
+
+def suggest_area_seoul(addr1: str) -> tuple[str | None, str | None, str]:
+    """(요구사항 3) 서울은 시군구 코드를 쓰지 않고 SEOUL_AREA_SUGGESTION_
+    KEYWORDS만으로 area를 제안한다. Returns (suggested_area, area_note,
+    suggested_gu)."""
+    suggested_gu = extract_seoul_gu(addr1)
+    for area, keywords in SEOUL_AREA_SUGGESTION_KEYWORDS.items():
+        if any(keyword in addr1 for keyword in keywords):
+            return area, None, suggested_gu
+    return None, AREA_NEEDS_REVIEW_NOTE, suggested_gu
+
 
 class QuotaExceeded(Exception):
     """TourAPI의 일일/전역 요청 한도를 넘겼을 때 수집 루프를 즉시 빠져
@@ -226,12 +330,21 @@ def compute_lcls_systm2_flags(content_type_id: str | None, lcls_systm2: str | No
     return [flag for ctid, code, flag in LCLS_SYSTM2_FLAG_RULES if ctid == content_type_id and lcls_systm2 == code]
 
 
-def compute_quality_flags(title: str, content_type_id: str | None = None, lcls_systm2: str | None = None) -> list[str]:
+def compute_quality_flags(
+    title: str, content_type_id: str | None = None, lcls_systm2: str | None = None, city: str = "busan"
+) -> list[str]:
     """(요구사항 2·5) 제목 패턴 플래그 + lclsSystm2 플래그를 합친다. 삭제
     하지 않고 그대로 두되, 2단계 상세 보강 대상에서는 제외하는 용도로
     쓴다. 한 항목이 여러 플래그에 동시에 걸릴 수 있다(중복 없이, 처음
-    매치된 순서대로)."""
-    flags = [flag for flag, patterns in QUALITY_FLAG_PATTERNS.items() if any(pattern in title for pattern in patterns)]
+    매치된 순서대로). city가 CITY_EXTRA_QUALITY_FLAG_PATTERNS에 추가
+    패턴을 등록해 둔 경우에만 그 도시에서 더 넓게 본다 - city="busan"
+    (기본값)은 추가 패턴이 없어 기존 동작과 완전히 같다."""
+    extra_patterns_by_flag = CITY_EXTRA_QUALITY_FLAG_PATTERNS.get(city, {})
+    flags = []
+    for flag, patterns in QUALITY_FLAG_PATTERNS.items():
+        combined_patterns = patterns + extra_patterns_by_flag.get(flag, [])
+        if any(pattern in title for pattern in combined_patterns):
+            flags.append(flag)
     for flag in compute_lcls_systm2_flags(content_type_id, lcls_systm2):
         if flag not in flags:
             flags.append(flag)
@@ -270,19 +383,18 @@ def suggest_area(ldong_signgu_cd: str | None, addr1: str) -> tuple[str | None, s
     return area, note, sigungu_name, area_mapping
 
 
-def is_within_busan_bounds(lat: float, lng: float) -> bool:
-    return (
-        BUSAN_BOUNDS["lat_min"] <= lat <= BUSAN_BOUNDS["lat_max"]
-        and BUSAN_BOUNDS["lng_min"] <= lng <= BUSAN_BOUNDS["lng_max"]
-    )
+def is_within_city_bounds(lat: float, lng: float, city: str = "busan") -> bool:
+    bounds = CITY_COLLECTION_CONFIG[city]["bounds"]
+    return bounds["lat_min"] <= lat <= bounds["lat_max"] and bounds["lng_min"] <= lng <= bounds["lng_max"]
 
 
-def normalize_raw_item(raw: dict, content_type_id: str) -> dict:
+def normalize_raw_item(raw: dict, content_type_id: str, city: str = "busan") -> dict:
     """요구사항 3이 보존하라고 한 값만 꺼내고, 원본 응답 전체는 "raw"에
     그대로 둔다. lDongSignguCd·lclsSystm1~3은 가공 없이 그대로 복사한다
     (요구사항 5·6 - 이후 분류/지역 판정에 쓴다). 좌표/범위 필터는 여기서
     적용하지 않는다(필터 여부는 filter_by_coordinates가 결정) - 이 함수는
-    아무것도 제외하지 않는다."""
+    아무것도 제외하지 않는다. city는 compute_quality_flags에 그대로
+    전달한다(기본값 busan은 기존 동작과 같다)."""
     mapx = raw.get("mapx")
     mapy = raw.get("mapy")
     try:
@@ -311,22 +423,23 @@ def normalize_raw_item(raw: dict, content_type_id: str) -> dict:
         "lcls_systm1": raw.get("lclsSystm1") or None,
         "lcls_systm2": lcls_systm2,
         "lcls_systm3": raw.get("lclsSystm3") or None,
-        "flags": compute_quality_flags(title, effective_content_type_id, lcls_systm2),
+        "flags": compute_quality_flags(title, effective_content_type_id, lcls_systm2, city),
         "raw": raw,
     }
 
 
-def filter_by_coordinates(items: list[dict]) -> tuple[list[dict], list[dict]]:
+def filter_by_coordinates(items: list[dict], city: str = "busan") -> tuple[list[dict], list[dict]]:
     """정규화된 항목을 (통과, 제외)로 나눈다 - 제외 항목에는
-    "exclude_reason"이 붙는다(요구사항 3)."""
+    "exclude_reason"이 붙는다(요구사항 3). city="busan"(기본값)은 기존
+    동작과 완전히 같다(같은 범위, 같은 exclude_reason 문구)."""
     kept: list[dict] = []
     excluded: list[dict] = []
     for item in items:
         if item["latitude"] is None or item["longitude"] is None:
             excluded.append({**item, "exclude_reason": "좌표 없음"})
             continue
-        if not is_within_busan_bounds(item["latitude"], item["longitude"]):
-            excluded.append({**item, "exclude_reason": "부산 대략 범위 밖"})
+        if not is_within_city_bounds(item["latitude"], item["longitude"], city):
+            excluded.append({**item, "exclude_reason": CITY_COLLECTION_CONFIG[city]["bounds_exclude_reason"]})
             continue
         kept.append(item)
     return kept, excluded
@@ -649,6 +762,7 @@ def build_summary(
     stage1_api_call_count: int,
     stage2_api_call_count: int,
     partial: bool,
+    city: str = "busan",
 ) -> dict:
     exclude_reason_counts = Counter(item["exclude_reason"] for item in excluded)
     suggested_area_counts = Counter((item.get("suggested_area") or "(미정)") for item in new_candidates)
@@ -659,7 +773,7 @@ def build_summary(
         for flag in item.get("flags") or []:
             flag_counts[flag] += 1
 
-    return {
+    summary = {
         "collected_by_type": per_type_collected,
         "total_count_by_type": per_type_total_count,
         "duplicates_removed_by_type": per_type_duplicates_removed,
@@ -677,6 +791,37 @@ def build_summary(
         "api_call_count_total": stage1_api_call_count + stage2_api_call_count,
         "partial_due_to_quota": partial,
     }
+
+    # 서울 전용 집계(요구사항 6·7) - 새 키를 통째로 묶어서만 추가한다.
+    # city="busan"이면 이 블록이 전혀 실행되지 않아 summary dict 모양이
+    # 기존과 한 글자도 다르지 않다.
+    if city == "seoul":
+        all_kept_combined = new_candidates + already_in_catalog
+        all_kept_gu_counts = Counter(extract_seoul_gu(item.get("addr1", "")) for item in all_kept_combined)
+        new_gu_counts = Counter((item.get("suggested_gu") or "unknown") for item in new_candidates)
+        missing_area_gu_counts = Counter(
+            (item.get("suggested_gu") or "unknown") for item in new_candidates if not item.get("suggested_area")
+        )
+        name_match_duplicates = [
+            item for item in already_in_catalog if "이름 일치" in item["already_in_catalog"]["reason"]
+        ]
+        summary["seoul_extra"] = {
+            "candidates_by_suggested_gu_before_catalog_dedup": dict(all_kept_gu_counts),
+            "new_candidates_by_suggested_gu": dict(new_gu_counts),
+            "new_candidates_missing_area_by_suggested_gu": dict(missing_area_gu_counts),
+            "new_candidates_missing_area_total": sum(missing_area_gu_counts.values()),
+            "name_match_duplicate_count": len(name_match_duplicates),
+            "name_match_duplicate_examples": [
+                {
+                    "candidate_title": item["title"],
+                    "matched_name": item["already_in_catalog"]["matched_name"],
+                    "reason": item["already_in_catalog"]["reason"],
+                }
+                for item in name_match_duplicates[:10]
+            ],
+        }
+
+    return summary
 
 
 def collect_place_candidates(
@@ -720,8 +865,8 @@ def collect_place_candidates(
             break
         per_type_total_count[label] = total_count
         per_type_duplicates_removed[label] = duplicates_removed
-        normalized = [normalize_raw_item(raw, content_type_id) for raw in raw_items]
-        kept, excluded = filter_by_coordinates(normalized)
+        normalized = [normalize_raw_item(raw, content_type_id, city) for raw in raw_items]
+        kept, excluded = filter_by_coordinates(normalized, city)
         per_type_collected[label] = len(kept)
         all_kept.extend(kept)
         all_excluded.extend(excluded)
@@ -735,9 +880,17 @@ def collect_place_candidates(
 
     new_candidates, already_in_catalog = partition_duplicates(all_kept, existing_places)
     for item in new_candidates:
-        item["suggested_area"], item["area_note"], item["sigungu_name"], item["area_mapping"] = suggest_area(
-            item["ldong_signgu_cd"], item["addr1"]
-        )
+        if city == "seoul":
+            area, note, suggested_gu = suggest_area_seoul(item["addr1"])
+            item["suggested_area"] = area
+            item["area_note"] = note
+            item["suggested_gu"] = suggested_gu
+            item["sigungu_name"] = suggested_gu
+            item["area_mapping"] = "address_keyword" if area is not None else None
+        else:
+            item["suggested_area"], item["area_note"], item["sigungu_name"], item["area_mapping"] = suggest_area(
+                item["ldong_signgu_cd"], item["addr1"]
+            )
 
     print(
         f"\n1단계 완료: 기존 카탈로그 중복 {len(already_in_catalog)}건, 신규 후보 {len(new_candidates)}건 "
@@ -752,7 +905,9 @@ def collect_place_candidates(
         # DETAIL_CACHE_PATH를 매번 모듈 전역에서 다시 읽는다(기본 인자로
         # 한 번만 바인딩하지 않음) - 테스트가 이 경로를 monkeypatch로
         # 바꿔치기할 수 있게 하기 위함이며, 실제 운영 동작은 그대로다.
-        cache = load_detail_cache(DETAIL_CACHE_PATH)
+        # 서울은 별도 캐시 경로(get_detail_cache_path)를 쓴다.
+        detail_cache_path = get_detail_cache_path(city)
+        cache = load_detail_cache(detail_cache_path)
         cache_hits = 0
         enrichable_count = sum(1 for item in new_candidates if not item["flags"])
         enriched_so_far = 0
@@ -769,7 +924,7 @@ def collect_place_candidates(
             )
             try:
                 new_candidates[index] = enrich_candidate(client, item, call_counter, cache)
-                save_detail_cache(cache, DETAIL_CACHE_PATH)
+                save_detail_cache(cache, detail_cache_path)
             except QuotaExceeded:
                 partial = True
                 print(
@@ -798,6 +953,7 @@ def collect_place_candidates(
         stage1_api_call_count=stage1_api_call_count,
         stage2_api_call_count=stage2_api_call_count,
         partial=partial,
+        city=city,
     )
 
     return {
@@ -809,15 +965,27 @@ def collect_place_candidates(
     }
 
 
+def parse_max_per_type_arg(value: str | None) -> dict[str, int]:
+    """"12=600,14=400" 같은 문자열을 {"12": 600, "14": 400}으로 바꾼다.
+    비어 있으면 빈 dict(덮어쓸 값 없음)."""
+    if not value:
+        return {}
+    result: dict[str, int] = {}
+    for pair in value.split(","):
+        key, _, raw_value = pair.partition("=")
+        result[key.strip()] = int(raw_value.strip())
+    return result
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "부산(기본) TourAPI 관광 활동 후보 장소(관광지/문화시설/레포츠/쇼핑)를 "
-            "읽기 전용으로 수집해 local_only/reports/에 중간 산출물 JSON을 만든다. "
+            "TourAPI 관광 활동 후보 장소(관광지/문화시설/레포츠/쇼핑)를 읽기 전용으로 "
+            "수집해 local_only/reports/에 중간 산출물 JSON을 만든다. "
             "destinations/*.json 카탈로그는 수정하지 않는다."
         )
     )
-    parser.add_argument("--city", default="busan", choices=["busan"], help="수집할 도시 (이번 단계는 busan만 지원, 기본: busan)")
+    parser.add_argument("--city", default="busan", choices=["busan", "seoul"], help="수집할 도시 (기본: busan)")
     parser.add_argument(
         "--list-only",
         action="store_true",
@@ -831,8 +999,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--out",
         type=Path,
-        default=DEFAULT_OUT_PATH,
-        help="결과 JSON 저장 경로 (기본: local_only/reports/place_candidates_busan_raw.json)",
+        default=None,
+        help="결과 JSON 저장 경로 (기본: 도시별 CITY_COLLECTION_CONFIG[city]['out_path'])",
+    )
+    parser.add_argument(
+        "--max-per-type",
+        default=None,
+        help='타입별 수집 상한을 덮어씀, 예: "12=600,14=400" (기본: 도시별 default_max_per_type)',
     )
     return parser.parse_args(argv)
 
@@ -849,9 +1022,15 @@ def main(argv: list[str] | None = None) -> None:
     client = TourApiClient(settings)
     skip_detail = args.list_only or args.skip_detail
 
-    result = collect_place_candidates(client, args.city, skip_detail=skip_detail)
+    max_per_type = dict(CITY_COLLECTION_CONFIG[args.city].get("default_max_per_type") or {})
+    max_per_type.update(parse_max_per_type_arg(args.max_per_type))
 
-    out_path = args.out if args.out.is_absolute() else PROJECT_ROOT / args.out
+    result = collect_place_candidates(
+        client, args.city, skip_detail=skip_detail, max_per_type_by_content_type=max_per_type or None
+    )
+
+    out_path = args.out if args.out is not None else CITY_COLLECTION_CONFIG[args.city]["out_path"]
+    out_path = out_path if out_path.is_absolute() else PROJECT_ROOT / out_path
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -875,6 +1054,18 @@ def main(argv: list[str] | None = None) -> None:
         f"2단계 API 호출 {summary['stage2_api_call_count']}회, "
         f"합계 {summary['api_call_count_total']}회"
     )
+    seoul_extra = summary.get("seoul_extra")
+    if seoul_extra:
+        print(f"[서울] 구별 후보 분포(기존 카탈로그 중복 제외 전): {seoul_extra['candidates_by_suggested_gu_before_catalog_dedup']}")
+        print(f"[서울] 신규 후보 구별 분포(중복 제외 후): {seoul_extra['new_candidates_by_suggested_gu']}")
+        print(
+            f"[서울] area 제안이 비어 있는 신규 후보: {seoul_extra['new_candidates_missing_area_total']}건 "
+            f"{seoul_extra['new_candidates_missing_area_by_suggested_gu']}"
+        )
+        print(
+            f"[서울] 이름 일치로 판정된 기존 카탈로그 중복: {seoul_extra['name_match_duplicate_count']}건 "
+            f"(예시 최대 10건은 저장된 JSON의 summary.seoul_extra.name_match_duplicate_examples 참고)"
+        )
     if summary["partial_due_to_quota"]:
         print("\n!! TourAPI 요청 한도를 초과해 중단했습니다. 다시 실행하면 이어서 진행됩니다.")
     print(f"\n저장 위치: {out_path}")

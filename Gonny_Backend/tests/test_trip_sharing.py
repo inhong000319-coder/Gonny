@@ -194,12 +194,27 @@ def test_get_trip_detail_backfills_image_from_the_offline_place_photo_catalog(db
     by_slot = {item.time_slot: item for item in response.itinerary_items}
     assert by_slot["morning"].image is not None
     assert by_slot["morning"].image.url.startswith("https://")
-    assert by_slot["morning"].image.license in ("kogl1", "kogl3")
+    assert by_slot["morning"].image.license == "kogl1"
     assert by_slot["morning"].image.source == "한국관광공사"
     # 공백/대소문자만 다른 이름도 같은 사진으로 매칭된다.
     assert by_slot["afternoon"].image == by_slot["morning"].image
     # 카탈로그에 없는 이름은 추측하지 않고 null.
     assert by_slot["evening"].image is None
+
+
+def test_get_trip_detail_never_leaks_a_leftover_kogl3_entry(db_session: Session) -> None:
+    # 2026-12-03 1유형 전환 전에 모아둔 kogl3 항목이 아직 데이터 파일에
+    # 남아 있어도(lotte-world-adventure, 재조회가 한도에 걸려 끝까지
+    # 못 갔을 때) 응답에는 절대 나가면 안 된다 - image는 null이어야 한다.
+    trip = create_trip(db_session)
+    db_session.add(
+        ItineraryItem(trip_id=trip.id, day_number=1, time_slot="morning", place_name="Lotte World Adventure", category="culture")
+    )
+    db_session.commit()
+
+    response = trip_service.get_trip_detail(db=db_session, trip_id=trip.id)
+
+    assert response.itinerary_items[0].image is None
 
 
 def test_get_shared_trip_detail_backfills_image_too(db_session: Session) -> None:
@@ -213,7 +228,7 @@ def test_get_shared_trip_detail_backfills_image_too(db_session: Session) -> None
     response = trip_service.get_shared_trip_detail(db=db_session, token=share.token)
 
     assert response.itinerary_items[0].image is not None
-    assert response.itinerary_items[0].image.license in ("kogl1", "kogl3")
+    assert response.itinerary_items[0].image.license == "kogl1"
 
 
 def test_itinerary_image_is_none_when_place_images_catalog_is_missing_for_the_city(db_session: Session) -> None:

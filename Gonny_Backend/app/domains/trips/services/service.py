@@ -51,7 +51,9 @@ SHARE_TOKEN_BYTES = 32
 
 DESTINATIONS_DIR = Path(__file__).resolve().parents[4] / "app" / "data" / "destinations"
 PLACE_IMAGES_DIR = Path(__file__).resolve().parents[4] / "app" / "data" / "place_images"
-_VALID_PLACE_IMAGE_LICENSES = {"kogl1", "kogl3"}
+# 2026-12-03 결정: 공공누리 1유형만 쓴다(3유형 제외) - 전환 전에 모아둔
+# kogl3가 데이터 파일에 남아 있어도(재조회가 한도에 걸렸을 때) 여기서 걸러낸다.
+_VALID_PLACE_IMAGE_LICENSES = {"kogl1"}
 TIME_SLOT_ORDER = {"morning": 0, "afternoon": 1, "evening": 2}
 TIME_SLOT_LABELS = {"morning": "오전", "afternoon": "오후", "evening": "저녁"}
 # Fewer than this many matched-and-adjacent legs isn't enough to call a

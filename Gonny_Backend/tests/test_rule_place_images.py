@@ -25,7 +25,7 @@ def test_load_city_place_images_reads_real_seoul_data() -> None:
     assert "gyeongbokgung" in images
     entry = images["gyeongbokgung"]
     assert entry["url"].startswith("https://")
-    assert entry["license"] in ("kogl1", "kogl3")
+    assert entry["license"] == "kogl1"
 
 
 # --- resolve_place_image() ---------------------------------------------
@@ -36,20 +36,28 @@ def test_resolve_place_image_returns_none_when_place_id_missing() -> None:
 
 
 def test_resolve_place_image_builds_model_from_a_valid_entry() -> None:
-    place_images = {"alpha": {"url": "https://tong.visitkorea.or.kr/alpha.jpg", "license": "kogl3"}}
+    place_images = {"alpha": {"url": "https://tong.visitkorea.or.kr/alpha.jpg", "license": "kogl1"}}
 
     image = resolve_place_image(place_images, "alpha")
 
     assert image is not None
     assert image.url == "https://tong.visitkorea.or.kr/alpha.jpg"
-    assert image.license == "kogl3"
+    assert image.license == "kogl1"
     assert image.source == "한국관광공사"
 
 
-def test_resolve_place_image_returns_none_when_license_is_not_kogl1_or_kogl3() -> None:
-    # 수집 스크립트는 1/3유형이 아니면 저장하지 않지만, 응답 필드는
-    # 데이터 파일의 모양을 무조건 신뢰하지 않는다(방어적 검사).
+def test_resolve_place_image_returns_none_when_license_is_not_kogl1() -> None:
+    # 수집 스크립트는 1유형이 아니면 저장하지 않지만, 응답 필드는 데이터
+    # 파일의 모양을 무조건 신뢰하지 않는다(방어적 검사).
     place_images = {"alpha": {"url": "https://tong.visitkorea.or.kr/alpha.jpg", "license": "Type2"}}
+
+    assert resolve_place_image(place_images, "alpha") is None
+
+
+def test_resolve_place_image_rejects_a_leftover_kogl3_entry() -> None:
+    # 2026-12-03 1유형 전환 전에 모아둔 kogl3가 데이터 파일에 아직 남아
+    # 있어도(재조회가 한도에 걸려 끝까지 못 갔을 때) 응답에 나가면 안 된다.
+    place_images = {"alpha": {"url": "https://tong.visitkorea.or.kr/alpha.jpg", "license": "kogl3"}}
 
     assert resolve_place_image(place_images, "alpha") is None
 

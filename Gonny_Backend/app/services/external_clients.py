@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-import calendar
 import re
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 
 import httpx
 
@@ -299,107 +298,15 @@ def _collapse_whitespace(text: str) -> str:
 
 
 class TourApiClient:
-    """Fetch festivals/popular destinations for the seasonal feed (F15),
-    lodging data, and place coordinates."""
+    """Fetch lodging data, place coordinates/hours/images, and other
+    TourAPI browse endpoints used by the offline collection scripts under
+    scripts/. 2026-12-03: 탐색 화면(이전의 "seasonal feed")은 정적 데이터로
+    전환돼 더는 실행 중에 이 클라이언트를 쓰지 않는다 -
+    app/domains/seasonal_feed/service.py 참고."""
 
     def __init__(self, settings: Settings) -> None:
         self.api_key = settings.tour_api_key
         self.base_url = settings.tour_api_base_url.rstrip("/")
-
-    def fetch_festivals_this_month(self, city: str, num_rows: int = 100) -> list[dict] | None:
-        """TourAPI's festival-specific endpoint (searchFestival2), for the
-        current calendar month via eventStartDate/eventEndDate (TourAPI
-        returns festivals whose date range overlaps this window), then
-        filtered to one of our supported cities by addr1 prefix.
-
-        Deliberately does NOT use the areaCode request param - verified
-        live that searchFestival2 has the exact same silent-exclusion bug
-        already documented for searchKeyword2 (see
-        TOUR_API_ADDRESS_PREFIX_BY_CITY): areaCode=1/6/39 (seoul/busan/
-        jeju) each returned totalCount=0 for 2026-09, while the
-        unfiltered national response for the same month contained 45 real
-        Seoul festivals alone (cat1/areacode both empty on those
-        records). Fetching nationally and filtering by addr1 ourselves
-        avoids silently losing real festivals in our own cities.
-
-        Returns None on any request/response failure - same best-effort
-        contract as fetch_lodging_candidates, so callers should treat that
-        as "no festivals" rather than an error.
-        """
-        address_prefix = TOUR_API_ADDRESS_PREFIX_BY_CITY.get(city)
-        if not self.api_key or address_prefix is None:
-            return None
-
-        today = date.today()
-        month_start = today.replace(day=1)
-        last_day = calendar.monthrange(today.year, today.month)[1]
-        month_end = today.replace(day=last_day)
-
-        url = f"{self.base_url}/searchFestival2"
-        params = {
-            "serviceKey": self.api_key,
-            "numOfRows": num_rows,
-            "pageNo": 1,
-            "MobileOS": "ETC",
-            "MobileApp": "Gonny",
-            "_type": "json",
-            "arrange": "P",
-            "eventStartDate": month_start.strftime("%Y%m%d"),
-            "eventEndDate": month_end.strftime("%Y%m%d"),
-        }
-        try:
-            with httpx.Client(timeout=8.0) as client:
-                resp = client.get(url, params=params)
-                resp.raise_for_status()
-            payload = resp.json()["response"]
-            if payload["header"]["resultCode"] != "0000":
-                return None
-            body = payload["body"]["items"]
-            items = body["item"] if body else []
-        except Exception:
-            return None
-
-        if not isinstance(items, list):
-            items = [items]
-        return [item for item in items if str(item.get("addr1", "")).startswith(address_prefix)]
-
-    def fetch_popular_destinations(self, city: str, num_rows: int = 6) -> list[dict] | None:
-        """Browse-by-region listing of contentTypeId=12 (관광지) for one of
-        our supported cities via areaBasedList2, ranked by popularity
-        (arrange="P") - replaces the old fetch_season_feed, which used
-        areaBasedList1 with no area restriction and could surface any
-        city nationwide. Returns None on any request/response failure -
-        same contract as fetch_lodging_candidates.
-        """
-        area_code = TOUR_API_AREA_CODE_BY_CITY.get(city)
-        if not self.api_key or area_code is None:
-            return None
-
-        url = f"{self.base_url}/areaBasedList2"
-        params = {
-            "serviceKey": self.api_key,
-            "numOfRows": num_rows,
-            "pageNo": 1,
-            "MobileOS": "ETC",
-            "MobileApp": "Gonny",
-            "_type": "json",
-            "contentTypeId": "12",
-            "areaCode": area_code,
-            "arrange": "P",
-        }
-        try:
-            with httpx.Client(timeout=8.0) as client:
-                resp = client.get(url, params=params)
-                resp.raise_for_status()
-            payload = resp.json()["response"]
-            if payload["header"]["resultCode"] != "0000":
-                return None
-            body = payload["body"]["items"]
-            items = body["item"] if body else []
-        except Exception:
-            return None
-
-        return items if isinstance(items, list) else [items]
 
     # 공공데이터포털의 전역/일일 요청 한도 초과 시 알려진 오류 메시지(문서
     # 기준) - 아직 실제로 한도를 넘겨 받은 응답으로 검증하지는 못했다.
@@ -418,12 +325,10 @@ class TourApiClient:
         ldong_regn_cd: str | None = None,
     ) -> tuple[list[dict], int | None, str]:
         """Generic single-page areaBasedList2 browse-by-region call for any
-        contentTypeId, ranked by popularity (arrange="P") - unlike
-        fetch_popular_destinations (hardcoded to contentTypeId=12, no
-        pagination), this takes contentTypeId/pageNo as arguments and
-        exposes totalCount so a caller can paginate across other content
-        types (see scripts/collect_place_candidates.py). Does not change
-        fetch_popular_destinations's own behavior.
+        contentTypeId, ranked by popularity (arrange="P"). Takes
+        contentTypeId/pageNo as arguments and exposes totalCount so a
+        caller can paginate across content types (see
+        scripts/collect_place_candidates.py).
 
         ldong_regn_cd (keyword-only, default None) lets a caller use the
         lDongRegnCd region filter instead of areaCode - see

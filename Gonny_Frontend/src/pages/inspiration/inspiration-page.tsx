@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AppShell } from "../../app/layouts/app-shell";
 import { useSeasonalFeedQuery } from "../../features/inspiration/hooks/use-seasonal-feed-query";
 import "./inspiration-page.css";
+import { PhotoCredit } from "../../shared/components/media/photo-credit";
 import { SafeImage } from "../../shared/components/media/safe-image";
 import { useDocumentTitle } from "../../shared/hooks/use-document-title";
 import { toHttpsImageUrl } from "../../shared/media-url";
@@ -20,39 +21,42 @@ function toCityLabel(city: string) {
   return cityLabelKo[city] ?? city;
 }
 
-// 공공누리 제1유형 표기 - 사진을 쓰는 섹션이 하나라도 있으면 페이지
-// 아래에 이 줄을 둔다. 링크는 site-footer.tsx의 TourAPI 출처 표기와
-// 같은 URL/속성을 쓴다.
-function PhotoSourceLine() {
-  return (
-    <p className="ip-photo-source">
-      사진 출처:{" "}
-      <a href="https://www.data.go.kr" rel="noopener noreferrer" target="_blank">
-        한국관광공사 TourAPI
-      </a>
-      (공공누리 제1유형)
-    </p>
-  );
+type PlaceLike = { title: string; activity_tags: string[]; image: { url: string } | null };
+
+function toKeyedPlaces(city: string, places: PlaceLike[]) {
+  return places.map((place, index) => ({ ...place, key: `${city}-${place.title}-${index}` }));
+}
+
+// 그리드 마지막 줄이 비어 보이지 않도록 3의 배수로만 카드로 올린다(3곳
+// 미만이면 칩 목록으로 돌아간다). 사진 로드 실패로 장수가 바뀌어도
+// 같은 규칙을 적용한다.
+function selectCards<T extends { image: { url: string } | null; key: string }>(
+  keyedPlaces: T[],
+  failedKeys: Set<string>,
+) {
+  const withPhotos = keyedPlaces.filter((place) => place.image && !failedKeys.has(place.key));
+  const cardCount = Math.floor(withPhotos.length / 3) * 3;
+  return withPhotos.slice(0, cardCount);
 }
 
 type CityCardsProps = {
   city: string;
-  places: { title: string; activity_tags: string[]; image: { url: string } | null }[];
+  places: PlaceLike[];
   failedKeys: Set<string>;
   onImageError: (key: string) => void;
 };
 
 function CitySection({ city, places, failedKeys, onImageError }: CityCardsProps) {
-  const keyed = places.map((place, index) => ({ ...place, key: `${city}-${place.title}-${index}` }));
-  const withPhotos = keyed.filter((place) => place.image && !failedKeys.has(place.key));
-  const showGrid = withPhotos.length >= MIN_PHOTOS_FOR_GRID;
+  const keyed = toKeyedPlaces(city, places);
+  const cards = selectCards(keyed, failedKeys);
+  const showGrid = cards.length >= MIN_PHOTOS_FOR_GRID;
 
   return (
     <section className="ip-city-section">
       <h2>{toCityLabel(city)}</h2>
       {showGrid ? (
         <div className="ip-destination-grid">
-          {withPhotos.map((place) => {
+          {cards.map((place) => {
             const photoUrl = place.image ? toHttpsImageUrl(place.image.url) : null;
             if (!photoUrl) {
               return null;
@@ -92,15 +96,15 @@ export function InspirationPage() {
   const cities = seasonalFeed?.cities ?? [];
   const handleImageError = (key: string) => setFailedKeys((previous) => new Set(previous).add(key));
 
-  const anyPhotoShown = cities.some((city) =>
-    city.places.some((place, index) => place.image && !failedKeys.has(`${city.city}-${place.title}-${index}`)),
+  const anyPhotoShown = cities.some(
+    (city) => selectCards(toKeyedPlaces(city.city, city.places), failedKeys).length > 0,
   );
 
   return (
     <AppShell>
       <section className="ip-hero">
         <h1>서울·부산·제주 대표 여행지</h1>
-        <p>서울·부산·제주에서 가볼 만한 장소를 모아봤어요.</p>
+        <p>도시별 대표 장소를 사진으로 살펴보세요.</p>
       </section>
 
       {seasonalFeedQuery.isLoading ? (
@@ -120,7 +124,7 @@ export function InspirationPage() {
               places={city.places}
             />
           ))}
-          {anyPhotoShown ? <PhotoSourceLine /> : null}
+          {anyPhotoShown ? <PhotoCredit className="ip-photo-source" /> : null}
         </div>
       )}
     </AppShell>

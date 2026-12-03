@@ -124,11 +124,11 @@ type RuleReason = {
 
 // 장소 사진 한 장 - offline으로 수집된 TourAPI 사진(scripts/fetch_place_images.py,
 // Gonny_Backend/docs/place_images.md 참고)만 들어온다. license는 공공누리
-// 1/3유형("kogl1"/"kogl3") - 유형을 확인할 수 없는 사진은 백엔드가 애초에
-// 수집하지 않으므로 그 외 값은 없다.
+// 제1유형("kogl1") 고정 - 2026-12-03 결정으로 3유형은 제외했다. 유형을
+// 확인할 수 없는 사진은 백엔드가 애초에 수집하지 않으므로 그 외 값은 없다.
 type RulePlaceImage = {
   url: string;
-  license: "kogl1" | "kogl3";
+  license: "kogl1";
   source: string;
 };
 
@@ -875,7 +875,7 @@ function isRulePlaceImage(value: unknown): value is RulePlaceImage {
     return false;
   }
   const image = value as Record<string, unknown>;
-  return typeof image.url === "string" && (image.license === "kogl1" || image.license === "kogl3");
+  return typeof image.url === "string" && image.license === "kogl1";
 }
 
 function isRuleSlotAlternative(value: unknown): value is RuleSlotAlternative {

@@ -16,7 +16,10 @@ test("여행 목록이 비어 있으면 박스 없는 EmptyState가 보인다", 
   const emptyState = page.locator(".empty-state");
   await expect(emptyState).toBeVisible();
   await expect(emptyState.getByRole("heading", { name: "아직 만든 여행이 없어요." })).toBeVisible();
-  await expect(emptyState.getByRole("link", { name: "새 여행 만들기" })).toBeVisible();
+  // 2026-12-03: 위쪽 소개 박스에도 같은 버튼이 있어 중복이라 EmptyState
+  // 쪽 버튼은 뺐다(설명 문구는 유지) - 화면 전체엔 버튼이 하나만 남는다.
+  await expect(emptyState.getByRole("link", { name: "새 여행 만들기" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "새 여행 만들기" })).toHaveCount(1);
   // 더 이상 .card(테두리+배경 박스)로 감싸지 않는다.
   await expect(page.locator(".card.empty-state")).toHaveCount(0);
 

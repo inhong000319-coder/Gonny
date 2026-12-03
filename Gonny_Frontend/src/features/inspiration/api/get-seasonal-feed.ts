@@ -1,67 +1,79 @@
 import { apiClient } from "../../../shared/api/client";
 
-export type Season = "spring" | "summer" | "autumn" | "winter";
-
-export type FestivalItem = {
-  title: string;
-  city: string;
-  start_date: string;
-  end_date: string;
-  address: string | null;
-  image_url: string | null;
+export type PlaceImage = {
+  url: string;
+  license: "kogl1";
+  source: string;
 };
 
-export type PopularDestinationItem = {
+export type PlaceItem = {
   title: string;
+  activity_tags: string[];
+  image: PlaceImage | null;
+};
+
+export type CityPlaces = {
   city: string;
-  address: string | null;
-  image_url: string | null;
+  places: PlaceItem[];
 };
 
 export type SeasonalFeedResponse = {
-  season: Season;
-  festivals: FestivalItem[];
-  popular_destinations: PopularDestinationItem[];
+  cities: CityPlaces[];
 };
 
-function isSeason(value: unknown): value is Season {
-  return value === "spring" || value === "summer" || value === "autumn" || value === "winter";
-}
-
-function isFestivalItem(value: unknown): value is FestivalItem {
+function isPlaceImage(value: unknown): value is PlaceImage {
   if (!value || typeof value !== "object") {
     return false;
   }
-
-  const item = value as Record<string, unknown>;
-  return (
-    typeof item.title === "string" &&
-    typeof item.city === "string" &&
-    typeof item.start_date === "string" &&
-    typeof item.end_date === "string"
-  );
+  const image = value as Record<string, unknown>;
+  return typeof image.url === "string" && image.license === "kogl1";
 }
 
-function isPopularDestinationItem(value: unknown): value is PopularDestinationItem {
+function isPlaceItem(value: unknown): value is PlaceItem {
   if (!value || typeof value !== "object") {
     return false;
   }
-
   const item = value as Record<string, unknown>;
-  return typeof item.title === "string" && typeof item.city === "string";
+  return typeof item.title === "string" && Array.isArray(item.activity_tags);
+}
+
+function isCityPlaces(value: unknown): value is CityPlaces {
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+  const city = value as Record<string, unknown>;
+  return typeof city.city === "string" && Array.isArray(city.places);
+}
+
+function normalizePlaceItem(payload: unknown): PlaceItem | null {
+  if (!isPlaceItem(payload)) {
+    return null;
+  }
+  return {
+    title: payload.title,
+    activity_tags: payload.activity_tags.filter((tag): tag is string => typeof tag === "string"),
+    image: isPlaceImage(payload.image) ? payload.image : null,
+  };
+}
+
+function normalizeCityPlaces(payload: unknown): CityPlaces | null {
+  if (!isCityPlaces(payload)) {
+    return null;
+  }
+  return {
+    city: payload.city,
+    places: payload.places.map(normalizePlaceItem).filter((place): place is PlaceItem => place !== null),
+  };
 }
 
 function normalizeSeasonalFeedResponse(payload: unknown): SeasonalFeedResponse {
   if (!payload || typeof payload !== "object") {
-    throw new Error("시즌 정보 응답 형식이 올바르지 않아요.");
+    throw new Error("탐색 정보 응답 형식이 올바르지 않아요.");
   }
-
   const data = payload as Partial<SeasonalFeedResponse>;
   return {
-    season: isSeason(data.season) ? data.season : "spring",
-    festivals: Array.isArray(data.festivals) ? data.festivals.filter(isFestivalItem) : [],
-    popular_destinations: Array.isArray(data.popular_destinations)
-      ? data.popular_destinations.filter(isPopularDestinationItem)
+    cities: Array.isArray(data.cities)
+      ? data.cities.map(normalizeCityPlaces).filter((city): city is CityPlaces => city !== null)
       : [],
   };
 }

@@ -1,5 +1,7 @@
-/* 영감(탐색) 페이지 - 5단계. 시즌 추천을 크게, 축제 캘린더를 작게 섞은
-   비대칭 2블록 구성. 그라디언트/아이콘 색원 금지. */
+/* 탐색 페이지 - 2026-12-03: 정적 데이터 전환으로 시즌 추천/축제
+   캘린더를 없애고 도시(서울·부산·제주)별 대표 여행지 섹션으로
+   바꿨다. 패널 박스로 겹겹이 두르지 않고 1200px 컨테이너(AppShell의
+   .page-container)에 섹션을 바로 놓는다. 그라디언트/아이콘 색원 금지. */
 
 .ip-hero {
   padding: var(--space-6);
@@ -23,32 +25,23 @@
   text-wrap: pretty;
 }
 
-.ip-layout {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: var(--space-6);
-  margin-top: var(--space-6);
-  align-items: start;
-}
-
-.ip-panel {
-  padding: var(--space-6);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-surface);
-  background: var(--surface);
-}
-
-.ip-panel h2 {
-  margin: 0 0 var(--space-3);
-  font-size: var(--font-h2);
-  color: var(--text);
-}
-
-.ip-panel p {
-  margin: 0 0 var(--space-3);
+.ip-status {
+  margin: var(--space-6) 0 0;
   color: var(--muted);
   line-height: 1.6;
   text-wrap: pretty;
+}
+
+.ip-cities {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.ip-city-section h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-h2);
+  color: var(--text);
 }
 
 /* 사진 3장 이상일 때만 쓰는 3열 카드 그리드(A-2) - 미만이면 기존 칩 목록. */
@@ -93,43 +86,8 @@
   font-size: var(--font-caption);
 }
 
-.ip-festival-list {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.ip-festival-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.ip-festival-thumb {
-  flex: 0 0 auto;
-  width: 96px;
-  height: 96px;
-  border-radius: var(--radius-panel);
-  object-fit: cover;
-}
-
-.ip-festival-row strong {
-  display: block;
-  color: var(--text);
-}
-
-.ip-festival-row span {
-  color: var(--muted);
-  font-size: var(--font-small);
-}
-
 @media (max-width: 639px) {
   .ip-destination-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 1023px) {
-  .ip-layout {
     grid-template-columns: 1fr;
   }
 }

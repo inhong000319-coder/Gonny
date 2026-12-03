@@ -3,14 +3,6 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/49/4105449_image2_1.jpg",
     "license": "kogl1"
   },
-  "gwangalli-beach": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/41/3071041_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "gamcheon-culture-village": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/92/3365492_image2_1.jpg",
-    "license": "kogl3"
-  },
   "jagalchi-market": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/11/2941311_image2_1.bmp",
     "license": "kogl1"
@@ -18,10 +10,6 @@
   "blue-line-park": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/96/3546096_image2_1.jpg",
     "license": "kogl1"
-  },
-  "biff-square": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/21/3493421_image2_1.jpg",
-    "license": "kogl3"
   },
   "taejongdae": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/74/3506374_image2_1.jpg",
@@ -31,25 +19,13 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/12/3495812_image2_1.jpg",
     "license": "kogl1"
   },
-  "songdo-beach": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/63/3436163_image2_1.jpg",
-    "license": "kogl3"
-  },
   "sea-life-busan-aquarium": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/91/4120591_image2_1.jpg",
     "license": "kogl1"
   },
-  "haedong-yonggungsa": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/36/3499336_image2_1.jpg",
-    "license": "kogl3"
-  },
   "millak-waterfront": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/67/3498367_image2_1.jpg",
     "license": "kogl1"
-  },
-  "songdo-cable-car": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/22/3413722_image2_1.jpg",
-    "license": "kogl3"
   },
   "amnam-park": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/85/3498485_image2_1.jpg",
@@ -87,10 +63,6 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/42/4055742_image2_1.png",
     "license": "kogl1"
   },
-  "oryukdo-skywalk": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/71/3492371_image2_1.jpg",
-    "license": "kogl3"
-  },
   "igidae": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/07/4096307_image2_1.jpg",
     "license": "kogl1"
@@ -106,10 +78,6 @@
   "the-bay-101": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/92/3495892_image2_1.jpg",
     "license": "kogl1"
-  },
-  "kidzania-busan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/34/3526934_image2_1.jpg",
-    "license": "kogl3"
   },
   "dadaepo-beach": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/08/3497108_image2_1.jpg",
@@ -139,10 +107,6 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/69/3561969_image2_1.jpg",
     "license": "kogl1"
   },
-  "busandaegyo": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/81/3031881_image2_1.JPG",
-    "license": "kogl3"
-  },
   "busan-citizens-park": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/03/3497003_image2_1.jpg",
     "license": "kogl1"
@@ -163,10 +127,6 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/69/3495469_image2_1.jpg",
     "license": "kogl1"
   },
-  "lotte-world-adventure-busan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/19/2815719_image2_1.jpg",
-    "license": "kogl3"
-  },
   "national-fisheries-science-museum": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/22/4113522_image2_1.jpg",
     "license": "kogl1"
@@ -179,10 +139,6 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/37/4130037_image2_1.jpg",
     "license": "kogl1"
   },
-  "f1963": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/62/3350962_image2_1.jpg",
-    "license": "kogl3"
-  },
   "bosu-book-street": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/33/4055733_image2_1.png",
     "license": "kogl1"
@@ -192,52 +148,16 @@
     "license": "kogl1"
   },
   "busan-moca": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/94/3506194_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "heosimchung": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/50/4090250_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-gwangalli-yoikuma": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/36/2868936_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-haeundae-obanjang": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/69/2860769_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-haeundae-halmaejib": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/33/2905133_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "gwangbokropaesyeongeori": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/07/3049607_image2_1.JPG",
-    "license": "kogl3"
+    "url": "https://tong.visitkorea.or.kr/cms/resource/85/3506185_image2_1.jpg",
+    "license": "kogl1"
   },
   "minjugongwon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/48/3498448_image2_1.jpg",
     "license": "kogl1"
   },
-  "40-steps-culture-street": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/29/3493429_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busanyeonghwacheheombakmulgwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/18/3539018_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "sanbokdoro": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/21/3343721_image2_1.jpg",
-    "license": "kogl3"
-  },
   "yeongjuhaneulnunjeonmangdae": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/39/4130239_image2_1.jpg",
     "license": "kogl1"
-  },
-  "jagalchi-keurujeu": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/13/3064813_image2_1.JPG",
-    "license": "kogl3"
   },
   "misuruigeori": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/90/3552990_image2_1.jpg",
@@ -258,10 +178,6 @@
   "somanggyedan-monoreil": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/36/3545336_image2_1.jpg",
     "license": "kogl1"
-  },
-  "munhwagonggam-sujeong": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/13/4003213_image2_1.jpg",
-    "license": "kogl3"
   },
   "namdohaeyangyeolcha-eseuteurein": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/54/4122654_image2_1.jpg",
@@ -299,10 +215,6 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/85/3552685_image2_1.jpg",
     "license": "kogl1"
   },
-  "samjin-eomuk-museum": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/62/3399262_image2_1.jpg",
-    "license": "kogl3"
-  },
   "bongraesan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/62/3503262_image2_1.jpg",
     "license": "kogl1"
@@ -311,10 +223,6 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource_photo/00/4108300_image2_1.JPG",
     "license": "kogl1"
   },
-  "yeongdo-huinyeoulhaeanteoneol": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/90/2611590_image2_1.jpg",
-    "license": "kogl3"
-  },
   "cheonghakbaesuji-jeonmangdae": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/48/3524948_image2_1.jpg",
     "license": "kogl1"
@@ -322,10 +230,6 @@
   "yeongdo-haneuljeonmangdae": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/63/3498663_image2_1.jpg",
     "license": "kogl1"
-  },
-  "gamjihaebyeon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/25/2798125_image2_1.JPG",
-    "license": "kogl3"
   },
   "isongdojeonmangdae": {
     "url": "https://tong.visitkorea.or.kr/cms/resource_photo/93/3458593_image2_1.jpg",
@@ -339,25 +243,9 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/41/4017041_image2_1.jpg",
     "license": "kogl1"
   },
-  "chungryeolsa": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/81/3492181_image2_1.jpg",
-    "license": "kogl3"
-  },
   "geumganggongwon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/82/4083682_image2_1.jpg",
     "license": "kogl1"
-  },
-  "busan-bokcheondong-gobungun": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/95/3083495_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "dongraeeupseongji": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/92/3492392_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "hwangryeongsan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/51/2732751_image2_1.jpg",
-    "license": "kogl3"
   },
   "sinseondae": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/26/3496826_image2_1.jpg",
@@ -379,65 +267,25 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/31/3495931_image2_1.jpg",
     "license": "kogl1"
   },
-  "haewoljeong": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/22/3493522_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busanyeonghwachwaryeongseutyudio": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/74/3337974_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-yeonghwaui-jeondang": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/55/3035055_image2_1.jpg",
-    "license": "kogl3"
-  },
   "cheongsapo-daritdol-skywalk": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/66/4130266_image2_1.jpg",
     "license": "kogl1"
-  },
-  "jangsan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/66/2661666_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "haeundaeribeokeurujeu": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/31/3041331_image2_1.JPG",
-    "license": "kogl3"
   },
   "haeundaesumogwon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/80/3353980_image2_1.jpg",
     "license": "kogl1"
   },
-  "haeridan-gil": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/35/3492435_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "mipohang": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/23/3336623_image2_1.jpg",
-    "license": "kogl3"
-  },
   "green-railway-mipo-songjeong": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/59/4130259_image2_1.jpg",
     "license": "kogl1"
-  },
-  "goheuui-gil": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/72/3492472_image2_1.jpg",
-    "license": "kogl3"
   },
   "eulsukdo-gongwon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/18/3497118_image2_1.jpg",
     "license": "kogl1"
   },
-  "jangrimpogu": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/82/3493582_image2_1.jpg",
-    "license": "kogl3"
-  },
   "morundae": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/34/3506334_image2_1.jpg",
     "license": "kogl1"
-  },
-  "amisan-jeonmangdae": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/57/2732757_image2_1.jpg",
-    "license": "kogl3"
   },
   "dadaepo-kkumui-nakjobunsu": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/09/3506209_image2_1.jpg",
@@ -451,77 +299,25 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/40/3494940_image2_1.jpg",
     "license": "kogl1"
   },
-  "suyeongsajeokgongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/79/3491479_image2_1.jpg",
-    "license": "kogl3"
-  },
   "samikbichisubyeongongwon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/37/3575837_image2_1.jpg",
     "license": "kogl1"
-  },
-  "ppangcheondong": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/89/3033389_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "mangmidangil": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/51/3033451_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "40gyedanmunhwagwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/19/3492319_image2_1.jpg",
-    "license": "kogl3"
   },
   "imsisudoginyeomgwan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/17/4055717_image2_1.png",
     "license": "kogl1"
   },
-  "joseontongsinsayeoksagwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/30/3493530_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "bokcheonbakmulgwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/70/3492270_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busanhaeyangjayeonsabakmulgwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/89/3492289_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-museum": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/53/3492253_image2_1.jpg",
-    "license": "kogl3"
-  },
   "gukribiljegangjedongwonyeoksagwan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/60/4102060_image2_1.jpg",
     "license": "kogl1"
-  },
-  "yuenpyeonghwaginyeomgwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/99/3514899_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "busansiripmisulgwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/61/2712661_image2_1.jpg",
-    "license": "kogl3"
   },
   "nurimaru-apechauseu": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/68/4105468_image2_1.jpg",
     "license": "kogl1"
   },
-  "goeunsajinmisulgwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/81/3492481_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "igidaehaeansanchaekro": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/55/3008155_image2_1.JPG",
-    "license": "kogl3"
-  },
   "muntaenrodeu": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/30/3575930_image2_1.jpg",
     "license": "kogl1"
-  },
-  "songjeongseopinghakgyo": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/75/2787975_image2_1.jpg",
-    "license": "kogl3"
   },
   "deobei101yoteutueo": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/68/4089668_image2_1.jpg",
@@ -535,21 +331,9 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/23/3561823_image2_1.jpg",
     "license": "kogl1"
   },
-  "daegaksa": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/40/3049440_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "yeoksaui-diorama": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/43/3493643_image2_1.jpg",
-    "license": "kogl3"
-  },
   "busan-junganggongwon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/47/4130147_image2_1.jpg",
     "license": "kogl1"
-  },
-  "songdomaeul": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/88/3476788_image2_1.jpg",
-    "license": "kogl3"
   },
   "dudo": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/27/3589727_image2_1.jpg",
@@ -559,21 +343,9 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/37/3369137_image2_1.jpg",
     "license": "kogl1"
   },
-  "busanjinseong": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/33/3492333_image2_1.jpg",
-    "license": "kogl3"
-  },
   "namseonchanggoteo": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/15/4130015_image2_1.jpg",
     "license": "kogl1"
-  },
-  "chaekmarujeonmangdae": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/04/3028504_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "ijungseopjeonmangdae": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/47/3028547_image2_1.JPG",
-    "license": "kogl3"
   },
   "busannamhang": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/01/3498701_image2_1.jpg",
@@ -587,29 +359,9 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/91/4130191_image2_1.jpg",
     "license": "kogl1"
   },
-  "teibeulpeulrawo": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/91/3466691_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "dongraehyanggyo": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/26/3336526_image2_1.jpg",
-    "license": "kogl3"
-  },
   "chungryeoltap": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/08/3495508_image2_1.jpg",
     "license": "kogl1"
-  },
-  "onjeonggaegeonbi": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/48/3492348_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "beopryunsa": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/98/3081198_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "busandongmyeongburwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/70/3070670_image2_1.JPG",
-    "license": "kogl3"
   },
   "oryukdo-deungdae": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/93/3496793_image2_1.jpg",
@@ -619,10 +371,6 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/24/3354024_image2_1.jpg",
     "license": "kogl1"
   },
-  "daeyeonsumokjeonsiwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/62/2795662_image2_1.jpg",
-    "license": "kogl3"
-  },
   "gammansiminbudu": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/88/4129988_image2_1.jpg",
     "license": "kogl1"
@@ -630,10 +378,6 @@
   "yonghobyeolbitgongwon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/39/2822239_image2_1.jpg",
     "license": "kogl1"
-  },
-  "senteom-apecnarugongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/22/3492422_image2_1.jpg",
-    "license": "kogl3"
   },
   "songjeongyeok": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/70/4130270_image2_1.jpg",
@@ -647,17 +391,9 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/44/2947044_image2_1.jpg",
     "license": "kogl1"
   },
-  "busan-edengongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/72/3492172_image2_1.jpg",
-    "license": "kogl3"
-  },
   "seunghaksan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/47/3029247_image2_1.jpg",
     "license": "kogl1"
-  },
-  "dadaepohang": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/43/3492443_image2_1.jpg",
-    "license": "kogl3"
   },
   "gwaneumsa": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/26/4130126_image2_1.jpg",
@@ -667,21 +403,13 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource_photo/08/3458408_image2_1.jpg",
     "license": "kogl1"
   },
-  "nakjojeong": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/29/3027429_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "eulsukdo-deulraknalrak": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/87/3350187_image2_1.jpg",
-    "license": "kogl3"
-  },
   "bunechia-seonset-jeonmangdae": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/82/3544082_image2_1.jpg",
     "license": "kogl1"
   },
   "seupowonpakeu": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/98/3409298_image2_1.jpg",
-    "license": "kogl3"
+    "url": "https://tong.visitkorea.or.kr/cms/resource/25/3409925_image2_1.jpg",
+    "license": "kogl1"
   },
   "gatolrik-teukseonghwa-geori": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/41/3552341_image2_1.jpg",
@@ -691,14 +419,6 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/28/3552428_image2_1.jpg",
     "license": "kogl1"
   },
-  "oryundaejeonmangdae": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/42/2763942_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "geumjeongsanseong-makgeolri": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/15/3494315_image2_1.jpg",
-    "license": "kogl3"
-  },
   "25uiyongdan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/77/4130177_image2_1.jpg",
     "license": "kogl1"
@@ -706,10 +426,6 @@
   "geumryeonsan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/40/3589740_image2_1.jpg",
     "license": "kogl1"
-  },
-  "gyeongsangjwasuyeongseongji": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/03/3476803_image2_1.jpg",
-    "license": "kogl3"
   },
   "mipojeonggeojang": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/88/4130288_image2_1.jpg",
@@ -727,10 +443,6 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/32/3561932_image2_1.jpg",
     "license": "kogl1"
   },
-  "bupyeongdonghanbokgeori": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/43/3476843_image2_1.jpg",
-    "license": "kogl3"
-  },
   "gwangbok-jihadosangga": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/54/3561854_image2_1.jpg",
     "license": "kogl1"
@@ -744,12 +456,8 @@
     "license": "kogl1"
   },
   "busan-eorinidaegongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/16/3512316_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "samgwangsa": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/01/3492201_image2_1.jpg",
-    "license": "kogl3"
+    "url": "https://tong.visitkorea.or.kr/cms/resource/57/3016457_image2_1.jpg",
+    "license": "kogl1"
   },
   "jeonpo-cafe-street": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/48/3496948_image2_1.jpg",
@@ -759,29 +467,9 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/65/3496965_image2_1.jpg",
     "license": "kogl1"
   },
-  "jeonpogonggugil": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/79/2994079_image2_1.JPG",
-    "license": "kogl3"
-  },
   "hwamyeongsaengtaegongwon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/59/3497059_image2_1.jpg",
     "license": "kogl1"
-  },
-  "retcheureonpakeu-busangyeongnam": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/40/3350940_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "daejeosaengtaegongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/15/3491915_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "oeyangpo-pojinji": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/04/3342804_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "gadeokdo": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/70/3491670_image2_1.jpg",
-    "license": "kogl3"
   },
   "oncheoncheonsimingongwon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/19/3498719_image2_1.jpg",
@@ -799,38 +487,6 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/05/4126605_image2_1.jpg",
     "license": "kogl1"
   },
-  "gukripdareumsanjayeonhyuyangrim": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/60/4096660_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-chiyuui-sup": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/03/4096203_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "jukseonghang": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/78/3494078_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "chiramhang": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/11/3494111_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "jeotbyeongdeungdae": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/20/3494120_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "osiria-coastal-trail": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/01/3494301_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "reonningmaen-busanjeom": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/78/4154678_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "dainamikmeijeu-busan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/24/4154724_image2_1.jpg",
-    "license": "kogl3"
-  },
   "gukripbusangwahakgwan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/00/4039600_image2_1.jpg",
     "license": "kogl1"
@@ -838,10 +494,6 @@
   "gusangbanryeoam": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/84/4130084_image2_1.jpg",
     "license": "kogl1"
-  },
-  "baegyangsan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/98/4137598_image2_1.jpg",
-    "license": "kogl3"
   },
   "hocheonmaeul": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/86/3496986_image2_1.jpg",
@@ -855,265 +507,29 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/11/3495511_image2_1.jpg",
     "license": "kogl1"
   },
-  "busanjin-byeolbitsanchaekgil": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/20/3093620_image2_1.PNG",
-    "license": "kogl3"
-  },
-  "busanjeongjunganggongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/63/3300663_image2_1.jpg",
-    "license": "kogl3"
-  },
   "jeonpo-samgeori": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/23/2947123_image2_1.jpg",
     "license": "kogl1"
-  },
-  "gupomansegeori": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/36/3493636_image2_1.jpg",
-    "license": "kogl3"
   },
   "hwamyeongsumogwon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/42/3497042_image2_1.jpg",
     "license": "kogl1"
   },
-  "geumgokdong-yulri-bawigeuneuryujeok": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/93/3414193_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "gadeokdo-deungdae": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/80/3342780_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "maekdosaengtaegongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/33/3491933_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "mangsando-yujuam": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/92/3031392_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "mulbitsaekseutyudio": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/64/3491264_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "daehangjeonmangdae": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/57/3491657_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "cheonseonghang-bangpajedeungdae": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/44/3491944_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "daejeosumun-saengtaegongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/92/3491592_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "daehangseonchakjang": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/63/3491663_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "oeyangpohang": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/13/3491613_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "ekodeltasiti-jeonmangdae": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/53/3491953_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "jeonggeomaeul-munhwageori": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/99/3015199_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "gadeokdooeyangpojeonmangdae": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/14/3015314_image2_1.JPG",
-    "license": "kogl3"
-  },
   "busan-yeonsandong-gobungun": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/13/4130313_image2_1.jpg",
     "license": "kogl1"
-  },
-  "mahasa": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/33/3031233_image2_1.JPG",
-    "license": "kogl3"
   },
   "baegyangsan-welbingsup": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/05/3575805_image2_1.jpg",
     "license": "kogl1"
   },
-  "gijanghyanggyo": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/36/3534936_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "andereusen-donghwamaeul": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/60/2795860_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "woljeonpogu": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/16/3336616_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "hakrihang": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/29/3334629_image2_1.jpg",
-    "license": "kogl3"
-  },
   "gomnaeyeonbat": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/27/4126627_image2_1.jpg",
     "license": "kogl1"
   },
-  "daeryongmaeul": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/91/3015391_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2852250": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/43/2852243_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2852289": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/87/2852287_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2872395": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/85/2872385_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-850121": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/75/1902175_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2865941": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/17/2865917_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2832642": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/41/2832641_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2845099": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/95/2845095_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2844698": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/95/2844695_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2844643": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/40/2844640_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-850018": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/42/1982642_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2852301": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/98/2852298_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2872610": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/91/2872591_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2875311": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/95/2875295_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2759611": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/67/2759667_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-1805619": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/94/1902294_image2_1.jpg",
-    "license": "kogl3"
-  },
   "busan-restaurant-tour-2946078": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/36/2947336_image2_1.jpg",
     "license": "kogl1"
-  },
-  "busan-restaurant-tour-2785272": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/83/2785283_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2853031": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/23/2853023_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2853079": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/68/2853068_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2853131": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/23/2853123_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2847969": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/59/2847959_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2785277": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/95/2790695_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2869249": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/05/2869205_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2872496": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/87/2872487_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2872574": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/61/2872561_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2872626": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/16/2872616_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2911100": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/92/2911092_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2911217": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/11/2911211_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2838889": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/81/2838881_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2853156": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/42/2853142_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2869439": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/31/2869431_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2865403": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/87/2865387_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2838820": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/99/2838799_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2852685": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/75/2852675_image2_1.jpeg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-574250": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/82/1982682_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2784321": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/34/2787634_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-3486625": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/24/3486624_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-restaurant-tour-2869241": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/32/2869232_image2_1.JPG",
-    "license": "kogl3"
   },
   "dongraeoncheon-nocheonjogyoktang": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/54/4142954_image2_1.jpg",
@@ -1131,22 +547,6 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/41/3545941_image2_1.jpg",
     "license": "kogl1"
   },
-  "junganghaesuraendeu": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/99/3476699_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "haeundaeoncheonsenteo": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/18/3026518_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "halmaetang": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/49/3083449_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "datnoteu-haeundae": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/12/4171112_image2_1.jpg",
-    "license": "kogl3"
-  },
   "nakdonggang-saengtaetambangseon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/77/3393177_image2_1.jpg",
     "license": "kogl1"
@@ -1158,18 +558,6 @@
   "hoedongsuwonji": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/56/3552456_image2_1.jpg",
     "license": "kogl1"
-  },
-  "songdohaeanbolregil": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/02/2787702_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "songdohaeyangrepocheusenteo": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/39/4098739_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "songdo-gureumsanchaekro": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/74/2687374_image2_1.jpg",
-    "license": "kogl3"
   },
   "haeparanggil-1koseu": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/80/3500980_image2_1.jpg",
@@ -1183,97 +571,13 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/12/3575912_image2_1.jpg",
     "license": "kogl1"
   },
-  "yoteutalrae": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/04/3583004_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busanyoteutueo-gogoyoteu": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/26/3009026_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-yoteutueo-yoteuya": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/33/3065333_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "seopeuholrik-songjeong-bonjeom": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/95/4016995_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "haeparanggil-2koseu": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/83/2642783_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "haeannurigil-morundaegil": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/04/2646404_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "seopeumarin": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/83/3500483_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "gwanganri-haeyangrepocheusenteo": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/04/2991004_image2_1.jpg",
-    "license": "kogl3"
-  },
   "jobanghaesutang": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/12/3496912_image2_1.jpg",
     "license": "kogl1"
   },
-  "kaden96": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/86/3015886_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "jeonggwanoncheon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/35/3083335_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "gupomujangaesupgil": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/90/2755690_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "hwamyeongsusangrepocheutaun": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/32/2756932_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "jeonggwanakuadeurimpakeu": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/72/3060872_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "bupyeongjokbalgolmok": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/80/3492380_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busan-jagalchi-yanggopchang-golmok": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/53/3049553_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "saekchaemaeul": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/14/3064914_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "songdobando": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/59/2918059_image2_1.JPG",
-    "license": "kogl3"
-  },
   "busanjinseonggongwon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/71/3496871_image2_1.jpg",
     "license": "kogl1"
-  },
-  "dangsan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/62/3337462_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busangwahakcheheomgwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/89/3015989_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "jeungsangongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/62/3016762_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "busanyeok-pungmulgeori": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/94/3016794_image2_1.JPG",
-    "license": "kogl3"
   },
   "75gwangjang": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/87/3498487_image2_1.jpg",
@@ -1283,45 +587,17 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/51/3498651_image2_1.jpg",
     "license": "kogl1"
   },
-  "cheonghaksubyeongongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/25/3080225_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "busanhang-yeongdo-keurujeuteomineol": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/99/2797499_image2_1.JPG",
-    "license": "kogl3"
-  },
   "yeongdoeoulrimmunhwagongwon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/98/4130198_image2_1.jpg",
     "license": "kogl1"
-  },
-  "busangwangyeoksi-119anjeoncheheomgwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/37/3070637_image2_1.JPG",
-    "license": "kogl3"
   },
   "pyeonghwagongwon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/62/3370162_image2_1.jpg",
     "license": "kogl1"
   },
-  "munhwagolmok": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/43/3008043_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "baegunpocheyukgongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/46/3060946_image2_1.JPG",
-    "license": "kogl3"
-  },
   "dongbaekgongwon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/63/3575963_image2_1.jpg",
     "license": "kogl1"
-  },
-  "busan-olrimpikdongsan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/09/3492209_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "jukdogongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/84/3019384_image2_1.JPG",
-    "license": "kogl3"
   },
   "dalmajidongsan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/00/4130300_image2_1.jpg",
@@ -1335,45 +611,17 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/72/4130272_image2_1.jpg",
     "license": "kogl1"
   },
-  "cheongsapo-hoetjipchon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/28/3027528_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "songrimgongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/58/3027758_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "bekseuko-sangsangcheheom-kijeuwoldeu": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/31/3083431_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "nakdonggangmunhwagwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/23/3337323_image2_1.jpg",
-    "license": "kogl3"
-  },
   "nakdongganghagu": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/47/2918047_image2_1.JPG",
-    "license": "kogl3"
+    "url": "https://tong.visitkorea.or.kr/cms/resource/36/3029336_image2_1.jpg",
+    "license": "kogl1"
   },
   "tongirasiadeu-gongwon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/33/4130133_image2_1.jpg",
     "license": "kogl1"
   },
-  "gukripcheongsonyeonsaengtaesenteo": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/62/3336062_image2_1.JPG",
-    "license": "kogl3"
-  },
   "nakdongganghaguekosenteo": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/23/3495823_image2_1.jpg",
     "license": "kogl1"
-  },
-  "seupowonpakeujaenananjeoncheheomgwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/05/4095805_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "bukmatgol": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/02/3336602_image2_1.jpg",
-    "license": "kogl3"
   },
   "geumjeongsanseongmaeul-meokgeorichon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/83/3561483_image2_1.jpg",
@@ -1383,25 +631,9 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/27/4130227_image2_1.jpg",
     "license": "kogl1"
   },
-  "baeksanginyeomgwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/08/566208_image2_1.jpg",
-    "license": "kogl3"
-  },
   "busangeunhyeondaeyeoksagwan-byeolgwan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/22/4130222_image2_1.jpg",
     "license": "kogl1"
-  },
-  "urigeulbang-bukkape": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/92/3064792_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "bnkbusaneunhaengjoeungeukjang": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/80/4055580_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "bnkbusaneunhaengateusinema-motungigeukjang": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/00/3349400_image2_1.jpg",
-    "license": "kogl3"
   },
   "chueokbomulseom": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/71/3544171_image2_1.jpg",
@@ -1419,261 +651,61 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/33/4116533_image2_1.jpg",
     "license": "kogl1"
   },
-  "busansiminhoegwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/54/3081154_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "ibagugongjakso": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/29/2735629_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "donggu-munhwapeulraetpom": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/06/3016706_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "mangyangro-sanbokdorojeonsigwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/48/3017048_image2_1.JPG",
-    "license": "kogl3"
-  },
   "keonekteuhyeondae": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/10/3451510_image2_1.jpg",
     "license": "kogl1"
-  },
-  "myeongranbeuraendeuyeonguso": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/07/4083907_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "janggiryeoginyeom-deo-nanumsenteo": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/68/3070868_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "dongsamdongpaechongjeonsigwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/86/3031986_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "yeongdomunhwayesulhoegwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/15/3361215_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "haeyanghwangyeonggongdan-haeyanghwangyeonggyoyugwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/41/3336541_image2_1.jpg",
-    "license": "kogl3"
   },
   "piakeu": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/83/4130183_image2_1.jpg",
     "license": "kogl1"
   },
-  "yeongdo-jonaegi-goguma-yeoksaginyeomgwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/80/2736480_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "areasikseu": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/00/2795600_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "yeongdohaenyeomunhwajeonsigwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/15/3592315_image2_1.JPG",
-    "license": "kogl3"
-  },
   "ujangchunginyeomgwan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/88/3496888_image2_1.jpg",
     "license": "kogl1"
   },
-  "dongraemunhwahoegwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/56/3492356_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "hangukgidokgyoseongyobakmulgwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/79/3081179_image2_1.JPG",
-    "license": "kogl3"
-  },
   "dongraeeupseong-imjinwaeran-yeoksagwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/83/3017083_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "1934-gicha-dongraeyeok": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/61/3487361_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busanmunhwahoegwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/69/3332669_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busanyesulhoegwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/83/3008183_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "gammanchangui-munhwachon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/62/3008262_image2_1.JPG",
-    "license": "kogl3"
+    "url": "https://tong.visitkorea.or.kr/cms/resource/14/3430514_image2_1.jpg",
+    "license": "kogl1"
   },
   "haeseongateubei": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/72/3459572_image2_1.jpg",
     "license": "kogl1"
   },
-  "haeparanggil-gwangwangannaeso": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/37/3489537_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busangongganhwarang": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/06/1859106_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "johyeonhwarang": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/86/3568586_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "haeundaemunhwahoegwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/28/3026628_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "myujieom-won": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/92/3493592_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "chaekbangbombom": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/58/2795958_image2_1.png",
-    "license": "kogl3"
-  },
-  "gaelreoriialdi-busan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/58/2836058_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "dongseodaehakgyo-sohyangssieoteo-sinhankadeuhol": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/01/3023701_image2_1.JPG",
-    "license": "kogl3"
-  },
   "yeonghwauijeondang-raibeureori-jaryosil": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/23/3454023_image2_1.jpg",
     "license": "kogl1"
-  },
-  "jigeujaegeuateusenteo": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/54/4063154_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "eulsukdomunhwahoegwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/98/3029298_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "hongtiyesulchon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/97/3492497_image2_1.jpg",
-    "license": "kogl3"
   },
   "busangyoyugyeoksagwan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/75/3545675_image2_1.jpg",
     "license": "kogl1"
   },
-  "gamcheonmunhwamaeul-eorinwangja-jeonsigwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/77/4039277_image2_1.jpg",
-    "license": "kogl3"
-  },
   "geumjeongmunhwahoegwan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/76/4129976_image2_1.jpg",
     "license": "kogl1"
-  },
-  "busandaehakgyo-bakmulgwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/14/3332614_image2_1.jpg",
-    "license": "kogl3"
   },
   "yosangimjeonghanmunhakgwan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/71/4129971_image2_1.jpg",
     "license": "kogl1"
   },
   "beomeosa-seongbobakmulgwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/17/3342817_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "sseudabukseu-x-wondeoreoseuteukeopi": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/28/3501228_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "suyeongminsogyesulgwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/03/3491503_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "chaekbangowol": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/81/2795981_image2_1.jpg",
-    "license": "kogl3"
+    "url": "https://tong.visitkorea.or.kr/cms/resource/38/3429738_image2_1.jpg",
+    "license": "kogl1"
   },
   "bikongeuraundeu": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/62/3498762_image2_1.jpg",
     "license": "kogl1"
   },
-  "podiumdaibeu": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/20/4068720_image2_1.jpg",
-    "license": "kogl3"
-  },
   "yeongdogwangwangsiltansagyeokjang": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/03/4130203_image2_1.jpg",
     "license": "kogl1"
-  },
-  "dongraeaiseuringkeu": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/05/3061005_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "busangwangyeoksinamgusiseolgwanrigongdan-namgubingsangjang": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/89/3060289_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "senteomsiti-aiseuringkeu": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/51/1020251_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "eulsukdoinrainseukeiteujang": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/29/3061029_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "reijeotaegeuseupocheu-gwanganjeom": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/41/3335941_image2_1.png",
-    "license": "kogl3"
-  },
-  "kt-g-sangsangmadang-busan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/22/3541022_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "hwangryeongsanrepocheugongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/56/3014256_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "gaegeumbeotkkotgil": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/74/3032374_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "daecheoncheon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/61/3476761_image2_1.jpg",
-    "license": "kogl3"
   },
   "jangmiwon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/77/3497077_image2_1.jpg",
     "license": "kogl1"
   },
-  "gupo-eorinigyotonggongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/18/3397218_image2_1.jpg",
-    "license": "kogl3"
-  },
   "busangihubyeonhwacheheomgyoyukgwan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/22/3442522_image2_1.jpeg",
     "license": "kogl1"
-  },
-  "daehang-eochoncheheom-hyuyangmaeul": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/91/2504691_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "ulrimgongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/76/3491576_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "sinhogongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/00/3491600_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "boramgongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/46/3337846_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "myeongjidonggeunringongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/20/3491620_image2_1.jpg",
-    "license": "kogl3"
   },
   "hwajeongongwon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/41/4129941_image2_1.jpg",
@@ -1683,34 +715,6 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/41/4142941_image2_1.jpg",
     "license": "kogl1"
   },
-  "busanjayeongonchungmaeul": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/04/3015204_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "durupam": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/27/3015227_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "gangseocheyukgongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/61/3015261_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "monseuteopakeu-busanmyeongjijeom": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/01/3521301_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "norikeulreop": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/81/3038581_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "reobeulrigadeun": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/99/4085899_image2_1.jpeg",
-    "license": "kogl3"
-  },
-  "obangmatgil": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/12/3491512_image2_1.jpg",
-    "license": "kogl3"
-  },
   "sasanggeunringongwon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/08/3370708_image2_1.jpg",
     "license": "kogl1"
@@ -1719,41 +723,9 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/00/4126600_image2_1.jpg",
     "license": "kogl1"
   },
-  "yongsowelbinggongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/88/3494088_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "sodubanggongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/83/3336583_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "sinpyeongsogongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/02/3494102_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "jangansagyegok": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/47/3342847_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "hongyeonpokpo": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/52/3338652_image2_1.jpg",
-    "license": "kogl3"
-  },
   "woljeonjangeoguichon": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/61/3552461_image2_1.jpg",
     "license": "kogl1"
-  },
-  "hieorotemapakeu-jeonggwanjeom": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/15/3015515_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "witgolgongwon": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/16/3015916_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "kiwikijeuraendeu": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/87/3060787_image2_1.JPG",
-    "license": "kogl3"
   },
   "busanyeojadaehakgyo-chabakmulgwan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/53/4130053_image2_1.jpg",
@@ -1763,57 +735,17 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/94/4096294_image2_1.JPG",
     "license": "kogl1"
   },
-  "busangwangyeoksigyoyukcheonghaksaengyesulmunhwahoegwan-norimaru": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/76/3343376_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "hanguksinbalgwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/30/3587430_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "hocheonmunhwapeulraetpom": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/81/3014281_image2_1.JPG",
-    "license": "kogl3"
-  },
-  "busan-suhakmunhwagwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/73/3349473_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "busankonseoteuhol": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/88/3507888_image2_1.jpg",
-    "license": "kogl3"
-  },
   "busaneochonminsokgwan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/26/3497026_image2_1.jpg",
     "license": "kogl1"
-  },
-  "busanbukgumunhwayesulhoegwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/87/3343387_image2_1.jpg",
-    "license": "kogl3"
   },
   "geogadaegyo-hongbojeonsigwan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/96/3491896_image2_1.jpg",
     "license": "kogl1"
   },
-  "busanjawonsunhwanhyeopryeoksenteo": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/57/3342757_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "nakdongateusenteo": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/08/4081908_image2_1.jpg",
-    "license": "kogl3"
-  },
-  "sasangsaenghwalsabakmulgwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/71/3017171_image2_1.JPG",
-    "license": "kogl3"
-  },
   "kimseuateupildeumisulgwan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/89/4142989_image2_1.jpg",
     "license": "kogl1"
-  },
-  "jeonggwanbakmulgwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/92/3541892_image2_1.jpg",
-    "license": "kogl3"
   },
   "baktaejunginyeomgwan": {
     "url": "https://tong.visitkorea.or.kr/cms/resource/08/4130308_image2_1.jpg",
@@ -1823,8 +755,8 @@
     "url": "https://tong.visitkorea.or.kr/cms/resource/94/4039594_image2_1.jpg",
     "license": "kogl1"
   },
-  "gyeongjeoncheol-hongbogwan": {
-    "url": "https://tong.visitkorea.or.kr/cms/resource/71/3015371_image2_1.JPG",
-    "license": "kogl3"
+  "sirang": {
+    "url": "https://tong.visitkorea.or.kr/cms/resource/77/4039577_image2_1.jpg",
+    "license": "kogl1"
   }
 }

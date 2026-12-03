@@ -51,11 +51,17 @@ export function InspirationPage() {
   const [failedDestinationKeys, setFailedDestinationKeys] = useState<Set<string>>(new Set());
   const [failedFestivalKeys, setFailedFestivalKeys] = useState<Set<string>>(new Set());
 
-  const destinations = seasonalFeed?.popular_destinations.slice(0, 8) ?? [];
+  // 백엔드(seasonal_feed/service.py)의 _MAX_POPULAR_DESTINATIONS_WITH_IMAGE와
+  // 맞춰 둔 숫자다 - 바뀌면 같이 맞춰야 한다.
+  const destinations = seasonalFeed?.popular_destinations.slice(0, 9) ?? [];
   const destinationsWithPhotos = destinations
     .map((destination, index) => ({ ...destination, key: `${destination.city}-${destination.title}-${index}` }))
     .filter((destination) => destination.image_url && !failedDestinationKeys.has(destination.key));
-  const showDestinationGrid = destinationsWithPhotos.length >= MIN_PHOTOS_FOR_GRID;
+  // 그리드 마지막 줄이 비어 보이지 않도록 3의 배수로만 카드로 올린다(3곳
+  // 미만이면 기존 칩 목록으로 돌아간다).
+  const destinationCardCount = Math.floor(destinationsWithPhotos.length / 3) * 3;
+  const showDestinationGrid = destinationCardCount >= MIN_PHOTOS_FOR_GRID;
+  const destinationCards = destinationsWithPhotos.slice(0, destinationCardCount);
 
   const festivals = seasonalFeed?.festivals.slice(0, 5) ?? [];
   const anyFestivalPhotoShown = festivals.some(
@@ -87,21 +93,19 @@ export function InspirationPage() {
               ) : showDestinationGrid ? (
                 <>
                   <div className="ip-destination-grid">
-                    {destinations.map((destination, index) => {
-                      const key = `${destination.city}-${destination.title}-${index}`;
-                      const photoUrl =
-                        destination.image_url && !failedDestinationKeys.has(key)
-                          ? toHttpsImageUrl(destination.image_url)
-                          : null;
+                    {destinationCards.map((destination) => {
+                      const photoUrl = destination.image_url ? toHttpsImageUrl(destination.image_url) : null;
                       if (!photoUrl) {
                         return null;
                       }
                       return (
-                        <article className="ip-destination-card" key={key}>
+                        <article className="ip-destination-card" key={destination.key}>
                           <div className="ip-destination-photo">
                             <SafeImage
                               alt={destination.title}
-                              onError={() => setFailedDestinationKeys((previous) => new Set(previous).add(key))}
+                              onError={() =>
+                                setFailedDestinationKeys((previous) => new Set(previous).add(destination.key))
+                              }
                               src={photoUrl}
                             />
                           </div>

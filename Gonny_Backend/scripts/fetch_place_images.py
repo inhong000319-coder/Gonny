@@ -27,9 +27,11 @@ MAX_RETRIES_ON_API_ERROR = 3
 RETRY_BACKOFF_SECONDS = 2.0
 
 # docs/place_images.md(B-1 실측)에서 확인한 매핑 - cpyrhtDivCd의 실제 TourAPI
-# 값("Type1"/"Type3")을 과제 스펙이 쓰는 내부 저장 표기("kogl1"/"kogl3")로
-# 바꾼다. 이 두 유형이 아니거나 필드 자체가 없으면 그 이미지는 쓰지 않는다.
-LICENSE_BY_CPYRHT_DIV_CD = {"Type1": "kogl1", "Type3": "kogl3"}
+# 값("Type1")을 과제 스펙이 쓰는 내부 저장 표기("kogl1")로 바꾼다. 1유형
+# (출처표시, 변형 허용)만 쓴다 - 2026-12-03 결정으로 3유형은 제외했다
+# (3유형은 변형이 허용되지 않아 object-fit: cover 크롭조차 문제가 될 수
+# 있음). 1유형이 아니거나 필드 자체가 없으면 그 이미지는 쓰지 않는다.
+LICENSE_BY_CPYRHT_DIV_CD = {"Type1": "kogl1"}
 
 
 def load_tour_api_key_from_env_file() -> str | None:
@@ -140,7 +142,12 @@ def fetch_images_for_city(client: TourApiClient, city: str) -> dict:
     대상에서 애초에 뺀다(이름 추측 연결 금지 - 과제 constraint).
     기존 app/data/place_images/{city}.json(이미 받은 이미지)과
     {city}.skipped.json(라이선스 없음으로 이미 확정된 place_id)을 먼저
-    읽어 재시작 시 건너뛴다."""
+    읽어 재시작 시 건너뛴다.
+
+    2026-12-03 1유형 전환: 기존에 "kogl3"로 저장된 항목은 이미 받은
+    것으로 치지 않는다 - 1유형 대체 사진을 다시 찾아야 하므로 재조회
+    대상에 포함시킨다(기존 "kogl1" 항목만 재조회를 건너뛴다). 재조회
+    결과 1유형을 못 찾으면 그 장소는 결과에서 빼고 skipped로 옮긴다."""
     output_path = OUTPUT_DIR / f"{city}.json"
     skipped_path = OUTPUT_DIR / f"{city}.skipped.json"
     images_by_place_id = load_json_dict(output_path)
@@ -155,7 +162,9 @@ def fetch_images_for_city(client: TourApiClient, city: str) -> dict:
     quota_hit = False
     for place in eligible:
         place_id = place["id"]
-        if place_id in images_by_place_id or place_id in skipped_place_ids:
+        existing = images_by_place_id.get(place_id)
+        already_kogl1 = existing is not None and existing.get("license") == "kogl1"
+        if already_kogl1 or place_id in skipped_place_ids:
             continue
 
         result, status = fetch_licensed_image_with_retry(client, place["content_id"])
@@ -169,12 +178,17 @@ def fetch_images_for_city(client: TourApiClient, city: str) -> dict:
             images_by_place_id[place_id] = result
             save_json(output_path, images_by_place_id)
         else:
+            # 1유형을 못 찾았다 - 기존에 kogl3로 들어 있었다면 빼고 skipped로 옮긴다.
+            if existing is not None:
+                images_by_place_id.pop(place_id, None)
+                save_json(output_path, images_by_place_id)
             skipped_place_ids.add(place_id)
             save_json(skipped_path, sorted(skipped_place_ids))
 
     without_content_id = len(places) - len(eligible)
     high_priority_eligible = [p for p in eligible if p.get("priority", 0) >= 8]
     high_priority_resolved = sum(1 for p in high_priority_eligible if p["id"] in images_by_place_id)
+    remaining_non_kogl1 = sum(1 for entry in images_by_place_id.values() if entry.get("license") != "kogl1")
 
     return {
         "city": city,
@@ -186,6 +200,10 @@ def fetch_images_for_city(client: TourApiClient, city: str) -> dict:
         "high_priority_eligible": len(high_priority_eligible),
         "high_priority_resolved": high_priority_resolved,
         "quota_hit": quota_hit,
+        # 한도에 걸려 재조회를 못 끝낸 경우에만 0보다 커야 한다 - 로더가
+        # kogl1이 아닌 항목은 어차피 응답에서 거르지만(방어선), 수집
+        # 결과 자체는 이어서 완전히 재조회해야 한다는 신호로 남긴다.
+        "remaining_non_kogl1": remaining_non_kogl1,
     }
 
 
@@ -212,12 +230,15 @@ def main() -> None:
             print("호출 한도에 걸려 나머지 도시는 처리하지 않았다 - 다음 실행 시 이미 받은 항목은 건너뛴다.")
             break
 
-    print("\n도시·우선순위별 커버리지:")
-    print(f"{'city':8} {'전체':>6} {'대상(content_id)':>16} {'확보':>6} {'우선순위>=8 대상':>16} {'우선순위>=8 확보':>16}")
+    print("\n도시·우선순위별 커버리지(전부 1유형 기준):")
+    print(
+        f"{'city':8} {'전체':>6} {'대상(content_id)':>16} {'확보(kogl1)':>12} "
+        f"{'우선순위>=8 대상':>16} {'우선순위>=8 확보':>16} {'재조회 남음':>10}"
+    )
     for s in summaries:
         print(
-            f"{s['city']:8} {s['total']:>6} {s['eligible']:>16} {s['resolved']:>6} "
-            f"{s['high_priority_eligible']:>16} {s['high_priority_resolved']:>16}"
+            f"{s['city']:8} {s['total']:>6} {s['eligible']:>16} {s['resolved']:>12} "
+            f"{s['high_priority_eligible']:>16} {s['high_priority_resolved']:>16} {s['remaining_non_kogl1']:>10}"
         )
 
 

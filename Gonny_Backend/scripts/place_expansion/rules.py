@@ -1,0 +1,537 @@
+"""공통 규칙(R1~R6) - 도시 이름·구역 이름·장소 수를 하드코딩하지 않는다.
+전부 city_config(좌표 범위 등)나 대상 도시 카탈로그에서 계산한다.
+"""
+from __future__ import annotations
+
+import math
+import statistics
+from collections import Counter
+from dataclasses import dataclass, field
+from difflib import SequenceMatcher
+
+from app.domains.rule_planner.services.travel_estimate import haversine_distance_km
+from app.services.external_clients import _collapse_whitespace, _normalize_tour_api_title
+
+from .mapping import (
+    LCLS_SYSTM2_MAPPING,
+    RELIGION_PERFORMANCE_CAP_PER_AREA,
+    RELIGION_PERFORMANCE_CODES,
+    classification_cap_key,
+    classification_cap_ratio,
+)
+
+# --- R1: 제외 ----------------------------------------------------------------
+
+# 이름 패턴 제외(국내 공통 비관광 시설, 규칙서 §4 R1 그대로).
+EXCLUDE_NAME_PATTERNS: list[str] = [
+    "근린공원", "어린이공원", "소공원", "체육공원", "놀이터", "배수지", "정수장", "정수센터",
+    "교통안전", "안전체험", "생활체육", "복지관", "청소년", "수련", "주민센터", "도서관",
+    "구민", "나눔누리", "위령비", "충혼", "초등학교", "중학교", "고등학교",
+]
+
+CANDIDATE_SIMILARITY_THRESHOLD = 0.45
+CANDIDATE_DUPLICATE_DISTANCE_M = 300.0
+
+
+def match_name_pattern(title: str) -> str | None:
+    for pattern in EXCLUDE_NAME_PATTERNS:
+        if pattern in title:
+            return pattern
+    return None
+
+
+def has_no_image(candidate: dict) -> bool:
+    return not candidate.get("has_firstimage")
+
+
+def is_type1_photo(candidate: dict) -> bool:
+    """공공누리 1유형 사진 여부. collect_place_candidates.py는
+    detailImage2를 부르지 않으므로(1단계는 areaBasedList2의 대표 이미지
+    cpyrhtDivCd, 2단계는 detailCommon2의 대표 이미지 cpyrhtDivCd), 2단계가
+    돌았으면 detail_common 쪽을, 아니면(--list-only) raw(areaBasedList2)
+    쪽을 쓴다 - 둘 다 "대표 이미지 1장" 기준이라 같은 의미다."""
+    detail_common = candidate.get("detail_common") or {}
+    code = detail_common.get("cpyrhtDivCd") or (candidate.get("raw") or {}).get("cpyrhtDivCd")
+    return code == "Type1"
+
+
+def resolve_classification(lcls_systm2: str | None):
+    if lcls_systm2 is None:
+        return None
+    return LCLS_SYSTM2_MAPPING.get(lcls_systm2)
+
+
+@dataclass
+class ExclusionResult:
+    excluded: list[dict]  # 각 항목에 "exclusion_reason" 키가 붙는다
+    survivors: list[dict]
+
+
+def _normalize_title_for_similarity(title: str) -> str:
+    return _collapse_whitespace(_normalize_tour_api_title(title))
+
+
+def apply_r1_exclusions(candidates: list[dict], force_include: frozenset[str] = frozenset()) -> ExclusionResult:
+    """R1 - flags/이름 패턴/분류 unmapped/이미지 없음을 차례로 검사한다.
+    카탈로그 중복은 collect_place_candidates.py가 이미 걸러서 여기 입력에는
+    안 들어있다고 가정한다(already_in_catalog는 engine.py가 애초에 넘기지
+    않는다). 후보끼리 중복은 이 함수가 끝난 뒤 apply_candidate_duplicate_
+    exclusion으로 별도 처리한다(좌표가 있어야 비교할 수 있어서).
+
+    force_include(요구사항 7)는 이름 패턴·플래그 제외만 해제한다 - 분류
+    unmapped·이미지 없음·좌표 없음은 force_include로도 해제되지 않는다."""
+    excluded: list[dict] = []
+    survivors: list[dict] = []
+
+    for candidate in candidates:
+        overridden = candidate["contentid"] in force_include
+        flags = candidate.get("flags") or []
+        if flags and not overridden:
+            excluded.append({**candidate, "exclusion_reason": f"quality_flag:{flags[0]}"})
+            continue
+
+        name_pattern = match_name_pattern(candidate["title"])
+        if name_pattern is not None and not overridden:
+            excluded.append({**candidate, "exclusion_reason": f"name_pattern:{name_pattern}"})
+            continue
+
+        rule = resolve_classification(candidate.get("lcls_systm2"))
+        if rule is None:
+            excluded.append({**candidate, "exclusion_reason": "unmapped"})
+            continue
+
+        if has_no_image(candidate):
+            excluded.append({**candidate, "exclusion_reason": "no_image"})
+            continue
+
+        if candidate.get("latitude") is None or candidate.get("longitude") is None:
+            excluded.append({**candidate, "exclusion_reason": "coord_missing"})
+            continue
+
+        survivors.append(candidate)
+
+    return ExclusionResult(excluded=excluded, survivors=survivors)
+
+
+def apply_candidate_duplicate_exclusion(candidates: list[dict]) -> ExclusionResult:
+    """후보끼리 중복(이름 유사도 >= 0.45 + 300m) - R1 마지막 бullet.
+    결정성 보장을 위해 정렬 순서(contentid 오름차순)대로 훑으면서, 이미
+    살아남은 후보와만 비교한다(먼저 나온 content_id가 낮은 쪽이 남는다).
+    O(n^2) 비교를 피하려고 거리(싼 연산)를 먼저 걸러 좌표가 300m보다 먼
+    쌍은 문자열 유사도 계산 자체를 안 한다."""
+    ordered = sorted(candidates, key=lambda c: c["contentid"])
+    kept: list[dict] = []
+    excluded: list[dict] = []
+    normalized_cache = {c["contentid"]: _normalize_title_for_similarity(c["title"]) for c in ordered}
+
+    for candidate in ordered:
+        lat, lng = candidate["latitude"], candidate["longitude"]
+        normalized_title = normalized_cache[candidate["contentid"]]
+        duplicate_of = None
+        for kept_candidate in kept:
+            k_lat, k_lng = kept_candidate["latitude"], kept_candidate["longitude"]
+            # 대략적인 위경도 차이로 먼저 거르고(0.01도 ~= 1.1km, 300m보다
+            # 넉넉히 크게 잡아 거짓 음성 없이 걸러낸다), 통과한 쌍만 정확한
+            # haversine 거리를 계산한다.
+            if abs(lat - k_lat) > 0.01 or abs(lng - k_lng) > 0.01:
+                continue
+            distance_km = haversine_distance_km(lat, lng, k_lat, k_lng)
+            if distance_km * 1000 > CANDIDATE_DUPLICATE_DISTANCE_M:
+                continue
+            similarity = SequenceMatcher(None, normalized_title, normalized_cache[kept_candidate["contentid"]]).ratio()
+            if similarity >= CANDIDATE_SIMILARITY_THRESHOLD:
+                duplicate_of = kept_candidate["contentid"]
+                break
+        if duplicate_of is not None:
+            excluded.append({**candidate, "exclusion_reason": f"candidate_duplicate_of:{duplicate_of}"})
+        else:
+            kept.append(candidate)
+
+    return ExclusionResult(excluded=excluded, survivors=kept)
+
+
+# --- R3: 점수 ------------------------------------------------------------------
+
+KEYWORD_BONUS_PLUS4 = [
+    "궁", "성곽", "한옥마을", "유네스코", "세계유산", "전망대", "타워", "한강공원", "국립공원",
+    "시장", "숲", "식물원", "박물관", "미술관", "해변", "해수욕장", "폭포", "올레", "둘레길",
+]
+KEYWORD_BONUS_MINUS3 = ["기념비", "동상", "터"]
+KEYWORD_BONUS_MINUS6 = ["홍보관"]
+
+
+def keyword_bonus(title: str) -> int:
+    bonus = 0
+    bonus += 4 * sum(1 for kw in KEYWORD_BONUS_PLUS4 if kw in title)
+    bonus -= 3 * sum(1 for kw in KEYWORD_BONUS_MINUS3 if kw in title)
+    bonus -= 6 * sum(1 for kw in KEYWORD_BONUS_MINUS6 if kw in title)
+    return bonus
+
+
+def compute_score(candidate: dict) -> int:
+    rule = resolve_classification(candidate["lcls_systm2"])
+    classification_weight = rule.weight if rule is not None else 0
+    return 6 * (1 if is_type1_photo(candidate) else 0) + classification_weight + keyword_bonus(candidate["title"])
+
+
+# --- R4: 상한 ------------------------------------------------------------------
+
+SLOTS_PER_DAY = 3
+MAX_NIGHTS = 30
+MAIN_TARGET_SAFETY_FACTOR = 1.2
+ALTERNATE_CAP_FACTOR = 1.4
+AREA_CAP_MIN_RATIO = 0.15
+AREA_CAP_REFERENCE = 1.5
+
+
+def compute_main_target_t(main_target_t_override: int | None = None) -> int:
+    if main_target_t_override is not None:
+        return main_target_t_override
+    return math.ceil(MAX_NIGHTS * SLOTS_PER_DAY * MAIN_TARGET_SAFETY_FACTOR)
+
+
+def compute_new_main_target(t: int, existing_main_count: int) -> int:
+    return max(t - existing_main_count, 0)
+
+
+def compute_alternate_cap(t: int) -> int:
+    return math.ceil(ALTERNATE_CAP_FACTOR * t)
+
+
+def compute_area_cap(t: int, area_count: int) -> int:
+    if area_count <= 0:
+        return 0
+    return math.ceil(t * max(AREA_CAP_MIN_RATIO, AREA_CAP_REFERENCE / area_count))
+
+
+def compute_classification_cap(t: int, lcls_systm2: str) -> int:
+    cap_key = classification_cap_key(lcls_systm2)
+    ratio = classification_cap_ratio(cap_key)
+    return math.ceil(t * ratio)
+
+
+# --- R5: 구역 배정 -------------------------------------------------------------
+
+GU_SUFFIXES = ("구", "군")
+
+
+def extract_administrative_area_name(addr1: str) -> str:
+    """addr1 토큰 중 "OO구"·"OO군"으로 끝나는 첫 토큰. 없으면 'unknown'
+    (collect_place_candidates.py의 extract_seoul_gu를 도시에 상관없이 쓸 수
+    있게 일반화한 버전 - 부산 주소에는 "기장군"처럼 군도 나온다)."""
+    for token in addr1.split():
+        if token.endswith(GU_SUFFIXES):
+            return token
+    return "unknown"
+
+
+@dataclass
+class AreaCenter:
+    area: str
+    latitude: float
+    longitude: float
+
+
+def compute_area_centers(existing_places: list[dict], min_places: int) -> list[AreaCenter]:
+    """기존 장소가 min_places곳 이상인 구역만 중심(평균 좌표)을 계산한다."""
+    by_area: dict[str, list[dict]] = {}
+    for place in existing_places:
+        if place.get("latitude") is None or place.get("longitude") is None:
+            continue
+        by_area.setdefault(place["area"], []).append(place)
+
+    centers = []
+    for area, places in by_area.items():
+        if len(places) < min_places:
+            continue
+        lat = statistics.fmean(p["latitude"] for p in places)
+        lng = statistics.fmean(p["longitude"] for p in places)
+        centers.append(AreaCenter(area=area, latitude=lat, longitude=lng))
+    return sorted(centers, key=lambda c: c.area)
+
+
+def compute_area_assignment_distance_km(centers: list[AreaCenter], override: float | None) -> float:
+    """D = override가 있으면 그 값, 없으면 max(3, 구역 중심 간 최근접 거리
+    중앙값 x 0.6). 구역이 2개 미만이면 "최근접 거리"를 정의할 수 없으므로
+    기본값 3km만 쓴다."""
+    if override is not None:
+        return override
+    if len(centers) < 2:
+        return 3.0
+    nearest_distances = []
+    for i, center in enumerate(centers):
+        others = centers[:i] + centers[i + 1 :]
+        nearest = min(haversine_distance_km(center.latitude, center.longitude, o.latitude, o.longitude) for o in others)
+        nearest_distances.append(nearest)
+    return max(3.0, statistics.median(nearest_distances) * 0.6)
+
+
+@dataclass
+class AreaAssignment:
+    area: str | None  # None이면 가장 가까운 구역조차 없다(중심 계산된 구역이 0개)
+    distance_km: float | None
+    within_distance: bool
+    administrative_area_name: str
+
+
+def assign_area(
+    candidate: dict, centers: list[AreaCenter], distance_threshold_km: float
+) -> AreaAssignment:
+    admin_name = extract_administrative_area_name(candidate["addr1"])
+    if not centers:
+        return AreaAssignment(area=None, distance_km=None, within_distance=False, administrative_area_name=admin_name)
+
+    lat, lng = candidate["latitude"], candidate["longitude"]
+    nearest = min(centers, key=lambda c: haversine_distance_km(lat, lng, c.latitude, c.longitude))
+    distance_km = haversine_distance_km(lat, lng, nearest.latitude, nearest.longitude)
+    return AreaAssignment(
+        area=nearest.area,
+        distance_km=distance_km,
+        within_distance=distance_km <= distance_threshold_km,
+        administrative_area_name=admin_name,
+    )
+
+
+# --- R6: 필드 생성 -------------------------------------------------------------
+
+# 이름 키워드 -> season_months (§4 R6 그대로).
+SEASON_MONTH_KEYWORD_RULES: list[tuple[list[str], list[int]]] = [
+    (["물놀이", "계곡", "해수욕장"], [6, 7, 8, 9]),
+    (["눈썰매", "스키"], [12, 1, 2]),
+    (["벚꽃"], [3, 4]),
+    (["단풍"], [10, 11]),
+]
+
+
+def compute_season_months(title: str) -> list[int]:
+    months: set[int] = set()
+    for keywords, month_list in SEASON_MONTH_KEYWORD_RULES:
+        if any(keyword in title for keyword in keywords):
+            months.update(month_list)
+    return sorted(months)
+
+
+# LS01~LS04 산책/둘레길류 제목 키워드 - §6 "산책·둘레길·트레킹 이름이면 walk"
+# 문구를 그대로 키워드로 옮겼다(정확한 키워드 목록은 규칙서에 없어 이 목록
+# 자체가 판단이다 - 보고서에 명시).
+WALK_THEME_KEYWORDS = ["산책", "둘레길", "올레", "트레킹", "하늘길", "숲길", "코스"]
+
+
+def compute_leports_theme_tags(lcls_systm2: str, title: str) -> list[str]:
+    if lcls_systm2 not in {"LS01", "LS02", "LS03", "LS04"}:
+        return []
+    if any(keyword in title for keyword in WALK_THEME_KEYWORDS):
+        return ["walk"]
+    return ["sports"]
+
+
+def most_common_value(values: list) -> object:
+    """scripts/add_busan_restaurants_expansion.py의 same-name 헬퍼와 동일한
+    방식(식당 반영 스크립트와 같은 방식을 쓰라는 R6 지시를 그대로 따름)."""
+    return Counter(tuple(v) if isinstance(v, list) else v for v in values).most_common(1)[0][0]
+
+
+# R6이 "최빈값(수치는 중앙값)"으로 채우라고 한 필드들. mood/visual_feature도
+# 포함한다 - §6에 이 둘을 위한 전용 표가 없고(R6 3번째 bullet의 "매핑표
+# 값"이 가리킬 표가 따로 없음), get_fitness_scorer가 실제로 이 값을
+# 입력으로 쓰는 것으로 확인됐으므로(빈 배열로 비워두면 모델 입력 품질이
+# 떨어진다) 다른 선택형 필드와 같은 카탈로그 최빈값 메커니즘을 그대로
+# 적용했다 - 이 역시 보고서에 명시한 판단이다.
+LIST_DEFAULT_FIELDS = ["budget_level", "suitable_for", "time_fit", "pace", "mobility", "mood", "visual_feature"]
+NUMERIC_MEDIAN_FIELDS = ["duration_hours", "priority"]
+
+
+@dataclass
+class CatalogDefaults:
+    list_fields: dict[str, list[str]] = field(default_factory=dict)
+    numeric_fields: dict[str, int] = field(default_factory=dict)
+
+
+def compute_catalog_defaults(existing_places: list[dict], activity_type: str) -> CatalogDefaults:
+    """같은 도시 카탈로그에서 같은 activity_type을 가진 기존 장소들의
+    최빈값(목록형)/중앙값(수치형)을 계산한다. 해당 activity_type의 기존
+    장소가 하나도 없으면 전체 카탈로그 기준으로 계산한다(빈 결과를 피하기
+    위한 안전장치 - 규칙서에 없는 폴백이라 보고서에 명시)."""
+    same_type = [p for p in existing_places if activity_type in (p.get("activity_type") or [])]
+    pool = same_type if same_type else existing_places
+
+    defaults = CatalogDefaults()
+    for field_name in LIST_DEFAULT_FIELDS:
+        values = [p.get(field_name, []) for p in pool if p.get(field_name) is not None]
+        if not values:
+            defaults.list_fields[field_name] = []
+            continue
+        defaults.list_fields[field_name] = list(most_common_value(values))
+    for field_name in NUMERIC_MEDIAN_FIELDS:
+        values = [p[field_name] for p in pool if p.get(field_name) is not None]
+        defaults.numeric_fields[field_name] = int(statistics.median(values)) if values else 1
+    return defaults
+
+
+def build_place_id(city: str, content_id: str) -> str:
+    return f"{city}-tour-{content_id}"
+
+
+def build_summary_text(administrative_area_name: str, activity_type: str) -> str:
+    """고정 템플릿 "{행정구역} {분류 라벨}." - TourAPI 사실만, 새 소개문을
+    쓰지 않는다(R6). administrative_area_name이 'unknown'이면 그 자리를
+    비운다(문장이 "unknown 쇼핑." 같은 꼴이 되지 않게)."""
+    area_part = "" if administrative_area_name == "unknown" else f"{administrative_area_name} "
+    return f"{area_part}{activity_type}."
+
+
+# --- R4 선별(라운드로빈) --------------------------------------------------------
+
+
+def compute_existing_main_counts(existing_places: list[dict]) -> tuple[int, dict[str, int]]:
+    """mvp_tier가 "alternate"가 아닌 기존 장소를 "메인"으로 센다(카탈로그
+    표기 방식 확인 결과 - 메인은 mvp_tier를 아예 안 쓰거나 "standard"로
+    쓰고, "alternate"만 명시적으로 다르다). mvp_tier="core"(부산 카탈로그에
+    실제로 존재 - 식당 등 이 엔진이 다루는 관광지 분류와 무관한 항목)는
+    메인·대안 어느 쪽도 아니라서 제외한다 - 포함하면 그 구역의 구역별 상한
+    계산이 실제보다 더 빡빡해진다(규칙서에 없는 카탈로그 표기라 보고서에
+    명시). Returns (전체 메인 수, 구역별 메인 수)."""
+    main_places = [p for p in existing_places if p.get("mvp_tier") not in ("alternate", "core")]
+    by_area: Counter = Counter(p["area"] for p in main_places)
+    return len(main_places), dict(by_area)
+
+
+@dataclass
+class SelectionOutcome:
+    mains: list[dict]
+    alternates: list[dict]
+    rejected: list[dict]  # 상한 초과로 메인·대안 어느 쪽도 못 된 후보(exclusion_reason 포함)
+
+
+def select_mains_and_alternates(
+    survivors: list[dict],
+    *,
+    existing_places: list[dict],
+    centers: list[AreaCenter],
+    distance_threshold_km: float,
+    t: int,
+) -> SelectionOutcome:
+    """R4(상한)+R5(거리)+R3(점수) 선별. survivors는 apply_r1_exclusions·
+    apply_candidate_duplicate_exclusion을 통과한 후보들이다.
+
+    1) 각 후보에 score/area 배정을 매긴다.
+    2) "메인 자격"(1유형 사진 + 메인 허용 분류 + 거리 조건 통과)인 후보만
+       놓고, 구역별 점수 내림차순 큐를 만들어 구역 이름 알파벳순으로
+       라운드로빈 - 전체/구역별/분류별 상한을 하나라도 넘기면 그 후보는
+       건너뛰고(메인에서 빠지고) 큐의 다음 후보로 넘어간다(그 구역 자리를
+       그냥 비우지 않는다).
+    3) 메인이 되지 못한 모든 생존 후보(자격 미달 포함)는 대안 전용 후보
+       풀로 간다. 종교·공연장(HS03·VE06)은 구역당 2곳으로 먼저 거르고,
+       남은 전체를 점수순으로 대안 상한(1.4T)까지만 받는다.
+    """
+    existing_main_total, existing_main_by_area = compute_existing_main_counts(existing_places)
+    new_main_target = compute_new_main_target(t, existing_main_total)
+    alternate_cap = compute_alternate_cap(t)
+    area_count = len(centers)
+    area_cap = compute_area_cap(t, area_count)
+
+    annotated: list[dict] = []
+    for candidate in survivors:
+        rule = resolve_classification(candidate["lcls_systm2"])
+        assignment = assign_area(candidate, centers, distance_threshold_km)
+        item = {
+            **candidate,
+            "score": compute_score(candidate),
+            "classification_rule": rule,
+            "area": assignment.area,
+            "area_distance_km": assignment.distance_km,
+            "area_within_distance": assignment.within_distance,
+            "administrative_area_name": assignment.administrative_area_name,
+        }
+        annotated.append(item)
+
+    def not_main_eligible_reason(item: dict) -> str | None:
+        """메인 자격 미달 사유를 우선순위대로 하나만 돌려준다(결정 CSV
+        "사유 코드" 열용). 자격을 다 채우면 None."""
+        rule = item["classification_rule"]
+        if not is_type1_photo(item):
+            return "not_type1_photo"
+        if not (rule and rule.main_allowed):
+            return "classification_main_not_allowed"
+        if item["area"] is None:
+            return "no_area_assigned"
+        if not item["area_within_distance"]:
+            return "distance_exceeded"
+        return None
+
+    for item in annotated:
+        item["tier_reason"] = not_main_eligible_reason(item)
+
+    main_eligible = [item for item in annotated if item["tier_reason"] is None]
+    not_main_eligible = [item for item in annotated if item["tier_reason"] is not None]
+
+    # 구역별 점수 내림차순(동점 contentid 오름차순) 큐.
+    queues: dict[str, list[dict]] = {}
+    for item in main_eligible:
+        queues.setdefault(item["area"], []).append(item)
+    for area_items in queues.values():
+        area_items.sort(key=lambda i: (-i["score"], i["contentid"]))
+
+    area_order = sorted(queues.keys())
+    area_new_main_count: Counter = Counter()
+    classification_new_main_count: Counter = Counter()
+    mains: list[dict] = []
+    demoted_to_alternate: list[dict] = []
+
+    remaining = True
+    while remaining and len(mains) < new_main_target:
+        remaining = False
+        for area in area_order:
+            queue = queues[area]
+            if not queue:
+                continue
+            remaining = True
+            if len(mains) >= new_main_target:
+                break
+            candidate_item = queue.pop(0)
+            area_total_cap = area_cap
+            area_used = existing_main_by_area.get(area, 0) + area_new_main_count[area]
+            cap_key = classification_cap_key(candidate_item["lcls_systm2"])
+            classification_total_cap = compute_classification_cap(t, candidate_item["lcls_systm2"])
+            classification_used = classification_new_main_count[cap_key]
+            if area_used >= area_total_cap:
+                demoted_to_alternate.append({**candidate_item, "tier_reason": "area_cap_exceeded"})
+                continue
+            if classification_used >= classification_total_cap:
+                demoted_to_alternate.append({**candidate_item, "tier_reason": "classification_cap_exceeded"})
+                continue
+            mains.append(candidate_item)
+            area_new_main_count[area] += 1
+            classification_new_main_count[cap_key] += 1
+
+    # 큐에 남은(라운드로빈이 끝까지 못 간) 메인 자격 후보도 전부 대안 풀로.
+    for queue in queues.values():
+        for leftover in queue:
+            demoted_to_alternate.append({**leftover, "tier_reason": "main_target_reached"})
+
+    alternate_pool = not_main_eligible + demoted_to_alternate
+
+    # 종교·공연장(HS03·VE06) 구역당 2곳 상한을 먼저 적용한다.
+    religion_by_area: dict[str, list[dict]] = {}
+    other_alternates: list[dict] = []
+    for item in alternate_pool:
+        if item["lcls_systm2"] in RELIGION_PERFORMANCE_CODES:
+            religion_by_area.setdefault(item.get("area") or "unknown", []).append(item)
+        else:
+            other_alternates.append(item)
+
+    religion_survivors: list[dict] = []
+    rejected: list[dict] = []
+    for area, items in religion_by_area.items():
+        items.sort(key=lambda i: (-i["score"], i["contentid"]))
+        religion_survivors.extend(items[:RELIGION_PERFORMANCE_CAP_PER_AREA])
+        for over in items[RELIGION_PERFORMANCE_CAP_PER_AREA:]:
+            rejected.append({**over, "exclusion_reason": "religion_performance_area_cap_exceeded"})
+
+    alternate_candidates = other_alternates + religion_survivors
+    alternate_candidates.sort(key=lambda i: (-i["score"], i["contentid"]))
+    alternates = alternate_candidates[:alternate_cap]
+    for over in alternate_candidates[alternate_cap:]:
+        rejected.append({**over, "exclusion_reason": "alternate_cap_exceeded"})
+
+    return SelectionOutcome(mains=mains, alternates=alternates, rejected=rejected)

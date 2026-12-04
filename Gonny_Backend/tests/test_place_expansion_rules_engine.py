@@ -1,0 +1,559 @@
+"""scripts/place_expansion/ 규칙 엔진 테스트 - 모킹 입력만 쓰고 네트워크를
+호출하지 않는다(요구사항 10). 결정성·게이트·overrides·어휘·도시 설정
+분리를 각각 검증한다."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+SCRIPTS_DIR = PROJECT_ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import pytest
+
+from place_expansion import city_config, engine, mapping, report, rules
+
+
+# --- 테스트용 후보/기존 장소 팩토리 -------------------------------------------
+
+
+def make_candidate(**overrides) -> dict:
+    base = {
+        "contentid": "1000",
+        "contenttypeid": "12",
+        "title": "테스트장소",
+        "addr1": "서울특별시 종로구 테스트로 1",
+        "latitude": 37.573,
+        "longitude": 126.979,
+        "has_firstimage": True,
+        "lcls_systm1": "HS",
+        "lcls_systm2": "HS01",
+        "lcls_systm3": "HS010100",
+        "flags": [],
+        "raw": {"cpyrhtDivCd": "Type1"},
+        "detail_common": {},
+        "open_hours": None,
+        "closed_days": None,
+    }
+    base.update(overrides)
+    return base
+
+
+def make_place(**overrides) -> dict:
+    base = {
+        "id": "seoul-jongno-1",
+        "area": "jongno",
+        "latitude": 37.573,
+        "longitude": 126.979,
+        "mvp_tier": None,
+        "content_id": None,
+        "activity_type": ["문화·역사"],
+        "mood": ["조용함"],
+        "visual_feature": ["포토스팟"],
+        "budget_level": ["medium"],
+        "suitable_for": ["couple"],
+        "time_fit": ["afternoon"],
+        "pace": ["easy"],
+        "mobility": ["walkable"],
+        "duration_hours": 2,
+        "priority": 5,
+    }
+    base.update(overrides)
+    return base
+
+
+def jongno_cluster(n: int = 3, area: str = "jongno", lat: float = 37.573, lng: float = 126.979) -> list[dict]:
+    return [make_place(id=f"seoul-{area}-{i}", area=area, latitude=lat, longitude=lng) for i in range(n)]
+
+
+# --- R1 제외 규칙 각각 ----------------------------------------------------------
+
+
+class TestR1Exclusions:
+    def test_quality_flag_excludes(self):
+        result = rules.apply_r1_exclusions([make_candidate(flags=["brand_store"])])
+        assert len(result.excluded) == 1
+        assert result.excluded[0]["exclusion_reason"] == "quality_flag:brand_store"
+        assert result.survivors == []
+
+    def test_name_pattern_excludes(self):
+        result = rules.apply_r1_exclusions([make_candidate(title="종로 어린이공원")])
+        assert result.excluded[0]["exclusion_reason"] == "name_pattern:어린이공원"
+
+    def test_unmapped_classification_excludes(self):
+        result = rules.apply_r1_exclusions([make_candidate(lcls_systm2="ZZ99")])
+        assert result.excluded[0]["exclusion_reason"] == "unmapped"
+
+    def test_no_image_excludes(self):
+        result = rules.apply_r1_exclusions([make_candidate(has_firstimage=False)])
+        assert result.excluded[0]["exclusion_reason"] == "no_image"
+
+    def test_missing_coordinates_excludes(self):
+        result = rules.apply_r1_exclusions([make_candidate(latitude=None)])
+        assert result.excluded[0]["exclusion_reason"] == "coord_missing"
+
+    def test_clean_candidate_survives(self):
+        result = rules.apply_r1_exclusions([make_candidate()])
+        assert result.excluded == []
+        assert len(result.survivors) == 1
+
+    def test_force_include_releases_name_pattern_only(self):
+        candidate = make_candidate(contentid="42", title="종로 어린이공원")
+        result = rules.apply_r1_exclusions([candidate], force_include=frozenset({"42"}))
+        assert result.excluded == []
+        assert len(result.survivors) == 1
+
+    def test_force_include_does_not_release_no_image(self):
+        candidate = make_candidate(contentid="42", has_firstimage=False)
+        result = rules.apply_r1_exclusions([candidate], force_include=frozenset({"42"}))
+        assert result.excluded[0]["exclusion_reason"] == "no_image"
+
+    def test_force_include_does_not_release_coord_missing(self):
+        candidate = make_candidate(contentid="42", latitude=None)
+        result = rules.apply_r1_exclusions([candidate], force_include=frozenset({"42"}))
+        assert result.excluded[0]["exclusion_reason"] == "coord_missing"
+
+    def test_candidate_duplicate_exclusion_by_name_and_distance(self):
+        a = make_candidate(contentid="1", title="경복궁 서문", latitude=37.579, longitude=126.977)
+        b = make_candidate(contentid="2", title="경복궁 서문 입구", latitude=37.5791, longitude=126.9771)
+        result = rules.apply_candidate_duplicate_exclusion([a, b])
+        assert len(result.survivors) == 1
+        assert result.survivors[0]["contentid"] == "1"
+        assert result.excluded[0]["exclusion_reason"] == "candidate_duplicate_of:1"
+
+    def test_candidate_duplicate_exclusion_keeps_far_apart_similar_names(self):
+        a = make_candidate(contentid="1", title="경복궁 서문", latitude=37.579, longitude=126.977)
+        b = make_candidate(contentid="2", title="경복궁 서문", latitude=35.1, longitude=129.0)
+        result = rules.apply_candidate_duplicate_exclusion([a, b])
+        assert len(result.survivors) == 2
+
+
+# --- 분류 매핑/unmapped ---------------------------------------------------------
+
+
+class TestClassificationMapping:
+    def test_known_code_resolves(self):
+        rule = rules.resolve_classification("HS01")
+        assert rule is not None
+        assert rule.activity_type == ["문화·역사"]
+        assert rule.main_allowed is True
+
+    def test_unknown_code_returns_none(self):
+        assert rules.resolve_classification("ZZ99") is None
+
+    def test_none_code_returns_none(self):
+        assert rules.resolve_classification(None) is None
+
+    def test_religion_codes_are_not_main_allowed(self):
+        for code in mapping.RELIGION_PERFORMANCE_CODES:
+            rule = mapping.LCLS_SYSTM2_MAPPING[code]
+            assert rule.main_allowed is False
+
+    def test_classification_cap_key_groups_nature_codes(self):
+        keys = {mapping.classification_cap_key(c) for c in ["NA01", "NA02", "VE01", "VE03"]}
+        assert keys == {"NATURE"}
+
+    def test_classification_cap_key_defaults_to_code_itself(self):
+        assert mapping.classification_cap_key("SH05") == "SH05"
+
+    def test_classification_cap_ratio_known_group(self):
+        assert mapping.classification_cap_ratio("VE07") == 0.18
+
+    def test_classification_cap_ratio_default(self):
+        assert mapping.classification_cap_ratio("SH05") == mapping.DEFAULT_CLASSIFICATION_CAP_RATIO
+
+
+# --- 상한 계산식(R4) ------------------------------------------------------------
+
+
+class TestCapFormulas:
+    def test_main_target_t_default_formula(self):
+        assert rules.compute_main_target_t() == 108  # ceil(30*3*1.2)
+
+    def test_main_target_t_override(self):
+        assert rules.compute_main_target_t(50) == 50
+
+    def test_new_main_target_clamped_to_zero(self):
+        assert rules.compute_new_main_target(108, 200) == 0
+
+    def test_new_main_target_positive(self):
+        assert rules.compute_new_main_target(108, 80) == 28
+
+    def test_alternate_cap_is_1_4x_t(self):
+        assert rules.compute_alternate_cap(100) == 140
+
+    @pytest.mark.parametrize(
+        "area_count,expected",
+        [
+            (1, 108),  # max(0.15, 1.5/1)=1.5 -> ceil(108*1.5)=162... see below
+        ],
+    )
+    def test_area_cap_single_area(self, area_count, expected):
+        # area_count=1 -> ratio=max(0.15, 1.5)=1.5 -> ceil(108*1.5)=162
+        assert rules.compute_area_cap(108, 1) == 162
+
+    def test_area_cap_many_areas_floors_at_min_ratio(self):
+        # area_count=20 -> 1.5/20=0.075 < 0.15 -> ratio=0.15 -> ceil(108*0.15)=17
+        assert rules.compute_area_cap(108, 20) == 17
+
+    def test_area_cap_mid_area_count(self):
+        # area_count=11(서울 실제 구역 수) -> 1.5/11=0.1364<0.15 -> ratio=0.15 -> ceil(108*0.15)=17
+        assert rules.compute_area_cap(108, 11) == 17
+
+    def test_area_cap_zero_areas_is_zero(self):
+        assert rules.compute_area_cap(108, 0) == 0
+
+    def test_classification_cap_uses_group_ratio(self):
+        assert rules.compute_classification_cap(108, "VE07") == 20  # ceil(108*0.18)
+
+    def test_classification_cap_uses_default_ratio(self):
+        assert rules.compute_classification_cap(108, "SH05") == 7  # ceil(108*0.06)
+
+
+# --- R5 구역 배정 --------------------------------------------------------------
+
+
+class TestAreaAssignment:
+    def test_extract_administrative_area_name_finds_gu(self):
+        assert rules.extract_administrative_area_name("서울특별시 종로구 세종로 1") == "종로구"
+
+    def test_extract_administrative_area_name_finds_gun(self):
+        assert rules.extract_administrative_area_name("부산광역시 기장군 기장읍 1") == "기장군"
+
+    def test_extract_administrative_area_name_unknown_without_gu(self):
+        assert rules.extract_administrative_area_name("세종특별자치시 한누리대로 1") == "unknown"
+
+    def test_area_centers_require_min_places(self):
+        places = jongno_cluster(2)  # 3 미만
+        centers = rules.compute_area_centers(places, min_places=3)
+        assert centers == []
+
+    def test_area_centers_computed_for_enough_places(self):
+        places = jongno_cluster(3)
+        centers = rules.compute_area_centers(places, min_places=3)
+        assert len(centers) == 1
+        assert centers[0].area == "jongno"
+
+    def test_assign_area_within_distance(self):
+        centers = [rules.AreaCenter(area="jongno", latitude=37.573, longitude=126.979)]
+        candidate = make_candidate(latitude=37.574, longitude=126.980)
+        assignment = rules.assign_area(candidate, centers, distance_threshold_km=3.0)
+        assert assignment.area == "jongno"
+        assert assignment.within_distance is True
+
+    def test_assign_area_beyond_distance(self):
+        centers = [rules.AreaCenter(area="jongno", latitude=37.573, longitude=126.979)]
+        candidate = make_candidate(latitude=35.1, longitude=129.0)
+        assignment = rules.assign_area(candidate, centers, distance_threshold_km=3.0)
+        assert assignment.area == "jongno"
+        assert assignment.within_distance is False
+
+    def test_assign_area_no_centers_returns_none_area(self):
+        candidate = make_candidate()
+        assignment = rules.assign_area(candidate, [], distance_threshold_km=3.0)
+        assert assignment.area is None
+        assert assignment.within_distance is False
+
+    def test_distance_threshold_minimum_is_3km(self):
+        centers = [
+            rules.AreaCenter(area="a", latitude=37.5, longitude=127.0),
+            rules.AreaCenter(area="b", latitude=37.501, longitude=127.001),
+        ]
+        assert rules.compute_area_assignment_distance_km(centers, None) == 3.0
+
+    def test_distance_threshold_override_wins(self):
+        assert rules.compute_area_assignment_distance_km([], 5.5) == 5.5
+
+    def test_distance_threshold_single_center_defaults_to_3km(self):
+        centers = [rules.AreaCenter(area="a", latitude=37.5, longitude=127.0)]
+        assert rules.compute_area_assignment_distance_km(centers, None) == 3.0
+
+
+# --- 라운드로빈 구역 균형 + 결정성 ------------------------------------------------
+
+
+class TestSelectionRoundRobin:
+    def _build_two_area_survivors(self):
+        """구역별 3곳씩, 분류 상한(§4)이 라운드로빈 테스트를 간섭하지 않게
+        전부 다른 lcls_systm2(=다른 상한 그룹)를 쓴다. 가중치 내림차순으로
+        배정해 각 구역 큐 안의 점수 순서가 인덱스 순서(0,1,2)와 일치하게
+        한다(HS01=4, VE04=3, LS01=0 / VE07=2, SH05=1, HS02=0)."""
+        centers = [
+            rules.AreaCenter(area="area_a", latitude=37.50, longitude=127.00),
+            rules.AreaCenter(area="area_b", latitude=37.60, longitude=127.10),
+        ]
+        area_codes = {
+            "area_a": ["HS01", "VE04", "LS01"],
+            "area_b": ["VE07", "SH05", "HS02"],
+        }
+        survivors = []
+        for area, (lat, lng) in [("area_a", (37.50, 127.00)), ("area_b", (37.60, 127.10))]:
+            for i, code in enumerate(area_codes[area]):
+                survivors.append(make_candidate(
+                    contentid=f"{area}-{i}", title=f"{area} 궁 {i}", latitude=lat, longitude=lng,
+                    lcls_systm2=code,
+                ))
+        return survivors, centers
+
+    def test_round_robin_alternates_between_areas(self):
+        survivors, centers = self._build_two_area_survivors()
+        outcome = rules.select_mains_and_alternates(
+            survivors, existing_places=[], centers=centers, distance_threshold_km=50.0, t=1000,
+        )
+        # new_main_target = 1000 (existing_main=0) 이지만 실제로는 6개뿐이라
+        # 전부 메인이 된다 - 라운드로빈 순서(지역 알파벳순 area_a, area_b
+        # 번갈아)만 확인한다.
+        order = [m["contentid"] for m in outcome.mains]
+        assert order == ["area_a-0", "area_b-0", "area_a-1", "area_b-1", "area_a-2", "area_b-2"]
+
+    def test_round_robin_stops_at_target_without_emptying_one_area_first(self):
+        survivors, centers = self._build_two_area_survivors()
+        outcome = rules.select_mains_and_alternates(
+            survivors, existing_places=[], centers=centers, distance_threshold_km=50.0, t=3,
+        )
+        assert [m["contentid"] for m in outcome.mains] == ["area_a-0", "area_b-0", "area_a-1"]
+        leftover_ids = {a["contentid"] for a in outcome.alternates}
+        assert leftover_ids == {"area_a-2", "area_b-1", "area_b-2"}
+        leftover_reasons = {a["contentid"]: a["tier_reason"] for a in outcome.alternates}
+        assert leftover_reasons["area_b-1"] == "main_target_reached"
+
+    def test_determinism_two_runs_identical(self):
+        survivors, centers = self._build_two_area_survivors()
+        outcome1 = rules.select_mains_and_alternates(
+            survivors, existing_places=[], centers=centers, distance_threshold_km=50.0, t=3,
+        )
+        outcome2 = rules.select_mains_and_alternates(
+            survivors, existing_places=[], centers=centers, distance_threshold_km=50.0, t=3,
+        )
+        assert [m["contentid"] for m in outcome1.mains] == [m["contentid"] for m in outcome2.mains]
+        assert [a["contentid"] for a in outcome1.alternates] == [a["contentid"] for a in outcome2.alternates]
+
+    def test_tie_breaks_by_contentid_ascending(self):
+        # 점수가 같은 두 후보(같은 분류/제목 패턴)는 contentid 오름차순으로 뽑힌다.
+        survivors = [
+            make_candidate(contentid="200", title="같은점수", latitude=37.50, longitude=127.00, lcls_systm2="HS02"),
+            make_candidate(contentid="100", title="같은점수", latitude=37.50, longitude=127.00, lcls_systm2="HS02"),
+        ]
+        centers = [rules.AreaCenter(area="area_a", latitude=37.50, longitude=127.00)]
+        outcome = rules.select_mains_and_alternates(
+            survivors, existing_places=[], centers=centers, distance_threshold_km=50.0, t=1,
+        )
+        assert [m["contentid"] for m in outcome.mains] == ["100"]
+
+    def test_religion_performance_capped_at_two_per_area(self):
+        survivors = [
+            make_candidate(contentid=f"r{i}", title=f"절{i}", latitude=37.50, longitude=127.00, lcls_systm2="HS03")
+            for i in range(4)
+        ]
+        centers = [rules.AreaCenter(area="area_a", latitude=37.50, longitude=127.00)]
+        outcome = rules.select_mains_and_alternates(
+            survivors, existing_places=[], centers=centers, distance_threshold_km=50.0, t=108,
+        )
+        assert len(outcome.mains) == 0  # HS03은 메인 불가
+        assert len(outcome.alternates) == 2
+        assert len(outcome.rejected) == 2
+        assert all(r["exclusion_reason"] == "religion_performance_area_cap_exceeded" for r in outcome.rejected)
+
+    def test_alternate_cap_rejects_overflow(self):
+        survivors = [
+            make_candidate(contentid=f"s{i}", title=f"쇼핑{i}", latitude=37.50, longitude=127.00, lcls_systm2="SH05")
+            for i in range(5)
+        ]
+        centers = [rules.AreaCenter(area="area_a", latitude=37.50, longitude=127.00)]
+        outcome = rules.select_mains_and_alternates(
+            survivors, existing_places=[], centers=centers, distance_threshold_km=50.0, t=1,
+        )
+        # t=1 -> alternate_cap = ceil(1.4*1) = 2; mains 상한도 1이라 첫 1개만 메인.
+        assert len(outcome.mains) == 1
+        assert len(outcome.alternates) == 2
+        assert len(outcome.rejected) == 2
+        assert all(r["exclusion_reason"] == "alternate_cap_exceeded" for r in outcome.rejected)
+
+    def test_not_main_eligible_candidate_goes_to_alternate_with_reason(self):
+        survivors = [make_candidate(contentid="1", lcls_systm2="HS03")]  # 메인 불가 분류
+        centers = [rules.AreaCenter(area="jongno", latitude=37.573, longitude=126.979)]
+        outcome = rules.select_mains_and_alternates(
+            survivors, existing_places=[], centers=centers, distance_threshold_km=50.0, t=108,
+        )
+        assert outcome.mains == []
+        assert len(outcome.alternates) == 1
+        assert outcome.alternates[0]["tier_reason"] == "classification_main_not_allowed"
+
+
+# --- R6 필드 생성 ---------------------------------------------------------------
+
+
+class TestFieldGeneration:
+    def test_season_months_keyword_match(self):
+        assert rules.compute_season_months("동백섬 벚꽃길") == [3, 4]
+
+    def test_season_months_no_keyword_is_empty(self):
+        assert rules.compute_season_months("아무 장소") == []
+
+    def test_leports_theme_walk_keyword(self):
+        assert rules.compute_leports_theme_tags("LS01", "해변 산책로") == ["walk"]
+
+    def test_leports_theme_defaults_to_sports(self):
+        assert rules.compute_leports_theme_tags("LS01", "서핑 스쿨") == ["sports"]
+
+    def test_leports_theme_only_applies_to_ls_codes(self):
+        assert rules.compute_leports_theme_tags("HS01", "둘레길") == []
+
+    def test_most_common_value_list_field(self):
+        assert rules.most_common_value([["a", "b"], ["a", "b"], ["c"]]) == ("a", "b")
+
+    def test_catalog_defaults_filters_by_activity_type(self):
+        places = [
+            make_place(activity_type=["문화·역사"], budget_level=["high"], duration_hours=3, priority=7),
+            make_place(activity_type=["문화·역사"], budget_level=["high"], duration_hours=3, priority=7),
+            make_place(activity_type=["쇼핑"], budget_level=["low"], duration_hours=1, priority=1),
+        ]
+        defaults = rules.compute_catalog_defaults(places, "문화·역사")
+        assert defaults.list_fields["budget_level"] == ["high"]
+        assert defaults.numeric_fields["duration_hours"] == 3
+
+    def test_catalog_defaults_falls_back_to_whole_catalog_when_type_absent(self):
+        places = [make_place(activity_type=["쇼핑"])]
+        defaults = rules.compute_catalog_defaults(places, "문화·역사")
+        assert defaults.list_fields["budget_level"] == ["medium"]
+
+    def test_build_place_id(self):
+        assert rules.build_place_id("seoul", "12345") == "seoul-tour-12345"
+
+    def test_build_summary_text(self):
+        assert rules.build_summary_text("종로구", "문화·역사") == "종로구 문화·역사."
+
+    def test_build_summary_text_unknown_area_omits_prefix(self):
+        assert rules.build_summary_text("unknown", "쇼핑") == "쇼핑."
+
+    def test_existing_main_counts_excludes_alternate_and_core(self):
+        places = [
+            make_place(mvp_tier="alternate", area="a"),
+            make_place(mvp_tier="core", area="a"),
+            make_place(mvp_tier="standard", area="a"),
+            make_place(mvp_tier=None, area="b"),
+        ]
+        total, by_area = rules.compute_existing_main_counts(places)
+        assert total == 2
+        assert by_area == {"a": 1, "b": 1}
+
+
+# --- engine.py: 게이트/overrides/어휘/엔드투엔드 --------------------------------
+
+
+def minimal_existing_catalog(areas: list[str]) -> dict:
+    places = []
+    for area in areas:
+        places.extend(jongno_cluster(3, area=area, lat=37.5 + hash(area) % 5 * 0.05, lng=127.0 + hash(area) % 5 * 0.05))
+    return {"places": places}
+
+
+class TestEngineEndToEnd:
+    def _raw(self, candidates: list[dict]) -> dict:
+        return {"city": "seoul", "candidates": candidates, "excluded": [], "already_in_catalog": [], "summary": {}}
+
+    def test_run_engine_gate_passes_for_clean_input(self):
+        candidates = [
+            make_candidate(contentid=str(i), title=f"궁{i}", latitude=37.573 + i * 0.001, longitude=126.979)
+            for i in range(5)
+        ]
+        catalog = minimal_existing_catalog(["jongno"])
+        result = engine.run_engine("seoul", self._raw(candidates), catalog, main_target_t_override=50)
+        assert result.gate_passed is True
+        assert result.gate_failures == []
+
+    def test_gate_failure_prevents_output_files(self, tmp_path):
+        candidates = [make_candidate(contentid="1")]
+        catalog = minimal_existing_catalog(["jongno"])
+        result = engine.run_engine("seoul", self._raw(candidates), catalog, main_target_t_override=50)
+        # 인위적으로 게이트를 실패시킨다(스키마에 없는 값 주입).
+        result.gate_failures.append("forced_failure_for_test")
+        out_dir = tmp_path / "expansion_seoul"
+        report.write_outputs(result, out_dir)
+        assert (out_dir / "report.md").exists()
+        assert not (out_dir / "proposal.json").exists()
+        assert not (out_dir / "decisions.csv").exists()
+
+    def test_gate_pass_writes_all_three_files(self, tmp_path):
+        candidates = [
+            make_candidate(contentid=str(i), title=f"궁{i}", latitude=37.573 + i * 0.001, longitude=126.979)
+            for i in range(5)
+        ]
+        catalog = minimal_existing_catalog(["jongno"])
+        result = engine.run_engine("seoul", self._raw(candidates), catalog, main_target_t_override=50)
+        out_dir = tmp_path / "expansion_seoul"
+        report.write_outputs(result, out_dir)
+        assert (out_dir / "report.md").exists()
+        assert (out_dir / "proposal.json").exists()
+        assert (out_dir / "decisions.csv").exists()
+
+    def test_override_force_exclude_removes_candidate_unconditionally(self):
+        candidates = [make_candidate(contentid="1", title="궁1", latitude=37.573, longitude=126.979)]
+        catalog = minimal_existing_catalog(["jongno"])
+        overrides = engine.Overrides(force_exclude=frozenset({"1"}))
+        result = engine.run_engine("seoul", self._raw(candidates), catalog, overrides=overrides, main_target_t_override=50)
+        assert len(result.override_force_excluded) == 1
+        assert result.mains == []
+        assert result.alternates == []
+
+    def test_override_force_include_reported_in_overrides_applied(self):
+        candidates = [make_candidate(contentid="1", title="종로 어린이공원", latitude=37.573, longitude=126.979)]
+        catalog = minimal_existing_catalog(["jongno"])
+        overrides = engine.Overrides(force_include=frozenset({"1"}))
+        result = engine.run_engine("seoul", self._raw(candidates), catalog, overrides=overrides, main_target_t_override=50)
+        assert result.overrides_applied["force_include"] == ["1"]
+        assert len(result.mains) + len(result.alternates) == 1
+
+    def test_vocabulary_violation_detected_by_gate(self):
+        bad_record = {
+            "contentid": "1",
+            "place_data": {
+                "id": "x", "name": "n", "activity_type": ["문화·역사"],
+                "budget_level": ["초고가"], "suitable_for": [], "time_fit": [],
+                "area": "jongno", "duration_hours": 1, "priority": 1,
+                "pace": [], "mobility": [], "summary": "s",
+            },
+        }
+        vocabulary = {"budget_level": {"low", "medium", "high"}, "activity_type": {"문화·역사"}}
+        failures = engine.gate_vocabulary([bad_record], vocabulary)
+        assert any("budget_level:초고가" in f for f in failures)
+
+    def test_determinism_full_pipeline(self):
+        candidates = [
+            make_candidate(contentid=str(i), title=f"궁{i}", latitude=37.573 + i * 0.001, longitude=126.979)
+            for i in range(8)
+        ]
+        catalog = minimal_existing_catalog(["jongno"])
+        result1 = engine.run_engine("seoul", self._raw(candidates), catalog, main_target_t_override=50)
+        result2 = engine.run_engine("seoul", self._raw(candidates), catalog, main_target_t_override=50)
+        assert [m["contentid"] for m in result1.mains] == [m["contentid"] for m in result2.mains]
+        assert [a["contentid"] for a in result1.alternates] == [a["contentid"] for a in result2.alternates]
+
+
+# --- 도시 설정 분리 -------------------------------------------------------------
+
+
+class TestCityConfigSeparation:
+    def test_seoul_and_busan_have_different_bounds(self):
+        seoul = city_config.get_city_config("seoul")
+        busan = city_config.get_city_config("busan")
+        assert seoul.bounds != busan.bounds
+        assert seoul.ldong_regn_cd != busan.ldong_regn_cd
+
+    def test_unknown_city_raises(self):
+        with pytest.raises(ValueError):
+            city_config.get_city_config("tokyo")
+
+    def test_same_code_path_works_for_both_city_configs(self):
+        def run(city_name: str, lat: float, lng: float) -> bool:
+            cfg = city_config.get_city_config(city_name)
+            b = cfg.bounds
+            return b["lat_min"] <= lat <= b["lat_max"] and b["lng_min"] <= lng <= b["lng_max"]
+
+        assert run("seoul", 37.57, 126.98) is True
+        assert run("busan", 37.57, 126.98) is False
+        assert run("busan", 35.10, 129.03) is True

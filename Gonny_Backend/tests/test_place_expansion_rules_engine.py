@@ -46,10 +46,11 @@ def make_candidate(**overrides) -> dict:
 def make_place(**overrides) -> dict:
     base = {
         "id": "seoul-jongno-1",
+        "name": "테스트기존장소",
+        "summary": "테스트용 기존 장소.",
         "area": "jongno",
         "latitude": 37.573,
         "longitude": 126.979,
-        "mvp_tier": None,
         "content_id": None,
         "activity_type": ["문화·역사"],
         "mood": ["조용함"],
@@ -62,6 +63,8 @@ def make_place(**overrides) -> dict:
         "duration_hours": 2,
         "priority": 5,
     }
+    # mvp_tier는 실제 카탈로그 JSON처럼 기본적으로 키 자체를 안 넣는다
+    # (PlaceData 기본값 "standard"가 적용되게) - overrides로 명시할 때만 넣는다.
     base.update(overrides)
     return base
 
@@ -117,17 +120,40 @@ class TestR1Exclusions:
         result = rules.apply_r1_exclusions([candidate], force_include=frozenset({"42"}))
         assert result.excluded[0]["exclusion_reason"] == "coord_missing"
 
-    def test_candidate_duplicate_exclusion_by_name_and_distance(self):
+    def test_candidate_duplicate_exclusion_exact_normalized_name_match(self):
         a = make_candidate(contentid="1", title="경복궁 서문", latitude=37.579, longitude=126.977)
-        b = make_candidate(contentid="2", title="경복궁 서문 입구", latitude=37.5791, longitude=126.9771)
+        b = make_candidate(contentid="2", title="경복궁서문", latitude=37.5791, longitude=126.9771)
         result = rules.apply_candidate_duplicate_exclusion([a, b])
         assert len(result.survivors) == 1
         assert result.survivors[0]["contentid"] == "1"
         assert result.excluded[0]["exclusion_reason"] == "candidate_duplicate_of:1"
 
+    def test_candidate_duplicate_exclusion_high_similarity_match(self):
+        a = make_candidate(contentid="1", title="경복궁동문", latitude=37.579, longitude=126.977)
+        b = make_candidate(contentid="2", title="경복궁동문지", latitude=37.5791, longitude=126.9771)
+        result = rules.apply_candidate_duplicate_exclusion([a, b])
+        assert len(result.survivors) == 1
+        assert result.excluded[0]["exclusion_reason"] == "candidate_duplicate_of:1"
+
     def test_candidate_duplicate_exclusion_keeps_far_apart_similar_names(self):
         a = make_candidate(contentid="1", title="경복궁 서문", latitude=37.579, longitude=126.977)
         b = make_candidate(contentid="2", title="경복궁 서문", latitude=35.1, longitude=129.0)
+        result = rules.apply_candidate_duplicate_exclusion([a, b])
+        assert len(result.survivors) == 2
+
+    def test_candidate_duplicate_exclusion_keeps_containment_relation(self):
+        """"종묘"/"종묘광장공원"처럼 한쪽이 다른 쪽에 포함되는 관계는
+        중복이 아니다(요구사항 그대로) - 유사도가 0.9 미만이다."""
+        a = make_candidate(contentid="1", title="종묘 [유네스코 세계유산]", latitude=37.574, longitude=126.994)
+        b = make_candidate(contentid="2", title="종묘광장공원", latitude=37.5741, longitude=126.9941)
+        result = rules.apply_candidate_duplicate_exclusion([a, b])
+        assert len(result.survivors) == 2
+
+    def test_candidate_duplicate_exclusion_keeps_shared_generic_suffix(self):
+        """"선화랑"/"가람화랑"처럼 흔한 접미사만 같은 서로 다른 장소는
+        0.45 기준에서는 중복으로 잘못 묶였지만 0.9 기준에서는 아니다."""
+        a = make_candidate(contentid="1", title="선화랑", latitude=37.573, longitude=126.985)
+        b = make_candidate(contentid="2", title="가람화랑", latitude=37.5731, longitude=126.9851)
         result = rules.apply_candidate_duplicate_exclusion([a, b])
         assert len(result.survivors) == 2
 
@@ -430,16 +456,40 @@ class TestFieldGeneration:
     def test_build_summary_text_unknown_area_omits_prefix(self):
         assert rules.build_summary_text("unknown", "쇼핑") == "쇼핑."
 
-    def test_existing_main_counts_excludes_alternate_and_core(self):
+    def test_existing_main_counts_excludes_alternate(self):
         places = [
             make_place(mvp_tier="alternate", area="a"),
-            make_place(mvp_tier="core", area="a"),
             make_place(mvp_tier="standard", area="a"),
-            make_place(mvp_tier=None, area="b"),
+            make_place(area="b"),  # mvp_tier 키 자체가 없음 -> 기본값 "standard"
         ]
         total, by_area = rules.compute_existing_main_counts(places)
         assert total == 2
         assert by_area == {"a": 1, "b": 1}
+
+    def test_existing_main_counts_excludes_restaurants(self):
+        """식당(activity_type=미식, meal_eligible 기본값 True)은 활동 슬롯을
+        다투지 않아 메인으로 세지 않는다 - 부산 카탈로그의 mvp_tier="core"
+        식당 표기도 바로 이 조건(식당 + meal_eligible=True)으로 자동 제외된다."""
+        places = [
+            make_place(area="a", activity_type=["문화·역사"]),
+            make_place(area="a", activity_type=["미식"]),
+            make_place(area="a", activity_type=["미식"], mvp_tier="core"),
+        ]
+        total, by_area = rules.compute_existing_main_counts(places)
+        assert total == 1
+        assert by_area == {"a": 1}
+
+    def test_existing_main_counts_includes_non_restaurant_food_place(self):
+        """meal_eligible=False인 "미식" 장소(카페·디저트 등 식사로는 못
+        쓰지만 활동 슬롯 경쟁에는 참여하는 장소)는 메인으로 센다."""
+        places = [make_place(area="a", activity_type=["미식"], meal_eligible=False)]
+        total, _ = rules.compute_existing_main_counts(places)
+        assert total == 1
+
+    def test_existing_main_counts_excludes_inactive(self):
+        places = [make_place(area="a", is_active=False)]
+        total, _ = rules.compute_existing_main_counts(places)
+        assert total == 0
 
 
 # --- engine.py: 게이트/overrides/어휘/엔드투엔드 --------------------------------

@@ -4,13 +4,14 @@
 from __future__ import annotations
 
 import math
+import re
 import statistics
 from collections import Counter
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 
+from app.domains.destination_catalog.schemas import ALTERNATE_TIER, PlaceData
 from app.domains.rule_planner.services.travel_estimate import haversine_distance_km
-from app.services.external_clients import _collapse_whitespace, _normalize_tour_api_title
 
 from .mapping import (
     LCLS_SYSTM2_MAPPING,
@@ -29,8 +30,29 @@ EXCLUDE_NAME_PATTERNS: list[str] = [
     "구민", "나눔누리", "위령비", "충혼", "초등학교", "중학교", "고등학교",
 ]
 
-CANDIDATE_SIMILARITY_THRESHOLD = 0.45
+# 후보끼리 이름 유사도 임계값 - scripts/add_busan_restaurants_expansion.py 등
+# 식당용 중복 판정의 0.45를 처음에 그대로 썼었는데, 관광지 이름은 식당보다
+# 짧고 "공원·박물관·화랑·갤러리·시장" 같은 흔한 접미사를 훨씬 많이 공유해
+# 0.45에서는 완전히 다른 장소(예: "선화랑"/"가람화랑", "덕수궁 돌담길"/
+# "덕수궁 중명전")가 대량으로 묶였다(서울 raw에서 실측 79건). 실제 raw
+# 데이터에서 진짜 다른 장소끼리의 최고 유사도가 0.842(부산 "부산요트투어
+# 고고요트"/"부산 요트투어 요트야", 둘 다 다른 업체)였던 것까지 확인하고
+# 0.9로 올렸다 - 정규화 이름이 완전히 같은 경우(공백 차이 등)는 별도로
+# 항상 중복으로 본다. "종묘"/"종묘광장공원"처럼 한쪽이 다른 쪽에 포함되는
+# 관계는 중복으로 보지 않는다(요구사항 그대로).
+CANDIDATE_DUPLICATE_SIMILARITY_THRESHOLD = 0.9
 CANDIDATE_DUPLICATE_DISTANCE_M = 300.0
+
+# 괄호(모든 종류) 내용과 공백·특수문자를 지운 이름 - 후보끼리 중복 판정에만
+# 쓴다. "[유네스코 세계유산]" 같은 꼬리표 하나만 지우는 _normalize_tour_api_
+# title보다 더 적극적으로 지운다(요구사항 "공백·괄호 내용·특수문자 제거").
+_BRACKET_CONTENT_PATTERN = re.compile(r"[\(\[\{（［｛].*?[\)\]\}）］｝]")
+_NON_WORD_CHAR_PATTERN = re.compile(r"[^\w]")
+
+
+def normalize_candidate_name_for_duplicate(title: str) -> str:
+    without_brackets = _BRACKET_CONTENT_PATTERN.sub("", title)
+    return _NON_WORD_CHAR_PATTERN.sub("", without_brackets)
 
 
 def match_name_pattern(title: str) -> str | None:
@@ -65,10 +87,6 @@ def resolve_classification(lcls_systm2: str | None):
 class ExclusionResult:
     excluded: list[dict]  # 각 항목에 "exclusion_reason" 키가 붙는다
     survivors: list[dict]
-
-
-def _normalize_title_for_similarity(title: str) -> str:
-    return _collapse_whitespace(_normalize_tour_api_title(title))
 
 
 def apply_r1_exclusions(candidates: list[dict], force_include: frozenset[str] = frozenset()) -> ExclusionResult:
@@ -114,7 +132,9 @@ def apply_r1_exclusions(candidates: list[dict], force_include: frozenset[str] = 
 
 
 def apply_candidate_duplicate_exclusion(candidates: list[dict]) -> ExclusionResult:
-    """후보끼리 중복(이름 유사도 >= 0.45 + 300m) - R1 마지막 бullet.
+    """후보끼리 중복 - R1 마지막 bullet. 정규화 이름이 완전히 같거나
+    (공백 차이 등), 유사도가 0.9 이상이면서 둘 다 300m 이내일 때만
+    중복으로 본다 - 포함 관계("종묘"/"종묘광장공원")는 중복이 아니다.
     결정성 보장을 위해 정렬 순서(contentid 오름차순)대로 훑으면서, 이미
     살아남은 후보와만 비교한다(먼저 나온 content_id가 낮은 쪽이 남는다).
     O(n^2) 비교를 피하려고 거리(싼 연산)를 먼저 걸러 좌표가 300m보다 먼
@@ -122,7 +142,7 @@ def apply_candidate_duplicate_exclusion(candidates: list[dict]) -> ExclusionResu
     ordered = sorted(candidates, key=lambda c: c["contentid"])
     kept: list[dict] = []
     excluded: list[dict] = []
-    normalized_cache = {c["contentid"]: _normalize_title_for_similarity(c["title"]) for c in ordered}
+    normalized_cache = {c["contentid"]: normalize_candidate_name_for_duplicate(c["title"]) for c in ordered}
 
     for candidate in ordered:
         lat, lng = candidate["latitude"], candidate["longitude"]
@@ -138,8 +158,14 @@ def apply_candidate_duplicate_exclusion(candidates: list[dict]) -> ExclusionResu
             distance_km = haversine_distance_km(lat, lng, k_lat, k_lng)
             if distance_km * 1000 > CANDIDATE_DUPLICATE_DISTANCE_M:
                 continue
-            similarity = SequenceMatcher(None, normalized_title, normalized_cache[kept_candidate["contentid"]]).ratio()
-            if similarity >= CANDIDATE_SIMILARITY_THRESHOLD:
+            kept_title = normalized_cache[kept_candidate["contentid"]]
+            if not normalized_title or not kept_title:
+                continue
+            if normalized_title == kept_title:
+                duplicate_of = kept_candidate["contentid"]
+                break
+            similarity = SequenceMatcher(None, normalized_title, kept_title).ratio()
+            if similarity >= CANDIDATE_DUPLICATE_SIMILARITY_THRESHOLD:
                 duplicate_of = kept_candidate["contentid"]
                 break
         if duplicate_of is not None:
@@ -384,14 +410,26 @@ def build_summary_text(administrative_area_name: str, activity_type: str) -> str
 
 
 def compute_existing_main_counts(existing_places: list[dict]) -> tuple[int, dict[str, int]]:
-    """mvp_tier가 "alternate"가 아닌 기존 장소를 "메인"으로 센다(카탈로그
-    표기 방식 확인 결과 - 메인은 mvp_tier를 아예 안 쓰거나 "standard"로
-    쓰고, "alternate"만 명시적으로 다르다). mvp_tier="core"(부산 카탈로그에
-    실제로 존재 - 식당 등 이 엔진이 다루는 관광지 분류와 무관한 항목)는
-    메인·대안 어느 쪽도 아니라서 제외한다 - 포함하면 그 구역의 구역별 상한
-    계산이 실제보다 더 빡빡해진다(규칙서에 없는 카탈로그 표기라 보고서에
-    명시). Returns (전체 메인 수, 구역별 메인 수)."""
-    main_places = [p for p in existing_places if p.get("mvp_tier") not in ("alternate", "core")]
+    """"기존 메인" 장소를 센다 - 앱이 추천 최대 일수를 계산할 때 쓰는
+    "활동 후보" 판정(DestinationCatalogRepository.list_city_options이
+    쓰는 is_active and place.is_activity_candidate and mvp_tier != alternate,
+    repository.py 119-124행)과 완전히 같은 기준이다. 새로 만들지 않고
+    PlaceData.is_activity_candidate를 그대로 재사용한다.
+
+    처음에는 mvp_tier가 alternate가 아니면 전부 메인으로 셌는데, 그러면
+    활동 슬롯을 전혀 다투지 않는 식당(activity_type=미식, meal_eligible
+    기본값 True)까지 "기존 메인"에 포함돼 신규 메인 목표가 실제보다 훨씬
+    작게 나왔다(서울 165곳 중 123곳이 식당이라 목표가 0이 됨 - 직접
+    확인). is_activity_candidate는 "food가 아니거나 food면서
+    meal_eligible=false"만 True이므로 식당은 자동으로 빠지고, mvp_tier
+    ="core"(부산 카탈로그의 식당류 표기) 장소도 같은 이유로 자동으로
+    빠진다(식당은 전부 meal_eligible이 기본값 True라서) - 별도 core
+    처리가 더는 필요 없다. Returns (전체 메인 수, 구역별 메인 수)."""
+    main_places = []
+    for place_dict in existing_places:
+        place = PlaceData.model_validate(place_dict)
+        if place.is_active and place.is_activity_candidate and place.mvp_tier != ALTERNATE_TIER:
+            main_places.append(place_dict)
     by_area: Counter = Counter(p["area"] for p in main_places)
     return len(main_places), dict(by_area)
 

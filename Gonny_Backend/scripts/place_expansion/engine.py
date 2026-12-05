@@ -70,6 +70,7 @@ class EngineResult:
     distance_threshold_km: float
     centers: list[rules.AreaCenter]
     new_area_proposals: list[dict]
+    nature_cluster_proposals: list[dict]
     random_sample: list[dict]
     vocabulary: dict[str, set[str]]
 
@@ -287,6 +288,36 @@ def compute_new_area_proposals(annotated: list[dict]) -> list[dict]:
     return proposals
 
 
+def compute_nature_cluster_proposals(annotated: list[dict]) -> list[dict]:
+    """자연 대표지(해변·산·대형 공원 등 NATURE 분류군)가 거리 조건(D)을
+    넘겼지만 같은 분류군 후보가 2km 이내에 2곳 이상 모여
+    rules.compute_nature_distance_clusters가 new_area_cluster_candidate로
+    표시한 묶음을 cluster_id별로 모아 신규 구역 제안으로 낸다. 메인 자동
+    편입은 하지 않는다(규칙문서 R5 보완 참고)."""
+    by_cluster: dict[str, list[dict]] = {}
+    for item in annotated:
+        if item.get("tier_reason") != "new_area_cluster_candidate":
+            continue
+        cluster = item.get("nature_cluster")
+        if not cluster:
+            continue
+        by_cluster.setdefault(cluster["cluster_id"], []).append(item)
+
+    proposals = []
+    for cluster_id, items in sorted(by_cluster.items()):
+        items_sorted = sorted(items, key=lambda i: i["contentid"])
+        proposals.append({
+            "cluster_id": cluster_id,
+            "candidate_count": len(items_sorted),
+            "classifications": sorted({i["lcls_systm2"] for i in items_sorted}),
+            "administrative_area_names": sorted({i["administrative_area_name"] for i in items_sorted}),
+            "centroid_latitude": sum(i["latitude"] for i in items_sorted) / len(items_sorted),
+            "centroid_longitude": sum(i["longitude"] for i in items_sorted) / len(items_sorted),
+            "titles": [i["title"] for i in items_sorted],
+        })
+    return proposals
+
+
 def compute_random_sample(annotated: list[dict], size: int = RANDOM_SAMPLE_SIZE, seed: int = RANDOM_SAMPLE_SEED) -> list[dict]:
     pool = sorted(annotated, key=lambda i: i["contentid"])
     rng = random.Random(seed)
@@ -414,6 +445,7 @@ def run_engine(
         distance_threshold_km=distance_threshold_km,
         centers=centers,
         new_area_proposals=compute_new_area_proposals(annotated_all),
+        nature_cluster_proposals=compute_nature_cluster_proposals(annotated_all),
         random_sample=compute_random_sample(annotated_all),
         vocabulary=vocabulary,
     )

@@ -55,6 +55,188 @@ def normalize_candidate_name_for_duplicate(title: str) -> str:
     return _NON_WORD_CHAR_PATTERN.sub("", without_brackets)
 
 
+# --- 선정 품질 개선 규칙(도시 공통, PR #186/#187 보정 검증 결과 반영) -----------
+
+# 하위 시설: 정규화한 이름이 다른 장소(기존 카탈로그 또는 이번 배치의 다른
+# 후보) 이름으로 시작하고 300m 이내면 그 장소의 하위 시설로 보고 대안으로
+# 내린다("경희궁 숭정전" -> "경희궁", "덕수궁 돈덕전" -> "덕수궁" 등). 상위
+# 시설 이름이 너무 짧으면(1글자) 우연한 접두어 일치가 날 수 있어 최소
+# 길이를 둔다. 궁궐처럼 부지가 넓은 시설은 건물별 좌표가 300m를 넘는 경우가
+# 있어(실측: "경복궁 건청궁" 805m, "덕수궁 중명전" 402m) 이 거리 안에서는
+# 못 잡는다 - 임의로 거리를 늘리지 않고 보고서에 그대로 남긴다.
+SUB_FACILITY_DISTANCE_M = 300.0
+SUB_FACILITY_MIN_PARENT_NAME_LENGTH = 2
+
+
+def find_sub_facility_parent(
+    item_contentid: str,
+    normalized_name: str,
+    latitude: float,
+    longitude: float,
+    parent_pool: list[tuple[str, str, float, float]],
+) -> str | None:
+    """parent_pool: (식별자, 정규화이름, 위도, 경도) 목록. 일치하는 상위
+    시설이 여럿이면 가장 긴(구체적인) 이름을, 길이가 같으면 식별자
+    오름차순을 택한다(결정성)."""
+    best: tuple[str, str] | None = None
+    for parent_id, parent_name, parent_lat, parent_lng in parent_pool:
+        if parent_id == item_contentid or len(parent_name) < SUB_FACILITY_MIN_PARENT_NAME_LENGTH:
+            continue
+        if parent_name == normalized_name or not normalized_name.startswith(parent_name):
+            continue
+        if abs(latitude - parent_lat) > 0.01 or abs(longitude - parent_lng) > 0.01:
+            continue
+        distance_km = haversine_distance_km(latitude, longitude, parent_lat, parent_lng)
+        if distance_km * 1000 > SUB_FACILITY_DISTANCE_M:
+            continue
+        if best is None or len(parent_name) > len(best[1]) or (len(parent_name) == len(best[1]) and parent_id < best[0]):
+            best = (parent_id, parent_name)
+    return best[0] if best else None
+
+
+def compute_sub_facility_parents(annotated: list[dict], existing_places: list[dict]) -> dict[str, str]:
+    """annotated(score/area 배정이 끝난 이번 배치 후보)의 contentid ->
+    하위 시설이면 상위 시설 식별자(카탈로그면 "catalog:<id>", 이번 배치
+    후보면 그 contentid), 아니면 키 없음."""
+    parent_pool: list[tuple[str, str, float, float]] = []
+    for place in existing_places:
+        if not place.get("is_active", True):
+            continue
+        if place.get("latitude") is None or place.get("longitude") is None:
+            continue
+        parent_pool.append((
+            f"catalog:{place['id']}",
+            normalize_candidate_name_for_duplicate(place["name"]),
+            place["latitude"],
+            place["longitude"],
+        ))
+    for item in annotated:
+        parent_pool.append((
+            item["contentid"],
+            normalize_candidate_name_for_duplicate(item["title"]),
+            item["latitude"],
+            item["longitude"],
+        ))
+
+    result: dict[str, str] = {}
+    for item in annotated:
+        normalized_name = normalize_candidate_name_for_duplicate(item["title"])
+        parent = find_sub_facility_parent(item["contentid"], normalized_name, item["latitude"], item["longitude"], parent_pool)
+        if parent is not None:
+            result[item["contentid"]] = parent
+    return result
+
+
+# 소형 갤러리: VE07(박물관·전시) 중 "갤러리"/"대안공간"/"아트스페이스"가
+# 있고 "박물관"/"미술관"이 없으면 대안 전용 - 실측(서울 raw)에서 이런
+# 이름의 장소는 대부분 개인 화랑 규모라 메인급 랜드마크가 아니었다(유엠
+# 갤러리, 갤러리 나우, 갤러리JJ, 대안공간 루프 등).
+SMALL_GALLERY_KEYWORDS = ["갤러리", "대안공간", "아트스페이스"]
+GALLERY_MAIN_EXCEPTION_KEYWORDS = ["박물관", "미술관"]
+
+
+def is_small_gallery(lcls_systm2: str, title: str) -> bool:
+    if lcls_systm2 != "VE07":
+        return False
+    if any(keyword in title for keyword in GALLERY_MAIN_EXCEPTION_KEYWORDS):
+        return False
+    return any(keyword in title for keyword in SMALL_GALLERY_KEYWORDS)
+
+
+# 이름 패턴상 메인 제외(대안 허용) - EXCLUDE_NAME_PATTERNS(R1, 완전 제외)와
+# 다르게 대안 전용으로만 둔다. "사당"은 일반 명사로 쓰지 않는다 - 실측
+# 데이터에 "국회의사당"(VE01, 어엿한 랜드마크)이 "사당"을 포함해 오탐이
+# 나는 것을 직접 확인했다 - 대신 구체적인 이름("의열사")만 쓴다.
+NAME_PATTERN_ALTERNATE_ONLY: list[str] = [
+    "기념탑", "충렬탑", "의용단", "의열사", "가옥", "고택", "생가", "문화회관", "경모궁지",
+]
+# "기념관"은 일괄 제외하지 않는다 - 안중근의사기념관·백범김구기념관처럼
+# VE07(박물관류)로 분류되고 Type1 사진이 있는 기념관은 실제 메인급
+# 랜드마크인 경우가 많아서다(실측 확인). 그 조건을 못 채우는 기념관만
+# 대안 전용으로 내린다.
+MEMORIAL_HALL_PATTERN = "기념관"
+
+
+def match_alternate_only_name_pattern(candidate: dict) -> str | None:
+    title = candidate["title"]
+    for pattern in NAME_PATTERN_ALTERNATE_ONLY:
+        if pattern in title:
+            return pattern
+    if MEMORIAL_HALL_PATTERN in title:
+        if candidate["lcls_systm2"] == "VE07" and is_type1_photo(candidate):
+            return None
+        return MEMORIAL_HALL_PATTERN
+    return None
+
+
+# 자연 대표지(NATURE 분류군: NA01~05, VE01, VE03) 거리 초과 예외 - 같은
+# 분류군 후보가 2km 이내에 2곳 이상 모이면("묶음") 신규 구역 제안으로
+# 돌리고 메인 자동 편입은 금지한다. 혼자면("단독") 기존처럼 거리 초과로
+# 대안 처리한다.
+NATURE_CLUSTER_MAX_DISTANCE_KM = 2.0
+NATURE_CLUSTER_MIN_SIZE = 2
+
+
+def compute_nature_distance_clusters(candidates: list[dict]) -> dict[str, dict]:
+    """candidates는 NATURE 분류군이면서 구역 배정 거리 조건을 못 채운
+    항목만 넘긴다. 반환: contentid -> {"cluster_id", "cluster_size", "members"}."""
+    ids = [c["contentid"] for c in candidates]
+    parent = {cid: cid for cid in ids}
+
+    def find(x: str) -> str:
+        while parent[x] != x:
+            x = parent[x]
+        return x
+
+    def union(a: str, b: str) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[ra] = rb
+
+    for i in range(len(candidates)):
+        a = candidates[i]
+        for j in range(i + 1, len(candidates)):
+            b = candidates[j]
+            if abs(a["latitude"] - b["latitude"]) > 0.02 or abs(a["longitude"] - b["longitude"]) > 0.02:
+                continue
+            distance_km = haversine_distance_km(a["latitude"], a["longitude"], b["latitude"], b["longitude"])
+            if distance_km <= NATURE_CLUSTER_MAX_DISTANCE_KM:
+                union(a["contentid"], b["contentid"])
+
+    members_by_root: dict[str, list[str]] = {}
+    for cid in ids:
+        members_by_root.setdefault(find(cid), []).append(cid)
+
+    result: dict[str, dict] = {}
+    for root, members in members_by_root.items():
+        sorted_members = sorted(members)
+        for cid in members:
+            result[cid] = {"cluster_id": root, "cluster_size": len(members), "members": sorted_members}
+    return result
+
+
+# 종교·공연장(HS03·VE06) 구역당 대표 1곳 메인 허용(옵션, 기본 True) - 공공
+# 누리 1유형 사진이 있는 후보 중 구역별 점수 최고 1곳만 "메인 불가" 분류
+# 규칙을 적용하지 않는다. 나머지는 기존처럼 RELIGION_PERFORMANCE_CAP_PER_
+# AREA(구역당 2곳)로 대안 전용 상한을 그대로 적용한다. 부산 보정 검증에서
+# 범어사·해동용궁사 같은 대표 사찰이 사람 판단으로는 메인인데 규칙상
+# 항상 대안으로 빠지는 것을 확인하고 옵션으로 추가했다 - 서울 raw의
+# 종교 분류는 전부 HS03/VE06이 아니라 HS01(역사유적, 메인 허용)이라 이
+# 옵션이 서울 결과에는 영향을 주지 않는다(직접 확인).
+def compute_religion_representative_ids(annotated: list[dict]) -> set[str]:
+    best_key_by_area: dict[str, tuple[int, str]] = {}
+    for item in annotated:
+        if item["lcls_systm2"] not in RELIGION_PERFORMANCE_CODES:
+            continue
+        if item["area"] is None or not is_type1_photo(item):
+            continue
+        key = (-item["score"], item["contentid"])
+        current = best_key_by_area.get(item["area"])
+        if current is None or key < current:
+            best_key_by_area[item["area"]] = key
+    return {contentid for (_, contentid) in best_key_by_area.values()}
+
+
 def match_name_pattern(title: str) -> str | None:
     for pattern in EXCLUDE_NAME_PATTERNS:
         if pattern in title:
@@ -448,16 +630,18 @@ def select_mains_and_alternates(
     centers: list[AreaCenter],
     distance_threshold_km: float,
     t: int,
+    allow_representative_religion_main: bool = True,
 ) -> SelectionOutcome:
     """R4(상한)+R5(거리)+R3(점수) 선별. survivors는 apply_r1_exclusions·
     apply_candidate_duplicate_exclusion을 통과한 후보들이다.
 
     1) 각 후보에 score/area 배정을 매긴다.
-    2) "메인 자격"(1유형 사진 + 메인 허용 분류 + 거리 조건 통과)인 후보만
-       놓고, 구역별 점수 내림차순 큐를 만들어 구역 이름 알파벳순으로
-       라운드로빈 - 전체/구역별/분류별 상한을 하나라도 넘기면 그 후보는
-       건너뛰고(메인에서 빠지고) 큐의 다음 후보로 넘어간다(그 구역 자리를
-       그냥 비우지 않는다).
+    2) "메인 자격"(1유형 사진 + 메인 허용 분류 + 거리 조건 통과 + 하위
+       시설·소형 갤러리·이름 패턴 아님)인 후보만 놓고, 구역별 점수
+       내림차순 큐를 만들어 구역 이름 알파벳순으로 라운드로빈 - 전체/
+       구역별/분류별 상한을 하나라도 넘기면 그 후보는 건너뛰고(메인에서
+       빠지고) 큐의 다음 후보로 넘어간다(그 구역 자리를 그냥 비우지
+       않는다).
     3) 메인이 되지 못한 모든 생존 후보(자격 미달 포함)는 대안 전용 후보
        풀로 간다. 종교·공연장(HS03·VE06)은 구역당 2곳으로 먼저 거르고,
        남은 전체를 점수순으로 대안 상한(1.4T)까지만 받는다.
@@ -483,22 +667,51 @@ def select_mains_and_alternates(
         }
         annotated.append(item)
 
+    sub_facility_parents = compute_sub_facility_parents(annotated, existing_places)
+    religion_representative_ids = (
+        compute_religion_representative_ids(annotated) if allow_representative_religion_main else set()
+    )
+    nature_distance_exceeded = [
+        item for item in annotated
+        if classification_cap_key(item["lcls_systm2"]) == "NATURE"
+        and item["area"] is not None
+        and not item["area_within_distance"]
+    ]
+    nature_clusters = compute_nature_distance_clusters(nature_distance_exceeded)
+
     def not_main_eligible_reason(item: dict) -> str | None:
         """메인 자격 미달 사유를 우선순위대로 하나만 돌려준다(결정 CSV
         "사유 코드" 열용). 자격을 다 채우면 None."""
         rule = item["classification_rule"]
+        if item["contentid"] in sub_facility_parents:
+            return "sub_facility_of_main"
+        if is_small_gallery(item["lcls_systm2"], item["title"]):
+            return "small_gallery_alternate_only"
+        name_pattern = match_alternate_only_name_pattern(item)
+        if name_pattern is not None:
+            return f"name_pattern_alternate_only:{name_pattern}"
         if not is_type1_photo(item):
             return "not_type1_photo"
         if not (rule and rule.main_allowed):
-            return "classification_main_not_allowed"
+            is_religion_representative = (
+                item["lcls_systm2"] in RELIGION_PERFORMANCE_CODES
+                and item["contentid"] in religion_representative_ids
+            )
+            if not is_religion_representative:
+                return "classification_main_not_allowed"
         if item["area"] is None:
             return "no_area_assigned"
         if not item["area_within_distance"]:
+            cluster = nature_clusters.get(item["contentid"])
+            if cluster and cluster["cluster_size"] >= NATURE_CLUSTER_MIN_SIZE:
+                return "new_area_cluster_candidate"
             return "distance_exceeded"
         return None
 
     for item in annotated:
         item["tier_reason"] = not_main_eligible_reason(item)
+        item["sub_facility_parent"] = sub_facility_parents.get(item["contentid"])
+        item["nature_cluster"] = nature_clusters.get(item["contentid"])
 
     main_eligible = [item for item in annotated if item["tier_reason"] is None]
     not_main_eligible = [item for item in annotated if item["tier_reason"] is not None]

@@ -59,6 +59,10 @@ def write_proposal_json(result: EngineResult, path: Path) -> None:
         "rule_version": result.rule_version,
         "mains": [r["place_data"] for r in result.mains],
         "alternates": [r["place_data"] for r in result.alternates],
+        "신규_구역_제안": {
+            "행정구역_기준": result.new_area_proposals,
+            "자연_대표지_묶음_기준": result.nature_cluster_proposals,
+        },
     }
     with open(path, "w", encoding="utf-8") as f:
         json.dump(proposal, f, ensure_ascii=False, indent=2)
@@ -116,6 +120,19 @@ def build_markdown_report(result: EngineResult) -> str:
     if result.new_area_proposals:
         for proposal in result.new_area_proposals:
             lines.append(f"- {proposal['administrative_area_name']}: {proposal['candidate_count']}곳 (예: {', '.join(proposal['sample_titles'][:5])})")
+    else:
+        lines.append("(없음)")
+    lines.append("")
+
+    lines.append("## 새 구역 제안(자연 대표지 묶음 - 2km 이내 2곳 이상, 메인 자동 편입 안 함)")
+    if result.nature_cluster_proposals:
+        for proposal in result.nature_cluster_proposals:
+            lines.append(
+                f"- 묶음 {proposal['cluster_id']}: {proposal['candidate_count']}곳, "
+                f"분류 {', '.join(proposal['classifications'])}, "
+                f"행정구역 {', '.join(proposal['administrative_area_names'])} "
+                f"(예: {', '.join(proposal['titles'][:5])})"
+            )
     else:
         lines.append("(없음)")
     lines.append("")

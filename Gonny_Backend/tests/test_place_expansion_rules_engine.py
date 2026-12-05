@@ -378,11 +378,28 @@ class TestSelectionRoundRobin:
         centers = [rules.AreaCenter(area="area_a", latitude=37.50, longitude=127.00)]
         outcome = rules.select_mains_and_alternates(
             survivors, existing_places=[], centers=centers, distance_threshold_km=50.0, t=108,
+            allow_representative_religion_main=False,
         )
-        assert len(outcome.mains) == 0  # HS03은 메인 불가
+        assert len(outcome.mains) == 0  # HS03은 메인 불가(대표 1곳 허용 옵션 꺼짐)
         assert len(outcome.alternates) == 2
         assert len(outcome.rejected) == 2
         assert all(r["exclusion_reason"] == "religion_performance_area_cap_exceeded" for r in outcome.rejected)
+
+    def test_religion_representative_main_allowed_by_default(self):
+        """구역당 대표 1곳(Type1 사진 + 점수 최고)은 메인 허용 옵션이
+        기본값(True)일 때 메인이 되고, 나머지는 기존처럼 구역당 2곳
+        대안 상한이 적용된다."""
+        survivors = [
+            make_candidate(contentid=f"r{i}", title=f"절{i}", latitude=37.50, longitude=127.00, lcls_systm2="HS03")
+            for i in range(4)
+        ]
+        centers = [rules.AreaCenter(area="area_a", latitude=37.50, longitude=127.00)]
+        outcome = rules.select_mains_and_alternates(
+            survivors, existing_places=[], centers=centers, distance_threshold_km=50.0, t=108,
+        )
+        assert [m["contentid"] for m in outcome.mains] == ["r0"]  # 동점이면 contentid 오름차순
+        assert len(outcome.alternates) == 2
+        assert len(outcome.rejected) == 1
 
     def test_alternate_cap_rejects_overflow(self):
         survivors = [
@@ -400,7 +417,10 @@ class TestSelectionRoundRobin:
         assert all(r["exclusion_reason"] == "alternate_cap_exceeded" for r in outcome.rejected)
 
     def test_not_main_eligible_candidate_goes_to_alternate_with_reason(self):
-        survivors = [make_candidate(contentid="1", lcls_systm2="HS03")]  # 메인 불가 분류
+        # EX01은 대표 1곳 예외가 없는 메인 불가 분류(체험·전시류)라서 쓴다
+        # - HS03/VE06은 대표 1곳 메인 허용 옵션(기본 True) 때문에 이 테스트
+        # 의도(메인 불가 -> 대안)와 안 맞게 된다.
+        survivors = [make_candidate(contentid="1", lcls_systm2="EX01")]
         centers = [rules.AreaCenter(area="jongno", latitude=37.573, longitude=126.979)]
         outcome = rules.select_mains_and_alternates(
             survivors, existing_places=[], centers=centers, distance_threshold_km=50.0, t=108,
@@ -408,6 +428,130 @@ class TestSelectionRoundRobin:
         assert outcome.mains == []
         assert len(outcome.alternates) == 1
         assert outcome.alternates[0]["tier_reason"] == "classification_main_not_allowed"
+
+
+# --- 선정 품질 개선 규칙(PR #186/#187 보정 검증 후속) ---------------------------
+
+
+class TestSubFacilityDemotion:
+    def test_candidate_is_sub_facility_of_existing_catalog_place(self):
+        parent = make_place(id="seoul-jongno-gbg", name="경복궁", area="jongno", latitude=37.5760, longitude=126.9767)
+        child = make_candidate(contentid="1", title="경복궁 별궁", latitude=37.5761, longitude=126.9768)
+        outcome = rules.select_mains_and_alternates(
+            [child], existing_places=[parent], centers=[rules.AreaCenter(area="jongno", latitude=37.5760, longitude=126.9767)],
+            distance_threshold_km=50.0, t=108,
+        )
+        assert outcome.mains == []
+        assert outcome.alternates[0]["tier_reason"] == "sub_facility_of_main"
+
+    def test_candidate_is_sub_facility_of_another_candidate(self):
+        parent = make_candidate(contentid="1", title="경희궁", latitude=37.5704, longitude=126.9685)
+        child = make_candidate(contentid="2", title="경희궁 숭정전", latitude=37.5705, longitude=126.9686)
+        outcome = rules.select_mains_and_alternates(
+            [parent, child], existing_places=[], centers=[rules.AreaCenter(area="jongno", latitude=37.5704, longitude=126.9685)],
+            distance_threshold_km=50.0, t=108,
+        )
+        assert [m["contentid"] for m in outcome.mains] == ["1"]
+        assert [a["contentid"] for a in outcome.alternates] == ["2"]
+        assert outcome.alternates[0]["tier_reason"] == "sub_facility_of_main"
+
+    def test_beyond_300m_is_not_sub_facility(self):
+        parent = make_candidate(contentid="1", title="경희궁", latitude=37.5704, longitude=126.9685)
+        far_child = make_candidate(contentid="2", title="경희궁 숭정전", latitude=37.58, longitude=126.98)
+        outcome = rules.select_mains_and_alternates(
+            [parent, far_child], existing_places=[],
+            centers=[rules.AreaCenter(area="jongno", latitude=37.5704, longitude=126.9685)],
+            distance_threshold_km=50.0, t=108,
+        )
+        assert {m["contentid"] for m in outcome.mains} == {"1", "2"}
+
+    def test_short_parent_name_not_used(self):
+        # 1글자 이름은 우연한 접두어 일치를 막기 위해 상위 시설로 안 본다.
+        parent = make_candidate(contentid="1", title="역", latitude=37.5704, longitude=126.9685)
+        child = make_candidate(contentid="2", title="역사박물관", latitude=37.5705, longitude=126.9686)
+        outcome = rules.select_mains_and_alternates(
+            [parent, child], existing_places=[],
+            centers=[rules.AreaCenter(area="jongno", latitude=37.5704, longitude=126.9685)],
+            distance_threshold_km=50.0, t=108,
+        )
+        assert {m["contentid"] for m in outcome.mains} == {"1", "2"}
+
+
+class TestSmallGallery:
+    def test_gallery_keyword_without_museum_is_alternate_only(self):
+        assert rules.is_small_gallery("VE07", "유엠갤러리") is True
+        assert rules.is_small_gallery("VE07", "대안공간 루프") is True
+
+    def test_museum_exception_keyword_keeps_main_allowed(self):
+        assert rules.is_small_gallery("VE07", "서울시립미술관") is False
+        assert rules.is_small_gallery("VE07", "국립중앙박물관") is False
+
+    def test_only_applies_to_ve07(self):
+        assert rules.is_small_gallery("HS01", "무슨갤러리") is False
+
+    def test_small_gallery_demoted_in_selection(self):
+        survivors = [make_candidate(contentid="1", title="유엠갤러리", lcls_systm2="VE07")]
+        centers = [rules.AreaCenter(area="jongno", latitude=37.573, longitude=126.979)]
+        outcome = rules.select_mains_and_alternates(
+            survivors, existing_places=[], centers=centers, distance_threshold_km=50.0, t=108,
+        )
+        assert outcome.mains == []
+        assert outcome.alternates[0]["tier_reason"] == "small_gallery_alternate_only"
+
+
+class TestAlternateOnlyNamePattern:
+    def test_matches_literal_patterns(self):
+        c = make_candidate(title="충렬탑(부산)", lcls_systm2="HS02")
+        assert rules.match_alternate_only_name_pattern(c) == "충렬탑"
+
+    def test_generic_sadang_word_is_not_a_pattern(self):
+        """"국회의사당"처럼 "사당"을 포함하는 멀쩡한 랜드마크가 있어
+        일반 명사 "사당"은 패턴으로 쓰지 않는다(실측 확인)."""
+        c = make_candidate(title="국회의사당", lcls_systm2="VE01")
+        assert rules.match_alternate_only_name_pattern(c) is None
+
+    def test_memorial_hall_allowed_when_ve07_and_type1_photo(self):
+        c = make_candidate(title="안중근의사기념관", lcls_systm2="VE07", raw={"cpyrhtDivCd": "Type1"})
+        assert rules.match_alternate_only_name_pattern(c) is None
+
+    def test_memorial_hall_blocked_without_type1_photo(self):
+        c = make_candidate(title="안중근의사기념관", lcls_systm2="VE07", raw={"cpyrhtDivCd": "Type3"})
+        assert rules.match_alternate_only_name_pattern(c) == "기념관"
+
+    def test_memorial_hall_blocked_when_not_ve07(self):
+        c = make_candidate(title="고촌이종근기념관", lcls_systm2="EX06", raw={"cpyrhtDivCd": "Type1"})
+        assert rules.match_alternate_only_name_pattern(c) == "기념관"
+
+
+class TestNatureDistanceClusterException:
+    def test_solo_nature_candidate_stays_distance_exceeded(self):
+        far = make_candidate(contentid="1", title="먼산", latitude=36.0, longitude=127.5, lcls_systm2="NA01")
+        centers = [rules.AreaCenter(area="jongno", latitude=37.573, longitude=126.979)]
+        outcome = rules.select_mains_and_alternates(
+            [far], existing_places=[], centers=centers, distance_threshold_km=3.0, t=108,
+        )
+        assert outcome.mains == []
+        assert outcome.alternates[0]["tier_reason"] == "distance_exceeded"
+
+    def test_clustered_nature_candidates_become_new_area_cluster_candidate(self):
+        a = make_candidate(contentid="1", title="먼산A", latitude=36.000, longitude=127.500, lcls_systm2="NA01")
+        b = make_candidate(contentid="2", title="먼산B", latitude=36.010, longitude=127.505, lcls_systm2="NA02")
+        centers = [rules.AreaCenter(area="jongno", latitude=37.573, longitude=126.979)]
+        outcome = rules.select_mains_and_alternates(
+            [a, b], existing_places=[], centers=centers, distance_threshold_km=3.0, t=108,
+        )
+        assert outcome.mains == []
+        reasons = {alt["contentid"]: alt["tier_reason"] for alt in outcome.alternates}
+        assert reasons == {"1": "new_area_cluster_candidate", "2": "new_area_cluster_candidate"}
+
+    def test_non_nature_classification_not_clustered(self):
+        # NATURE 그룹이 아니면(예: HS01) 거리 초과시 그대로 distance_exceeded.
+        far = make_candidate(contentid="1", title="먼절", latitude=36.0, longitude=127.5, lcls_systm2="HS01")
+        centers = [rules.AreaCenter(area="jongno", latitude=37.573, longitude=126.979)]
+        outcome = rules.select_mains_and_alternates(
+            [far], existing_places=[], centers=centers, distance_threshold_km=3.0, t=108,
+        )
+        assert outcome.alternates[0]["tier_reason"] == "distance_exceeded"
 
 
 # --- R6 필드 생성 ---------------------------------------------------------------

@@ -34,6 +34,7 @@ PRE_EXPANSION_CATALOG_GIT_PATH = "Gonny_Backend/app/data/destinations/busan.json
 
 MAIN_RECALL_THRESHOLD = 0.7
 FALSE_INCLUSION_THRESHOLD = 0.15
+PRECISION_STRICT_THRESHOLD = 0.8
 
 
 def load_pre_expansion_catalog() -> dict:
@@ -136,6 +137,38 @@ def run_calibration(raw_path: Path) -> dict:
     mismatches.sort(key=lambda m: m["contentid"])
     top_mismatches = mismatches[:20]
 
+    # 정밀도 중심 지표(엄격) - 기존 main_recall/false_inclusion_rate는 그대로
+    # 둔다(느슨한 기준, "대안으로라도 포함" 여부). 아래는 "엔진 메인"과
+    # "사람 메인"만 엄격하게 비교한다.
+    engine_main_ids = {cid for cid, tier in engine_tiers.items() if tier == "main"}
+    main_intersection = engine_main_ids & human_main_ids
+
+    precision_strict = (
+        len(main_intersection) / len(engine_main_ids) if engine_main_ids else None
+    )
+    recall_denominator = min(result.new_main_target, len(human_main_ids))
+    main_recall_capped = (
+        len(main_intersection) / recall_denominator if recall_denominator > 0 else None
+    )
+
+    false_inclusions = [
+        {
+            "contentid": cid,
+            "title": titles.get(cid, "?"),
+            "human_tier": ground_truth.get(cid, "excluded_or_no_human_data"),
+        }
+        for cid in sorted(engine_main_ids - human_main_ids)
+    ]
+    misses = [
+        {
+            "contentid": cid,
+            "title": titles.get(cid, "?"),
+            "engine_tier": engine_tiers.get(cid, "unknown"),
+            "reason_code": reasons.get(cid, "unknown"),
+        }
+        for cid in sorted(human_main_ids - engine_main_ids)
+    ]
+
     return {
         "total_candidates": len(titles),
         "human_main_count": len(human_main_ids),
@@ -155,6 +188,16 @@ def run_calibration(raw_path: Path) -> dict:
         "false_inclusion_meets_threshold": (false_inclusion_rate is not None and false_inclusion_rate <= FALSE_INCLUSION_THRESHOLD),
         "mismatch_count": len(mismatches),
         "top_mismatches": top_mismatches,
+        "precision_strict": precision_strict,
+        "precision_strict_meets_threshold": (
+            precision_strict is not None and precision_strict >= PRECISION_STRICT_THRESHOLD
+        ),
+        "main_recall_capped": main_recall_capped,
+        "main_recall_capped_denominator": recall_denominator,
+        "false_inclusion_count": len(false_inclusions),
+        "false_inclusions_top10": false_inclusions[:10],
+        "miss_count": len(misses),
+        "misses_top10": misses[:10],
     }
 
 

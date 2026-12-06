@@ -89,6 +89,51 @@ def build_reason_map(result: engine.EngineResult) -> dict[str, str]:
     return reason_map
 
 
+def compute_precision_metrics(
+    *,
+    engine_main_ids: set[str],
+    human_main_ids: set[str],
+    human_approved_ids: set[str],
+    new_main_target: int,
+) -> dict:
+    """정밀도·상한 대비 재현율 지표(요구사항 1) - run_calibration과 분리해
+    둬서 git/파일 접근 없이 단위 테스트할 수 있다.
+
+    - precision_strict_legacy_v1: 엔진 메인 중 사람 메인 비율(분모에 "사람
+      판정 없음" 항목도 섞인 옛 정의 - 과거 보고 비교용으로만 남긴다).
+    - precision_strict_v2(기본): "사람 판정이 있는"(human_approved_ids,
+      즉 사람이 명시적으로 main 또는 alternate로 판정한) 엔진 메인만 분모로
+      쓴다. "사람 판정 없음"으로 엔진 메인이 된 항목은 분모·분자 어디에도
+      넣지 않고 engine_main_no_human_data로만 돌려준다.
+    - main_recall_capped: (엔진 메인 ∩ 사람 메인) / min(신규 메인 목표,
+      사람 메인 수).
+    """
+    main_intersection = engine_main_ids & human_main_ids
+
+    precision_strict_legacy_v1 = (
+        len(main_intersection) / len(engine_main_ids) if engine_main_ids else None
+    )
+    recall_denominator = min(new_main_target, len(human_main_ids))
+    main_recall_capped = (
+        len(main_intersection) / recall_denominator if recall_denominator > 0 else None
+    )
+
+    engine_main_with_verdict = engine_main_ids & human_approved_ids
+    engine_main_no_human_data = engine_main_ids - human_approved_ids
+    precision_strict_v2 = (
+        len(engine_main_with_verdict & human_main_ids) / len(engine_main_with_verdict)
+        if engine_main_with_verdict else None
+    )
+
+    return {
+        "precision_strict_legacy_v1": precision_strict_legacy_v1,
+        "precision_strict_v2": precision_strict_v2,
+        "main_recall_capped": main_recall_capped,
+        "main_recall_capped_denominator": recall_denominator,
+        "engine_main_no_human_data": engine_main_no_human_data,
+    }
+
+
 def run_calibration(raw_path: Path) -> dict:
     raw_data = engine.load_raw_candidates(raw_path)
     pre_expansion_catalog = load_pre_expansion_catalog()
@@ -137,19 +182,17 @@ def run_calibration(raw_path: Path) -> dict:
     mismatches.sort(key=lambda m: m["contentid"])
     top_mismatches = mismatches[:20]
 
-    # 정밀도 중심 지표(엄격) - 기존 main_recall/false_inclusion_rate는 그대로
-    # 둔다(느슨한 기준, "대안으로라도 포함" 여부). 아래는 "엔진 메인"과
-    # "사람 메인"만 엄격하게 비교한다.
     engine_main_ids = {cid for cid, tier in engine_tiers.items() if tier == "main"}
-    main_intersection = engine_main_ids & human_main_ids
-
-    precision_strict = (
-        len(main_intersection) / len(engine_main_ids) if engine_main_ids else None
+    precision_metrics = compute_precision_metrics(
+        engine_main_ids=engine_main_ids,
+        human_main_ids=human_main_ids,
+        human_approved_ids=human_approved_ids,
+        new_main_target=result.new_main_target,
     )
-    recall_denominator = min(result.new_main_target, len(human_main_ids))
-    main_recall_capped = (
-        len(main_intersection) / recall_denominator if recall_denominator > 0 else None
-    )
+    precision_strict = precision_metrics["precision_strict_legacy_v1"]
+    precision_strict_v2 = precision_metrics["precision_strict_v2"]
+    main_recall_capped = precision_metrics["main_recall_capped"]
+    engine_main_no_human_data = precision_metrics["engine_main_no_human_data"]
 
     false_inclusions = [
         {
@@ -167,6 +210,10 @@ def run_calibration(raw_path: Path) -> dict:
             "reason_code": reasons.get(cid, "unknown"),
         }
         for cid in sorted(human_main_ids - engine_main_ids)
+    ]
+    no_human_data_mains = [
+        {"contentid": cid, "title": titles.get(cid, "?")}
+        for cid in sorted(engine_main_no_human_data)
     ]
 
     return {
@@ -188,12 +235,18 @@ def run_calibration(raw_path: Path) -> dict:
         "false_inclusion_meets_threshold": (false_inclusion_rate is not None and false_inclusion_rate <= FALSE_INCLUSION_THRESHOLD),
         "mismatch_count": len(mismatches),
         "top_mismatches": top_mismatches,
-        "precision_strict": precision_strict,
+        # 기본 지표(요구사항 1) - "사람 판정이 있는 항목"만 분모로 쓴 정밀도.
+        "precision_strict": precision_strict_v2,
         "precision_strict_meets_threshold": (
-            precision_strict is not None and precision_strict >= PRECISION_STRICT_THRESHOLD
+            precision_strict_v2 is not None and precision_strict_v2 >= PRECISION_STRICT_THRESHOLD
         ),
+        "no_human_data_main_count": len(no_human_data_mains),
+        "no_human_data_mains": no_human_data_mains,
+        # 레거시(v1) - "사람 판정 없음"까지 분모에 섞인 옛 정의. 과거 보고와
+        # 비교할 때만 참고한다.
+        "precision_strict_legacy_v1": precision_strict,
         "main_recall_capped": main_recall_capped,
-        "main_recall_capped_denominator": recall_denominator,
+        "main_recall_capped_denominator": precision_metrics["main_recall_capped_denominator"],
         "false_inclusion_count": len(false_inclusions),
         "false_inclusions_top10": false_inclusions[:10],
         "miss_count": len(misses),

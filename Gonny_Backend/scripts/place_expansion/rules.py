@@ -68,6 +68,20 @@ SUB_FACILITY_DISTANCE_M = 300.0
 SUB_FACILITY_MIN_PARENT_NAME_LENGTH = 2
 
 
+# 접두어+거리는 맞아도 접미 부분이 독자적인 명소 이름(거리·시장·마을 등)
+# 이면 "하위 시설"로 보지 않는다 - "국제시장 젊음의거리"(국제시장의 하위
+# 시설이 아니라 그 옆의 독립된 번화가 이름)가 오탐되는 것을 실측으로
+# 확인했다. "궁/전/당/각/문/관" 같은 건물 단위 접미(경희궁 숭정전 등)나
+# 상위 시설 이름 뒤에 단일 건물명만 붙는 형태(덕수궁 돈덕전 등)는 이
+# 목록에 없으므로 그대로 하위 시설로 남는다(과적합 방지 - 요구사항에 없는
+# 접미사까지 임의로 추가하지 않았다).
+SUB_FACILITY_INDEPENDENT_LANDMARK_SUFFIXES = ["거리", "길", "골목", "시장", "광장", "마을", "단지"]
+
+
+def is_independent_landmark_name(normalized_name: str) -> bool:
+    return any(normalized_name.endswith(suffix) for suffix in SUB_FACILITY_INDEPENDENT_LANDMARK_SUFFIXES)
+
+
 def find_sub_facility_parent(
     item_contentid: str,
     normalized_name: str,
@@ -78,6 +92,8 @@ def find_sub_facility_parent(
     """parent_pool: (식별자, 정규화이름, 위도, 경도) 목록. 일치하는 상위
     시설이 여럿이면 가장 긴(구체적인) 이름을, 길이가 같으면 식별자
     오름차순을 택한다(결정성)."""
+    if is_independent_landmark_name(normalized_name):
+        return None
     best: tuple[str, str] | None = None
     for parent_id, parent_name, parent_lat, parent_lng in parent_pool:
         if parent_id == item_contentid or len(parent_name) < SUB_FACILITY_MIN_PARENT_NAME_LENGTH:
@@ -156,6 +172,34 @@ NAME_PATTERN_ALTERNATE_ONLY: list[str] = [
 # 대안 전용으로 내린다.
 MEMORIAL_HALL_PATTERN = "기념관"
 
+# 이름 "끝" 기준 패턴(요구사항 3: "오탐 방지를 위해 패턴은 이름 끝/단어
+# 경계 기준으로 구현") - 위 NAME_PATTERN_ALTERNATE_ONLY(부분 일치)와 달리
+# 끝에 붙은 "(부산)" 같은 꼬리표는 떼고 비교한다.
+_TRAILING_BRACKET_TAG_PATTERN = re.compile(r"[\(\[\{（［｛][^\(\[\{（［｛]*?[\)\]\}）］｝]\s*$")
+
+
+def strip_trailing_bracket_tag(title: str) -> str:
+    return _TRAILING_BRACKET_TAG_PATTERN.sub("", title).strip()
+
+
+# 조각상·동상류 - "백마고지 3용사의 상"·"유관순열사상" 실측 확인. "상" 한
+# 글자만 보면 오탐이 흔해 실제 쓰이는 전체 접미사만 끝 기준으로 본다.
+STATUE_NAME_SUFFIXES = ["의 상", "사의 상", "열사상", "동상"]
+# 스케이트장류·상가류 - 레저 시설/상가라 관광 메인감이 아니다("롯데월드
+# 아이스링크"·"세운전자상가" 등 실측 확인).
+RINK_AND_MARKET_SUFFIXES = ["아이스링크", "스케이트장", "전자상가"]
+# 둘레길 전체가 아니라 그 중 한 구간 표기("2코스 2구간")일 때만 잡는다.
+TRAIL_SEGMENT_PATTERN = re.compile(r"\d+코스\s*\d+구간$")
+# 소형 사찰류(선원·암자·정사) - 대개 소규모 부속 시설이라 "대표 사찰"급이
+# 아니다("옥련선원" 등 실측 확인, 전부 HS03). compute_religion_
+# representative_ids도 이 목록으로 대표 예외 대상에서 제외한다(요구사항4).
+SMALL_TEMPLE_SUFFIXES = ["선원", "암자", "정사"]
+
+
+def is_small_temple(title: str) -> bool:
+    end_trimmed = strip_trailing_bracket_tag(title)
+    return any(end_trimmed.endswith(suffix) for suffix in SMALL_TEMPLE_SUFFIXES)
+
 
 def match_alternate_only_name_pattern(candidate: dict) -> str | None:
     title = candidate["title"]
@@ -166,6 +210,18 @@ def match_alternate_only_name_pattern(candidate: dict) -> str | None:
         if candidate["lcls_systm2"] == "VE07" and is_type1_photo(candidate):
             return None
         return MEMORIAL_HALL_PATTERN
+    end_trimmed = strip_trailing_bracket_tag(title)
+    for suffix in STATUE_NAME_SUFFIXES:
+        if end_trimmed.endswith(suffix):
+            return suffix
+    for suffix in RINK_AND_MARKET_SUFFIXES:
+        if end_trimmed.endswith(suffix):
+            return suffix
+    if TRAIL_SEGMENT_PATTERN.search(end_trimmed):
+        return "N코스 N구간"
+    for suffix in SMALL_TEMPLE_SUFFIXES:
+        if end_trimmed.endswith(suffix):
+            return suffix
     return None
 
 
@@ -217,18 +273,24 @@ def compute_nature_distance_clusters(candidates: list[dict]) -> dict[str, dict]:
 
 # 종교·공연장(HS03·VE06) 구역당 대표 1곳 메인 허용(옵션, 기본 True) - 공공
 # 누리 1유형 사진이 있는 후보 중 구역별 점수 최고 1곳만 "메인 불가" 분류
-# 규칙을 적용하지 않는다. 나머지는 기존처럼 RELIGION_PERFORMANCE_CAP_PER_
-# AREA(구역당 2곳)로 대안 전용 상한을 그대로 적용한다. 부산 보정 검증에서
-# 범어사·해동용궁사 같은 대표 사찰이 사람 판단으로는 메인인데 규칙상
-# 항상 대안으로 빠지는 것을 확인하고 옵션으로 추가했다 - 서울 raw의
-# 종교 분류는 전부 HS03/VE06이 아니라 HS01(역사유적, 메인 허용)이라 이
-# 옵션이 서울 결과에는 영향을 주지 않는다(직접 확인).
+# 규칙(및 거리 조건, 2026.12.06 추가 - 범어사가 분류 예외는 받고도 거리
+# 조건에서 다시 떨어지던 문제)을 적용하지 않는다. 소형 사찰류(선원·암자·
+# 정사)는 대표 후보 풀에서 제외한다("옥련선원"이 단순 동점 1순위라는
+# 이유만으로 구역 대표가 되어, 정작 그 구역의 더 대표성 있는 종교시설이
+# 예외를 못 받던 문제 - 실측 확인). 나머지는 기존처럼 RELIGION_
+# PERFORMANCE_CAP_PER_AREA(구역당 2곳)로 대안 전용 상한을 그대로 적용한다.
+# 부산 보정 검증에서 범어사·해동용궁사 같은 대표 사찰이 사람 판단으로는
+# 메인인데 규칙상 항상 대안으로 빠지는 것을 확인하고 옵션으로 추가했다 -
+# 서울 raw의 종교 분류는 전부 HS03/VE06이 아니라 HS01(역사유적, 메인
+# 허용)이라 이 옵션이 서울 결과에는 영향을 주지 않는다(직접 확인).
 def compute_religion_representative_ids(annotated: list[dict]) -> set[str]:
     best_key_by_area: dict[str, tuple[int, str]] = {}
     for item in annotated:
         if item["lcls_systm2"] not in RELIGION_PERFORMANCE_CODES:
             continue
         if item["area"] is None or not is_type1_photo(item):
+            continue
+        if is_small_temple(item["title"]):
             continue
         key = (-item["score"], item["contentid"])
         current = best_key_by_area.get(item["area"])
@@ -692,16 +754,20 @@ def select_mains_and_alternates(
             return f"name_pattern_alternate_only:{name_pattern}"
         if not is_type1_photo(item):
             return "not_type1_photo"
-        if not (rule and rule.main_allowed):
-            is_religion_representative = (
-                item["lcls_systm2"] in RELIGION_PERFORMANCE_CODES
-                and item["contentid"] in religion_representative_ids
-            )
-            if not is_religion_representative:
-                return "classification_main_not_allowed"
+        is_religion_representative = (
+            item["lcls_systm2"] in RELIGION_PERFORMANCE_CODES
+            and item["contentid"] in religion_representative_ids
+        )
+        if not (rule and rule.main_allowed) and not is_religion_representative:
+            return "classification_main_not_allowed"
         if item["area"] is None:
             return "no_area_assigned"
         if not item["area_within_distance"]:
+            # 대표 사찰·공연장 예외(요구사항4) - 분류 조건뿐 아니라 거리
+            # 조건도 통과시킨다. 범어사(부산)가 분류 예외는 받고도 거리
+            # 조건에서 다시 대안으로 떨어지던 문제를 고친다.
+            if is_religion_representative:
+                return None
             cluster = nature_clusters.get(item["contentid"])
             if cluster and cluster["cluster_size"] >= NATURE_CLUSTER_MIN_SIZE:
                 return "new_area_cluster_candidate"

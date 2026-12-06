@@ -569,6 +569,19 @@ class TestAlternateOnlyNamePattern:
         assert rules.match_alternate_only_name_pattern(make_candidate(title="테스트암자", lcls_systm2="HS03")) == "암자"
         assert rules.match_alternate_only_name_pattern(make_candidate(title="내원정사", lcls_systm2="HS03")) == "정사"
 
+    def test_memorial_structure_suffix_matches(self):
+        assert rules.match_alternate_only_name_pattern(make_candidate(title="한국유림독립운동파리장서비")) == "비"
+        assert rules.match_alternate_only_name_pattern(make_candidate(title="불굴의 기념비")) == "기념비"
+        assert rules.match_alternate_only_name_pattern(make_candidate(title="호국추모비")) == "추모비"
+        assert rules.match_alternate_only_name_pattern(make_candidate(title="평화의 탑")) == "탑"
+
+    def test_memorial_structure_suffix_does_not_match_prefix_or_middle(self):
+        # "비"가 접두·중간에 오는 실제 지명은 끝 기준(endswith)이라 애초에
+        # 걸리지 않는다 - 단어 경계를 별도로 구현할 필요가 없다.
+        assert rules.match_alternate_only_name_pattern(make_candidate(title="비원")) is None
+        assert rules.match_alternate_only_name_pattern(make_candidate(title="비봉산")) is None
+        assert rules.match_alternate_only_name_pattern(make_candidate(title="비석골마을")) is None
+
 
 class TestReligionRepresentativeDistanceException:
     def test_representative_bypasses_distance_too(self):
@@ -629,6 +642,51 @@ class TestNatureDistanceClusterException:
             [far], existing_places=[], centers=centers, distance_threshold_km=3.0, t=108,
         )
         assert outcome.alternates[0]["tier_reason"] == "distance_exceeded"
+
+    def test_cross_admin_area_candidates_are_not_clustered_together(self):
+        # 2026.12.06: 거리상 가깝지만 행정구역이 다르면(실측: 노원구 근처의
+        # 중랑구 "봉화산") 같은 묶음으로 union되지 않는다 - 각자 자기
+        # 행정구역 안에서(동반이 없으면 "단독") 평가된다.
+        a = make_candidate(
+            contentid="1", title="먼산A", latitude=36.000, longitude=127.500,
+            lcls_systm2="NA01", addr1="서울특별시 노원구 테스트로 1",
+        )
+        b = make_candidate(
+            contentid="2", title="먼산B", latitude=36.001, longitude=127.501,
+            lcls_systm2="NA01", addr1="서울특별시 중랑구 테스트로 1",
+        )
+        centers = [rules.AreaCenter(area="jongno", latitude=37.573, longitude=126.979)]
+        outcome = rules.select_mains_and_alternates(
+            [a, b], existing_places=[], centers=centers, distance_threshold_km=3.0, t=108,
+        )
+        reasons = {alt["contentid"]: alt["tier_reason"] for alt in outcome.alternates}
+        assert reasons == {"1": "distance_exceeded", "2": "distance_exceeded"}
+
+    def test_admin_area_split_does_not_duplicate_or_lose_candidates(self):
+        # 행정구역이 다른 후보를 묶음에서 뺀 뒤에도 후보 전체 수는 그대로
+        # 보존되고(중복·누락 없음), 같은 행정구역 후보끼리는 그대로 묶인다.
+        a = make_candidate(
+            contentid="1", title="먼산A", latitude=36.000, longitude=127.500,
+            lcls_systm2="NA01", addr1="서울특별시 노원구 테스트로 1",
+        )
+        b = make_candidate(
+            contentid="2", title="먼산B", latitude=36.001, longitude=127.501,
+            lcls_systm2="NA01", addr1="서울특별시 노원구 테스트로 2",
+        )
+        c = make_candidate(
+            contentid="3", title="먼산C", latitude=36.002, longitude=127.502,
+            lcls_systm2="NA01", addr1="서울특별시 중랑구 테스트로 1",
+        )
+        centers = [rules.AreaCenter(area="jongno", latitude=37.573, longitude=126.979)]
+        outcome = rules.select_mains_and_alternates(
+            [a, b, c], existing_places=[], centers=centers, distance_threshold_km=3.0, t=108,
+        )
+        all_ids = {alt["contentid"] for alt in outcome.alternates} | {m["contentid"] for m in outcome.mains}
+        assert all_ids == {"1", "2", "3"}
+        reasons = {alt["contentid"]: alt["tier_reason"] for alt in outcome.alternates}
+        assert reasons["1"] == "new_area_cluster_candidate"
+        assert reasons["2"] == "new_area_cluster_candidate"
+        assert reasons["3"] == "distance_exceeded"
 
 
 # --- R6 필드 생성 ---------------------------------------------------------------
@@ -824,53 +882,92 @@ class TestNatureClusterAdoption:
         base.update(overrides)
         return base
 
-    def test_adopted_by_candidate_count(self):
-        adopted, reasons = engine.decide_nature_cluster_adoption(self._proposal(candidate_count=8), min_candidates=8)
-        assert adopted is True
-        assert "candidate_count>=8" in reasons
+    def test_count_alone_is_not_enough_even_when_strong(self):
+        # 2026.12.06: 후보 수만 많아도(예전 "단독 채택" 기준이었던 8 이상)
+        # 자연 대표지·상위 점수 조건이 전혀 없으면 더 이상 채택되지 않는다
+        # - 세 조건의 OR가 아니라 "후보 수"는 항상 있어야 하는 필수(AND)
+        # 조건으로 바꾸고, 나머지 둘 중 하나를 추가로 요구한다.
+        proposal = self._proposal(candidate_count=8, classifications=["VE03"], top_score_count=0)
+        adopted, reasons = engine.decide_nature_cluster_adoption(proposal, min_candidates=4)
+        assert adopted is False
+        assert "candidate_count>=4" in reasons
+        assert "candidate_count>=strong(8)" in reasons
 
-    def test_adopted_by_nature_landmark_present(self):
-        proposal = self._proposal(classifications=["NA01", "VE03"])
-        adopted, reasons = engine.decide_nature_cluster_adoption(proposal, min_candidates=8)
-        assert adopted is True
+    def test_nature_landmark_alone_without_enough_candidates_is_not_adopted(self):
+        # 후보 1곳 + 자연 대표지 포함만으로는 채택되지 않는다(서울 재실행에서
+        # 은평구 1곳짜리 묶음까지 채택됐던 문제).
+        proposal = self._proposal(
+            candidate_count=1, classifications=["NA01"], top_score_count=1,
+            item_summaries=[{"contentid": "1", "title": "A", "lcls_systm2": "NA01", "score": 8, "administrative_area_name": "강서구"}],
+        )
+        adopted, reasons = engine.decide_nature_cluster_adoption(proposal, min_candidates=4)
+        assert adopted is False
         assert "nature_landmark_present" in reasons
+        assert "candidate_count>=4" not in reasons
+
+    def test_boundary_count_4_with_nature_landmark_is_adopted(self):
+        proposal = self._proposal(candidate_count=4, classifications=["NA01", "VE03"])
+        adopted, reasons = engine.decide_nature_cluster_adoption(proposal, min_candidates=4)
+        assert adopted is True
+        assert "candidate_count>=4" in reasons
+        assert "nature_landmark_present" in reasons
+
+    def test_boundary_count_3_is_not_adopted_even_with_nature_landmark(self):
+        proposal = self._proposal(candidate_count=3, classifications=["NA01"])
+        adopted, reasons = engine.decide_nature_cluster_adoption(proposal, min_candidates=4)
+        assert adopted is False
+
+    def test_adopted_by_top_score_count_when_candidate_count_sufficient(self):
+        proposal = self._proposal(candidate_count=4, top_score_count=3)
+        adopted, reasons = engine.decide_nature_cluster_adoption(proposal, min_candidates=4)
+        assert adopted is True
+        assert "top_score_count>=3" in reasons
 
     def test_ve01_ve03_alone_is_not_a_landmark(self):
         # VE01(전망대)·VE03(도심공원)만 있으면 "자연 대표지 포함" 조건은
         # 만족하지 않는다(§6 매핑표 주석 - 소규모 도심 시설로 본다).
-        proposal = self._proposal(classifications=["VE01", "VE03"])
-        adopted, reasons = engine.decide_nature_cluster_adoption(proposal, min_candidates=8)
+        proposal = self._proposal(candidate_count=4, classifications=["VE01", "VE03"])
+        adopted, reasons = engine.decide_nature_cluster_adoption(proposal, min_candidates=4)
         assert adopted is False
-        assert reasons == []
-
-    def test_adopted_by_top_score_count(self):
-        proposal = self._proposal(top_score_count=3)
-        adopted, reasons = engine.decide_nature_cluster_adoption(proposal, min_candidates=8)
-        assert adopted is True
-        assert "top_score_count>=3" in reasons
+        assert "nature_landmark_present" not in reasons
 
     def test_not_adopted_when_no_condition_met(self):
-        adopted, reasons = engine.decide_nature_cluster_adoption(self._proposal(), min_candidates=8)
+        adopted, reasons = engine.decide_nature_cluster_adoption(self._proposal(), min_candidates=4)
         assert adopted is False
         assert reasons == []
 
+    def test_pending_reasons_when_count_insufficient(self):
+        proposal = self._proposal(candidate_count=2, classifications=["NA01"])
+        pending = engine.describe_pending_adoption_reasons(proposal, min_candidates=4)
+        assert "candidate_count<4" in pending
+
+    def test_pending_reasons_when_quality_signal_missing(self):
+        proposal = self._proposal(candidate_count=10, classifications=["VE03"], top_score_count=0)
+        pending = engine.describe_pending_adoption_reasons(proposal, min_candidates=4)
+        assert pending == ["nature_landmark_absent_and_top_score_count<3"]
+
+    def test_pending_reasons_empty_when_adopted(self):
+        proposal = self._proposal(candidate_count=4, classifications=["NA01"])
+        pending = engine.describe_pending_adoption_reasons(proposal, min_candidates=4)
+        assert pending == []
+
     def test_area_slug_generated_and_unique_on_collision(self):
-        proposal = self._proposal(candidate_count=8)
+        proposal = self._proposal(candidate_count=4, classifications=["NA01"])
         centers = [rules.AreaCenter(area="gangseo", latitude=37.5, longitude=126.8)]
-        new_areas = engine.compute_new_area_adoptions([proposal], centers, min_candidates=8, main_has_slack=False)
+        new_areas = engine.compute_new_area_adoptions([proposal], centers, min_candidates=4, main_has_slack=False)
         assert len(new_areas) == 1
         # "강서구" -> "gangseo"인데 이미 기존 구역 이름이라 접미 번호가 붙는다.
         assert new_areas[0]["area_slug"] == "gangseo2"
         assert new_areas[0]["recommended_tier"] == "alternate"
-        assert new_areas[0]["candidate_count"] == 8
+        assert new_areas[0]["candidate_count"] == 4
 
     def test_recommended_tier_reflects_main_slack(self):
-        proposal = self._proposal(candidate_count=8)
-        new_areas = engine.compute_new_area_adoptions([proposal], centers=[], min_candidates=8, main_has_slack=True)
+        proposal = self._proposal(candidate_count=4, classifications=["NA01"])
+        new_areas = engine.compute_new_area_adoptions([proposal], centers=[], min_candidates=4, main_has_slack=True)
         assert new_areas[0]["recommended_tier"] == "main_if_slack"
 
     def test_non_adopted_cluster_produces_no_new_area(self):
-        new_areas = engine.compute_new_area_adoptions([self._proposal()], centers=[], min_candidates=8, main_has_slack=False)
+        new_areas = engine.compute_new_area_adoptions([self._proposal()], centers=[], min_candidates=4, main_has_slack=False)
         assert new_areas == []
 
 

@@ -61,8 +61,9 @@ def write_proposal_json(result: EngineResult, path: Path) -> None:
         "alternates": [r["place_data"] for r in result.alternates],
         "신규_구역_제안": {
             "행정구역_기준": result.new_area_proposals,
-            "자연_대표지_묶음_기준": result.nature_cluster_proposals,
+            "자연_대표지_묶음_기준(미채택)": result.nature_cluster_proposals,
         },
+        "new_areas": result.new_areas,
     }
     with open(path, "w", encoding="utf-8") as f:
         json.dump(proposal, f, ensure_ascii=False, indent=2)
@@ -124,7 +125,20 @@ def build_markdown_report(result: EngineResult) -> str:
         lines.append("(없음)")
     lines.append("")
 
-    lines.append("## 새 구역 제안(자연 대표지 묶음 - 2km 이내 2곳 이상, 메인 자동 편입 안 함)")
+    lines.append("## 신규 구역 자동 승인(new_area_adopted, 메인 자동 편입 안 함)")
+    if result.new_areas:
+        for area in result.new_areas:
+            sample_titles = ", ".join(c["title"] for c in area["candidates"][:5])
+            lines.append(
+                f"- {area['area_slug']}({area['administrative_area_name']}): "
+                f"{area['candidate_count']}곳, 채택 사유 {', '.join(area['adoption_reasons'])}, "
+                f"반영 티어 추천 {area['recommended_tier']} (예: {sample_titles})"
+            )
+    else:
+        lines.append("(없음)")
+    lines.append("")
+
+    lines.append("## 새 구역 제안(자연 대표지 묶음 - 2km 이내 2곳 이상이지만 아직 채택 기준 미달)")
     if result.nature_cluster_proposals:
         for proposal in result.nature_cluster_proposals:
             lines.append(

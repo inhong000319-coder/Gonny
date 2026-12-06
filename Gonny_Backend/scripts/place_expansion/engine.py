@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import random
 import re
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -16,6 +17,7 @@ from app.domains.destination_catalog.schemas import ALTERNATE_TIER, PlaceData
 
 from . import rules
 from .city_config import CityConfig, get_city_config
+from .romanize import romanize_area_slug, unique_area_slug
 
 RULE_VERSION = "place_expansion_rules_v1_20261204"
 
@@ -32,6 +34,18 @@ NEW_AREA_MIN_CANDIDATES = 8
 RANDOM_SAMPLE_SIZE = 20
 RANDOM_SAMPLE_SEED = 42
 WEIRD_NAME_MAX_LENGTH = 60
+
+# 자연 대표지 묶음 신규 구역 자동 채택(요구사항 5) 기준.
+# "자연 대표지"는 NA01~05(산·숲·해안·생태)만 - VE01(전망대)·VE03(도심공원)
+# 은 같은 NATURE 상한 그룹이지만 §6 매핑표 주석이 밝힌 대로 "경치 감상·
+# 휴식" 성격의 소규모 도심 시설이라 "대표지"로 보지 않는다(판단 근거,
+# 보고서에 명시).
+NATURE_LANDMARK_CODES = frozenset({"NA01", "NA02", "NA03", "NA04", "NA05"})
+# "상위 점수 후보" 기준선 - Type1 사진(+6) + NATURE 분류 가중치(+2)만 더한
+# 기본값(8점). 이 기준을 넘으려면 최소 Type1 사진이 있어야 한다(요구사항에
+# 정확한 수치가 없어 이 엔진이 고른 값 - 보고서에 명시).
+NATURE_CLUSTER_TOP_SCORE_THRESHOLD = 8
+NATURE_CLUSTER_TOP_SCORE_MIN_COUNT = 3
 
 
 @dataclass
@@ -71,6 +85,7 @@ class EngineResult:
     centers: list[rules.AreaCenter]
     new_area_proposals: list[dict]
     nature_cluster_proposals: list[dict]
+    new_areas: list[dict]
     random_sample: list[dict]
     vocabulary: dict[str, set[str]]
 
@@ -306,6 +321,20 @@ def compute_nature_cluster_proposals(annotated: list[dict]) -> list[dict]:
     proposals = []
     for cluster_id, items in sorted(by_cluster.items()):
         items_sorted = sorted(items, key=lambda i: i["contentid"])
+        top_score_count = sum(1 for i in items_sorted if i["score"] >= NATURE_CLUSTER_TOP_SCORE_THRESHOLD)
+        # JSON으로 그대로 내보낼 수 있게(proposal.json) 원본 후보 dict가 아닌
+        # 필요한 필드만 뽑은 요약을 담는다 - 원본에는 classification_rule
+        # (dataclass) 등 JSON으로 직렬화할 수 없는 값이 섞여 있다.
+        item_summaries = [
+            {
+                "contentid": i["contentid"],
+                "title": i["title"],
+                "lcls_systm2": i["lcls_systm2"],
+                "score": i["score"],
+                "administrative_area_name": i["administrative_area_name"],
+            }
+            for i in items_sorted
+        ]
         proposals.append({
             "cluster_id": cluster_id,
             "candidate_count": len(items_sorted),
@@ -314,8 +343,57 @@ def compute_nature_cluster_proposals(annotated: list[dict]) -> list[dict]:
             "centroid_latitude": sum(i["latitude"] for i in items_sorted) / len(items_sorted),
             "centroid_longitude": sum(i["longitude"] for i in items_sorted) / len(items_sorted),
             "titles": [i["title"] for i in items_sorted],
+            "top_score_count": top_score_count,
+            "item_summaries": item_summaries,
         })
     return proposals
+
+
+def decide_nature_cluster_adoption(proposal: dict, min_candidates: int) -> tuple[bool, list[str]]:
+    """요구사항 5 - (a) 후보 수 >= min_candidates, (b) 자연 대표지(NA01~05)
+    포함, (c) 상위 점수 후보 3곳 이상 중 하나라도 만족하면 채택한다."""
+    reasons = []
+    if proposal["candidate_count"] >= min_candidates:
+        reasons.append(f"candidate_count>={min_candidates}")
+    if any(code in NATURE_LANDMARK_CODES for code in proposal["classifications"]):
+        reasons.append("nature_landmark_present")
+    if proposal["top_score_count"] >= NATURE_CLUSTER_TOP_SCORE_MIN_COUNT:
+        reasons.append(f"top_score_count>={NATURE_CLUSTER_TOP_SCORE_MIN_COUNT}")
+    return (len(reasons) > 0, reasons)
+
+
+def compute_new_area_adoptions(
+    cluster_proposals: list[dict],
+    centers: list[rules.AreaCenter],
+    min_candidates: int,
+    main_has_slack: bool,
+) -> list[dict]:
+    """채택된(요구사항 5) 자연 대표지 묶음마다 구역 슬러그·중심 좌표·후보
+    목록·반영 티어 추천을 만든다. destinations/*.json은 건드리지 않는다 -
+    이 결과는 proposal.json의 new_areas 섹션에만 기록한다."""
+    existing_slugs = {center.area for center in centers}
+    recommended_tier = "main_if_slack" if main_has_slack else "alternate"
+    new_areas = []
+    for proposal in cluster_proposals:
+        adopted, reasons = decide_nature_cluster_adoption(proposal, min_candidates)
+        if not adopted:
+            continue
+        area_name_counts = Counter(i["administrative_area_name"] for i in proposal["item_summaries"])
+        dominant_area_name = sorted(area_name_counts.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+        base_slug = romanize_area_slug(dominant_area_name, rules.GU_SUFFIXES)
+        slug = unique_area_slug(base_slug, existing_slugs)
+        existing_slugs.add(slug)
+        new_areas.append({
+            "area_slug": slug,
+            "administrative_area_name": dominant_area_name,
+            "adoption_reasons": reasons,
+            "centroid_latitude": proposal["centroid_latitude"],
+            "centroid_longitude": proposal["centroid_longitude"],
+            "candidate_count": proposal["candidate_count"],
+            "candidates": proposal["item_summaries"],
+            "recommended_tier": recommended_tier,
+        })
+    return new_areas
 
 
 def compute_random_sample(annotated: list[dict], size: int = RANDOM_SAMPLE_SIZE, seed: int = RANDOM_SAMPLE_SEED) -> list[dict]:
@@ -418,6 +496,28 @@ def run_engine(
     annotated_all += [{**r, "final_tier": "alternate"} for r in alternate_records]
     annotated_all += [{**r, "final_tier": "excluded"} for r in rejected_records]
 
+    # 요구사항 5 - 자연 대표지 묶음 신규 구역 자동 채택. destinations/*.json은
+    # 바꾸지 않는다(제안 기록까지만) - 채택된 묶음의 구성원만 decisions.csv/
+    # 보고서에 보이는 tier_reason을 "new_area_cluster_candidate"에서
+    # "new_area_adopted"로 바꿔 채택 여부를 드러낸다(여전히 대안 풀 - 실제
+    # 메인 승격은 하지 않는다). 채택 여부 판정이 끝나면 annotated_all을 다시
+    # 만들어 nature_cluster_proposals·무작위 표본에도 relabel 결과가 보이게
+    # 한다 - 그 결과 nature_cluster_proposals에는 "아직 채택 안 된" 묶음만
+    # 남고, 채택된 묶음은 new_areas에서만 보인다(중복 표기 방지).
+    cluster_proposals = compute_nature_cluster_proposals(annotated_all)
+    main_has_slack = len(main_records) < new_main_target
+    new_areas = compute_new_area_adoptions(
+        cluster_proposals, centers, city_config.new_area_cluster_min_candidates, main_has_slack
+    )
+    adopted_contentids = {c["contentid"] for area in new_areas for c in area["candidates"]}
+    for record in alternate_records + rejected_records:
+        if record.get("tier_reason") == "new_area_cluster_candidate" and record["contentid"] in adopted_contentids:
+            record["tier_reason"] = "new_area_adopted"
+
+    annotated_all = [{**r, "final_tier": "main"} for r in main_records]
+    annotated_all += [{**r, "final_tier": "alternate"} for r in alternate_records]
+    annotated_all += [{**r, "final_tier": "excluded"} for r in rejected_records]
+
     overrides_applied = {
         "force_include": sorted(
             c["contentid"] for c in r1_result.survivors if c["contentid"] in overrides.force_include
@@ -446,6 +546,7 @@ def run_engine(
         centers=centers,
         new_area_proposals=compute_new_area_proposals(annotated_all),
         nature_cluster_proposals=compute_nature_cluster_proposals(annotated_all),
+        new_areas=new_areas,
         random_sample=compute_random_sample(annotated_all),
         vocabulary=vocabulary,
     )

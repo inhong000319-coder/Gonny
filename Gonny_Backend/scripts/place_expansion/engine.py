@@ -46,6 +46,12 @@ NATURE_LANDMARK_CODES = frozenset({"NA01", "NA02", "NA03", "NA04", "NA05"})
 # 정확한 수치가 없어 이 엔진이 고른 값 - 보고서에 명시).
 NATURE_CLUSTER_TOP_SCORE_THRESHOLD = 8
 NATURE_CLUSTER_TOP_SCORE_MIN_COUNT = 3
+# 예전에는 "후보 수 >= 8"만 만족해도 단독으로 채택됐다(2026.12.06 이전).
+# 후보 1~3곳짜리 묶음까지 신규 구역으로 채택되는 결과가 나와, 후보 수
+# 조건을 city_config.new_area_cluster_min_candidates(필수, AND) 쪽으로
+# 옮기고 이 값은 "정보용 사유 코드"(candidate_count>=strong)로만 남긴다 -
+# 필수 조건(>=min_candidates)과 혼동되지 않게 이름을 분리했다.
+NEW_AREA_STRONG_CANDIDATE_COUNT = 8
 
 
 @dataclass
@@ -350,16 +356,49 @@ def compute_nature_cluster_proposals(annotated: list[dict]) -> list[dict]:
 
 
 def decide_nature_cluster_adoption(proposal: dict, min_candidates: int) -> tuple[bool, list[str]]:
-    """요구사항 5 - (a) 후보 수 >= min_candidates, (b) 자연 대표지(NA01~05)
-    포함, (c) 상위 점수 후보 3곳 이상 중 하나라도 만족하면 채택한다."""
+    """(2026.12.06 수정) 채택 = (a) 후보 수 >= min_candidates **AND**
+    (b) 자연 대표지(NA01~05) 포함 또는 상위 점수 후보 3곳 이상 중 하나.
+
+    예전에는 (a)/(b)/(c)를 OR로 묶어 하나만 만족해도 채택했는데, 그 결과
+    후보 1~3곳짜리 묶음까지 신규 구역으로 채택됐다(서울 재실행 실측:
+    은평구 1곳, 종로구 1곳 등). "충분한 후보 수"는 세 조건 중 하나가 아니라
+    항상 있어야 하는 필수 조건으로 바꿨다. reasons에는 개별적으로 만족한
+    조건을 모두 적되(진단용), 실제 채택 여부는 adopted(AND 결과)로만
+    판단한다. candidate_count>=strong(8)은 예전 단독 채택 기준이었던 값을
+    정보용으로만 남긴 것 - 필수 조건(candidate_count>=min_candidates)과는
+    별개다."""
+    count_ok = proposal["candidate_count"] >= min_candidates
+    nature_present = any(code in NATURE_LANDMARK_CODES for code in proposal["classifications"])
+    top_score_ok = proposal["top_score_count"] >= NATURE_CLUSTER_TOP_SCORE_MIN_COUNT
+
     reasons = []
-    if proposal["candidate_count"] >= min_candidates:
+    if count_ok:
         reasons.append(f"candidate_count>={min_candidates}")
-    if any(code in NATURE_LANDMARK_CODES for code in proposal["classifications"]):
+    if proposal["candidate_count"] >= NEW_AREA_STRONG_CANDIDATE_COUNT:
+        reasons.append(f"candidate_count>=strong({NEW_AREA_STRONG_CANDIDATE_COUNT})")
+    if nature_present:
         reasons.append("nature_landmark_present")
-    if proposal["top_score_count"] >= NATURE_CLUSTER_TOP_SCORE_MIN_COUNT:
+    if top_score_ok:
         reasons.append(f"top_score_count>={NATURE_CLUSTER_TOP_SCORE_MIN_COUNT}")
-    return (len(reasons) > 0, reasons)
+
+    adopted = count_ok and (nature_present or top_score_ok)
+    return (adopted, reasons)
+
+
+def describe_pending_adoption_reasons(proposal: dict, min_candidates: int) -> list[str]:
+    """미채택 묶음이 왜 채택되지 않았는지(요구사항 1 - "사유와 함께" 보류
+    목록에 남긴다) decide_nature_cluster_adoption의 AND 조건 중 어느 쪽이
+    비었는지 사람이 읽을 수 있게 돌려준다. 채택된 묶음에는 쓰지 않는다."""
+    count_ok = proposal["candidate_count"] >= min_candidates
+    nature_present = any(code in NATURE_LANDMARK_CODES for code in proposal["classifications"])
+    top_score_ok = proposal["top_score_count"] >= NATURE_CLUSTER_TOP_SCORE_MIN_COUNT
+
+    reasons = []
+    if not count_ok:
+        reasons.append(f"candidate_count<{min_candidates}")
+    if count_ok and not (nature_present or top_score_ok):
+        reasons.append("nature_landmark_absent_and_top_score_count<3")
+    return reasons
 
 
 def compute_new_area_adoptions(
@@ -518,6 +557,17 @@ def run_engine(
     annotated_all += [{**r, "final_tier": "alternate"} for r in alternate_records]
     annotated_all += [{**r, "final_tier": "excluded"} for r in rejected_records]
 
+    # 요구사항 1(2026.12.06) - 미채택 묶음도 "보류" 목록에서 사라지지 않고
+    # 왜 미채택인지 사유가 남아야 한다. relabel이 끝난 뒤(= 채택된 묶음은
+    # 이미 new_area_cluster_candidate에서 빠져나간 뒤) 남은 묶음에만
+    # 미채택_사유를 붙인다(채택된 묶음은 new_areas에서만 보이므로 여기엔
+    # 아예 나타나지 않는다).
+    final_nature_cluster_proposals = compute_nature_cluster_proposals(annotated_all)
+    for pending_proposal in final_nature_cluster_proposals:
+        pending_proposal["미채택_사유"] = describe_pending_adoption_reasons(
+            pending_proposal, city_config.new_area_cluster_min_candidates
+        )
+
     overrides_applied = {
         "force_include": sorted(
             c["contentid"] for c in r1_result.survivors if c["contentid"] in overrides.force_include
@@ -545,7 +595,7 @@ def run_engine(
         distance_threshold_km=distance_threshold_km,
         centers=centers,
         new_area_proposals=compute_new_area_proposals(annotated_all),
-        nature_cluster_proposals=compute_nature_cluster_proposals(annotated_all),
+        nature_cluster_proposals=final_nature_cluster_proposals,
         new_areas=new_areas,
         random_sample=compute_random_sample(annotated_all),
         vocabulary=vocabulary,

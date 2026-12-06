@@ -138,13 +138,15 @@ def build_markdown_report(result: EngineResult) -> str:
         lines.append("(없음)")
     lines.append("")
 
-    lines.append("## 새 구역 제안(자연 대표지 묶음 - 2km 이내 2곳 이상이지만 아직 채택 기준 미달)")
+    lines.append("## 새 구역 제안(자연 대표지 묶음 - 아직 채택 기준 미달, 보류)")
     if result.nature_cluster_proposals:
         for proposal in result.nature_cluster_proposals:
+            pending_reasons = proposal.get("미채택_사유") or []
             lines.append(
                 f"- 묶음 {proposal['cluster_id']}: {proposal['candidate_count']}곳, "
                 f"분류 {', '.join(proposal['classifications'])}, "
-                f"행정구역 {', '.join(proposal['administrative_area_names'])} "
+                f"행정구역 {', '.join(proposal['administrative_area_names'])}, "
+                f"미채택 사유 {', '.join(pending_reasons) if pending_reasons else '(없음)'} "
                 f"(예: {', '.join(proposal['titles'][:5])})"
             )
     else:

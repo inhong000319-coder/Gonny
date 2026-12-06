@@ -194,6 +194,15 @@ TRAIL_SEGMENT_PATTERN = re.compile(r"\d+코스\s*\d+구간$")
 # 아니다("옥련선원" 등 실측 확인, 전부 HS03). compute_religion_
 # representative_ids도 이 목록으로 대표 예외 대상에서 제외한다(요구사항4).
 SMALL_TEMPLE_SUFFIXES = ["선원", "암자", "정사"]
+# 기념 구조물(비석·탑) - 이름 "끝"이 비/탑으로 끝나는 경우만 잡는다(끝
+# 기준이라 "비원"·"비봉"·"비석골"처럼 "비"가 접두·중간에 오는 실제 지명은
+# 애초에 걸리지 않는다 - endswith이므로 단어 경계를 따로 구현할 필요가
+# 없다). "위령비"는 이미 R1(EXCLUDE_NAME_PATTERNS)에서 완전히 제외되지만,
+# 요구사항에 나열된 항목이라 이 목록에도 그대로 남긴다(실제로는 R1에서
+# 먼저 걸려 도달하지 않는다). 더 구체적인 접미를 먼저 검사해 사유 코드가
+# 더 설명적으로 남게 한다(예: "불굴의 기념비" -> "기념비", 그 외 "~비"
+# 전부 -> "비").
+MEMORIAL_STRUCTURE_SUFFIXES = ["기념비", "추모비", "위령비", "탑", "비"]
 
 
 def is_small_temple(title: str) -> bool:
@@ -222,6 +231,9 @@ def match_alternate_only_name_pattern(candidate: dict) -> str | None:
     for suffix in SMALL_TEMPLE_SUFFIXES:
         if end_trimmed.endswith(suffix):
             return suffix
+    for suffix in MEMORIAL_STRUCTURE_SUFFIXES:
+        if end_trimmed.endswith(suffix):
+            return suffix
     return None
 
 
@@ -235,7 +247,16 @@ NATURE_CLUSTER_MIN_SIZE = 2
 
 def compute_nature_distance_clusters(candidates: list[dict]) -> dict[str, dict]:
     """candidates는 NATURE 분류군이면서 구역 배정 거리 조건을 못 채운
-    항목만 넘긴다. 반환: contentid -> {"cluster_id", "cluster_size", "members"}."""
+    항목만 넘긴다. 반환: contentid -> {"cluster_id", "cluster_size", "members"}.
+
+    같은 행정구역(administrative_area_name)인 후보끼리만 묶는다(2026.12.06
+    수정) - 순수 거리 기준으로만 묶으면 구를 가로질러 섞인다(실측: 노원구
+    묶음에 거리상 가까운 중랑구 "봉화산"이 섞여 들어옴). 행정구역이 다른
+    후보는 이 조건 때문에 애초에 같은 묶음으로 union되지 않으므로, 자기
+    행정구역 안에서만(같은 union-find를 그대로 쓰므로 자동으로) 다시
+    평가된다 - 동반 후보가 없으면 묶음 크기 1로 남아 기존처럼 "단독"
+    (distance_exceeded)으로 처리된다. 후보를 더 제외하거나 추가하지
+    않는다 - 모든 후보가 그대로 cluster_id를 받는다(중복·누락 없음)."""
     ids = [c["contentid"] for c in candidates]
     parent = {cid: cid for cid in ids}
 
@@ -253,6 +274,8 @@ def compute_nature_distance_clusters(candidates: list[dict]) -> dict[str, dict]:
         a = candidates[i]
         for j in range(i + 1, len(candidates)):
             b = candidates[j]
+            if a["administrative_area_name"] != b["administrative_area_name"]:
+                continue
             if abs(a["latitude"] - b["latitude"]) > 0.02 or abs(a["longitude"] - b["longitude"]) > 0.02:
                 continue
             distance_km = haversine_distance_km(a["latitude"], a["longitude"], b["latitude"], b["longitude"])

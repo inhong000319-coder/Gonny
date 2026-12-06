@@ -22,9 +22,14 @@ class CityConfig:
     # 메인 목표 T (R4). 도시 설정에서 덮어쓸 수 있다는 §7 문구 그대로 -
     # 기본은 전 도시 108(ceil(30*3*1.2)).
     main_target_t: int = 108
-    # 자연 대표지 묶음(§R5 보완)이 "신규 구역"으로 자동 채택되는 후보 수
-    # 기준(요구사항 5의 (a) 조건) - 기본 8, 도시 설정으로 조정 가능.
-    new_area_cluster_min_candidates: int = 8
+    # 자연 대표지 묶음(§R5-1)이 "신규 구역"으로 자동 채택되는 데 필요한
+    # 최소 후보 수(필수 AND 조건, 2026.12.06 기준 4로 하향) - 도시 설정으로
+    # 조정 가능. 이 조건을 만족해도 자연 대표지 포함/상위 점수 후보 3곳
+    # 이상 중 하나를 추가로 만족해야 채택된다(engine.decide_nature_cluster_
+    # adoption). 예전에는 이 값(기존 8)만 만족해도 단독으로 채택됐는데,
+    # 후보 1~3곳짜리 묶음까지 신규 구역으로 채택되는 결과가 나와(서울 재실행
+    # 실측) "충분한 후보 수"를 AND의 필수 조건으로 분리했다.
+    new_area_cluster_min_candidates: int = 4
 
 
 # 좌표 범위는 collect_place_candidates.py의 CITY_COLLECTION_CONFIG와 같은 값

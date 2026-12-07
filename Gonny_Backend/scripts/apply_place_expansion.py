@@ -1,0 +1,418 @@
+"""장소 확장 엔진(scripts/expand_city_places.py)이 만든 proposal.json을
+도시 카탈로그(app/data/destinations/{city}.json)에 반영하는 도시 공통 스크립트
+(문서: docs/장소_확장_자동화_규칙_v1_20261204.md "적용 단계" 참고).
+
+add_busan_expansion_places.py(PR-C)의 구조를 재사용·일반화한다 - 그 스크립트
+자체는 고치지 않고 공통 함수(스키마 검증, 이름 중복 정규화, 바이트 보존 splice
+삽입 등)만 import해서 쓴다. 다른 점:
+  - 입력이 proposal.json(키: city, mains, alternates, new_areas 등)이고
+    --city로 대상 도시를 받는다(부산 전용이 아님).
+  - "알려진 구역" 목록을 하드코딩된 ROUTE_ORDER가 아니라 기존 카탈로그에 실제로
+    쓰인 area 값 + proposal.new_areas가 채택한 구역 slug에서 동적으로 계산한다
+    (ROUTE_ORDER에는 namsan/gwangjin/gwanak처럼 이미 활성 상태인 기존 구역이
+    빠져 있는 등의 공백이 있어, 그걸 그대로 가져다 쓰면 정상적인 기존 구역을
+    오탐으로 거부할 수 있다).
+  - 좌표 범위는 하드코딩 대신 scripts/place_expansion/city_config에서 읽는다.
+
+두 가지 모드:
+  (기본) 추가 모드 - proposal의 mains+alternates를 is_active=false 그대로
+    {city}.json places 배열 뒤에 추가한다. 기존 항목은 바이트 단위로 손대지
+    않는다.
+  --activate {main,all} - 카탈로그에 이미 들어 있는(=proposal에 있는) 장소 중
+    main(alternate 제외)/all(전부)의 is_active를 true로 바꾼다. proposal에
+    없는 기존 장소는 절대 건드리지 않는다.
+
+둘 다 기본은 --dry-run(파일에 쓰지 않고 결과만 출력)이고, --apply를 줘야 실제로
+쓴다. 검증 실패·사전 검사 위반은 전부-아니면-전무: 하나라도 걸리면 아무것도
+쓰지 않고 종료한다. 외부 API·키·DB 접속이 필요 없고, 네트워크를 쓰지 않는다.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.stdout.reconfigure(encoding="utf-8")
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+SCRIPTS_DIR = PROJECT_ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from add_busan_expansion_places import (  # noqa: E402
+    PreflightError,
+    count_activity_candidates,
+    load_json_dict,
+    normalize_name_for_dup_check,
+    splice_new_places_into_text,
+    summarize_by,
+    validate_schema,
+)
+
+from app.domains.destination_catalog.schemas import ALTERNATE_TIER  # noqa: E402
+from app.domains.destination_catalog.services.repository import compute_recommended_max_days  # noqa: E402
+from place_expansion.city_config import get_city_config  # noqa: E402
+
+VALID_MVP_TIERS = {"standard", ALTERNATE_TIER}
+VALID_BOOKING_VALUES = {None, "required", "recommended"}
+
+
+def load_proposal(path: Path) -> dict[str, Any]:
+    data = load_json_dict(path)
+    for key in ("city", "mains", "alternates"):
+        if key not in data:
+            raise PreflightError(f"proposal 파일에 '{key}' 키가 없습니다: {path}")
+    if not isinstance(data["mains"], list) or not isinstance(data["alternates"], list):
+        raise PreflightError(f"proposal의 mains/alternates는 배열이어야 합니다: {path}")
+    return data
+
+
+def known_areas_for(existing_places: list[dict[str, Any]], proposal: dict[str, Any]) -> set[str]:
+    """이 카탈로그의 "알려진 구역" 집합 - 기존 장소가 실제로 쓰는 area 값 +
+    proposal.new_areas가 채택한 구역 slug. 뒤쪽은 방어적으로만 포함한다 - 현재
+    엔진(engine.py의 build_place_record)은 new_areas에 속한 장소도
+    place_data["area"]에 항상 "가장 가까운 기존 구역" 값을 그대로 쓰고,
+    new_areas의 slug는 proposal.json의 별도 보고 섹션에만 기록하기 때문에(엔진
+    주석 "이 결과는 proposal.json의 new_areas 섹션에만 기록한다"), 지금
+    시점에는 이 집합의 뒤쪽 부분이 실제로 쓰일 일이 없다. 다만 요구사항 1이
+    명시적으로 "기존 구역 + proposal.new_areas 채택 구역"이라고 적었고, 엔진이
+    나중에 바뀌어 새 구역 slug를 area에 직접 넣는 날이 와도 이 스크립트가
+    깨지지 않게 남겨둔다."""
+    areas = {place["area"] for place in existing_places if place.get("area")}
+    for new_area in proposal.get("new_areas", []):
+        slug = new_area.get("area_slug")
+        if slug:
+            areas.add(slug)
+    return areas
+
+
+def check_tier_consistency(mains: list[dict[str, Any]], alternates: list[dict[str, Any]]) -> None:
+    """요구사항 1의 "메인/대안 개수가 proposal 헤더와 일치" 검사 - proposal.json에는
+    별도 개수 헤더가 없으므로, mains/alternates 분류 자체가 mvp_tier와 내부적으로
+    일치하는지를 확인한다(불일치는 proposal 생성 쪽 버그 신호)."""
+    bad_mains = [p["id"] for p in mains if p.get("mvp_tier") == ALTERNATE_TIER]
+    if bad_mains:
+        raise PreflightError(f"proposal.mains에 mvp_tier=alternate인 항목이 있습니다(헤더 불일치): {bad_mains}")
+    bad_alternates = [p["id"] for p in alternates if p.get("mvp_tier") != ALTERNATE_TIER]
+    if bad_alternates:
+        raise PreflightError(f"proposal.alternates에 mvp_tier!=alternate인 항목이 있습니다(헤더 불일치): {bad_alternates}")
+
+
+def check_new_area_alternate_only(
+    proposal: dict[str, Any], mains: list[dict[str, Any]], alternates: list[dict[str, Any]]
+) -> tuple[list[str], int, int]:
+    """요구사항 2의 "신규 구역에 속한 장소는 대안으로만 추가되는지" 검증 - 사전
+    검사(전부-아니면-전무)가 아니라 결과 보고용 경고다.
+
+    new_areas의 후보가 mains/alternates 어디에도 없는 것은 위반이 아니다(다른
+    R1~R6 규칙으로 탈락했을 뿐 - 요구사항 2는 "추가된다면 대안으로만"이라는
+    뜻이다). 유일한 진짜 위반은 후보가 mains(메인)에 들어간 경우다.
+
+    (위반 메시지 목록, alternates로 실제 추가된 후보 수, proposal에 전혀 없는
+    후보 수)를 반환한다."""
+    main_content_ids = {p.get("content_id") for p in mains if p.get("content_id")}
+    alternate_content_ids = {p.get("content_id") for p in alternates if p.get("content_id")}
+    violations = []
+    added_as_alternate = 0
+    absent = 0
+    for new_area in proposal.get("new_areas", []):
+        slug = new_area.get("area_slug")
+        for candidate in new_area.get("candidates", []):
+            content_id = candidate.get("contentid")
+            if content_id in main_content_ids:
+                violations.append(f"{slug}: content_id={content_id}가 mains에 들어 있습니다(대안 전용 기대 위반)")
+            elif content_id in alternate_content_ids:
+                added_as_alternate += 1
+            else:
+                absent += 1
+    return violations, added_as_alternate, absent
+
+
+def run_preflight_checks(
+    proposal_places: list[dict[str, Any]],
+    existing_places: list[dict[str, Any]],
+    *,
+    bounds: dict[str, float],
+    known_areas: set[str],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """(to_add, already_applied)를 반환한다. 통과 못 하면 PreflightError를
+    던진다(아무것도 쓰지 않고 종료) - 멱등 스킵(이미 반영됨)은 에러가 아니다."""
+    ids = [place["id"] for place in proposal_places]
+    duplicate_ids = {pid for pid in ids if ids.count(pid) > 1}
+    if duplicate_ids:
+        raise PreflightError(f"proposal 안에 id가 중복됩니다: {sorted(duplicate_ids)}")
+
+    not_inactive = [place["id"] for place in proposal_places if place.get("is_active") is not False]
+    if not_inactive:
+        raise PreflightError(f"모든 장소는 is_active=false여야 합니다. 위반: {not_inactive}")
+
+    bad_tier = [
+        (place["id"], place.get("mvp_tier")) for place in proposal_places if place.get("mvp_tier") not in VALID_MVP_TIERS
+    ]
+    if bad_tier:
+        raise PreflightError(f"mvp_tier는 {sorted(VALID_MVP_TIERS)} 중 하나여야 합니다. 위반: {bad_tier}")
+
+    bad_area = [(place["id"], place.get("area")) for place in proposal_places if place.get("area") not in known_areas]
+    if bad_area:
+        raise PreflightError(f"area는 알려진 구역({sorted(known_areas)}) 중 하나여야 합니다. 위반: {bad_area}")
+
+    bad_coords = []
+    for place in proposal_places:
+        lat, lng = place.get("latitude"), place.get("longitude")
+        if lat is None or lng is None:
+            bad_coords.append((place["id"], lat, lng))
+            continue
+        if not (bounds["lat_min"] <= lat <= bounds["lat_max"] and bounds["lng_min"] <= lng <= bounds["lng_max"]):
+            bad_coords.append((place["id"], lat, lng))
+    if bad_coords:
+        raise PreflightError(
+            f"좌표가 없거나 도시 범위(위도 {bounds['lat_min']}~{bounds['lat_max']}, "
+            f"경도 {bounds['lng_min']}~{bounds['lng_max']}) 밖입니다: {bad_coords}"
+        )
+
+    bad_url = [
+        (place["id"], place.get("official_url"))
+        for place in proposal_places
+        if place.get("official_url") and not str(place["official_url"]).startswith(("http://", "https://"))
+    ]
+    if bad_url:
+        raise PreflightError(f"official_url은 없거나 http(s)로 시작해야 합니다. 위반: {bad_url}")
+
+    bad_season = [
+        (place["id"], place.get("season_months"))
+        for place in proposal_places
+        if any(not isinstance(month, int) or not 1 <= month <= 12 for month in (place.get("season_months") or []))
+    ]
+    if bad_season:
+        raise PreflightError(f"season_months는 1~12만 허용합니다. 위반: {bad_season}")
+
+    bad_booking = [
+        (place["id"], place.get("booking")) for place in proposal_places if place.get("booking") not in VALID_BOOKING_VALUES
+    ]
+    if bad_booking:
+        raise PreflightError(f"booking은 {sorted(v for v in VALID_BOOKING_VALUES if v)} 또는 없음이어야 합니다. 위반: {bad_booking}")
+
+    existing_by_id = {place["id"]: place for place in existing_places}
+    existing_content_ids = {place["content_id"] for place in existing_places if place.get("content_id")}
+    existing_names_normalized = {normalize_name_for_dup_check(place["name"]) for place in existing_places}
+
+    to_add: list[dict[str, Any]] = []
+    already_applied: list[dict[str, Any]] = []
+
+    for place in proposal_places:
+        existing_match = existing_by_id.get(place["id"])
+        if existing_match is not None:
+            if existing_match.get("content_id") == place.get("content_id"):
+                already_applied.append(place)
+                continue
+            raise PreflightError(
+                f"기존 카탈로그와 id가 충돌합니다(content_id는 다름 - 같은 장소가 아닐 수 있음): "
+                f"id={place['id']!r}, 입력 content_id={place.get('content_id')!r}, "
+                f"기존 content_id={existing_match.get('content_id')!r}"
+            )
+
+        if place.get("content_id") and place["content_id"] in existing_content_ids:
+            raise PreflightError(
+                f"기존 카탈로그와 content_id가 충돌합니다(id는 다름): id={place['id']!r}, content_id={place['content_id']!r}"
+            )
+
+        normalized_name = normalize_name_for_dup_check(place["name"])
+        if normalized_name in existing_names_normalized:
+            raise PreflightError(f"이름이 기존 카탈로그와 정규화 후 완전히 같습니다(중단): id={place['id']!r}, name={place['name']!r}")
+
+        to_add.append(place)
+
+    return to_add, already_applied
+
+
+def default_catalog_path(city: str) -> Path:
+    return PROJECT_ROOT / "app" / "data" / "destinations" / f"{city}.json"
+
+
+# --- 추가 모드 ----------------------------------------------------------------
+
+
+def run_add(args: argparse.Namespace) -> int:
+    city = args.city
+    try:
+        city_config = get_city_config(city)
+    except ValueError as error:
+        print(f"=== 알 수 없는 도시 - 아무것도 쓰지 않습니다 ===\n{error}")
+        return 1
+
+    input_path = Path(args.input)
+    catalog_path = Path(args.catalog) if args.catalog else default_catalog_path(city)
+
+    try:
+        proposal = load_proposal(input_path)
+    except PreflightError as error:
+        print(f"=== proposal 로드 실패 - 아무것도 쓰지 않습니다 ===\n{error}")
+        return 1
+
+    if proposal.get("city") and proposal["city"] != city:
+        print(f"=== proposal의 city({proposal['city']!r})가 --city({city!r})와 다릅니다 - 아무것도 쓰지 않습니다 ===")
+        return 1
+
+    mains = proposal["mains"]
+    alternates = proposal["alternates"]
+    proposal_places = mains + alternates
+
+    schema_errors = validate_schema(proposal_places)
+    if schema_errors:
+        print(f"=== 스키마 검증 실패: {len(schema_errors)}건 - 아무것도 쓰지 않습니다 ===")
+        for error in schema_errors:
+            print(f"  {error}")
+        return 1
+
+    try:
+        check_tier_consistency(mains, alternates)
+    except PreflightError as error:
+        print(f"=== 사전 검사 실패 - 아무것도 쓰지 않습니다 ===\n{error}")
+        return 1
+
+    with catalog_path.open("r", encoding="utf-8", newline="") as f:
+        catalog_text = f.read()
+    catalog = json.loads(catalog_text)
+    existing_places = catalog.get("places", [])
+
+    known_areas = known_areas_for(existing_places, proposal)
+
+    try:
+        to_add, already_applied = run_preflight_checks(
+            proposal_places, existing_places, bounds=city_config.bounds, known_areas=known_areas
+        )
+    except PreflightError as error:
+        print(f"=== 사전 검사 실패 - 아무것도 쓰지 않습니다 ===\n{error}")
+        return 1
+
+    before_count = count_activity_candidates(existing_places)
+    before_recommended_days = compute_recommended_max_days(before_count)
+    after_count = count_activity_candidates(existing_places + to_add)
+    after_recommended_days = compute_recommended_max_days(after_count)
+
+    print(f"=== {city} 장소 확장 반영 ({'apply' if args.apply else 'dry-run'}) ===")
+    print(f"proposal 메인/대안: {len(mains)}/{len(alternates)}")
+    print(f"이미 반영됨(건너뜀): {len(already_applied)}곳")
+    print(f"추가: {len(to_add)}곳")
+    print(f"tier별: {summarize_by(to_add, 'mvp_tier')}")
+    print(f"area별: {summarize_by(to_add, 'area')}")
+    print(f"활동 후보 수: {before_count} -> {after_count}")
+    print(f"recommended_max_days: {before_recommended_days} -> {after_recommended_days}")
+
+    new_area_violations, new_area_added, new_area_absent = check_new_area_alternate_only(proposal, mains, alternates)
+    new_area_count = len(proposal.get("new_areas", []))
+    if new_area_violations:
+        print(f"\n신규 구역(new_areas) 대안-전용 검증: 위반 {len(new_area_violations)}건")
+        for violation in new_area_violations:
+            print(f"  - {violation}")
+    else:
+        print(
+            f"\n신규 구역(new_areas) 대안-전용 검증: 통과 ({new_area_count}개 구역, "
+            f"대안으로 추가됨 {new_area_added}곳, 다른 규칙으로 탈락 {new_area_absent}곳)"
+        )
+
+    if not args.apply:
+        print("\n(dry-run) 실제로 쓰려면 --apply를 추가하세요.")
+        return 0
+
+    if to_add:
+        new_text = splice_new_places_into_text(catalog_text, to_add)
+        with catalog_path.open("w", encoding="utf-8", newline="") as f:
+            f.write(new_text)
+        print(f"\n{catalog_path}에 {len(to_add)}곳을 추가했습니다.")
+    else:
+        print("\n추가할 장소가 없어 파일을 쓰지 않았습니다.")
+    return 0
+
+
+# --- 활성화 모드 (이번 작업에서는 실행하지 않음 - 코드·테스트만) -------------
+
+
+def resolve_activation_targets(proposal_places: list[dict[str, Any]], mode: str) -> set[str]:
+    if mode == "all":
+        return {place["id"] for place in proposal_places}
+    if mode == "main":
+        return {place["id"] for place in proposal_places if place.get("mvp_tier") != ALTERNATE_TIER}
+    raise ValueError(f"알 수 없는 activate 모드: {mode}")
+
+
+def run_activate(args: argparse.Namespace) -> int:
+    city = args.city
+    input_path = Path(args.input)
+    catalog_path = Path(args.catalog) if args.catalog else default_catalog_path(city)
+
+    proposal = load_proposal(input_path)
+    proposal_places = proposal["mains"] + proposal["alternates"]
+    target_ids = resolve_activation_targets(proposal_places, args.activate)
+
+    catalog = load_json_dict(catalog_path)
+    places = catalog.get("places", [])
+
+    to_activate = [place for place in places if place["id"] in target_ids and not place.get("is_active", True)]
+    already_active = [place for place in places if place["id"] in target_ids and place.get("is_active", True)]
+    not_found = sorted(target_ids - {place["id"] for place in places})
+
+    print(f"=== {city} 장소 확장 활성화 ({args.activate}, {'apply' if args.apply else 'dry-run'}) ===")
+    print(f"대상(proposal 기준): {len(target_ids)}곳")
+    print(f"이미 활성 상태: {len(already_active)}곳")
+    print(f"새로 활성화할 장소: {len(to_activate)}곳")
+    if not_found:
+        print(f"카탈로그에 아직 없는 대상(먼저 추가 모드로 반영 필요): {len(not_found)}곳 - {not_found[:10]}")
+
+    if not args.apply:
+        print("\n(dry-run) 실제로 쓰려면 --apply를 추가하세요.")
+        return 0
+
+    if not to_activate:
+        print("\n활성화할 장소가 없어 파일을 쓰지 않았습니다.")
+        return 0
+
+    for place in to_activate:
+        place["is_active"] = True
+
+    with catalog_path.open("r", encoding="utf-8", newline="") as f:
+        text = f.read()
+    newline_style = "\r\n" if "\r\n" in text else "\n"
+    with catalog_path.open("w", encoding="utf-8", newline="") as f:
+        json.dump(catalog, f, ensure_ascii=False, indent=2)
+        f.write(newline_style)
+    print(f"\n{catalog_path}에서 {len(to_activate)}곳을 활성화했습니다.")
+    return 0
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--city", required=True, help="대상 도시 코드 (scripts/place_expansion/city_config.CITY_CONFIGS 참고)")
+    parser.add_argument("--input", required=True, type=Path, help="scripts/expand_city_places.py가 만든 proposal.json 경로")
+    parser.add_argument(
+        "--apply",
+        action="store_true",
+        help="실제로 destinations/{city}.json에 쓴다. 기본은 dry-run(결과만 출력, 파일을 쓰지 않음).",
+    )
+    parser.add_argument(
+        "--activate",
+        choices=["main", "all"],
+        default=None,
+        help="추가 모드 대신 활성화 모드로 실행한다: main(alternate 제외) 또는 all(전부).",
+    )
+    parser.add_argument(
+        "--catalog",
+        type=Path,
+        default=None,
+        help="테스트용 - destinations/{city}.json 대신 쓸 카탈로그 경로",
+    )
+    return parser.parse_args(argv)
+
+
+def main() -> int:
+    args = parse_args()
+    if args.activate:
+        return run_activate(args)
+    return run_add(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

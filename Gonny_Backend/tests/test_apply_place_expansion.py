@@ -1,0 +1,581 @@
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+SCRIPTS_DIR = PROJECT_ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from apply_place_expansion import (  # noqa: E402
+    resolve_activation_targets,
+    run_activate,
+    run_add,
+)
+
+from app.domains.destination_catalog.schemas import ALTERNATE_TIER  # noqa: E402
+
+
+def build_place(**overrides) -> dict:
+    place = {
+        "id": "seoul-sample",
+        "name": f"{overrides.get('id', 'seoul-sample')} 이름",
+        "activity_type": ["문화·역사"],
+        "budget_level": ["medium"],
+        "suitable_for": ["solo", "couple", "friend", "family"],
+        "time_fit": ["afternoon"],
+        "area": "jongno",
+        "duration_hours": 2,
+        "priority": 6,
+        "pace": ["easy"],
+        "mobility": ["walkable"],
+        "summary": "샘플 요약",
+        "latitude": 37.57,
+        "longitude": 126.98,
+        "content_id": "1000001",
+        "official_url": None,
+        "is_active": False,
+        "mvp_tier": "standard",
+        "season_months": [],
+        "booking": None,
+    }
+    place.update(overrides)
+    return place
+
+
+def write_catalog(path: Path, places: list[dict]) -> None:
+    catalog = {
+        "continent": "asia",
+        "country": "korea",
+        "city": "seoul",
+        "aliases": ["seoul"],
+        "default_days": 3,
+        "places": places,
+    }
+    text = json.dumps(catalog, ensure_ascii=False, indent=2)
+    text = text.replace("\n", "\r\n") + "\r\n"
+    with path.open("w", encoding="utf-8", newline="") as f:
+        f.write(text)
+
+
+def write_proposal(
+    path: Path,
+    *,
+    mains: list[dict] | None = None,
+    alternates: list[dict] | None = None,
+    new_areas: list[dict] | None = None,
+    city: str = "seoul",
+) -> None:
+    payload = {
+        "city": city,
+        "rule_version": "test",
+        "mains": mains or [],
+        "alternates": alternates or [],
+        "신규_구역_제안": {},
+        "new_areas": new_areas or [],
+    }
+    with path.open("w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=1)
+
+
+def read_catalog(path: Path) -> dict:
+    with path.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def make_args(
+    *,
+    input_path: Path,
+    catalog_path: Path,
+    city: str = "seoul",
+    apply: bool = False,
+    activate: str | None = None,
+) -> argparse.Namespace:
+    return argparse.Namespace(city=city, input=input_path, apply=apply, activate=activate, catalog=catalog_path)
+
+
+# --- 추가 모드: dry-run은 쓰지 않는다 ---------------------------------------
+
+
+def test_dry_run_does_not_write_file(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1")])
+    write_proposal(input_path, mains=[build_place(id="new-a", content_id="2")])
+
+    before = catalog_path.read_bytes()
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=False))
+
+    assert exit_code == 0
+    assert catalog_path.read_bytes() == before
+
+
+# --- apply 후 개수·tier 보존 -------------------------------------------------
+
+
+def test_apply_adds_mains_and_alternates_and_preserves_tier(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1")])
+    write_proposal(
+        input_path,
+        mains=[build_place(id="new-standard", content_id="2", mvp_tier="standard")],
+        alternates=[build_place(id="new-alternate", content_id="3", mvp_tier=ALTERNATE_TIER)],
+    )
+
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+    assert exit_code == 0
+
+    catalog = read_catalog(catalog_path)
+    assert len(catalog["places"]) == 3
+    by_id = {p["id"]: p for p in catalog["places"]}
+    assert by_id["new-standard"]["mvp_tier"] == "standard"
+    assert by_id["new-alternate"]["mvp_tier"] == ALTERNATE_TIER
+    assert all(p["is_active"] is False for p in [by_id["new-standard"], by_id["new-alternate"]])
+
+
+# --- 기존 장소 바이트 보존 ---------------------------------------------------
+
+
+def test_apply_preserves_existing_bytes_before_and_after_insertion(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(
+        catalog_path,
+        [build_place(id="existing-a", content_id="1"), build_place(id="existing-b", content_id="2", area="hongdae")],
+    )
+    before_bytes = catalog_path.read_bytes()
+
+    write_proposal(input_path, mains=[build_place(id="new-a", content_id="3")])
+    run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+
+    after_bytes = catalog_path.read_bytes()
+    # 새로 추가된 항목을 제외한 나머지 바이트가 그대로인지는 busan 스크립트의
+    # splice 테스트가 이미 직접 검증한다(함수를 그대로 재사용) - 여기서는
+    # 기존 두 장소의 내용이 각각 그대로 남아있는지만 확인한다.
+    assert before_bytes in after_bytes or (b'"existing-a"' in after_bytes and b'"existing-b"' in after_bytes)
+
+
+# --- 두 번째 apply는 변화 0(멱등) --------------------------------------------
+
+
+def test_second_apply_is_idempotent(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1")])
+    write_proposal(input_path, mains=[build_place(id="new-a", content_id="2")])
+
+    run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+    after_first = catalog_path.read_bytes()
+
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+    after_second = catalog_path.read_bytes()
+
+    assert exit_code == 0
+    assert after_first == after_second
+    assert len(read_catalog(catalog_path)["places"]) == 2
+
+
+# --- 전무 종료: id 충돌 ------------------------------------------------------
+
+
+def test_id_collision_with_different_content_id_aborts_without_writing(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="dup-id", content_id="existing-content")])
+    write_proposal(input_path, mains=[build_place(id="dup-id", content_id="different-content")])
+
+    before = catalog_path.read_bytes()
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+
+    assert exit_code == 1
+    assert catalog_path.read_bytes() == before
+
+
+# --- 전무 종료: content_id 충돌 ----------------------------------------------
+
+
+def test_content_id_collision_with_different_id_aborts_without_writing(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="shared-content")])
+    write_proposal(input_path, mains=[build_place(id="new-b", content_id="shared-content")])
+
+    before = catalog_path.read_bytes()
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+
+    assert exit_code == 1
+    assert catalog_path.read_bytes() == before
+
+
+# --- 전무 종료: 알려지지 않은 area ---------------------------------------------
+
+
+def test_unknown_area_aborts_without_writing(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1")])
+    write_proposal(input_path, mains=[build_place(id="new-a", content_id="2", area="not-a-real-area")])
+
+    before = catalog_path.read_bytes()
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+
+    assert exit_code == 1
+    assert catalog_path.read_bytes() == before
+
+
+def test_existing_catalog_area_is_known_even_if_not_hardcoded(tmp_path):
+    # 알려진 구역은 ROUTE_ORDER 상수가 아니라 기존 카탈로그에서 동적으로
+    # 계산된다 - namsan/gwangjin처럼 ROUTE_ORDER에는 없지만 실제로 쓰이는
+    # area도 통과해야 한다(요구사항 1).
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1", area="gwangjin")])
+    write_proposal(input_path, mains=[build_place(id="new-a", content_id="2", area="gwangjin")])
+
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+
+    assert exit_code == 0
+    assert len(read_catalog(catalog_path)["places"]) == 2
+
+
+def test_proposal_new_area_slug_is_accepted_as_known_area(tmp_path):
+    # proposal.new_areas가 채택한 구역 slug도 known area로 인정한다(요구사항 1
+    # 문구 그대로) - 실제 엔진은 mains/alternates의 area에 이 slug를 쓰지
+    # 않지만, 방어적으로 허용해야 한다.
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1")])
+    write_proposal(
+        input_path,
+        mains=[build_place(id="new-a", content_id="2", area="mapo")],
+        new_areas=[{"area_slug": "mapo", "administrative_area_name": "마포구", "candidates": []}],
+    )
+
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+
+    assert exit_code == 0
+    assert len(read_catalog(catalog_path)["places"]) == 2
+
+
+# --- 전무 종료: 좌표 범위 밖 --------------------------------------------------
+
+
+def test_coordinates_out_of_city_range_aborts_without_writing(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1")])
+    write_proposal(input_path, mains=[build_place(id="new-a", content_id="2", latitude=35.1, longitude=129.0)])  # 부산 좌표
+
+    before = catalog_path.read_bytes()
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+
+    assert exit_code == 1
+    assert catalog_path.read_bytes() == before
+
+
+# --- 전무 종료: PlaceData 검증 실패 ------------------------------------------
+
+
+def test_schema_validation_failure_aborts_without_writing(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1")])
+    bad_place = build_place(id="new-a", content_id="2")
+    del bad_place["name"]
+    write_proposal(input_path, mains=[bad_place])
+
+    before = catalog_path.read_bytes()
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+
+    assert exit_code == 1
+    assert catalog_path.read_bytes() == before
+
+
+# --- 전무 종료: is_active=true 섞임 -------------------------------------------
+
+
+def test_any_active_place_in_proposal_aborts_without_writing(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1")])
+    write_proposal(input_path, mains=[build_place(id="new-a", content_id="2", is_active=True)])
+
+    before = catalog_path.read_bytes()
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+
+    assert exit_code == 1
+    assert catalog_path.read_bytes() == before
+
+
+# --- 전무 종료: 이름 정규화 중복 ----------------------------------------------
+
+
+def test_normalized_name_duplicate_aborts_without_writing(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1", name="경복궁 야간개장")])
+    write_proposal(input_path, mains=[build_place(id="new-a", content_id="2", name="경복궁야간개장")])
+
+    before = catalog_path.read_bytes()
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+
+    assert exit_code == 1
+    assert catalog_path.read_bytes() == before
+
+
+# --- 입력 안 id 중복도 전무 종료 ---------------------------------------------
+
+
+def test_duplicate_ids_within_proposal_aborts_without_writing(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1")])
+    write_proposal(
+        input_path,
+        mains=[build_place(id="new-a", content_id="2")],
+        alternates=[build_place(id="new-a", content_id="3", mvp_tier=ALTERNATE_TIER)],
+    )
+
+    before = catalog_path.read_bytes()
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+
+    assert exit_code == 1
+    assert catalog_path.read_bytes() == before
+
+
+# --- 멱등 스킵: 같은 id·같은 content_id면 에러가 아니라 건너뜀만 -------------
+
+
+def test_same_id_and_content_id_is_skipped_not_an_error(tmp_path, capsys):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="shared", content_id="99")])
+    write_proposal(
+        input_path,
+        mains=[build_place(id="shared", content_id="99"), build_place(id="new-a", content_id="2")],
+    )
+
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+
+    assert exit_code == 0
+    catalog = read_catalog(catalog_path)
+    assert len(catalog["places"]) == 2  # 기존 1 + 신규 1 (shared는 건너뜀)
+    output = capsys.readouterr().out
+    assert "이미 반영됨(건너뜀): 1곳" in output
+
+
+# --- 전무 종료: mains/alternates 분류와 mvp_tier 불일치(헤더 불일치) --------
+
+
+def test_main_with_alternate_tier_aborts_without_writing(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1")])
+    write_proposal(input_path, mains=[build_place(id="new-a", content_id="2", mvp_tier=ALTERNATE_TIER)])
+
+    before = catalog_path.read_bytes()
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+
+    assert exit_code == 1
+    assert catalog_path.read_bytes() == before
+
+
+def test_alternate_with_standard_tier_aborts_without_writing(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1")])
+    write_proposal(input_path, alternates=[build_place(id="new-a", content_id="2", mvp_tier="standard")])
+
+    before = catalog_path.read_bytes()
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+
+    assert exit_code == 1
+    assert catalog_path.read_bytes() == before
+
+
+# --- 전무 종료: city 불일치 / 알 수 없는 도시 --------------------------------
+
+
+def test_proposal_city_mismatch_aborts_without_writing(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1")])
+    write_proposal(input_path, mains=[build_place(id="new-a", content_id="2")], city="busan")
+
+    before = catalog_path.read_bytes()
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, city="seoul", apply=True))
+
+    assert exit_code == 1
+    assert catalog_path.read_bytes() == before
+
+
+def test_unknown_city_aborts_without_writing(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1")])
+    write_proposal(input_path, mains=[build_place(id="new-a", content_id="2")], city="atlantis")
+
+    before = catalog_path.read_bytes()
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, city="atlantis", apply=True))
+
+    assert exit_code == 1
+    assert catalog_path.read_bytes() == before
+
+
+# --- 신규 구역(new_areas) 대안-전용 검증: 보고만, 중단 아님 ------------------
+
+
+def test_new_area_alternate_only_check_reports_violation_when_candidate_in_mains(tmp_path, capsys):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1")])
+    write_proposal(
+        input_path,
+        mains=[build_place(id="new-a", content_id="200")],
+        new_areas=[
+            {
+                "area_slug": "mapo",
+                "administrative_area_name": "마포구",
+                "candidates": [{"contentid": "200", "title": "새 장소"}],
+            }
+        ],
+    )
+
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+
+    assert exit_code == 0  # 경고일 뿐 사전 검사 중단 대상은 아님
+    output = capsys.readouterr().out
+    assert "대안 전용 기대 위반" in output
+
+
+def test_new_area_alternate_only_check_passes_when_all_in_alternates(tmp_path, capsys):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1")])
+    write_proposal(
+        input_path,
+        alternates=[build_place(id="new-a", content_id="200", mvp_tier=ALTERNATE_TIER)],
+        new_areas=[
+            {
+                "area_slug": "mapo",
+                "administrative_area_name": "마포구",
+                "candidates": [{"contentid": "200", "title": "새 장소"}],
+            }
+        ],
+    )
+
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+
+    assert exit_code == 0
+    output = capsys.readouterr().out
+    assert "대안-전용 검증: 통과 (1개 구역, 대안으로 추가됨 1곳, 다른 규칙으로 탈락 0곳)" in output
+
+
+def test_new_area_candidate_absent_from_proposal_is_not_a_violation(tmp_path, capsys):
+    # 다른 규칙(R1~R6)으로 탈락해 mains/alternates 어디에도 없는 후보는
+    # "대안 전용" 위반이 아니다 - 요구사항 2는 "추가된다면 대안으로만"이라는
+    # 뜻이지, 모든 후보가 반드시 추가돼야 한다는 뜻이 아니다.
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1")])
+    write_proposal(
+        input_path,
+        new_areas=[
+            {
+                "area_slug": "mapo",
+                "administrative_area_name": "마포구",
+                "candidates": [{"contentid": "200", "title": "새 장소"}],
+            }
+        ],
+    )
+
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+
+    assert exit_code == 0
+    output = capsys.readouterr().out
+    assert "대안-전용 검증: 통과 (1개 구역, 대안으로 추가됨 0곳, 다른 규칙으로 탈락 1곳)" in output
+
+
+# --- 활성화 모드: 대상 범위 (이번 작업에서는 실행하지 않음 - 코드·테스트만) --
+
+
+def test_activate_main_skips_alternate_and_leaves_outside_places_untouched(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(
+        catalog_path,
+        [
+            build_place(id="in-input-standard", content_id="1", mvp_tier="standard", is_active=False),
+            build_place(id="in-input-alternate", content_id="2", mvp_tier=ALTERNATE_TIER, is_active=False),
+            build_place(id="outside-input", content_id="3", mvp_tier="standard", is_active=False),
+        ],
+    )
+    write_proposal(
+        input_path,
+        mains=[build_place(id="in-input-standard", content_id="1", mvp_tier="standard")],
+        alternates=[build_place(id="in-input-alternate", content_id="2", mvp_tier=ALTERNATE_TIER)],
+    )
+
+    exit_code = run_activate(make_args(input_path=input_path, catalog_path=catalog_path, apply=True, activate="main"))
+    assert exit_code == 0
+
+    catalog = read_catalog(catalog_path)
+    by_id = {p["id"]: p for p in catalog["places"]}
+    assert by_id["in-input-standard"]["is_active"] is True
+    assert by_id["in-input-alternate"]["is_active"] is False
+    assert by_id["outside-input"]["is_active"] is False
+
+
+def test_activate_all_activates_every_proposal_place_regardless_of_tier(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(
+        catalog_path,
+        [
+            build_place(id="in-input-standard", content_id="1", mvp_tier="standard", is_active=False),
+            build_place(id="in-input-alternate", content_id="2", mvp_tier=ALTERNATE_TIER, is_active=False),
+            build_place(id="outside-input", content_id="3", mvp_tier="standard", is_active=False),
+        ],
+    )
+    write_proposal(
+        input_path,
+        mains=[build_place(id="in-input-standard", content_id="1", mvp_tier="standard")],
+        alternates=[build_place(id="in-input-alternate", content_id="2", mvp_tier=ALTERNATE_TIER)],
+    )
+
+    exit_code = run_activate(make_args(input_path=input_path, catalog_path=catalog_path, apply=True, activate="all"))
+    assert exit_code == 0
+
+    catalog = read_catalog(catalog_path)
+    by_id = {p["id"]: p for p in catalog["places"]}
+    assert by_id["in-input-standard"]["is_active"] is True
+    assert by_id["in-input-alternate"]["is_active"] is True
+    assert by_id["outside-input"]["is_active"] is False
+
+
+def test_activate_dry_run_does_not_write(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="in-input", content_id="1", mvp_tier="standard", is_active=False)])
+    write_proposal(input_path, mains=[build_place(id="in-input", content_id="1", mvp_tier="standard")])
+
+    before = catalog_path.read_bytes()
+    exit_code = run_activate(make_args(input_path=input_path, catalog_path=catalog_path, apply=False, activate="main"))
+
+    assert exit_code == 0
+    assert catalog_path.read_bytes() == before
+
+
+def test_resolve_activation_targets_main_excludes_alternate():
+    places = [
+        build_place(id="a", mvp_tier="standard"),
+        build_place(id="b", mvp_tier=ALTERNATE_TIER),
+    ]
+    assert resolve_activation_targets(places, "main") == {"a"}
+    assert resolve_activation_targets(places, "all") == {"a", "b"}

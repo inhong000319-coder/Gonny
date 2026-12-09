@@ -96,6 +96,28 @@ class CityConfig:
     # "후보 없음"). 이름은 원자료 title에 부분 포함되는지로 찾는다.
     landmark_checklist: tuple[str, ...] = ()
 
+    # --- 제주 엔진 선정 품질 보강(J3, 2026.12.10) 전용 옵션 - 기본값은
+    # 전부 "끔/영향 없음"이라 서울·부산은 이 블록 추가 전과 동작이 같다. ---
+
+    # 이름 앞 min_prefix_len자 이상이 같고 shared_name_cluster_distance_km
+    # 이내이며 lcls_systm2가 이 분류 코드 중 하나인 후보들의 군집에서,
+    # 점수가 가장 높은 하나만 메인 자격을 유지하고 나머지는 사유
+    # "shared_name_cluster"로 대안행(완전 제외는 아님) - rules.
+    # compute_shared_name_cluster_losers 참고. "해안·마을·길·오름 계열"을
+    # 제목 문자열이 아니라 분류 코드로 판정한다(요구사항 3b, 2026.12.10
+    # 사용자 확인 - 제목에 "해안/마을/길/오름" 4글자가 그대로 없는 예시가
+    # 있어(금능해수욕장·금능포구·사라봉·사라봉공원) 분류 코드 기준을
+    # 선택했다). 비어 있으면(기본값) 아무 영향이 없다.
+    shared_name_cluster_classification_codes: tuple[str, ...] = ()
+    shared_name_cluster_min_prefix_len: int = 2
+    shared_name_cluster_distance_km: float = 0.6
+    # 대표 명소 이름 목록(요구사항 3) - 제목에 부분 포함되면 점수에 고정
+    # 보너스를 더한다(메인 자격 여부는 그대로, 점수만 변경 - R3 키워드
+    # 가산과 중복 적용될 수 있다). landmark_checklist(보고용, 22개)와는
+    # 목록이 다를 수 있다 - 이 목록은 실제로 점수에 영향을 준다.
+    landmark_score_bonus_names: tuple[str, ...] = ()
+    landmark_score_bonus_points: int = 4
+
 
 # 좌표 범위는 collect_place_candidates.py의 CITY_COLLECTION_CONFIG와 같은 값
 # (서울/부산은 그 모듈의 상수를 그대로 참조 - 중복 정의로 값이 갈리는 걸
@@ -119,6 +141,13 @@ CITY_CONFIGS: dict[str, CityConfig] = {
         ldong_regn_cd="50",
         bounds={"lat_min": 33.10, "lat_max": 33.60, "lng_min": 126.10, "lng_max": 127.00},
         enable_new_area_proposals=False,
+        # 구역 배정 거리 D(요구사항 1, J3) - 섬 제외 후 본섬 후보 중 기존
+        # 4개 area(east-jeju·seogwipo-west·seongsan·west-jeju, 각 중심은
+        # 기존 카탈로그 평균 좌표) 중 가장 가까운 중심까지의 거리를 실측한
+        # 최댓값은 21.438km(제주동백수목원, 서귀포시 남원읍)이었다 - 이를
+        # 올림한 22.0km를 쓴다. 이 값으로는 섬 제외 후 distance_exceeded가
+        # 0건이 된다(보고서에 실측 확인).
+        area_assignment_distance_km_override=22.0,
         island_exclusions=(
             IslandExclusion("우도", 33.505, 126.955, 3.5),
             IslandExclusion("가파도", 33.170, 126.272, 1.5),
@@ -154,9 +183,22 @@ CITY_CONFIGS: dict[str, CityConfig] = {
         alternate_only_pattern_cap_theme="trail",
         theme_main_caps=(
             ThemeMainCap("market", 2, keywords=("시장",)),
-            ThemeMainCap("museum", 12, keywords=("박물관", "미술관", "뮤지엄")),
+            # museum: J2에서 12였으나 J3에서 6으로 낮췄다(요구사항 3) -
+            # 메인 60곳 중 박물관·미술관류 11곳이 몰려 있던 쏠림을 줄인다.
+            ThemeMainCap("museum", 6, keywords=("박물관", "미술관", "뮤지엄")),
             ThemeMainCap("beach", 8, keywords=("해수욕장", "해변")),
             ThemeMainCap("oreum", 10, keywords=("오름",), paren_suffix_pattern=r"\([^)]*봉[^)]*\)"),
+            # heritage(J3 신규, 요구사항 3) - 향교·성지·환해장성·진지·유적·
+            # 기념탑 키워드 + "성"·"정"으로 끝나는 이름(괄호 꼬리표 허용)을
+            # 잡는 단순 패턴(예외 없음, 작업 지시 그대로) - 소규모 유적
+            # 쏠림(정의향교·명월성지·정의현성·서귀진지·제주성지·삼양동
+            # 유적 등)을 줄인다. "모충사"처럼 이 패턴에 안 걸리는 소규모
+            # 유적도 있다(보고서에 명시, 억지로 패턴을 늘리지 않음).
+            ThemeMainCap(
+                "heritage", 5,
+                keywords=("향교", "성지", "환해장성", "진지", "유적", "기념탑"),
+                paren_suffix_pattern=r"(성|정)(\([^)]*\))?$",
+            ),
         ),
         market_duplicate_keywords=("시장",),
         market_duplicate_distance_km=0.5,
@@ -166,6 +208,29 @@ CITY_CONFIGS: dict[str, CityConfig] = {
             "방주교회", "약천사", "절물자연휴양림", "서귀포자연휴양림", "산방산", "수월봉", "용연구름다리",
             "천지연 걸매생태공원", "협재동굴", "한라산 영실",
         ),
+        # 이름 군집(J3 신규, 요구사항 3) - "해안·마을·길·오름 계열"을
+        # 분류 코드로 판정한다: NA01~NA05(자연·트레킹, 오름 포함)·
+        # VE01·VE03(휴양·힐링, 공원류 - 사라봉공원)·VE04(거리·마을,
+        # 금능포구)·LS01~LS04(레포츠·산책로, "길"). 이름 앞 2자 이상이
+        # 같고 600m 이내면 점수 최고 1곳만 메인 자격을 유지한다
+        # (금능돌담해변길(NA05)/금능해수욕장(NA02)/금능포구(VE04),
+        # 정물오름/정물알오름(둘 다 NA01), 사라봉(NA01)/사라봉공원(VE03) 등).
+        shared_name_cluster_classification_codes=(
+            "NA01", "NA02", "NA03", "NA04", "NA05", "VE01", "VE03", "VE04",
+            "LS01", "LS02", "LS03", "LS04",
+        ),
+        shared_name_cluster_min_prefix_len=2,
+        shared_name_cluster_distance_km=0.6,
+        # 대표 명소 점수 보너스(J3 신규, 요구사항 3) - landmark_checklist와
+        # 다른 20개 목록(작업 지시 그대로, 아르떼뮤지엄 제주·천지연
+        # 걸매생태공원은 이 목록엔 없다).
+        landmark_score_bonus_names=(
+            "사려니숲길", "대포주상절리", "곽지해수욕장", "이호테우해변", "도두봉", "용눈이오름",
+            "다랑쉬오름", "거문오름", "아부오름", "한담해안산책로", "절물자연휴양림", "서귀포자연휴양림",
+            "산방산", "수월봉", "협재동굴", "한라산 영실", "용연구름다리", "방주교회", "약천사",
+            "에코랜드테마파크",
+        ),
+        landmark_score_bonus_points=4,
     ),
 }
 

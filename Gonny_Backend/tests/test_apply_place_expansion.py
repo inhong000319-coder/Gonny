@@ -16,6 +16,7 @@ from apply_place_expansion import (  # noqa: E402
     resolve_activation_targets,
     run_activate,
     run_add,
+    run_fill_slot_bias,
 )
 
 from app.domains.destination_catalog.schemas import ALTERNATE_TIER  # noqa: E402
@@ -95,8 +96,16 @@ def make_args(
     city: str = "seoul",
     apply: bool = False,
     activate: str | None = None,
+    fill_slot_bias: bool = False,
 ) -> argparse.Namespace:
-    return argparse.Namespace(city=city, input=input_path, apply=apply, activate=activate, catalog=catalog_path)
+    return argparse.Namespace(
+        city=city,
+        input=input_path,
+        apply=apply,
+        activate=activate,
+        catalog=catalog_path,
+        fill_slot_bias=fill_slot_bias,
+    )
 
 
 # --- 추가 모드: dry-run은 쓰지 않는다 ---------------------------------------
@@ -579,3 +588,126 @@ def test_resolve_activation_targets_main_excludes_alternate():
     ]
     assert resolve_activation_targets(places, "main") == {"a"}
     assert resolve_activation_targets(places, "all") == {"a", "b"}
+
+
+# --- 추가 모드: slot_bias 자동 채움(도시 공통 규칙, place_expansion.slot_bias) -
+
+
+def _reference_places_for_slot_bias() -> list[dict]:
+    return [
+        build_place(id="ref-1", content_id="r1", is_active=True, time_fit=["morning"], slot_bias={"morning": 4}),
+        build_place(id="ref-2", content_id="r2", is_active=True, time_fit=["morning"], slot_bias={"morning": 6}),
+        build_place(id="ref-3", content_id="r3", is_active=True, time_fit=["afternoon"], slot_bias={"morning": -4}),
+    ]
+
+
+def test_run_add_auto_fills_slot_bias_from_existing_active_places(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, _reference_places_for_slot_bias())
+    write_proposal(input_path, mains=[build_place(id="new-a", content_id="10", time_fit=["morning"])])
+
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+    assert exit_code == 0
+
+    catalog = read_catalog(catalog_path)
+    by_id = {p["id"]: p for p in catalog["places"]}
+    # morning은 has 그룹 표본이 있어 평균(4,6)=5로 채워지고, afternoon/evening은
+    # 표본이 0이라 비어 있는 채로 남는다.
+    assert by_id["new-a"]["slot_bias"] == {"morning": 5}
+
+
+def test_run_add_does_not_overwrite_slot_bias_already_set_in_proposal(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, _reference_places_for_slot_bias())
+    write_proposal(
+        input_path,
+        mains=[build_place(id="new-b", content_id="11", time_fit=["morning"], slot_bias={"morning": 99})],
+    )
+
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+    assert exit_code == 0
+
+    catalog = read_catalog(catalog_path)
+    by_id = {p["id"]: p for p in catalog["places"]}
+    assert by_id["new-b"]["slot_bias"] == {"morning": 99}
+
+
+# --- --fill-slot-bias 모드 ---------------------------------------------------
+
+
+def test_fill_slot_bias_dry_run_does_not_write(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    places = _reference_places_for_slot_bias()
+    places.append(build_place(id="new-a", content_id="10", is_active=False, time_fit=["morning"]))
+    write_catalog(catalog_path, places)
+    write_proposal(input_path, mains=[build_place(id="new-a", content_id="10", time_fit=["morning"])])
+
+    before = catalog_path.read_bytes()
+    exit_code = run_fill_slot_bias(
+        make_args(input_path=input_path, catalog_path=catalog_path, apply=False, fill_slot_bias=True)
+    )
+
+    assert exit_code == 0
+    assert catalog_path.read_bytes() == before
+
+
+def test_fill_slot_bias_apply_fills_only_proposal_places_with_empty_slot_bias(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    places = _reference_places_for_slot_bias()
+    places.append(build_place(id="new-a", content_id="10", is_active=False, time_fit=["morning"]))
+    places.append(build_place(id="outside-proposal", content_id="99", is_active=False, time_fit=["morning"]))
+    write_catalog(catalog_path, places)
+    write_proposal(input_path, mains=[build_place(id="new-a", content_id="10", time_fit=["morning"])])
+
+    exit_code = run_fill_slot_bias(
+        make_args(input_path=input_path, catalog_path=catalog_path, apply=True, fill_slot_bias=True)
+    )
+    assert exit_code == 0
+
+    catalog = read_catalog(catalog_path)
+    by_id = {p["id"]: p for p in catalog["places"]}
+    assert by_id["new-a"]["slot_bias"] == {"morning": 5}
+    # proposal 밖 장소는 건드리지 않는다(비어 있는 채로 남음).
+    assert not by_id["outside-proposal"].get("slot_bias")
+    # 기존 165곳 역할의 reference 장소는 어떤 필드도 바뀌지 않는다.
+    assert by_id["ref-1"]["slot_bias"] == {"morning": 4}
+    assert by_id["ref-3"]["slot_bias"] == {"morning": -4}
+
+
+def test_fill_slot_bias_is_idempotent(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    places = _reference_places_for_slot_bias()
+    places.append(build_place(id="new-a", content_id="10", is_active=False, time_fit=["morning"]))
+    write_catalog(catalog_path, places)
+    write_proposal(input_path, mains=[build_place(id="new-a", content_id="10", time_fit=["morning"])])
+
+    run_fill_slot_bias(make_args(input_path=input_path, catalog_path=catalog_path, apply=True, fill_slot_bias=True))
+    after_first = catalog_path.read_bytes()
+
+    exit_code = run_fill_slot_bias(
+        make_args(input_path=input_path, catalog_path=catalog_path, apply=True, fill_slot_bias=True)
+    )
+    after_second = catalog_path.read_bytes()
+
+    assert exit_code == 0
+    assert after_first == after_second
+
+
+def test_fill_slot_bias_aborts_without_writing_when_proposal_id_missing_from_catalog(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, _reference_places_for_slot_bias())
+    write_proposal(input_path, mains=[build_place(id="not-in-catalog", content_id="404", time_fit=["morning"])])
+
+    before = catalog_path.read_bytes()
+    exit_code = run_fill_slot_bias(
+        make_args(input_path=input_path, catalog_path=catalog_path, apply=True, fill_slot_bias=True)
+    )
+
+    assert exit_code == 1
+    assert catalog_path.read_bytes() == before

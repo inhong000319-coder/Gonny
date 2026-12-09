@@ -14,13 +14,18 @@ add_busan_expansion_places.py(PR-C)의 구조를 재사용·일반화한다 - �
     오탐으로 거부할 수 있다).
   - 좌표 범위는 하드코딩 대신 scripts/place_expansion/city_config에서 읽는다.
 
-두 가지 모드:
+세 가지 모드:
   (기본) 추가 모드 - proposal의 mains+alternates를 is_active=false 그대로
     {city}.json places 배열 뒤에 추가한다. 기존 항목은 바이트 단위로 손대지
-    않는다.
+    않는다. slot_bias가 비어 있는 신규 장소는 place_expansion.slot_bias로
+    자동으로 채운다(표본이 있는 슬롯만 - S4-real 규칙의 일반화, 활성화 후
+    다시 비어 있는 채로 남는 일이 없게 한다).
   --activate {main,all} - 카탈로그에 이미 들어 있는(=proposal에 있는) 장소 중
     main(alternate 제외)/all(전부)의 is_active를 true로 바꾼다. proposal에
     없는 기존 장소는 절대 건드리지 않는다.
+  --fill-slot-bias - proposal에 있는 id 중 slot_bias가 비어 있는 장소만 채운다
+    (추가 모드가 자동으로 채우기 전에 이미 is_active=false로 들어간 과거
+    배치를 사후에 채울 때 쓴다). proposal 밖 장소는 절대 건드리지 않는다.
 
 둘 다 기본은 --dry-run(파일에 쓰지 않고 결과만 출력)이고, --apply를 줘야 실제로
 쓴다. 검증 실패·사전 검사 위반은 전부-아니면-전무: 하나라도 걸리면 아무것도
@@ -55,6 +60,12 @@ from add_busan_expansion_places import (  # noqa: E402
 from app.domains.destination_catalog.schemas import ALTERNATE_TIER  # noqa: E402
 from app.domains.destination_catalog.services.repository import compute_recommended_max_days  # noqa: E402
 from place_expansion.city_config import get_city_config  # noqa: E402
+from place_expansion.slot_bias import (  # noqa: E402
+    TIME_SLOTS,
+    build_fill_plan,
+    compute_reference_stats,
+    is_fill_target,
+)
 
 VALID_MVP_TIERS = {"standard", ALTERNATE_TIER}
 VALID_BOOKING_VALUES = {None, "required", "recommended"}
@@ -288,6 +299,16 @@ def run_add(args: argparse.Namespace) -> int:
         print(f"=== 사전 검사 실패 - 아무것도 쓰지 않습니다 ===\n{error}")
         return 1
 
+    # slot_bias 자동 채움 (도시 공통 규칙, place_expansion.slot_bias) - 기존
+    # 카탈로그(existing_places)만 기준 모집단으로 쓴다. is_active=false인
+    # to_add에도 미리 채워 둬서, 나중에 활성화할 때 다시 비어 있는 채로
+    # 남지 않게 한다. 반올림 평균 산출이므로 실제로 쓰는 값만 채워진다.
+    slot_bias_plan = build_fill_plan(reference_places=existing_places, target_places=to_add)
+    slot_bias_by_id = {item["id"]: item["new_slot_bias"] for item in slot_bias_plan}
+    for place in to_add:
+        if place["id"] in slot_bias_by_id:
+            place["slot_bias"] = slot_bias_by_id[place["id"]]
+
     before_count = count_activity_candidates(existing_places)
     before_recommended_days = compute_recommended_max_days(before_count)
     after_count = count_activity_candidates(existing_places + to_add)
@@ -299,6 +320,7 @@ def run_add(args: argparse.Namespace) -> int:
     print(f"추가: {len(to_add)}곳")
     print(f"tier별: {summarize_by(to_add, 'mvp_tier')}")
     print(f"area별: {summarize_by(to_add, 'area')}")
+    print(f"slot_bias 자동 채움: {len(slot_bias_plan)}곳 (나머지는 표본 0이라 비어 있는 채로 추가됨)")
     print(f"활동 후보 수: {before_count} -> {after_count}")
     print(f"recommended_max_days: {before_recommended_days} -> {after_recommended_days}")
 
@@ -383,6 +405,75 @@ def run_activate(args: argparse.Namespace) -> int:
     return 0
 
 
+# --- slot_bias 채우기 모드 (과거에 추가 모드로 들어간 뒤 slot_bias 없이
+# 활성화된 배치를 사후에 채울 때 쓴다 - 추가 모드는 이제 자동으로 채우므로
+# 앞으로의 신규 배치에는 필요 없다) --------------------------------------
+
+
+def run_fill_slot_bias(args: argparse.Namespace) -> int:
+    city = args.city
+    input_path = Path(args.input)
+    catalog_path = Path(args.catalog) if args.catalog else default_catalog_path(city)
+
+    proposal = load_proposal(input_path)
+    if proposal.get("city") and proposal["city"] != city:
+        print(f"=== proposal의 city({proposal['city']!r})가 --city({city!r})와 다릅니다 - 아무것도 쓰지 않습니다 ===")
+        return 1
+
+    proposal_ids = {place["id"] for place in proposal["mains"] + proposal["alternates"]}
+
+    catalog = load_json_dict(catalog_path)
+    places = catalog.get("places", [])
+    by_id = {place["id"]: place for place in places}
+
+    missing = sorted(pid for pid in proposal_ids if pid not in by_id)
+    if missing:
+        print(
+            f"=== proposal에 있는 id가 카탈로그에 없습니다(먼저 추가 모드로 반영 필요) - "
+            f"아무것도 쓰지 않습니다 ===\n{missing[:10]}"
+        )
+        return 1
+
+    target_places = [by_id[pid] for pid in proposal_ids]
+    already_filled = [place for place in target_places if place.get("slot_bias")]
+    plan = build_fill_plan(reference_places=places, target_places=target_places)
+    plan_by_id = {item["id"]: item["new_slot_bias"] for item in plan}
+    no_sample = [place["id"] for place in target_places if is_fill_target(place) and place["id"] not in plan_by_id]
+
+    stats = compute_reference_stats(places)
+
+    print(f"=== {city} slot_bias 채우기 ({'apply' if args.apply else 'dry-run'}) ===")
+    print(f"proposal 대상: {len(target_places)}곳")
+    print(f"이미 채워져 있음(건너뜀): {len(already_filled)}곳")
+    print(f"채울 장소: {len(plan)}곳")
+    if no_sample:
+        print(f"표본 0이라 채우지 못함: {len(no_sample)}곳 - {no_sample[:10]}")
+    print("슬롯별 채움값(기준 모집단 평균, 표본 수):")
+    for slot in TIME_SLOTS:
+        s = stats[slot]
+        print(f"  {slot}: has={s['has_fill']}(n={s['has_n']})  not_has={s['not_has_fill']}(n={s['not_has_n']})")
+
+    if not args.apply:
+        print("\n(dry-run) 실제로 쓰려면 --apply를 추가하세요.")
+        return 0
+
+    if not plan:
+        print("\n채울 장소가 없어 파일을 쓰지 않았습니다.")
+        return 0
+
+    for item in plan:
+        by_id[item["id"]]["slot_bias"] = item["new_slot_bias"]
+
+    with catalog_path.open("r", encoding="utf-8", newline="") as f:
+        text = f.read()
+    newline_style = "\r\n" if "\r\n" in text else "\n"
+    with catalog_path.open("w", encoding="utf-8", newline="") as f:
+        json.dump(catalog, f, ensure_ascii=False, indent=2)
+        f.write(newline_style)
+    print(f"\n{catalog_path}에서 {len(plan)}곳의 slot_bias를 채웠습니다.")
+    return 0
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--city", required=True, help="대상 도시 코드 (scripts/place_expansion/city_config.CITY_CONFIGS 참고)")
@@ -404,11 +495,22 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=None,
         help="테스트용 - destinations/{city}.json 대신 쓸 카탈로그 경로",
     )
-    return parser.parse_args(argv)
+    parser.add_argument(
+        "--fill-slot-bias",
+        action="store_true",
+        help="추가/활성화 대신 slot_bias 채우기 모드로 실행한다 - proposal에 있는 id 중 "
+        "slot_bias가 비어 있는 장소만 채운다(--activate와 함께 쓸 수 없음).",
+    )
+    args = parser.parse_args(argv)
+    if args.fill_slot_bias and args.activate:
+        parser.error("--fill-slot-bias와 --activate는 함께 쓸 수 없습니다.")
+    return args
 
 
 def main() -> int:
     args = parse_args()
+    if args.fill_slot_bias:
+        return run_fill_slot_bias(args)
     if args.activate:
         return run_activate(args)
     return run_add(args)

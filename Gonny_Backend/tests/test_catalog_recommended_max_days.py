@@ -16,7 +16,12 @@ from app.domains.rule_planner.services.service import RuleItineraryService
 # 바뀔 수 있으므로, 아래 테스트는 이 값에 의존하지 않고 카탈로그에서 직접
 # 센 값과 비교한다. 여기 적어 두는 건 보고서와 같은 숫자인지 눈으로도 바로
 # 확인할 수 있게 하기 위함이다.
-EXPECTED_RECOMMENDED_MAX_DAYS = {"seoul": 14, "busan": 54, "jeju": 16}
+#
+# seoul 14 -> 36 (2026-12-08): scripts/apply_place_expansion.py --city seoul
+# --activate all --apply로 서울 확장 장소 218곳(메인 66/대안 152)을
+# 활성화했다 - 활동 후보 수 42 -> 108, recommended_max_days(슬롯 3개 기준)
+# 14 -> 36. busan/jeju는 이번 변경과 무관해 그대로다.
+EXPECTED_RECOMMENDED_MAX_DAYS = {"seoul": 36, "busan": 54, "jeju": 16}
 
 
 def _activity_candidate_count(city: str) -> int:

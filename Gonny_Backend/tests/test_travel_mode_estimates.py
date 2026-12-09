@@ -400,6 +400,14 @@ def test_travel_minutes_from_previous_unchanged_for_a_fixed_request() -> None:
     # resulting travel minutes. This test still guards against this
     # feature's *own* wiring breaking travel_minutes_from_previous by
     # comparing against a fixed snapshot of the current data.
+    #
+    # Re-captured again (2026-12-08) after scripts/apply_place_expansion.py
+    # --city seoul --activate all --apply activated the 218 Seoul expansion
+    # places (mains 66/alternates 152) - a much larger real candidate pool
+    # for this same fixed request naturally picks different places for some
+    # slots, shifting these minutes again. Same rationale as above: this
+    # test only guards travel_minutes_from_previous's own wiring, not which
+    # place gets picked.
     service = RuleItineraryService()
     response = service.generate(_build_request("seoul"))
 
@@ -410,20 +418,20 @@ def test_travel_minutes_from_previous_unchanged_for_a_fixed_request() -> None:
 
     assert item_minutes == [
         (1, "morning", None),
-        (1, "afternoon", 9),
-        (1, "evening", 30),
+        (1, "afternoon", 5),
+        (1, "evening", 7),
         (2, "morning", None),
-        (2, "afternoon", 5),
-        (2, "evening", 16),
+        (2, "afternoon", 7),
+        (2, "evening", 28),
         (3, "morning", None),
         (3, "afternoon", 8),
         (3, "evening", 5),
     ]
     assert meal_minutes == [
-        (1, "lunch", 5),
-        (1, "dinner", 8),
-        (2, "lunch", 9),
-        (2, "dinner", 5),
+        (1, "lunch", 9),
+        (1, "dinner", 5),
+        (2, "lunch", 5),
+        (2, "dinner", 7),
         (3, "lunch", 6),
         (3, "dinner", 9),
     ]

@@ -63,8 +63,12 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = PROJECT_ROOT.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
+SCRIPTS_DIR = PROJECT_ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
 from app.core.settings import Settings  # noqa: E402
+from app.domains.rule_planner.services.policies.city.jeju_zones import nearest_zone  # noqa: E402
 from app.domains.rule_planner.services.travel_estimate import haversine_distance_km  # noqa: E402
 from app.services.external_clients import (  # noqa: E402
     DETAIL_INTRO_HOURS_FIELDS_BY_CONTENT_TYPE,
@@ -73,6 +77,7 @@ from app.services.external_clients import (  # noqa: E402
     _collapse_whitespace,
     _normalize_tour_api_title,
 )
+from place_expansion.city_config import get_city_config  # noqa: E402
 
 DESTINATIONS_DIR = PROJECT_ROOT / "app" / "data" / "destinations"
 ENV_FILE = REPO_ROOT / ".env"
@@ -243,6 +248,58 @@ SEOUL_DEFAULT_MAX_PER_TYPE: dict[str, int] = {"12": 600, "14": 400, "28": 150, "
 SEOUL_DEFAULT_OUT_PATH = PROJECT_ROOT / "local_only" / "reports" / "place_candidates_seoul_raw.json"
 SEOUL_DETAIL_CACHE_PATH = PROJECT_ROOT / "local_only" / "reports" / "place_detail_cache_seoul.json"
 
+# --- 제주 확장 (2026-12-09) - 수집 설정과 탐색 출력까지만. 섬(우도/가파도/
+# 마라도) 제외, 식당은 2단계(제주_장소_확장_설계안 결정 사항) --------------
+# 좌표 범위는 scripts/place_expansion/city_config.py의 CITY_CONFIGS["jeju"].
+# bounds를 그대로 참조한다(여기서 값을 다시 적지 않는다 - 요구사항 1). 그
+# 모듈의 jeju bounds가 바뀌면 여기도 자동으로 같이 바뀐다.
+JEJU_BOUNDS: dict[str, float] = get_city_config("jeju").bounds
+
+# lDongSignguCd(시군구 코드) -> 제주시/서귀포시. 부산 SIGUNGU_NAME_BY_CODE와
+# 달리 실제 TourAPI 응답으로 검증하지 못했다(이 작업은 네트워크 호출이
+# 금지돼 있음) - 공개된 법정동코드 체계(제주시=50110, 서귀포시=50130에서
+# 지역코드 "50"을 뗀 나머지)로 추정한 값이다. 화면 표시용일 뿐이라 틀려도
+# 원본 lDongSignguCd 값은 raw에 그대로 남아 데이터 손실은 없다 - 실제 수집
+# 실행 뒤 실측값과 다르면 이 표만 고치면 된다.
+JEJU_SIGUNGU_NAME_BY_CODE: dict[str, str] = {
+    "110": "제주시",
+    "130": "서귀포시",
+}
+
+# 요구사항 2 - 제주는 주소 키워드로 area를 억지로 정하지 않는다. suggested_area는
+# 항상 None이고, area_note에 "엔진이 좌표로 배정한다"는 취지만 남긴다.
+JEJU_AREA_NOTE = "좌표 기준으로 엔진이 배정"
+
+# 요구사항 1 - "서울과 같은 12=600, 14=400, 28=150, 38=100을 기본으로"를
+# 값 복제가 아니라 참조로 구현한다(dict라서 복사본을 둬야 서울 쪽이
+# 나중에 바뀌어도 이 시점의 의도된 기본값이 섞여 바뀌지 않는다).
+JEJU_DEFAULT_MAX_PER_TYPE: dict[str, int] = dict(SEOUL_DEFAULT_MAX_PER_TYPE)
+
+JEJU_DEFAULT_OUT_PATH = PROJECT_ROOT / "local_only" / "reports" / "place_candidates_jeju_raw.json"
+JEJU_DETAIL_CACHE_PATH = PROJECT_ROOT / "local_only" / "reports" / "place_detail_cache_jeju.json"
+
+# 요구사항 4 - 제주 탐색용 이름 키워드 그룹(도시별로 다를 수 있어 city ->
+# {그룹명: 키워드 목록} 형태로 둔다). 비관광 의심 패턴(QUALITY_FLAG_PATTERNS)과
+# 달리 삭제/플래그 목적이 아니라 순수 탐색/집계용이다 - 원자료를 본 뒤
+# 비관광 패턴을 정할 예정이라 이번엔 추가하지 않는다(요구사항 3).
+JEJU_NAME_KEYWORD_GROUPS: dict[str, list[str]] = {
+    "오름": ["오름"],
+    "올레": ["올레"],
+    "한라산": ["한라산"],
+    "해수욕장·해변": ["해수욕장", "해변"],
+    "폭포": ["폭포"],
+    "동굴": ["동굴"],
+    "골프": ["골프"],
+    "리조트·호텔·펜션": ["리조트", "호텔", "펜션"],
+    "체험": ["체험"],
+    "농장·목장": ["농장", "목장"],
+    "우도·가파도·마라도": ["우도", "가파도", "마라도"],
+}
+
+CITY_EXPLORATION_NAME_KEYWORDS: dict[str, dict[str, list[str]]] = {
+    "jeju": JEJU_NAME_KEYWORD_GROUPS,
+}
+
 # 요구사항 1 - 도시별 설정을 한 곳에 모은다. 부산 값은 기존 상수를 그대로
 # 가리킨다(값 복제가 아니라 참조라서, 기존 상수를 바꾸는 코드가 있다면
 # 여기도 자동으로 같이 바뀐다). "default_max_per_type"가 None이면
@@ -262,6 +319,15 @@ CITY_COLLECTION_CONFIG: dict[str, dict] = {
         "out_path": SEOUL_DEFAULT_OUT_PATH,
         "default_max_per_type": SEOUL_DEFAULT_MAX_PER_TYPE,
     },
+    "jeju": {
+        "bounds": JEJU_BOUNDS,
+        "bounds_exclude_reason": "제주 대략 범위 밖",
+        # 제주는 주소 키워드로 area를 제안하지 않는다(요구사항 2) - suggest_area_jeju가
+        # 이 키 대신 suggested_zone(좌표 기반)을 쓴다.
+        "area_suggestion_keywords": None,
+        "out_path": JEJU_DEFAULT_OUT_PATH,
+        "default_max_per_type": JEJU_DEFAULT_MAX_PER_TYPE,
+    },
 }
 
 
@@ -269,8 +335,12 @@ def get_detail_cache_path(city: str) -> Path:
     """도시별 상세 캐시 경로. 부산은 기존 전역 DETAIL_CACHE_PATH를 매번
     다시 읽는다(기존 동작·기존 테스트의 monkeypatch 방식을 그대로 유지하기
     위함 - get_detail_cache_path 자체가 매 호출 전역을 다시 보므로 패치가
-    그대로 반영된다). 서울은 별도 경로를 쓴다."""
-    return DETAIL_CACHE_PATH if city == "busan" else SEOUL_DETAIL_CACHE_PATH
+    그대로 반영된다). 서울·제주는 각각 별도 경로를 쓴다."""
+    if city == "busan":
+        return DETAIL_CACHE_PATH
+    if city == "jeju":
+        return JEJU_DETAIL_CACHE_PATH
+    return SEOUL_DETAIL_CACHE_PATH
 
 
 def extract_seoul_gu(addr1: str) -> str:
@@ -292,6 +362,27 @@ def suggest_area_seoul(addr1: str) -> tuple[str | None, str | None, str]:
         if any(keyword in addr1 for keyword in keywords):
             return area, None, suggested_gu
     return None, AREA_NEEDS_REVIEW_NOTE, suggested_gu
+
+
+def suggest_zone_jeju(latitude: float | None, longitude: float | None) -> str | None:
+    """(요구사항 2) app.domains.rule_planner.services.policies.city.jeju_zones의
+    nearest_zone(위도, 경도)를 그대로 재사용한다(8구역 중심점을 여기서
+    다시 정의하지 않는다). 좌표가 없으면 None."""
+    if latitude is None or longitude is None:
+        return None
+    return nearest_zone(latitude, longitude)
+
+
+def suggest_area_jeju(
+    ldong_signgu_cd: str | None, latitude: float | None, longitude: float | None
+) -> tuple[None, str, str | None, str | None]:
+    """(요구사항 2) 제주는 주소 키워드로 area를 억지로 정하지 않는다 -
+    suggested_area는 항상 None이고 area_note는 "좌표 기준으로 엔진이
+    배정"이라는 취지만 남긴다. Returns (suggested_area=None, area_note,
+    sigungu_name, suggested_zone)."""
+    sigungu_name = JEJU_SIGUNGU_NAME_BY_CODE.get(ldong_signgu_cd) if ldong_signgu_cd else None
+    suggested_zone = suggest_zone_jeju(latitude, longitude)
+    return None, JEJU_AREA_NOTE, sigungu_name, suggested_zone
 
 
 class QuotaExceeded(Exception):
@@ -751,6 +842,27 @@ def load_existing_places(city: str) -> list[dict]:
     return payload["places"]
 
 
+def compute_name_keyword_counts(
+    items: list[dict], keyword_groups: dict[str, list[str]], example_limit: int = 5
+) -> dict[str, dict]:
+    """(요구사항 4) --list-only 탐색 요약용 - 이름에 그룹별 키워드 중
+    하나라도 포함되면 그 그룹에 집계한다(한 항목이 여러 그룹에 동시에
+    들어갈 수 있다). 그룹마다 이름 예시를 example_limit개까지 남긴다. 도시
+    공통 함수라 keyword_groups가 비어 있으면 빈 dict를 돌려준다(부산·서울은
+    이 함수를 호출하지 않거나 빈 결과를 받으므로 기존 출력이 바뀌지 않음)."""
+    counts: dict[str, dict] = {}
+    for group, keywords in keyword_groups.items():
+        matched_titles = [item["title"] for item in items if any(keyword in item["title"] for keyword in keywords)]
+        counts[group] = {"count": len(matched_titles), "examples": matched_titles[:example_limit]}
+    return counts
+
+
+def compute_suggested_zone_counts(items: list[dict]) -> dict[str, int]:
+    """(요구사항 4) suggested_zone별 후보 수. suggested_zone 필드가 없는
+    항목(제주가 아닌 도시)은 집계하지 않는다 - 결과가 빈 dict가 된다."""
+    return dict(Counter(item["suggested_zone"] for item in items if item.get("suggested_zone") is not None))
+
+
 def build_summary(
     *,
     per_type_collected: dict[str, int],
@@ -887,6 +999,15 @@ def collect_place_candidates(
             item["suggested_gu"] = suggested_gu
             item["sigungu_name"] = suggested_gu
             item["area_mapping"] = "address_keyword" if area is not None else None
+        elif city == "jeju":
+            area, note, sigungu_name, suggested_zone = suggest_area_jeju(
+                item["ldong_signgu_cd"], item["latitude"], item["longitude"]
+            )
+            item["suggested_area"] = area
+            item["area_note"] = note
+            item["sigungu_name"] = sigungu_name
+            item["area_mapping"] = None
+            item["suggested_zone"] = suggested_zone
         else:
             item["suggested_area"], item["area_note"], item["sigungu_name"], item["area_mapping"] = suggest_area(
                 item["ldong_signgu_cd"], item["addr1"]
@@ -985,7 +1106,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
             "destinations/*.json 카탈로그는 수정하지 않는다."
         )
     )
-    parser.add_argument("--city", default="busan", choices=["busan", "seoul"], help="수집할 도시 (기본: busan)")
+    parser.add_argument(
+        "--city", default="busan", choices=["busan", "seoul", "jeju"], help="수집할 도시 (기본: busan)"
+    )
     parser.add_argument(
         "--list-only",
         action="store_true",
@@ -1068,6 +1191,21 @@ def main(argv: list[str] | None = None) -> None:
         )
     if summary["partial_due_to_quota"]:
         print("\n!! TourAPI 요청 한도를 초과해 중단했습니다. 다시 실행하면 이어서 진행됩니다.")
+
+    # 요구사항 4 - --list-only 탐색 요약(도시 공통 함수지만, 제주 외 도시는
+    # suggested_zone 필드도 없고 키워드 그룹도 없어 아무것도 추가로
+    # 출력되지 않는다 - 부산·서울 기존 출력은 그대로다).
+    if args.list_only:
+        zone_counts = compute_suggested_zone_counts(result["candidates"])
+        if zone_counts:
+            print(f"\n[탐색] suggested_zone별 신규 후보 수: {zone_counts}")
+        keyword_groups = CITY_EXPLORATION_NAME_KEYWORDS.get(args.city)
+        if keyword_groups:
+            keyword_counts = compute_name_keyword_counts(result["candidates"], keyword_groups)
+            print("[탐색] 이름 키워드별 신규 후보 수:")
+            for group, info in keyword_counts.items():
+                print(f"  - {group}: {info['count']}건 (예시: {info['examples']})")
+
     print(f"\n저장 위치: {out_path}")
 
 

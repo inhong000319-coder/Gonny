@@ -7358,8 +7358,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "euljiro",
       "duration_hours": 2,
@@ -7383,9 +7383,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -7411,8 +7411,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "gangnam",
       "duration_hours": 2,
@@ -7436,9 +7436,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -7517,8 +7517,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "itaewon",
       "duration_hours": 2,
@@ -7542,9 +7542,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -7570,8 +7570,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jamsil",
       "duration_hours": 2,
@@ -7595,9 +7595,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -7623,8 +7623,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -7648,9 +7648,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -7676,8 +7676,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "myeongdong",
       "duration_hours": 2,
@@ -7701,9 +7701,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -7729,8 +7729,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "namsan",
       "duration_hours": 2,
@@ -7754,9 +7754,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -7835,8 +7835,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "yeouido",
       "duration_hours": 2,
@@ -7860,9 +7860,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -7941,8 +7941,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "euljiro",
       "duration_hours": 2,
@@ -7966,9 +7966,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -7994,8 +7994,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "gangnam",
       "duration_hours": 2,
@@ -8019,9 +8019,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -8100,8 +8100,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "itaewon",
       "duration_hours": 2,
@@ -8125,9 +8125,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -8153,8 +8153,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jamsil",
       "duration_hours": 2,
@@ -8178,9 +8178,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -8206,8 +8206,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -8231,9 +8231,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -8259,8 +8259,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "myeongdong",
       "duration_hours": 2,
@@ -8284,9 +8284,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -8476,8 +8476,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "dongdaemun",
       "duration_hours": 2,
@@ -8501,9 +8501,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -8582,8 +8582,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "gangnam",
       "duration_hours": 2,
@@ -8607,9 +8607,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -8635,8 +8635,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "hongdae",
       "duration_hours": 2,
@@ -8660,9 +8660,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -8743,8 +8743,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jamsil",
       "duration_hours": 2,
@@ -8768,9 +8768,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -8796,8 +8796,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -8821,9 +8821,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -8849,8 +8849,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "myeongdong",
       "duration_hours": 2,
@@ -8874,9 +8874,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -9061,8 +9061,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "dongdaemun",
       "duration_hours": 2,
@@ -9086,9 +9086,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -9167,8 +9167,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "gangnam",
       "duration_hours": 2,
@@ -9192,9 +9192,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -9220,8 +9220,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "hongdae",
       "duration_hours": 2,
@@ -9245,9 +9245,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -9326,8 +9326,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jamsil",
       "duration_hours": 2,
@@ -9351,9 +9351,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -9379,8 +9379,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -9404,9 +9404,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -9912,8 +9912,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jamsil",
       "duration_hours": 2,
@@ -9937,9 +9937,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -10018,8 +10018,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "myeongdong",
       "duration_hours": 2,
@@ -10043,9 +10043,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -10071,8 +10071,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "namsan",
       "duration_hours": 2,
@@ -10096,9 +10096,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -10816,8 +10816,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "dongdaemun",
       "duration_hours": 2,
@@ -10841,9 +10841,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -10869,8 +10869,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "dongdaemun",
       "duration_hours": 2,
@@ -10894,9 +10894,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -10922,8 +10922,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "dongdaemun",
       "duration_hours": 2,
@@ -10947,9 +10947,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -10975,8 +10975,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "dongdaemun",
       "duration_hours": 2,
@@ -11000,9 +11000,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -11190,8 +11190,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -11215,9 +11215,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -11243,8 +11243,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -11268,9 +11268,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -11296,8 +11296,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -11321,9 +11321,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -11349,8 +11349,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -11374,9 +11374,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -11402,8 +11402,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "myeongdong",
       "duration_hours": 2,
@@ -11427,9 +11427,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -11561,8 +11561,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -11586,9 +11586,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -11775,8 +11775,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "dongdaemun",
       "duration_hours": 2,
@@ -11800,9 +11800,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -11828,8 +11828,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "yeouido",
       "duration_hours": 2,
@@ -11853,9 +11853,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -11881,8 +11881,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -11906,9 +11906,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -11934,8 +11934,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "gangnam",
       "duration_hours": 2,
@@ -11959,9 +11959,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -11987,8 +11987,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "myeongdong",
       "duration_hours": 2,
@@ -12012,9 +12012,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -12040,8 +12040,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jamsil",
       "duration_hours": 2,
@@ -12065,9 +12065,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -12093,8 +12093,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jamsil",
       "duration_hours": 2,
@@ -12118,9 +12118,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -12146,8 +12146,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "myeongdong",
       "duration_hours": 2,
@@ -12171,9 +12171,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -12199,8 +12199,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -12224,9 +12224,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -12252,8 +12252,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -12277,9 +12277,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -12305,8 +12305,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -12330,9 +12330,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -12358,8 +12358,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -12383,9 +12383,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -12411,8 +12411,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -12436,9 +12436,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -12464,8 +12464,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -12489,9 +12489,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -12517,8 +12517,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -12542,9 +12542,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -12570,8 +12570,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -12595,9 +12595,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -12623,8 +12623,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "myeongdong",
       "duration_hours": 2,
@@ -12648,9 +12648,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -12676,8 +12676,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -12701,9 +12701,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -12729,8 +12729,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "dongdaemun",
       "duration_hours": 2,
@@ -12754,9 +12754,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -12782,8 +12782,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -12807,9 +12807,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -12835,8 +12835,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "gangnam",
       "duration_hours": 2,
@@ -12860,9 +12860,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -13051,8 +13051,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -13076,9 +13076,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -13104,8 +13104,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "dongdaemun",
       "duration_hours": 2,
@@ -13129,9 +13129,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -13157,8 +13157,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -13182,9 +13182,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -13263,8 +13263,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -13288,9 +13288,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -13316,8 +13316,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jamsil",
       "duration_hours": 2,
@@ -13341,9 +13341,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -13479,8 +13479,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "dongdaemun",
       "duration_hours": 2,
@@ -13504,9 +13504,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -13532,8 +13532,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -13557,9 +13557,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -13744,8 +13744,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "yeouido",
       "duration_hours": 2,
@@ -13769,9 +13769,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -13797,8 +13797,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "myeongdong",
       "duration_hours": 2,
@@ -13822,9 +13822,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -13850,8 +13850,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "myeongdong",
       "duration_hours": 2,
@@ -13875,9 +13875,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -13903,8 +13903,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "myeongdong",
       "duration_hours": 2,
@@ -13928,9 +13928,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -13956,8 +13956,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "hongdae",
       "duration_hours": 2,
@@ -13981,9 +13981,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -14385,8 +14385,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -14410,9 +14410,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -14438,8 +14438,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -14463,9 +14463,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -14491,8 +14491,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -14516,9 +14516,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -14544,8 +14544,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "dongdaemun",
       "duration_hours": 2,
@@ -14569,9 +14569,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -14597,8 +14597,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "hongdae",
       "duration_hours": 2,
@@ -14622,9 +14622,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -14650,8 +14650,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "hongdae",
       "duration_hours": 2,
@@ -14675,9 +14675,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -14703,8 +14703,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "dongdaemun",
       "duration_hours": 2,
@@ -14728,9 +14728,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -14756,8 +14756,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -14781,9 +14781,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -14809,8 +14809,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -14834,9 +14834,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -14862,8 +14862,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -14887,9 +14887,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -14915,8 +14915,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -14940,9 +14940,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -14968,8 +14968,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "namsan",
       "duration_hours": 2,
@@ -14993,9 +14993,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -15021,8 +15021,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "namsan",
       "duration_hours": 2,
@@ -15046,9 +15046,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -15074,8 +15074,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -15099,9 +15099,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -15127,8 +15127,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -15152,9 +15152,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -15180,8 +15180,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -15205,9 +15205,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -15233,8 +15233,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -15258,9 +15258,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -15286,8 +15286,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "myeongdong",
       "duration_hours": 2,
@@ -15311,9 +15311,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -15339,8 +15339,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "yeouido",
       "duration_hours": 2,
@@ -15364,9 +15364,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -15728,8 +15728,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -15753,9 +15753,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -15781,8 +15781,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -15806,9 +15806,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -15834,8 +15834,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -15859,9 +15859,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -15887,8 +15887,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -15912,9 +15912,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -15940,8 +15940,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -15965,9 +15965,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -15993,8 +15993,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -16018,9 +16018,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -16046,8 +16046,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "dongdaemun",
       "duration_hours": 2,
@@ -16071,9 +16071,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -16155,8 +16155,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "myeongdong",
       "duration_hours": 2,
@@ -16180,9 +16180,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -17919,8 +17919,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -17944,9 +17944,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -17972,8 +17972,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -17997,9 +17997,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -18025,8 +18025,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -18050,9 +18050,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -18078,8 +18078,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -18103,9 +18103,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -18131,8 +18131,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -18156,9 +18156,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -18184,8 +18184,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -18209,9 +18209,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -18237,8 +18237,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -18262,9 +18262,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -18290,8 +18290,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -18315,9 +18315,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -18343,8 +18343,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -18368,9 +18368,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -18396,8 +18396,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "myeongdong",
       "duration_hours": 2,
@@ -18421,9 +18421,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -18449,8 +18449,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "gangnam",
       "duration_hours": 2,
@@ -18474,9 +18474,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -18502,8 +18502,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -18527,9 +18527,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -18555,8 +18555,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -18580,9 +18580,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -18608,8 +18608,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "gangnam",
       "duration_hours": 2,
@@ -18633,9 +18633,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -18661,8 +18661,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "euljiro",
       "duration_hours": 2,
@@ -18686,9 +18686,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -18714,8 +18714,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "gangnam",
       "duration_hours": 2,
@@ -18739,9 +18739,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -18767,8 +18767,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "namsan",
       "duration_hours": 2,
@@ -18792,9 +18792,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -18820,8 +18820,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "itaewon",
       "duration_hours": 2,
@@ -18845,9 +18845,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     },
     {
@@ -18873,8 +18873,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "jongno",
       "duration_hours": 2,
@@ -18898,9 +18898,9 @@
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
+        "morning": 5,
         "afternoon": 5,
-        "evening": 5
+        "evening": -4
       }
     }
   ],

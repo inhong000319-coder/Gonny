@@ -17,6 +17,7 @@ from apply_place_expansion import (  # noqa: E402
     run_activate,
     run_add,
     run_fill_slot_bias,
+    run_refit_time_fit,
 )
 
 from app.domains.destination_catalog.schemas import ALTERNATE_TIER  # noqa: E402
@@ -89,6 +90,11 @@ def read_catalog(path: Path) -> dict:
         return json.load(f)
 
 
+def write_raw_candidates(path: Path, candidates: list[dict]) -> None:
+    with path.open("w", encoding="utf-8") as f:
+        json.dump({"city": "seoul", "candidates": candidates, "excluded": [], "already_in_catalog": []}, f)
+
+
 def make_args(
     *,
     input_path: Path,
@@ -97,6 +103,8 @@ def make_args(
     apply: bool = False,
     activate: str | None = None,
     fill_slot_bias: bool = False,
+    refit_time_fit: bool = False,
+    raw_candidates: Path | None = None,
 ) -> argparse.Namespace:
     return argparse.Namespace(
         city=city,
@@ -105,6 +113,8 @@ def make_args(
         activate=activate,
         catalog=catalog_path,
         fill_slot_bias=fill_slot_bias,
+        refit_time_fit=refit_time_fit,
+        raw_candidates=raw_candidates,
     )
 
 
@@ -707,6 +717,245 @@ def test_fill_slot_bias_aborts_without_writing_when_proposal_id_missing_from_cat
     before = catalog_path.read_bytes()
     exit_code = run_fill_slot_bias(
         make_args(input_path=input_path, catalog_path=catalog_path, apply=True, fill_slot_bias=True)
+    )
+
+    assert exit_code == 1
+    assert catalog_path.read_bytes() == before
+
+
+# --- 추가 모드: time_fit 자동 보정(이름 키워드, place_expansion.time_fit_rules) -
+
+
+def test_run_add_auto_corrects_time_fit_for_facility_keyword_name(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1")])
+    write_proposal(
+        input_path,
+        mains=[build_place(id="new-museum", content_id="10", name="테스트박물관", time_fit=["afternoon", "evening"])],
+    )
+
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+    assert exit_code == 0
+
+    catalog = read_catalog(catalog_path)
+    by_id = {p["id"]: p for p in catalog["places"]}
+    assert by_id["new-museum"]["time_fit"] == ["morning", "afternoon"]
+
+
+def test_run_add_leaves_non_facility_name_time_fit_untouched(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1")])
+    write_proposal(
+        input_path,
+        mains=[build_place(id="new-street", content_id="10", name="테스트거리", time_fit=["afternoon", "evening"])],
+    )
+
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+    assert exit_code == 0
+
+    catalog = read_catalog(catalog_path)
+    by_id = {p["id"]: p for p in catalog["places"]}
+    assert by_id["new-street"]["time_fit"] == ["afternoon", "evening"]
+
+
+# --- --refit-time-fit 모드 ---------------------------------------------------
+
+
+def test_refit_time_fit_dry_run_does_not_write(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    places = _reference_places_for_slot_bias()
+    places.append(
+        build_place(
+            id="museum-a",
+            content_id="10",
+            name="국립박물관",
+            is_active=True,
+            time_fit=["afternoon", "evening"],
+            slot_bias={"afternoon": 99},
+        )
+    )
+    write_catalog(catalog_path, places)
+    write_proposal(input_path, mains=[build_place(id="museum-a", content_id="10", name="국립박물관")])
+
+    before = catalog_path.read_bytes()
+    exit_code = run_refit_time_fit(
+        make_args(input_path=input_path, catalog_path=catalog_path, apply=False, refit_time_fit=True)
+    )
+
+    assert exit_code == 0
+    assert catalog_path.read_bytes() == before
+
+
+def test_refit_time_fit_apply_corrects_time_fit_and_recomputes_slot_bias(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    places = _reference_places_for_slot_bias()
+    places.append(
+        build_place(
+            id="museum-a",
+            content_id="10",
+            name="국립박물관",
+            is_active=True,
+            time_fit=["afternoon", "evening"],
+            slot_bias={"afternoon": 99},
+        )
+    )
+    places.append(
+        build_place(
+            id="street-a",
+            content_id="11",
+            name="테스트거리",
+            is_active=True,
+            activity_type=["문화·역사"],
+            time_fit=["afternoon", "evening"],
+            slot_bias={"afternoon": 7},
+        )
+    )
+    write_catalog(catalog_path, places)
+    write_proposal(
+        input_path,
+        mains=[
+            build_place(id="museum-a", content_id="10", name="국립박물관"),
+            build_place(id="street-a", content_id="11", name="테스트거리", mvp_tier=ALTERNATE_TIER),
+        ],
+        alternates=[],
+    )
+
+    exit_code = run_refit_time_fit(
+        make_args(input_path=input_path, catalog_path=catalog_path, apply=True, refit_time_fit=True)
+    )
+    assert exit_code == 0
+
+    catalog = read_catalog(catalog_path)
+    by_id = {p["id"]: p for p in catalog["places"]}
+    assert by_id["museum-a"]["time_fit"] == ["morning", "afternoon"]
+    # morning은 has 그룹 표본(ref-1=4, ref-2=6)의 평균 5로 재계산된다.
+    # 기존 afternoon:99는 비워진 뒤, street-a가 afternoon의 has 그룹
+    # 표본(7)으로 남아 있어 그 값으로 다시 채워진다(street-a는 바뀌지
+    # 않았으므로 여전히 기준 모집단에 포함된다).
+    assert by_id["museum-a"]["slot_bias"] == {"morning": 5, "afternoon": 7}
+    # "거리"는 시설형이 아니라 바뀌지 않고, slot_bias도 그대로다.
+    assert by_id["street-a"]["time_fit"] == ["afternoon", "evening"]
+    assert by_id["street-a"]["slot_bias"] == {"afternoon": 7}
+    # 기준 모집단 장소는 전혀 바뀌지 않는다.
+    assert by_id["ref-1"]["slot_bias"] == {"morning": 4}
+
+
+def test_refit_time_fit_raw_candidates_code_takes_priority_over_keyword(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    raw_path = tmp_path / "raw_candidates.json"
+    places = _reference_places_for_slot_bias()
+    places.append(
+        build_place(
+            id="gallery-street",
+            content_id="20",
+            name="평창동 미술관 거리",
+            is_active=True,
+            activity_type=["문화·역사"],
+            time_fit=["afternoon", "evening"],
+        )
+    )
+    places.append(
+        build_place(
+            id="palace-a",
+            content_id="21",
+            name="정정궁",
+            is_active=True,
+            time_fit=["afternoon", "evening"],
+        )
+    )
+    write_catalog(catalog_path, places)
+    write_proposal(
+        input_path,
+        mains=[
+            build_place(id="gallery-street", content_id="20", name="평창동 미술관 거리"),
+            build_place(id="palace-a", content_id="21", name="정정궁"),
+        ],
+    )
+    write_raw_candidates(
+        raw_path,
+        [
+            {"contentid": "20", "lcls_systm2": "VE04"},  # 거리 - 이름에 "미술관"이 있어도 코드가 우선
+            {"contentid": "21", "lcls_systm2": "HS01"},  # 역사유적 - 이름에 키워드가 없어도 코드로 판정
+        ],
+    )
+
+    exit_code = run_refit_time_fit(
+        make_args(
+            input_path=input_path, catalog_path=catalog_path, apply=True, refit_time_fit=True, raw_candidates=raw_path
+        )
+    )
+    assert exit_code == 0
+
+    catalog = read_catalog(catalog_path)
+    by_id = {p["id"]: p for p in catalog["places"]}
+    assert by_id["gallery-street"]["time_fit"] == ["afternoon", "evening"]
+    assert by_id["palace-a"]["time_fit"] == ["morning", "afternoon"]
+
+
+def test_refit_time_fit_leaves_places_outside_proposal_untouched(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    places = _reference_places_for_slot_bias()
+    places.append(
+        build_place(
+            id="outside-museum",
+            content_id="30",
+            name="밖박물관",
+            is_active=True,
+            time_fit=["afternoon", "evening"],
+        )
+    )
+    write_catalog(catalog_path, places)
+    write_proposal(input_path, mains=[])
+
+    exit_code = run_refit_time_fit(
+        make_args(input_path=input_path, catalog_path=catalog_path, apply=True, refit_time_fit=True)
+    )
+    assert exit_code == 0
+
+    catalog = read_catalog(catalog_path)
+    by_id = {p["id"]: p for p in catalog["places"]}
+    assert by_id["outside-museum"]["time_fit"] == ["afternoon", "evening"]
+
+
+def test_refit_time_fit_is_idempotent(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    places = _reference_places_for_slot_bias()
+    places.append(
+        build_place(
+            id="museum-a", content_id="10", name="국립박물관", is_active=True, time_fit=["afternoon", "evening"]
+        )
+    )
+    write_catalog(catalog_path, places)
+    write_proposal(input_path, mains=[build_place(id="museum-a", content_id="10", name="국립박물관")])
+
+    run_refit_time_fit(make_args(input_path=input_path, catalog_path=catalog_path, apply=True, refit_time_fit=True))
+    after_first = catalog_path.read_bytes()
+
+    exit_code = run_refit_time_fit(
+        make_args(input_path=input_path, catalog_path=catalog_path, apply=True, refit_time_fit=True)
+    )
+    after_second = catalog_path.read_bytes()
+
+    assert exit_code == 0
+    assert after_first == after_second
+
+
+def test_refit_time_fit_aborts_without_writing_when_proposal_id_missing_from_catalog(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, _reference_places_for_slot_bias())
+    write_proposal(input_path, mains=[build_place(id="not-in-catalog", content_id="404")])
+
+    before = catalog_path.read_bytes()
+    exit_code = run_refit_time_fit(
+        make_args(input_path=input_path, catalog_path=catalog_path, apply=True, refit_time_fit=True)
     )
 
     assert exit_code == 1

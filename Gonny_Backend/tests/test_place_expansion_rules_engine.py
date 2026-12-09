@@ -778,6 +778,11 @@ def minimal_existing_catalog(areas: list[str]) -> dict:
     places = []
     for area in areas:
         places.extend(jongno_cluster(3, area=area, lat=37.5 + hash(area) % 5 * 0.05, lng=127.0 + hash(area) % 5 * 0.05))
+    # time_fit 어휘에 "morning"도 있어야 한다 - make_candidate의 기본
+    # lcls_systm2="HS01"이 time_fit_rules.resolve_time_fit으로
+    # ["morning", "afternoon"]을 강제하므로(§6 R6, 시설형 문화 보정),
+    # 게이트 어휘 검사가 "morning"을 모르는 값으로 거부하지 않게 한다.
+    places.append(make_place(id="seoul-jongno-morning-vocab", time_fit=["morning", "afternoon"]))
     return {"places": places}
 
 

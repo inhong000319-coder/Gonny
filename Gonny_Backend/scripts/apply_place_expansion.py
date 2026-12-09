@@ -14,18 +14,27 @@ add_busan_expansion_places.py(PR-C)의 구조를 재사용·일반화한다 - �
     오탐으로 거부할 수 있다).
   - 좌표 범위는 하드코딩 대신 scripts/place_expansion/city_config에서 읽는다.
 
-세 가지 모드:
+네 가지 모드:
   (기본) 추가 모드 - proposal의 mains+alternates를 is_active=false 그대로
     {city}.json places 배열 뒤에 추가한다. 기존 항목은 바이트 단위로 손대지
-    않는다. slot_bias가 비어 있는 신규 장소는 place_expansion.slot_bias로
-    자동으로 채운다(표본이 있는 슬롯만 - S4-real 규칙의 일반화, 활성화 후
-    다시 비어 있는 채로 남는 일이 없게 한다).
+    않는다. time_fit은 place_expansion.time_fit_rules로 먼저 보정하고(이름
+    키워드 기준 - 분류 코드는 proposal.json에 남아있지 않음), 그 다음
+    slot_bias가 비어 있는 신규 장소는 place_expansion.slot_bias로 자동으로
+    채운다(표본이 있는 슬롯만 - S4-real 규칙의 일반화, 활성화 후 다시 비어
+    있는 채로 남는 일이 없게 한다).
   --activate {main,all} - 카탈로그에 이미 들어 있는(=proposal에 있는) 장소 중
     main(alternate 제외)/all(전부)의 is_active를 true로 바꾼다. proposal에
     없는 기존 장소는 절대 건드리지 않는다.
   --fill-slot-bias - proposal에 있는 id 중 slot_bias가 비어 있는 장소만 채운다
     (추가 모드가 자동으로 채우기 전에 이미 is_active=false로 들어간 과거
     배치를 사후에 채울 때 쓴다). proposal 밖 장소는 절대 건드리지 않는다.
+  --refit-time-fit [--raw-candidates PATH] - proposal에 있는 id 중
+    place_expansion.time_fit_rules가 "시설형 문화"로 판단하는 장소의
+    time_fit을 [morning, afternoon]으로 정정한다. --raw-candidates로
+    collect_place_candidates.py류가 만든 원자료(JSON, contentid별
+    lcls_systm2 포함)를 주면 분류 코드를 우선으로 쓰고, 안 주면 이름
+    키워드만으로 판단한다. time_fit이 바뀐 장소는 slot_bias를 비우고
+    place_expansion.slot_bias로 다시 채운다(바뀌지 않은 장소는 그대로).
 
 둘 다 기본은 --dry-run(파일에 쓰지 않고 결과만 출력)이고, --apply를 줘야 실제로
 쓴다. 검증 실패·사전 검사 위반은 전부-아니면-전무: 하나라도 걸리면 아무것도
@@ -66,6 +75,7 @@ from place_expansion.slot_bias import (  # noqa: E402
     compute_reference_stats,
     is_fill_target,
 )
+from place_expansion.time_fit_rules import build_refit_plan, resolve_time_fit  # noqa: E402
 
 VALID_MVP_TIERS = {"standard", ALTERNATE_TIER}
 VALID_BOOKING_VALUES = {None, "required", "recommended"}
@@ -299,6 +309,20 @@ def run_add(args: argparse.Namespace) -> int:
         print(f"=== 사전 검사 실패 - 아무것도 쓰지 않습니다 ===\n{error}")
         return 1
 
+    # time_fit 보정 (도시 공통 규칙, place_expansion.time_fit_rules) -
+    # slot_bias를 채우기 전에 먼저 적용한다(보정된 time_fit 기준으로
+    # has/not_has를 나눠야 하기 때문). proposal.json에는 분류 코드
+    # (lcls_systm2)가 남아있지 않으므로 이름 키워드만으로 판단한다 - 엔진이
+    # 이미 분류 코드 기준으로 올바르게 채웠다면(engine.py build_place_record)
+    # 여기서는 변화가 없다.
+    time_fit_changed = 0
+    for place in to_add:
+        old_time_fit = list(place.get("time_fit") or [])
+        new_time_fit = resolve_time_fit(old_time_fit, lcls_systm2=None, name=place.get("name", ""))
+        if new_time_fit != old_time_fit:
+            place["time_fit"] = new_time_fit
+            time_fit_changed += 1
+
     # slot_bias 자동 채움 (도시 공통 규칙, place_expansion.slot_bias) - 기존
     # 카탈로그(existing_places)만 기준 모집단으로 쓴다. is_active=false인
     # to_add에도 미리 채워 둬서, 나중에 활성화할 때 다시 비어 있는 채로
@@ -320,6 +344,7 @@ def run_add(args: argparse.Namespace) -> int:
     print(f"추가: {len(to_add)}곳")
     print(f"tier별: {summarize_by(to_add, 'mvp_tier')}")
     print(f"area별: {summarize_by(to_add, 'area')}")
+    print(f"time_fit 자동 보정(시설형 문화, 이름 키워드 기준): {time_fit_changed}곳")
     print(f"slot_bias 자동 채움: {len(slot_bias_plan)}곳 (나머지는 표본 0이라 비어 있는 채로 추가됨)")
     print(f"활동 후보 수: {before_count} -> {after_count}")
     print(f"recommended_max_days: {before_recommended_days} -> {after_recommended_days}")
@@ -474,6 +499,98 @@ def run_fill_slot_bias(args: argparse.Namespace) -> int:
     return 0
 
 
+# --- time_fit 정정 모드 -------------------------------------------------------
+
+
+def load_lcls_by_content_id(path: Path | None) -> dict[str, str]:
+    """--raw-candidates로 받은 원자료(collect_place_candidates.py류 출력)에서
+    contentid -> lcls_systm2 맵을 만든다. path가 None이면 빈 dict(이름
+    키워드만으로 판단하게 된다)."""
+    if path is None:
+        return {}
+    data = load_json_dict(path)
+    candidates = data.get("candidates", [])
+    return {c["contentid"]: c["lcls_systm2"] for c in candidates if c.get("contentid") and c.get("lcls_systm2")}
+
+
+def run_refit_time_fit(args: argparse.Namespace) -> int:
+    city = args.city
+    input_path = Path(args.input)
+    catalog_path = Path(args.catalog) if args.catalog else default_catalog_path(city)
+
+    proposal = load_proposal(input_path)
+    if proposal.get("city") and proposal["city"] != city:
+        print(f"=== proposal의 city({proposal['city']!r})가 --city({city!r})와 다릅니다 - 아무것도 쓰지 않습니다 ===")
+        return 1
+
+    proposal_ids = {place["id"] for place in proposal["mains"] + proposal["alternates"]}
+
+    catalog = load_json_dict(catalog_path)
+    places = catalog.get("places", [])
+    by_id = {place["id"]: place for place in places}
+
+    missing = sorted(pid for pid in proposal_ids if pid not in by_id)
+    if missing:
+        print(
+            f"=== proposal에 있는 id가 카탈로그에 없습니다(먼저 추가 모드로 반영 필요) - "
+            f"아무것도 쓰지 않습니다 ===\n{missing[:10]}"
+        )
+        return 1
+
+    lcls_by_content_id = load_lcls_by_content_id(args.raw_candidates)
+    target_places = [by_id[pid] for pid in proposal_ids]
+    plan = build_refit_plan(places=target_places, lcls_by_content_id=lcls_by_content_id)
+    plan_by_id = {item["id"]: item for item in plan}
+
+    # 바뀌지 않는 "문화·역사" 장소도 보고한다(요구사항 2 - 거리·골목 등이
+    # 규칙 의도대로 그대로 남는지 확인용).
+    unchanged_culture = [
+        place
+        for place in target_places
+        if "문화·역사" in (place.get("activity_type") or []) and place["id"] not in plan_by_id
+    ]
+
+    print(f"=== {city} time_fit 정정 ({'apply' if args.apply else 'dry-run'}) ===")
+    print(f"분류 코드 소스: {'--raw-candidates 지정됨(코드 우선)' if lcls_by_content_id else '없음(이름 키워드만 사용)'}")
+    print(f"proposal 대상: {len(target_places)}곳")
+    print(f"바뀌는 장소: {len(plan)}곳")
+    for item in plan:
+        flag = " [야간개장 가능성 - 확인 필요]" if item["night_opening_flag"] else ""
+        print(f"  - {item['name']} ({item['lcls_systm2']}): {item['old_time_fit']} -> {item['new_time_fit']}{flag}")
+    print(f"바뀌지 않는 문화·역사 장소: {len(unchanged_culture)}곳")
+    for place in unchanged_culture:
+        print(f"  - {place['name']} (time_fit={place.get('time_fit')})")
+
+    if not args.apply:
+        print("\n(dry-run) 실제로 쓰려면 --apply를 추가하세요.")
+        return 0
+
+    if not plan:
+        print("\n바뀌는 장소가 없어 파일을 쓰지 않았습니다.")
+        return 0
+
+    for item in plan:
+        place = by_id[item["id"]]
+        place["time_fit"] = item["new_time_fit"]
+        place["slot_bias"] = {}  # 재계산 전 비움(바뀐 장소만 - 요구사항 3)
+
+    changed_places = [by_id[item["id"]] for item in plan]
+    refill_plan = build_fill_plan(reference_places=places, target_places=changed_places)
+    refill_by_id = {item["id"]: item["new_slot_bias"] for item in refill_plan}
+    for place in changed_places:
+        if place["id"] in refill_by_id:
+            place["slot_bias"] = refill_by_id[place["id"]]
+
+    with catalog_path.open("r", encoding="utf-8", newline="") as f:
+        text = f.read()
+    newline_style = "\r\n" if "\r\n" in text else "\n"
+    with catalog_path.open("w", encoding="utf-8", newline="") as f:
+        json.dump(catalog, f, ensure_ascii=False, indent=2)
+        f.write(newline_style)
+    print(f"\n{catalog_path}에서 {len(plan)}곳의 time_fit/slot_bias를 정정했습니다.")
+    return 0
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--city", required=True, help="대상 도시 코드 (scripts/place_expansion/city_config.CITY_CONFIGS 참고)")
@@ -499,11 +616,25 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--fill-slot-bias",
         action="store_true",
         help="추가/활성화 대신 slot_bias 채우기 모드로 실행한다 - proposal에 있는 id 중 "
-        "slot_bias가 비어 있는 장소만 채운다(--activate와 함께 쓸 수 없음).",
+        "slot_bias가 비어 있는 장소만 채운다(다른 모드와 함께 쓸 수 없음).",
+    )
+    parser.add_argument(
+        "--refit-time-fit",
+        action="store_true",
+        help="추가/활성화 대신 time_fit 정정 모드로 실행한다 - 시설형 문화 장소의 time_fit을 "
+        "[morning, afternoon]으로 정정하고 slot_bias를 다시 채운다(다른 모드와 함께 쓸 수 없음).",
+    )
+    parser.add_argument(
+        "--raw-candidates",
+        type=Path,
+        default=None,
+        help="--refit-time-fit 전용 - collect_place_candidates.py류 원자료 경로(contentid별 lcls_systm2 포함). "
+        "주면 분류 코드를 우선으로 쓰고, 안 주면 이름 키워드만으로 판단한다.",
     )
     args = parser.parse_args(argv)
-    if args.fill_slot_bias and args.activate:
-        parser.error("--fill-slot-bias와 --activate는 함께 쓸 수 없습니다.")
+    modes_selected = sum([bool(args.fill_slot_bias), bool(args.activate), bool(args.refit_time_fit)])
+    if modes_selected > 1:
+        parser.error("--fill-slot-bias, --activate, --refit-time-fit는 동시에 하나만 쓸 수 있습니다.")
     return args
 
 
@@ -513,6 +644,8 @@ def main() -> int:
         return run_fill_slot_bias(args)
     if args.activate:
         return run_activate(args)
+    if args.refit_time_fit:
+        return run_refit_time_fit(args)
     return run_add(args)
 
 

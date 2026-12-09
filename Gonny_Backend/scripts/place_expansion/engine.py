@@ -18,6 +18,7 @@ from app.domains.destination_catalog.schemas import ALTERNATE_TIER, PlaceData
 from . import rules
 from .city_config import CityConfig, get_city_config
 from .romanize import romanize_area_slug, unique_area_slug
+from .time_fit_rules import resolve_time_fit
 
 RULE_VERSION = "place_expansion_rules_v1_20261204"
 
@@ -135,7 +136,11 @@ def build_place_record(candidate: dict, *, city: str, tier: str, defaults: rules
         "visual_feature": list(defaults.list_fields.get("visual_feature", [])),
         "budget_level": list(defaults.list_fields.get("budget_level", [])),
         "suitable_for": list(defaults.list_fields.get("suitable_for", [])),
-        "time_fit": list(defaults.list_fields.get("time_fit", [])),
+        "time_fit": resolve_time_fit(
+            defaults.list_fields.get("time_fit", []),
+            lcls_systm2=candidate["lcls_systm2"],
+            name=candidate["title"],
+        ),
         "area": candidate["area"],
         "duration_hours": defaults.numeric_fields.get("duration_hours", 1),
         "priority": defaults.numeric_fields.get("priority", 1),

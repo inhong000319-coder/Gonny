@@ -7,6 +7,8 @@ import csv
 import json
 from pathlib import Path
 
+from . import rules
+from .city_config import get_city_config
 from .engine import EngineResult
 
 
@@ -30,7 +32,7 @@ def decision_rows(result: EngineResult) -> list[dict]:
         + [{**r, "final_tier": "excluded"} for r in result.override_force_excluded]
     )
     rows = []
-    for record in sorted(all_records, key=lambda r: r["contentid"]):
+    for record in sorted(all_records, key=rules.contentid_sort_key):
         rows.append({
             "contentid": record["contentid"],
             "title": record["title"],
@@ -75,6 +77,33 @@ def _count_table(records: list[dict], key: str) -> dict[str, int]:
         value = record.get(key) or "(없음)"
         counts[value] = counts.get(value, 0) + 1
     return dict(sorted(counts.items(), key=lambda kv: -kv[1]))
+
+
+def build_landmark_checklist_rows(result: EngineResult, landmark_checklist: tuple[str, ...]) -> list[dict]:
+    """요구사항 3 - 체크리스트 이름이 title에 부분 포함되는 첫 후보를
+    메인->대안->제외 순으로 찾는다. 없으면 "후보 없음"."""
+    buckets = (
+        [{**r, "final_tier": "main"} for r in result.mains]
+        + [{**r, "final_tier": "alternate"} for r in result.alternates]
+        + [{**r, "final_tier": "excluded"} for r in result.rejected]
+        + [{**r, "final_tier": "excluded"} for r in result.r1_excluded]
+        + [{**r, "final_tier": "excluded"} for r in result.duplicate_excluded]
+        + [{**r, "final_tier": "excluded"} for r in result.override_force_excluded]
+    )
+    rows = []
+    for name in landmark_checklist:
+        matched = next((r for r in buckets if name in r.get("title", "")), None)
+        if matched is None:
+            rows.append({"landmark": name, "matched_title": None, "final_tier": None, "사유_코드": None, "점수": None})
+        else:
+            rows.append({
+                "landmark": name,
+                "matched_title": matched["title"],
+                "final_tier": matched["final_tier"],
+                "사유_코드": reason_code(matched),
+                "점수": matched.get("score"),
+            })
+    return rows
 
 
 def build_markdown_report(result: EngineResult) -> str:
@@ -162,6 +191,21 @@ def build_markdown_report(result: EngineResult) -> str:
         lines.append("## 적용된 overrides")
         lines.append(f"- force_include 적용: {result.overrides_applied['force_include']}")
         lines.append(f"- force_exclude 적용: {result.overrides_applied['force_exclude']}")
+        lines.append("")
+
+    city_config = get_city_config(result.city)
+    if city_config.landmark_checklist:
+        lines.append("## 명소 체크리스트(보고용, 티어에 영향 없음)")
+        lines.append("| 이름 | 매칭된 후보 | 티어 | 사유 코드 | 점수 |")
+        lines.append("| --- | --- | --- | --- | --- |")
+        for row in build_landmark_checklist_rows(result, city_config.landmark_checklist):
+            if row["matched_title"] is None:
+                lines.append(f"| {row['landmark']} | 후보 없음 | - | - | - |")
+            else:
+                lines.append(
+                    f"| {row['landmark']} | {row['matched_title']} | {row['final_tier']} | "
+                    f"{row['사유_코드']} | {row['점수']} |"
+                )
         lines.append("")
 
     if not result.gate_passed:

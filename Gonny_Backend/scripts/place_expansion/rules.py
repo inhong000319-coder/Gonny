@@ -165,6 +165,68 @@ def compute_sub_facility_parents(annotated: list[dict], existing_places: list[di
     return result
 
 
+def common_prefix_length(a: str, b: str) -> int:
+    length = 0
+    for ca, cb in zip(a, b):
+        if ca != cb:
+            break
+        length += 1
+    return length
+
+
+def compute_shared_name_cluster_losers(
+    annotated: list[dict], classification_codes: tuple[str, ...], min_prefix_len: int, distance_km: float
+) -> set[str]:
+    """(요구사항 2, J3) lcls_systm2가 classification_codes 중 하나인
+    후보들 중, 이름 앞 min_prefix_len자 이상이 같고 distance_km 이내인
+    묶음에서 점수가 가장 높은 하나만 남기고 나머지의 contentid를 돌려준다
+    (그 묶음은 메인 자격을 잃는다, 사유 "shared_name_cluster").
+    classification_codes가 비어 있으면(기본값) 빈 집합 - 서울·부산 영향
+    없음. R2-1 하위 시설 독립 명소 접미사 예외(거리·길·골목·시장·광장·
+    마을·단지)는 이 군집 판정과는 별개다 - 이 규칙은 그 예외와 무관하게
+    "금능돌담해변길"처럼 "길"로 끝나는 이름도 군집 대상으로 본다(작업
+    지시가 요구한 사례)."""
+    if not classification_codes:
+        return set()
+
+    candidates = [item for item in annotated if item["lcls_systm2"] in classification_codes]
+
+    # union-find로 묶음을 만든다(결정성: contentid 오름차순으로 순회).
+    candidates.sort(key=lambda item: item["contentid"])
+    parent: dict[str, str] = {item["contentid"]: item["contentid"] for item in candidates}
+
+    def find(x: str) -> str:
+        while parent[x] != x:
+            x = parent[x]
+        return x
+
+    def union(x: str, y: str) -> None:
+        rx, ry = find(x), find(y)
+        if rx != ry:
+            parent[max(rx, ry)] = min(rx, ry)
+
+    for i, a in enumerate(candidates):
+        for b in candidates[i + 1:]:
+            if common_prefix_length(a["title"], b["title"]) < min_prefix_len:
+                continue
+            if haversine_distance_km(a["latitude"], a["longitude"], b["latitude"], b["longitude"]) > distance_km:
+                continue
+            union(a["contentid"], b["contentid"])
+
+    clusters: dict[str, list[dict]] = {}
+    for item in candidates:
+        clusters.setdefault(find(item["contentid"]), []).append(item)
+
+    losers: set[str] = set()
+    for members in clusters.values():
+        if len(members) < 2:
+            continue
+        members.sort(key=score_sort_key)
+        for loser in members[1:]:
+            losers.add(loser["contentid"])
+    return losers
+
+
 # 소형 갤러리: VE07(박물관·전시) 중 "갤러리"/"대안공간"/"아트스페이스"가
 # 있고 "박물관"/"미술관"이 없으면 대안 전용 - 실측(서울 raw)에서 이런
 # 이름의 장소는 대부분 개인 화랑 규모라 메인급 랜드마크가 아니었다(유엠
@@ -600,6 +662,18 @@ def keyword_bonus(title: str) -> int:
     return bonus
 
 
+def compute_landmark_score_bonus(title: str, city_config: CityConfig | None) -> int:
+    """(요구사항 3, J3) city_config.landmark_score_bonus_names 중 하나가
+    제목에 부분 포함되면 고정 보너스를 더한다 - R3 키워드 가산과는 별개로
+    더해지며(중복 적용 가능), 메인 자격(R2-1 등)을 우회하지 않고 점수만
+    바꾼다. city_config가 없거나 목록이 비어 있으면(기본값) 0."""
+    if city_config is None or not city_config.landmark_score_bonus_names:
+        return 0
+    if any(name in title for name in city_config.landmark_score_bonus_names):
+        return city_config.landmark_score_bonus_points
+    return 0
+
+
 def compute_score(candidate: dict) -> int:
     rule = resolve_classification(candidate["lcls_systm2"])
     classification_weight = rule.weight if rule is not None else 0
@@ -879,6 +953,12 @@ def select_mains_and_alternates(
     계산 자체를 하지 않아(§7) 거리 초과 후보는 전부 "distance_exceeded"로만
     분류된다. city_config가 None이면(기본값) 이 블록 전체가 전혀 동작하지
     않아 기존 호출부(서울·부산, 테스트)와 완전히 같다.
+
+    (제주 엔진 선정 품질 보강 J3) shared_name_cluster_keywords가 있으면
+    이름 앞 글자가 같고 가까운 후보 묶음에서 점수 최고 1곳만 메인 자격을
+    유지한다(사유 "shared_name_cluster"). landmark_score_bonus_names가
+    있으면 그 이름이 제목에 있는 후보의 점수에 고정 보너스를 더한다(메인
+    자격 조건 자체는 바꾸지 않음, score에만 반영).
     """
     existing_main_total, existing_main_by_area = compute_existing_main_counts(existing_places)
     new_main_target = compute_new_main_target(t, existing_main_total)
@@ -895,7 +975,7 @@ def select_mains_and_alternates(
         assignment = assign_area(candidate, centers, distance_threshold_km)
         item = {
             **candidate,
-            "score": compute_score(candidate),
+            "score": compute_score(candidate) + compute_landmark_score_bonus(candidate["title"], city_config),
             "classification_rule": rule,
             "area": assignment.area,
             "area_distance_km": assignment.distance_km,
@@ -905,6 +985,15 @@ def select_mains_and_alternates(
         annotated.append(item)
 
     sub_facility_parents = compute_sub_facility_parents(annotated, existing_places)
+    shared_name_cluster_losers = (
+        compute_shared_name_cluster_losers(
+            annotated,
+            city_config.shared_name_cluster_classification_codes,
+            city_config.shared_name_cluster_min_prefix_len,
+            city_config.shared_name_cluster_distance_km,
+        )
+        if city_config else set()
+    )
     religion_representative_ids = (
         compute_religion_representative_ids(annotated) if allow_representative_religion_main else set()
     )
@@ -930,6 +1019,13 @@ def select_mains_and_alternates(
         city_pattern = match_any_pattern(item["title"], alternate_only_name_patterns)
         if city_pattern is not None:
             return f"city_alternate_only_pattern:{city_pattern}"
+        # shared_name_cluster는 alternate_only 패턴 판정 뒤에 둔다 - 올레
+        # 코스처럼 city_pattern(trail)에도 걸리는 후보가 이 사유로 먼저
+        # 가로채이면 alternate_only_pattern_cap(8곳) 집계에서 빠져나가
+        # 버리는 상호작용이 있었다(실측 확인) - 순서를 바꿔 trail 그룹은
+        # 항상 그 전용 상한으로만 집계되게 한다.
+        if item["contentid"] in shared_name_cluster_losers:
+            return "shared_name_cluster"
         if not is_type1_photo(item):
             return "not_type1_photo"
         is_religion_representative = (

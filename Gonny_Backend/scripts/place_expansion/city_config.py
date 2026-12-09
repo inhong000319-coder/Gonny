@@ -9,6 +9,30 @@ from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
+class IslandExclusion:
+    """좌표 원형 제외 - 중심에서 radius_km 이내인 후보를 사유
+    "island_ferry:<name>"으로 제외한다(engine.run_engine 참고)."""
+
+    name: str
+    center_latitude: float
+    center_longitude: float
+    radius_km: float
+
+
+@dataclass(frozen=True)
+class ThemeMainCap:
+    """메인 상한(테마별) - keywords 중 하나라도 이름에 포함되거나
+    paren_suffix_pattern(정규식)에 걸리면 이 테마에 속한다고 본다. 메인
+    자격은 되지만 테마별 상한을 넘기면 사유 "theme_cap_exceeded:<theme>"로
+    대안으로 내린다(rules.select_mains_and_alternates 참고)."""
+
+    theme: str
+    cap: int
+    keywords: tuple[str, ...] = ()
+    paren_suffix_pattern: str | None = None
+
+
+@dataclass(frozen=True)
 class CityConfig:
     city: str
     ldong_regn_cd: str
@@ -30,6 +54,47 @@ class CityConfig:
     # 후보 1~3곳짜리 묶음까지 신규 구역으로 채택되는 결과가 나와(서울 재실행
     # 실측) "충분한 후보 수"를 AND의 필수 조건으로 분리했다.
     new_area_cluster_min_candidates: int = 4
+
+    # --- 제주 엔진 보강(J2, 2026.12) 전용 옵션 - 기본값은 전부 "끔/영향
+    # 없음"이라 서울·부산은 이 블록이 전혀 추가되기 전과 동작이 같다. ---
+
+    # False면 신규 구역 제안(행정구역 기준)·자연 대표지 묶음 채택을 전부
+    # 끈다 - proposal.json의 신규_구역_제안이 빈 값이 되고 tier_reason
+    # "new_area_adopted"가 생기지 않는다. 제주는 주소에 구·군이 없어
+    # administrative_area_name이 전부 "unknown"으로 뭉개져 신규 구역이
+    # unknown/unknown2/unknown3처럼 의미 없이 채택되는 문제가 있어 False로
+    # 둔다(engine.run_engine 참고).
+    enable_new_area_proposals: bool = True
+    # 좌표 원형으로 제외할 섬 목록(요구사항 2) - 섬 자체는 이번 확장
+    # 범위에서 뺀다는 설계 결정(제주_장소_확장_설계안)에 따른 것으로,
+    # "비관광"이 아니라 "이번 범위 밖"이라 사유 코드를 "island_ferry"로
+    # 따로 둔다.
+    island_exclusions: tuple[IslandExclusion, ...] = ()
+    # 이름에 포함되면 무조건 제외(사유 "sea_tour_transport:<패턴>") - 여객선·
+    # 유람선 등 해상 교통/투어 업체 이름. island_exclusions와 달리 섬 좌표
+    # 범위 밖(주로 본섬 선착장)에 있어도 이름으로 걸러낸다.
+    sea_tour_transport_name_patterns: tuple[str, ...] = ()
+    # 메인 불가(대안은 가능) 이름 패턴(요구사항 2) - rules.py의 전국 공통
+    # NAME_PATTERN_ALTERNATE_ONLY와 별개로, 도시 설정으로만 추가한다.
+    alternate_only_name_patterns: tuple[str, ...] = ()
+    # alternate_only_name_patterns에 걸린 후보 전체(이 그룹만)의 대안 합계
+    # 상한. None이면 상한 없음(전체 alternate_cap만 적용). 초과분은
+    # 사유 "theme_cap_exceeded:<alternate_only_pattern_cap_theme>"로 완전히
+    # 제외한다(대안도 못 됨).
+    alternate_only_pattern_cap: int | None = None
+    alternate_only_pattern_cap_theme: str = "trail"
+    # 메인 상한(테마별, 요구사항 2) - 메인 자격은 되지만 이 상한을 넘기면
+    # 대안으로 내린다(사유 theme_cap_exceeded:<theme>).
+    theme_main_caps: tuple[ThemeMainCap, ...] = ()
+    # 기존 카탈로그의 "시장" 장소와 이름이 겹치는 후보를 가까운 거리
+    # 안이면 중복으로 제외한다(요구사항 2) - 특정 장소 이름을 하드코딩하지
+    # 않고 키워드로 기존 카탈로그에서 비교 대상을 찾는다.
+    market_duplicate_keywords: tuple[str, ...] = ()
+    market_duplicate_distance_km: float = 0.5
+    # 보고용 체크리스트(요구사항 3) - 티어에는 영향 없고, report.md에 각
+    # 이름의 최종 티어·사유 코드·점수를 표로만 낸다(이름이 원자료에 없으면
+    # "후보 없음"). 이름은 원자료 title에 부분 포함되는지로 찾는다.
+    landmark_checklist: tuple[str, ...] = ()
 
 
 # 좌표 범위는 collect_place_candidates.py의 CITY_COLLECTION_CONFIG와 같은 값
@@ -53,6 +118,54 @@ CITY_CONFIGS: dict[str, CityConfig] = {
         city="jeju",
         ldong_regn_cd="50",
         bounds={"lat_min": 33.10, "lat_max": 33.60, "lng_min": 126.10, "lng_max": 127.00},
+        enable_new_area_proposals=False,
+        island_exclusions=(
+            IslandExclusion("우도", 33.505, 126.955, 3.5),
+            IslandExclusion("가파도", 33.170, 126.272, 1.5),
+            IslandExclusion("마라도", 33.116, 126.267, 1.5),
+            # 비양도는 작업 지시가 준 중심(33.404, 126.228)을 그대로 쓴다 -
+            # 원자료 실측(local_only/reports/place_candidates_jeju_raw.json)
+            # 결과 이 중심이 맞다: 섬 자체의 봉우리인 "비양봉"(1895633,
+            # 33.408546, 126.227103)이 이 중심에서 0.512km로 가장 가깝다.
+            # 다만 반경은 작업 지시의 1.5km 대신 1.0km로 좁혔다 - 1.5km면
+            # "협재포구"(2792603, 1.469km, 비양봉과 같은 주소 "한림읍
+            # 협재리")까지 반경 안에 들어오는데, 이 포구는 비양도로 가는
+            # 배가 뜨는 본섬(협재) 쪽 선착장으로 보이고 비양봉과의 거리
+            # 격차(0.512km -> 1.469km, 그 다음 가까운 본섬 후보인
+            # 금능돌담해변길도 1.525km)가 커서 1.0km로 좁혀도 비양봉만
+            # 안전하게 잡고 본섬 후보는 전부 제외 범위 밖에 둘 수 있다.
+            # 원자료의 "비양도"(127529, 33.4154197, 126.2621096)·"비양도
+            # 선착장"(2799740, 33.4190599, 126.2625616)은 중심에서 각각
+            # 3.411km·3.619km 떨어져 있어 TourAPI 좌표 자체가 한림항 인근
+            # (한림항 3.621km·한림매일시장 3.682km과 거의 같은 위치)을
+            # 가리키는 품질 문제로 보인다 - 이름대로라면 섬에 속하지만 반경을
+            # 넓혀 잡으려 하면 한림항·한림매일시장 같은 본섬 후보까지 함께
+            # 들어와(네 지점이 0.27km 이내로 모여 있어 가를 반경이 없음)
+            # 반경을 넓히지 않았다 - 알려진 미해결 사례로 보고서에 남긴다
+            # (차귀도 바다낚시와 같은 종류).
+            IslandExclusion("비양도", 33.404, 126.228, 1.0),
+            IslandExclusion("차귀도", 33.315, 126.165, 2.0),
+        ),
+        sea_tour_transport_name_patterns=(
+            "여객선", "대합실", "유람선", "요트", "잠수함", "천진항", "하우목동항", "운진항",
+        ),
+        alternate_only_name_patterns=("올레", "한라산 둘레길", "탐방로", "백록담", "영실", "성판악", "관음사", "어리목", "돈내코"),
+        alternate_only_pattern_cap=8,
+        alternate_only_pattern_cap_theme="trail",
+        theme_main_caps=(
+            ThemeMainCap("market", 2, keywords=("시장",)),
+            ThemeMainCap("museum", 12, keywords=("박물관", "미술관", "뮤지엄")),
+            ThemeMainCap("beach", 8, keywords=("해수욕장", "해변")),
+            ThemeMainCap("oreum", 10, keywords=("오름",), paren_suffix_pattern=r"\([^)]*봉[^)]*\)"),
+        ),
+        market_duplicate_keywords=("시장",),
+        market_duplicate_distance_km=0.5,
+        landmark_checklist=(
+            "사려니숲길", "대포주상절리", "곽지해수욕장", "이호테우해변", "도두봉", "용눈이오름",
+            "다랑쉬오름", "거문오름", "아부오름", "한담해안산책로", "에코랜드테마파크", "아르떼뮤지엄 제주",
+            "방주교회", "약천사", "절물자연휴양림", "서귀포자연휴양림", "산방산", "수월봉", "용연구름다리",
+            "천지연 걸매생태공원", "협재동굴", "한라산 영실",
+        ),
     ),
 }
 

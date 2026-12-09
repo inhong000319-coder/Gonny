@@ -13,6 +13,7 @@ from difflib import SequenceMatcher
 from app.domains.destination_catalog.schemas import ALTERNATE_TIER, PlaceData
 from app.domains.rule_planner.services.travel_estimate import haversine_distance_km
 
+from .city_config import CityConfig, ThemeMainCap
 from .mapping import (
     LCLS_SYSTM2_MAPPING,
     RELIGION_PERFORMANCE_CAP_PER_AREA,
@@ -20,6 +21,27 @@ from .mapping import (
     classification_cap_key,
     classification_cap_ratio,
 )
+
+def contentid_sort_key(record: dict) -> tuple[bool, str]:
+    """정렬 키로 그대로 쓰기 안전한 (None 여부, 문자열). TourAPI 원자료에는
+    간혹 contentid가 빈 문자열이라 None으로 정규화된 레코드가 섞여 있다
+    (collect_place_candidates.py의 normalize_raw_item 참고 - 실측: 제주
+    원자료에 1건). contentid 기준으로 그냥 정렬하면(key=lambda r:
+    r["contentid"]) None과 str을 비교하려다 TypeError가 난다(요구사항
+    1(e) - force_exclude override 사용 중 report.decision_rows에서 실제로
+    재현됨). 이 키로 바꾸면 None인 레코드는 항상 맨 앞으로 모이고, 나머지는
+    기존처럼 contentid 오름차순을 유지한다."""
+    contentid = record.get("contentid")
+    return (contentid is None, contentid or "")
+
+
+def score_sort_key(item: dict) -> tuple:
+    """점수 내림차순 + contentid 오름차순(동점 결정성) 정렬 키 - contentid가
+    None이어도 TypeError 없이 비교된다(contentid_sort_key와 같은 이유,
+    요구사항 1(e))."""
+    contentid_is_none, contentid_value = contentid_sort_key(item)
+    return (-item["score"], contentid_is_none, contentid_value)
+
 
 # --- R1: 제외 ----------------------------------------------------------------
 
@@ -307,7 +329,7 @@ def compute_nature_distance_clusters(candidates: list[dict]) -> dict[str, dict]:
 # 서울 raw의 종교 분류는 전부 HS03/VE06이 아니라 HS01(역사유적, 메인
 # 허용)이라 이 옵션이 서울 결과에는 영향을 주지 않는다(직접 확인).
 def compute_religion_representative_ids(annotated: list[dict]) -> set[str]:
-    best_key_by_area: dict[str, tuple[int, str]] = {}
+    best_by_area: dict[str, tuple[tuple, str]] = {}
     for item in annotated:
         if item["lcls_systm2"] not in RELIGION_PERFORMANCE_CODES:
             continue
@@ -315,11 +337,11 @@ def compute_religion_representative_ids(annotated: list[dict]) -> set[str]:
             continue
         if is_small_temple(item["title"]):
             continue
-        key = (-item["score"], item["contentid"])
-        current = best_key_by_area.get(item["area"])
-        if current is None or key < current:
-            best_key_by_area[item["area"]] = key
-    return {contentid for (_, contentid) in best_key_by_area.values()}
+        key = score_sort_key(item)
+        current = best_by_area.get(item["area"])
+        if current is None or key < current[0]:
+            best_by_area[item["area"]] = (key, item["contentid"])
+    return {contentid for (_, contentid) in best_by_area.values()}
 
 
 def match_name_pattern(title: str) -> str | None:
@@ -406,7 +428,7 @@ def apply_candidate_duplicate_exclusion(candidates: list[dict]) -> ExclusionResu
     살아남은 후보와만 비교한다(먼저 나온 content_id가 낮은 쪽이 남는다).
     O(n^2) 비교를 피하려고 거리(싼 연산)를 먼저 걸러 좌표가 300m보다 먼
     쌍은 문자열 유사도 계산 자체를 안 한다."""
-    ordered = sorted(candidates, key=lambda c: c["contentid"])
+    ordered = sorted(candidates, key=contentid_sort_key)
     kept: list[dict] = []
     excluded: list[dict] = []
     normalized_cache = {c["contentid"]: normalize_candidate_name_for_duplicate(c["title"]) for c in ordered}
@@ -441,6 +463,123 @@ def apply_candidate_duplicate_exclusion(candidates: list[dict]) -> ExclusionResu
             kept.append(candidate)
 
     return ExclusionResult(excluded=excluded, survivors=kept)
+
+
+# --- 도시 전용 제외(§7 CityConfig 확장, 제주 엔진 보강 J2) ---------------------
+#
+# city_config의 값이 비어 있으면(기본값) 아무것도 제외하지 않아 서울·부산
+# 동작에 영향이 없다 - 이 함수들은 도시 이름을 하드코딩하지 않는다.
+
+
+def find_island_exclusion(candidate: dict, island_exclusions: tuple) -> str | None:
+    """후보 좌표가 섬 제외 원형 중 하나에 들어가면 그 섬 이름을 돌려준다
+    (여러 원에 겹치면 island_exclusions 순서상 먼저 나오는 쪽). 좌표가
+    없으면 애초에 비교할 수 없으므로 None(이미 R1에서 coord_missing으로
+    따로 처리된다).
+
+    이름이 섬 이름과 완전히 같은 후보는 좌표와 무관하게 같이 제외한다 -
+    TourAPI가 섬 자체를 대표하는 항목(예: "비양도")의 좌표를 실제 섬이
+    아니라 인근 본섬 좌표로 잘못 등록해 두는 경우가 있어(실측 확인 -
+    local_only/reports/place_candidates_jeju_raw.json의 비양도, 본섬 한림항
+    근방 좌표), 좌표 원형만으로는 이런 항목을 못 잡는다."""
+    title = candidate.get("title", "")
+    for island in island_exclusions:
+        if title == island.name:
+            return island.name
+    lat, lng = candidate.get("latitude"), candidate.get("longitude")
+    if lat is None or lng is None:
+        return None
+    for island in island_exclusions:
+        distance_km = haversine_distance_km(lat, lng, island.center_latitude, island.center_longitude)
+        if distance_km <= island.radius_km:
+            return island.name
+    return None
+
+
+def match_any_pattern(title: str, patterns: tuple[str, ...]) -> str | None:
+    """patterns 중 title에 포함된 첫 패턴(이름 포함 여부만 보는 단순
+    매칭). sea_tour_transport_name_patterns·alternate_only_name_patterns
+    둘 다 이 함수로 판정한다."""
+    for pattern in patterns:
+        if pattern in title:
+            return pattern
+    return None
+
+
+def apply_city_specific_exclusions(candidates: list[dict], city_config: CityConfig) -> ExclusionResult:
+    """(요구사항 2) 섬 좌표 원형 제외(사유 island_ferry:<섬 이름>) + 해상
+    교통/투어 이름 패턴 제외(사유 sea_tour_transport:<패턴>). city_config에
+    두 목록이 모두 비어 있으면(기본값) survivors==candidates로 아무 것도
+    빠지지 않는다."""
+    if not city_config.island_exclusions and not city_config.sea_tour_transport_name_patterns:
+        return ExclusionResult(excluded=[], survivors=list(candidates))
+
+    excluded: list[dict] = []
+    survivors: list[dict] = []
+    for candidate in candidates:
+        island = find_island_exclusion(candidate, city_config.island_exclusions)
+        if island is not None:
+            excluded.append({**candidate, "exclusion_reason": f"island_ferry:{island}"})
+            continue
+        pattern = match_any_pattern(candidate["title"], city_config.sea_tour_transport_name_patterns)
+        if pattern is not None:
+            excluded.append({**candidate, "exclusion_reason": f"sea_tour_transport:{pattern}"})
+            continue
+        survivors.append(candidate)
+    return ExclusionResult(excluded=excluded, survivors=survivors)
+
+
+def apply_market_duplicate_exclusion(
+    candidates: list[dict], existing_places: list[dict], city_config: CityConfig
+) -> ExclusionResult:
+    """(요구사항 2) 이름에 market_duplicate_keywords 중 하나가 있는 후보가
+    기존 카탈로그에서 같은 키워드를 포함한 장소와 market_duplicate_
+    distance_km 이내면 중복 제외(사유 candidate_duplicate_market:<기존
+    장소 이름>). 특정 장소 이름(예: "동문시장")을 하드코딩하지 않고
+    키워드로 기존 카탈로그에서 비교 대상을 매번 찾는다. 키워드가 비어
+    있으면(기본값) 아무것도 제외하지 않는다."""
+    keywords = city_config.market_duplicate_keywords
+    if not keywords:
+        return ExclusionResult(excluded=[], survivors=list(candidates))
+
+    def has_keyword(name: str) -> bool:
+        return any(keyword in name for keyword in keywords)
+
+    existing_markets = [
+        p for p in existing_places
+        if has_keyword(p.get("name") or "") and p.get("latitude") is not None and p.get("longitude") is not None
+    ]
+
+    excluded: list[dict] = []
+    survivors: list[dict] = []
+    for candidate in candidates:
+        if not has_keyword(candidate["title"]) or candidate.get("latitude") is None:
+            survivors.append(candidate)
+            continue
+        matched_name = None
+        for market in existing_markets:
+            distance_km = haversine_distance_km(
+                candidate["latitude"], candidate["longitude"], market["latitude"], market["longitude"]
+            )
+            if distance_km <= city_config.market_duplicate_distance_km:
+                matched_name = market["name"]
+                break
+        if matched_name is not None:
+            excluded.append({**candidate, "exclusion_reason": f"candidate_duplicate_market:{matched_name}"})
+        else:
+            survivors.append(candidate)
+    return ExclusionResult(excluded=excluded, survivors=survivors)
+
+
+def match_theme_main_cap(title: str, theme_main_caps: tuple[ThemeMainCap, ...]) -> ThemeMainCap | None:
+    """이름이 어느 테마 상한(§7 ThemeMainCap)에 속하는지. 여러 테마에 동시에
+    맞으면 theme_main_caps 순서상 먼저 나오는 테마를 쓴다(결정성)."""
+    for theme in theme_main_caps:
+        if any(keyword in title for keyword in theme.keywords):
+            return theme
+        if theme.paren_suffix_pattern and re.search(theme.paren_suffix_pattern, title):
+            return theme
+    return None
 
 
 # --- R3: 점수 ------------------------------------------------------------------
@@ -716,6 +855,7 @@ def select_mains_and_alternates(
     distance_threshold_km: float,
     t: int,
     allow_representative_religion_main: bool = True,
+    city_config: CityConfig | None = None,
 ) -> SelectionOutcome:
     """R4(상한)+R5(거리)+R3(점수) 선별. survivors는 apply_r1_exclusions·
     apply_candidate_duplicate_exclusion을 통과한 후보들이다.
@@ -730,12 +870,24 @@ def select_mains_and_alternates(
     3) 메인이 되지 못한 모든 생존 후보(자격 미달 포함)는 대안 전용 후보
        풀로 간다. 종교·공연장(HS03·VE06)은 구역당 2곳으로 먼저 거르고,
        남은 전체를 점수순으로 대안 상한(1.4T)까지만 받는다.
+
+    city_config가 주어지면(§7 확장, 제주 엔진 보강 J2) 추가로: 이름이
+    alternate_only_name_patterns에 걸리면 메인 자격이 없고(대안 전용),
+    그 그룹 전체는 alternate_only_pattern_cap을 넘으면 완전히 제외된다.
+    메인 자격 후보는 theme_main_caps(테마별 메인 상한)도 넘으면 대안으로
+    내려간다. enable_new_area_proposals=False면 자연 대표지 거리-묶음
+    계산 자체를 하지 않아(§7) 거리 초과 후보는 전부 "distance_exceeded"로만
+    분류된다. city_config가 None이면(기본값) 이 블록 전체가 전혀 동작하지
+    않아 기존 호출부(서울·부산, 테스트)와 완전히 같다.
     """
     existing_main_total, existing_main_by_area = compute_existing_main_counts(existing_places)
     new_main_target = compute_new_main_target(t, existing_main_total)
     alternate_cap = compute_alternate_cap(t)
     area_count = len(centers)
     area_cap = compute_area_cap(t, area_count)
+    alternate_only_name_patterns = city_config.alternate_only_name_patterns if city_config else ()
+    theme_main_caps = city_config.theme_main_caps if city_config else ()
+    enable_new_area_proposals = city_config.enable_new_area_proposals if city_config else True
 
     annotated: list[dict] = []
     for candidate in survivors:
@@ -762,7 +914,7 @@ def select_mains_and_alternates(
         and item["area"] is not None
         and not item["area_within_distance"]
     ]
-    nature_clusters = compute_nature_distance_clusters(nature_distance_exceeded)
+    nature_clusters = compute_nature_distance_clusters(nature_distance_exceeded) if enable_new_area_proposals else {}
 
     def not_main_eligible_reason(item: dict) -> str | None:
         """메인 자격 미달 사유를 우선순위대로 하나만 돌려준다(결정 CSV
@@ -775,6 +927,9 @@ def select_mains_and_alternates(
         name_pattern = match_alternate_only_name_pattern(item)
         if name_pattern is not None:
             return f"name_pattern_alternate_only:{name_pattern}"
+        city_pattern = match_any_pattern(item["title"], alternate_only_name_patterns)
+        if city_pattern is not None:
+            return f"city_alternate_only_pattern:{city_pattern}"
         if not is_type1_photo(item):
             return "not_type1_photo"
         is_religion_representative = (
@@ -810,11 +965,12 @@ def select_mains_and_alternates(
     for item in main_eligible:
         queues.setdefault(item["area"], []).append(item)
     for area_items in queues.values():
-        area_items.sort(key=lambda i: (-i["score"], i["contentid"]))
+        area_items.sort(key=score_sort_key)
 
     area_order = sorted(queues.keys())
     area_new_main_count: Counter = Counter()
     classification_new_main_count: Counter = Counter()
+    theme_new_main_count: Counter = Counter()
     mains: list[dict] = []
     demoted_to_alternate: list[dict] = []
 
@@ -834,15 +990,21 @@ def select_mains_and_alternates(
             cap_key = classification_cap_key(candidate_item["lcls_systm2"])
             classification_total_cap = compute_classification_cap(t, candidate_item["lcls_systm2"])
             classification_used = classification_new_main_count[cap_key]
+            theme = match_theme_main_cap(candidate_item["title"], theme_main_caps)
             if area_used >= area_total_cap:
                 demoted_to_alternate.append({**candidate_item, "tier_reason": "area_cap_exceeded"})
                 continue
             if classification_used >= classification_total_cap:
                 demoted_to_alternate.append({**candidate_item, "tier_reason": "classification_cap_exceeded"})
                 continue
+            if theme is not None and theme_new_main_count[theme.theme] >= theme.cap:
+                demoted_to_alternate.append({**candidate_item, "tier_reason": f"theme_cap_exceeded:{theme.theme}"})
+                continue
             mains.append(candidate_item)
             area_new_main_count[area] += 1
             classification_new_main_count[cap_key] += 1
+            if theme is not None:
+                theme_new_main_count[theme.theme] += 1
 
     # 큐에 남은(라운드로빈이 끝까지 못 간) 메인 자격 후보도 전부 대안 풀로.
     for queue in queues.values():
@@ -850,6 +1012,28 @@ def select_mains_and_alternates(
             demoted_to_alternate.append({**leftover, "tier_reason": "main_target_reached"})
 
     alternate_pool = not_main_eligible + demoted_to_alternate
+
+    # 요구사항 2 - alternate_only_name_patterns 그룹(제주: 올레 코스·한라산
+    # 둘레길 등) 전체의 대안 합계 상한. 그 그룹 안에서만 점수순으로 상한
+    # 안쪽을 남기고, 초과분은 대안도 못 되고 완전히 제외된다(사유
+    # theme_cap_exceeded:<alternate_only_pattern_cap_theme> - 일반 alternate_
+    # cap 절단과는 별도의, 이 그룹 전용 상한이다). city_config가 없거나
+    # 상한이 없으면(기본값) 아무 영향이 없다.
+    rejected_from_pattern_cap: list[dict] = []
+    if city_config is not None and city_config.alternate_only_pattern_cap is not None:
+        pattern_prefix = "city_alternate_only_pattern:"
+        capped_group = [item for item in alternate_pool if (item.get("tier_reason") or "").startswith(pattern_prefix)]
+        capped_ids = {id(item) for item in capped_group}
+        other_pool = [item for item in alternate_pool if id(item) not in capped_ids]
+        capped_group.sort(key=score_sort_key)
+        pattern_cap = city_config.alternate_only_pattern_cap
+        kept_from_group = capped_group[:pattern_cap]
+        theme_name = city_config.alternate_only_pattern_cap_theme
+        rejected_from_pattern_cap = [
+            {**item, "exclusion_reason": f"theme_cap_exceeded:{theme_name}"}
+            for item in capped_group[pattern_cap:]
+        ]
+        alternate_pool = other_pool + kept_from_group
 
     # 종교·공연장(HS03·VE06) 구역당 2곳 상한을 먼저 적용한다.
     religion_by_area: dict[str, list[dict]] = {}
@@ -861,15 +1045,15 @@ def select_mains_and_alternates(
             other_alternates.append(item)
 
     religion_survivors: list[dict] = []
-    rejected: list[dict] = []
+    rejected: list[dict] = list(rejected_from_pattern_cap)
     for area, items in religion_by_area.items():
-        items.sort(key=lambda i: (-i["score"], i["contentid"]))
+        items.sort(key=score_sort_key)
         religion_survivors.extend(items[:RELIGION_PERFORMANCE_CAP_PER_AREA])
         for over in items[RELIGION_PERFORMANCE_CAP_PER_AREA:]:
             rejected.append({**over, "exclusion_reason": "religion_performance_area_cap_exceeded"})
 
     alternate_candidates = other_alternates + religion_survivors
-    alternate_candidates.sort(key=lambda i: (-i["score"], i["contentid"]))
+    alternate_candidates.sort(key=score_sort_key)
     alternates = alternate_candidates[:alternate_cap]
     for over in alternate_candidates[alternate_cap:]:
         rejected.append({**over, "exclusion_reason": "alternate_cap_exceeded"})

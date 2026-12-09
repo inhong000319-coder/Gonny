@@ -121,6 +121,33 @@ def compute_catalog_vocabulary(existing_places: list[dict]) -> dict[str, set[str
     return vocabulary
 
 
+def load_all_destination_vocabularies(exclude_city: str | None = None) -> dict[str, set[str]]:
+    """(요구사항 1 안전장치) destinations/*.json 전체의 어휘 합집합.
+    대상 도시(exclude_city)가 없는 어휘는 어차피 그 도시 vocabulary에
+    이미 들어있으니 건너뛰어도 결과는 같지만, 중복 디스크 읽기를 줄이려고
+    명시적으로 건너뛴다. "이 도시 카탈로그엔 아직 없지만 다른 도시엔 이미
+    쓰는 값"까지 허용 어휘로 넓히는 용도일 뿐이다 - R6 기본값 계산
+    (compute_catalog_defaults)은 여전히 대상 도시 카탈로그만 본다(값 품질에는
+    영향 없음). 폴더가 없거나 특정 파일이 깨져 있어도 조용히 건너뛴다(이
+    함수가 실패해도 run_engine 전체가 죽지 않게 하기 위한 안전장치)."""
+    destinations_dir = Path(__file__).resolve().parents[2] / "app" / "data" / "destinations"
+    vocabulary: dict[str, set[str]] = {field_name: set() for field_name in VOCAB_FIELDS}
+    if not destinations_dir.is_dir():
+        return vocabulary
+    for path in sorted(destinations_dir.glob("*.json")):
+        if exclude_city is not None and path.stem == exclude_city:
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                payload = json.load(f)
+        except (OSError, json.JSONDecodeError):
+            continue
+        city_vocabulary = compute_catalog_vocabulary(payload.get("places", []))
+        for field_name in VOCAB_FIELDS:
+            vocabulary[field_name] |= city_vocabulary[field_name]
+    return vocabulary
+
+
 def build_place_record(candidate: dict, *, city: str, tier: str, defaults: rules.CatalogDefaults) -> dict:
     """R6대로 PlaceData 모양 dict를 만든다. is_active=False(비활성 제안) -
     destinations/*.json에는 쓰지 않는다(이번 PR 범위 밖)."""
@@ -331,7 +358,7 @@ def compute_nature_cluster_proposals(annotated: list[dict]) -> list[dict]:
 
     proposals = []
     for cluster_id, items in sorted(by_cluster.items()):
-        items_sorted = sorted(items, key=lambda i: i["contentid"])
+        items_sorted = sorted(items, key=rules.contentid_sort_key)
         top_score_count = sum(1 for i in items_sorted if i["score"] >= NATURE_CLUSTER_TOP_SCORE_THRESHOLD)
         # JSON으로 그대로 내보낼 수 있게(proposal.json) 원본 후보 dict가 아닌
         # 필요한 필드만 뽑은 요약을 담는다 - 원본에는 classification_rule
@@ -441,7 +468,7 @@ def compute_new_area_adoptions(
 
 
 def compute_random_sample(annotated: list[dict], size: int = RANDOM_SAMPLE_SIZE, seed: int = RANDOM_SAMPLE_SEED) -> list[dict]:
-    pool = sorted(annotated, key=lambda i: i["contentid"])
+    pool = sorted(annotated, key=rules.contentid_sort_key)
     rng = random.Random(seed)
     sample = rng.sample(pool, min(size, len(pool)))
     return [
@@ -478,8 +505,21 @@ def run_engine(
     ]
     remaining = [c for c in raw_candidates if c["contentid"] not in overrides.force_exclude]
 
-    r1_result = rules.apply_r1_exclusions(remaining, force_include=overrides.force_include)
+    # 요구사항 2 - 섬 좌표 원형/해상 교통 이름 패턴 제외(city_config에 값이
+    # 없으면, 즉 서울·부산이면 아무것도 빠지지 않는다). R1보다 먼저 돈다 -
+    # "이번 확장 범위 밖"이라는 판단이 품질 판단(R1)보다 우선이라고 봤다.
+    city_specific_result = rules.apply_city_specific_exclusions(remaining, city_config)
+
+    r1_result = rules.apply_r1_exclusions(city_specific_result.survivors, force_include=overrides.force_include)
+    r1_excluded = city_specific_result.excluded + r1_result.excluded
+
     duplicate_result = rules.apply_candidate_duplicate_exclusion(r1_result.survivors)
+    # 요구사항 2 - 기존 카탈로그의 "시장"류 장소와 가까운 동명/유사 후보 제외
+    # (city_config.market_duplicate_keywords가 없으면 아무것도 빠지지 않는다).
+    market_duplicate_result = rules.apply_market_duplicate_exclusion(
+        duplicate_result.survivors, existing_places, city_config
+    )
+    duplicate_excluded = duplicate_result.excluded + market_duplicate_result.excluded
 
     t = rules.compute_main_target_t(main_target_t_override or city_config.main_target_t)
     existing_main_total, _ = rules.compute_existing_main_counts(existing_places)
@@ -493,14 +533,20 @@ def run_engine(
     area_cap = rules.compute_area_cap(t, len(centers))
 
     selection = rules.select_mains_and_alternates(
-        duplicate_result.survivors,
+        market_duplicate_result.survivors,
         existing_places=existing_places,
         centers=centers,
         distance_threshold_km=distance_threshold_km,
         t=t,
+        city_config=city_config,
     )
 
+    # 요구사항 1 안전장치 - 대상 도시 카탈로그 어휘 + destinations/*.json
+    # 전체 어휘 합집합(이 도시 카탈로그엔 아직 없지만 다른 도시엔 이미 쓰는
+    # 값까지 게이트에서 허용). R6 기본값 계산은 여전히 대상 도시만 본다.
     vocabulary = compute_catalog_vocabulary(existing_places)
+    for field_name, values in load_all_destination_vocabularies(exclude_city=city).items():
+        vocabulary[field_name] |= values
     defaults_cache: dict[str, rules.CatalogDefaults] = {}
 
     def get_defaults(activity_type: str) -> rules.CatalogDefaults:
@@ -521,8 +567,8 @@ def run_engine(
         mains=main_records,
         alternates=alternate_records,
         rejected=rejected_records,
-        r1_excluded=r1_result.excluded,
-        duplicate_excluded=duplicate_result.excluded,
+        r1_excluded=r1_excluded,
+        duplicate_excluded=duplicate_excluded,
         override_force_excluded=override_force_excluded,
         total_input=total_input,
         existing_places=existing_places,
@@ -548,30 +594,46 @@ def run_engine(
     # 만들어 nature_cluster_proposals·무작위 표본에도 relabel 결과가 보이게
     # 한다 - 그 결과 nature_cluster_proposals에는 "아직 채택 안 된" 묶음만
     # 남고, 채택된 묶음은 new_areas에서만 보인다(중복 표기 방지).
-    cluster_proposals = compute_nature_cluster_proposals(annotated_all)
-    main_has_slack = len(main_records) < new_main_target
-    new_areas = compute_new_area_adoptions(
-        cluster_proposals, centers, city_config.new_area_cluster_min_candidates, main_has_slack
-    )
-    adopted_contentids = {c["contentid"] for area in new_areas for c in area["candidates"]}
-    for record in alternate_records + rejected_records:
-        if record.get("tier_reason") == "new_area_cluster_candidate" and record["contentid"] in adopted_contentids:
-            record["tier_reason"] = "new_area_adopted"
-
-    annotated_all = [{**r, "final_tier": "main"} for r in main_records]
-    annotated_all += [{**r, "final_tier": "alternate"} for r in alternate_records]
-    annotated_all += [{**r, "final_tier": "excluded"} for r in rejected_records]
-
-    # 요구사항 1(2026.12.06) - 미채택 묶음도 "보류" 목록에서 사라지지 않고
-    # 왜 미채택인지 사유가 남아야 한다. relabel이 끝난 뒤(= 채택된 묶음은
-    # 이미 new_area_cluster_candidate에서 빠져나간 뒤) 남은 묶음에만
-    # 미채택_사유를 붙인다(채택된 묶음은 new_areas에서만 보이므로 여기엔
-    # 아예 나타나지 않는다).
-    final_nature_cluster_proposals = compute_nature_cluster_proposals(annotated_all)
-    for pending_proposal in final_nature_cluster_proposals:
-        pending_proposal["미채택_사유"] = describe_pending_adoption_reasons(
-            pending_proposal, city_config.new_area_cluster_min_candidates
+    #
+    # city_config.enable_new_area_proposals=False면(제주, §7) 이 블록 전체를
+    # 건너뛴다 - 제주는 주소에 구·군이 없어 administrative_area_name이 전부
+    # "unknown"으로 뭉개져, 이 묶음 로직을 그대로 돌리면 서로 무관한 전국
+    # 각지의 거리-초과 후보가 "unknown" 행정구역 하나로 묶여 의미 없는
+    # 신규 구역(unknown/unknown2/unknown3)이 자동 채택되는 문제가 있었다
+    # (제주 엔진 보강 J2 실측 확인). rules.select_mains_and_alternates도
+    # 같은 플래그로 nature_distance_clusters 계산 자체를 건너뛰므로, 여기
+    # annotated_all에는 애초에 tier_reason="new_area_cluster_candidate"인
+    # 항목이 없다(전부 "distance_exceeded").
+    if city_config.enable_new_area_proposals:
+        cluster_proposals = compute_nature_cluster_proposals(annotated_all)
+        main_has_slack = len(main_records) < new_main_target
+        new_areas = compute_new_area_adoptions(
+            cluster_proposals, centers, city_config.new_area_cluster_min_candidates, main_has_slack
         )
+        adopted_contentids = {c["contentid"] for area in new_areas for c in area["candidates"]}
+        for record in alternate_records + rejected_records:
+            if record.get("tier_reason") == "new_area_cluster_candidate" and record["contentid"] in adopted_contentids:
+                record["tier_reason"] = "new_area_adopted"
+
+        annotated_all = [{**r, "final_tier": "main"} for r in main_records]
+        annotated_all += [{**r, "final_tier": "alternate"} for r in alternate_records]
+        annotated_all += [{**r, "final_tier": "excluded"} for r in rejected_records]
+
+        # 요구사항 1(2026.12.06) - 미채택 묶음도 "보류" 목록에서 사라지지
+        # 않고 왜 미채택인지 사유가 남아야 한다. relabel이 끝난 뒤(= 채택된
+        # 묶음은 이미 new_area_cluster_candidate에서 빠져나간 뒤) 남은
+        # 묶음에만 미채택_사유를 붙인다(채택된 묶음은 new_areas에서만
+        # 보이므로 여기엔 아예 나타나지 않는다).
+        final_nature_cluster_proposals = compute_nature_cluster_proposals(annotated_all)
+        for pending_proposal in final_nature_cluster_proposals:
+            pending_proposal["미채택_사유"] = describe_pending_adoption_reasons(
+                pending_proposal, city_config.new_area_cluster_min_candidates
+            )
+        new_area_proposals = compute_new_area_proposals(annotated_all)
+    else:
+        new_areas = []
+        final_nature_cluster_proposals = []
+        new_area_proposals = []
 
     overrides_applied = {
         "force_include": sorted(
@@ -584,8 +646,8 @@ def run_engine(
         city=city,
         rule_version=RULE_VERSION,
         total_input=total_input,
-        r1_excluded=r1_result.excluded,
-        duplicate_excluded=duplicate_result.excluded,
+        r1_excluded=r1_excluded,
+        duplicate_excluded=duplicate_excluded,
         override_force_excluded=override_force_excluded,
         mains=main_records,
         alternates=alternate_records,
@@ -599,7 +661,7 @@ def run_engine(
         area_count=len(centers),
         distance_threshold_km=distance_threshold_km,
         centers=centers,
-        new_area_proposals=compute_new_area_proposals(annotated_all),
+        new_area_proposals=new_area_proposals,
         nature_cluster_proposals=final_nature_cluster_proposals,
         new_areas=new_areas,
         random_sample=compute_random_sample(annotated_all),

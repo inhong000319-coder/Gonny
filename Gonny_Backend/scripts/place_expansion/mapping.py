@@ -66,14 +66,25 @@ LCLS_SYSTM2_MAPPING: dict[str, ClassificationRule] = {
     # 원자료 표본으로 나눴다: EX06(부산영화체험박물관·문화관 등 전시·박물관
     # 성격)만 "문화·역사", 나머지(한복 체험, 공방 체험, 어촌체험마을, 사찰
     # 음식 체험, EX07의 크루즈·모노레일 등)는 손으로 해보는 "체험" 성격이
-    # 강해 "액티비티". EX05(온천·찜질방·족욕탕)는 두 선택지 중 어느 쪽도
-    # 맞지 않아 기존 카탈로그에 이미 있는 "온천" activity_type을 그대로
-    # 썼다 - 이 역시 규칙서에 없는 예외라 보고서에 남긴다.
+    # 강해 "액티비티".
+    #
+    # EX05(온천·찜질방·족욕탕)는 처음엔 기존 카탈로그에 이미 있는 "온천"
+    # activity_type을 그대로 썼었다(규칙서에 없는 예외). 그런데 제주
+    # 카탈로그(app/data/destinations/jeju.json)에는 "온천" 값 자체가 없어
+    # (부산·서울만 있음) 제주 엔진 실행이 게이트:vocab 실패로 막혔다(2026.12
+    # 제주 엔진 보강 실측 확인). "온천"은 세 도시 카탈로그 전체에 딱 1개
+    # activity_type으로만 쓰이고 다른 코드가 참조하지 않는 값이라, 매핑을
+    # 바꿔도 "온천" 값/그 값을 쓰는 기존 코드에는 영향이 없다(기존 카탈로그의
+    # "온천" 장소 자체는 건드리지 않음 - 이 매핑표는 새 후보에만 적용된다).
+    # 세 도시 카탈로그 모두에 이미 있는 "휴양·힐링"(VE01·VE03과 같은 분류
+    # 그룹)으로 바꿔 어느 도시에서도 게이트가 막히지 않게 한다. 부산(14곳)·
+    # 서울(3곳) raw에도 EX05 후보가 있어 이 변경으로 그 후보들의 activity_type/
+    # mood 등 R6 기본값이 바뀐다 - 회귀 보고서에 명시.
     "EX01": ClassificationRule(["액티비티"], "indoor", False, 0),
     "EX02": ClassificationRule(["액티비티"], "indoor", False, 0),
     "EX03": ClassificationRule(["액티비티"], "mixed", False, 0),
     "EX04": ClassificationRule(["액티비티"], "indoor", False, 0),
-    "EX05": ClassificationRule(["온천"], "indoor", False, 0),  # 위 주의 참고
+    "EX05": ClassificationRule(["휴양·힐링"], "indoor", False, 0),  # 위 주의 참고
     "EX06": ClassificationRule(["문화·역사"], "indoor", False, 0),
     "EX07": ClassificationRule(["액티비티"], "mixed", True, 1, cap_group=None),
     # 종교(HS03)·공연장(VE06): 문화·역사, 대안 전용만. 구역당 둘을 합쳐

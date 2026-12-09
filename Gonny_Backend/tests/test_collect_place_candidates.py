@@ -1183,3 +1183,269 @@ def test_collect_place_candidates_busan_summary_has_no_seoul_only_keys(monkeypat
         "partial_due_to_quota",
     }
     assert "suggested_gu" not in result["candidates"][0]
+
+
+# =============================================================================
+# 제주 확장 (2026-12-09) - 수집 설정과 탐색 출력까지만. --city busan/seoul
+# 동작·산출물은 위 테스트들이 전부 수정 없이 그대로 통과함으로써 "한 글자도
+# 바뀌지 않음"을 보장한다.
+# =============================================================================
+
+
+def build_jeju_raw_item(**overrides) -> dict:
+    item = {
+        "contentid": "5000001",
+        "contenttypeid": "12",
+        "title": "한라산 둘레길",
+        "addr1": "제주특별자치도 제주시 오라동 산1",
+        "addr2": "",
+        "mapx": "126.526385",
+        "mapy": "33.511545",
+        "cat1": "A01",
+        "cat2": "A0101",
+        "cat3": "A01010100",
+        "firstimage": "https://example.com/image.jpg",
+        "lDongSignguCd": "110",
+        "lclsSystm1": "NA",
+        "lclsSystm2": "NA01",
+        "lclsSystm3": "NA010200",
+    }
+    item.update(overrides)
+    return item
+
+
+# --- CITY_COLLECTION_CONFIG["jeju"] / --city 선택지 / 상세 캐시 경로 --------
+
+
+def test_city_collection_config_jeju_bounds_reference_city_config_not_duplicated() -> None:
+    """요구사항 1: bounds 값을 collect_place_candidates.py 안에서 다시
+    적지 않고 scripts/place_expansion/city_config.py의 jeju bounds를
+    참조해야 한다."""
+    from place_expansion.city_config import get_city_config
+
+    assert cpc.CITY_COLLECTION_CONFIG["jeju"]["bounds"] == get_city_config("jeju").bounds
+    assert cpc.JEJU_BOUNDS == get_city_config("jeju").bounds
+
+
+def test_city_collection_config_jeju_paths_and_defaults() -> None:
+    jeju_config = cpc.CITY_COLLECTION_CONFIG["jeju"]
+    assert jeju_config["bounds_exclude_reason"] == "제주 대략 범위 밖"
+    assert jeju_config["out_path"] == cpc.PROJECT_ROOT / "local_only" / "reports" / "place_candidates_jeju_raw.json"
+    assert jeju_config["default_max_per_type"] == {"12": 600, "14": 400, "28": 150, "38": 100}
+    # 요구사항 1: 서울과 같은 기본값을 쓴다(값이 복제됐더라도 같은 숫자여야 함).
+    assert jeju_config["default_max_per_type"] == cpc.SEOUL_DEFAULT_MAX_PER_TYPE
+
+
+def test_city_collection_config_busan_and_seoul_unchanged_after_adding_jeju() -> None:
+    assert cpc.CITY_COLLECTION_CONFIG["busan"]["bounds"] == cpc.BUSAN_BOUNDS
+    assert cpc.CITY_COLLECTION_CONFIG["busan"]["default_max_per_type"] is None
+    assert cpc.CITY_COLLECTION_CONFIG["seoul"]["bounds"] == cpc.SEOUL_BOUNDS
+    assert cpc.CITY_COLLECTION_CONFIG["seoul"]["default_max_per_type"] == cpc.SEOUL_DEFAULT_MAX_PER_TYPE
+
+
+def test_parse_args_accepts_jeju_city() -> None:
+    args = cpc.parse_args(["--city", "jeju", "--list-only"])
+    assert args.city == "jeju"
+    assert args.list_only is True
+
+
+def test_parse_args_rejects_unknown_city() -> None:
+    try:
+        cpc.parse_args(["--city", "unknown-city"])
+        assert False, "알 수 없는 --city는 argparse가 SystemExit을 던져야 한다"
+    except SystemExit:
+        pass
+
+
+def test_get_detail_cache_path_jeju_is_a_separate_path() -> None:
+    assert cpc.get_detail_cache_path("jeju") == cpc.JEJU_DETAIL_CACHE_PATH
+    assert cpc.get_detail_cache_path("jeju") != cpc.DETAIL_CACHE_PATH
+    assert cpc.get_detail_cache_path("jeju") != cpc.SEOUL_DETAIL_CACHE_PATH
+    # 부산·서울은 여전히 기존 경로를 돌려준다(회귀 확인).
+    assert cpc.get_detail_cache_path("busan") == cpc.DETAIL_CACHE_PATH
+    assert cpc.get_detail_cache_path("seoul") == cpc.SEOUL_DETAIL_CACHE_PATH
+
+
+# --- filter_by_coordinates / is_within_city_bounds (제주 좌표 범위) --------
+
+
+def test_filter_by_coordinates_jeju_keeps_a_valid_jeju_item() -> None:
+    item = cpc.normalize_raw_item(build_jeju_raw_item(), "12", "jeju")
+    kept, excluded = cpc.filter_by_coordinates([item], "jeju")
+    assert len(kept) == 1
+    assert excluded == []
+
+
+def test_filter_by_coordinates_jeju_excludes_out_of_jeju_bounds() -> None:
+    # 서울 좌표 - 제주 범위 밖
+    item = cpc.normalize_raw_item(build_jeju_raw_item(mapx="126.9780", mapy="37.5665"), "12", "jeju")
+    kept, excluded = cpc.filter_by_coordinates([item], "jeju")
+    assert kept == []
+    assert excluded[0]["exclude_reason"] == "제주 대략 범위 밖"
+
+
+# --- suggest_zone_jeju / suggest_area_jeju (좌표 기반 구역, area는 항상 None) ---
+
+
+def test_suggest_zone_jeju_matches_nearest_zone_center() -> None:
+    from app.domains.rule_planner.services.policies.city.jeju_zones import ZONE_CENTERS
+
+    lat, lng = ZONE_CENTERS["jeju-city"]
+    assert cpc.suggest_zone_jeju(lat, lng) == "jeju-city"
+
+
+def test_suggest_zone_jeju_returns_none_without_coordinates() -> None:
+    assert cpc.suggest_zone_jeju(None, None) is None
+    assert cpc.suggest_zone_jeju(33.5, None) is None
+
+
+def test_suggest_area_jeju_never_guesses_suggested_area() -> None:
+    area, note, sigungu_name, zone = cpc.suggest_area_jeju("110", 33.511545, 126.526385)
+    assert area is None
+    assert note == cpc.JEJU_AREA_NOTE
+    assert sigungu_name == "제주시"
+    assert zone == "jeju-city"
+
+
+def test_suggest_area_jeju_unknown_sigungu_code_has_no_name() -> None:
+    area, note, sigungu_name, zone = cpc.suggest_area_jeju("999", 33.511545, 126.526385)
+    assert area is None
+    assert sigungu_name is None
+    assert zone == "jeju-city"
+
+
+def test_suggest_area_jeju_without_coordinates_has_no_zone() -> None:
+    area, note, sigungu_name, zone = cpc.suggest_area_jeju("110", None, None)
+    assert zone is None
+
+
+# --- compute_name_keyword_counts / compute_suggested_zone_counts (탐색 집계) ---
+
+
+def test_compute_name_keyword_counts_groups_by_keyword_with_examples() -> None:
+    items = [{"title": "성산 오름 전망대"}, {"title": "용눈이오름"}, {"title": "함덕 해수욕장"}, {"title": "무관한 장소"}]
+    counts = cpc.compute_name_keyword_counts(items, {"오름": ["오름"], "해수욕장·해변": ["해수욕장", "해변"]})
+    assert counts["오름"]["count"] == 2
+    assert set(counts["오름"]["examples"]) == {"성산 오름 전망대", "용눈이오름"}
+    assert counts["해수욕장·해변"]["count"] == 1
+    assert counts["해수욕장·해변"]["examples"] == ["함덕 해수욕장"]
+
+
+def test_compute_name_keyword_counts_limits_examples() -> None:
+    items = [{"title": f"오름 {i}"} for i in range(10)]
+    counts = cpc.compute_name_keyword_counts(items, {"오름": ["오름"]}, example_limit=5)
+    assert counts["오름"]["count"] == 10
+    assert len(counts["오름"]["examples"]) == 5
+
+
+def test_compute_name_keyword_counts_empty_groups_returns_empty_dict() -> None:
+    assert cpc.compute_name_keyword_counts([{"title": "아무거나"}], {}) == {}
+
+
+def test_compute_suggested_zone_counts_counts_each_zone() -> None:
+    items = [{"suggested_zone": "jeju-city"}, {"suggested_zone": "jeju-city"}, {"suggested_zone": "seongsan"}]
+    assert cpc.compute_suggested_zone_counts(items) == {"jeju-city": 2, "seongsan": 1}
+
+
+def test_compute_suggested_zone_counts_ignores_items_without_the_field() -> None:
+    # 부산·서울 후보처럼 suggested_zone 필드가 전혀 없는 경우 - 빈 dict.
+    assert cpc.compute_suggested_zone_counts([{"title": "부산 후보"}]) == {}
+
+
+# --- collect_place_candidates(city="jeju") 오케스트레이션 -------------------
+
+
+def test_collect_place_candidates_jeju_uses_ldong_regn_cd_50(monkeypatch) -> None:
+    no_sleep(monkeypatch)
+    disable_detail_cache_io(monkeypatch)
+    monkeypatch.setattr(cpc, "load_existing_places", lambda city: [])
+    pages_by_type = four_empty_types(**{"12": type_page([build_jeju_raw_item(contentid="1")])})
+    client = FakeTourApiClient(pages_by_type=pages_by_type)
+
+    cpc.collect_place_candidates(client, "jeju", skip_detail=True)
+
+    assert client.area_based_list_calls[0][4] == "50"
+
+
+def test_collect_place_candidates_jeju_default_max_per_type_caps_collection(monkeypatch) -> None:
+    no_sleep(monkeypatch)
+    disable_detail_cache_io(monkeypatch)
+    monkeypatch.setattr(cpc, "load_existing_places", lambda city: [])
+    jeju_cap = cpc.CITY_COLLECTION_CONFIG["jeju"]["default_max_per_type"]
+    items_600 = [build_jeju_raw_item(contentid=str(i)) for i in range(600)]
+    pages_by_type = {
+        "12": [([build_jeju_raw_item(contentid="probe")], 2000, "ok"), (items_600, 2000, "ok")],
+        "14": [([], 0, "ok")],
+        "28": [([], 0, "ok")],
+        "38": [([], 0, "ok")],
+    }
+    client = FakeTourApiClient(pages_by_type=pages_by_type)
+
+    result = cpc.collect_place_candidates(
+        client, "jeju", skip_detail=True, max_per_type_by_content_type=dict(jeju_cap)
+    )
+
+    big_call = client.area_based_list_calls[1]
+    assert big_call[0] == "12"
+    assert big_call[3] == 600  # num_rows
+    assert result["summary"]["collected_by_type"]["관광지"] == 600
+
+
+def test_collect_place_candidates_jeju_sets_suggested_zone_and_sigungu_name_but_no_area(monkeypatch) -> None:
+    no_sleep(monkeypatch)
+    disable_detail_cache_io(monkeypatch)
+    monkeypatch.setattr(cpc, "load_existing_places", lambda city: [])
+
+    jeju_city_item = build_jeju_raw_item(contentid="1", title="용눈이오름", lDongSignguCd="110")
+    seogwipo_item = build_jeju_raw_item(
+        contentid="2",
+        title="성산일출봉",
+        addr1="제주특별자치도 서귀포시 성산읍",
+        lDongSignguCd="130",
+        mapx="126.915765",
+        mapy="33.445751",
+    )
+    pages_by_type = four_empty_types(**{"12": type_page([jeju_city_item, seogwipo_item])})
+    client = FakeTourApiClient(pages_by_type=pages_by_type)
+
+    result = cpc.collect_place_candidates(client, "jeju", skip_detail=True)
+
+    by_id = {c["contentid"]: c for c in result["candidates"]}
+    assert by_id["1"]["suggested_area"] is None
+    assert by_id["1"]["area_note"] == cpc.JEJU_AREA_NOTE
+    assert by_id["1"]["sigungu_name"] == "제주시"
+    assert by_id["1"]["suggested_zone"] == "jeju-city"
+    assert by_id["2"]["sigungu_name"] == "서귀포시"
+    assert by_id["2"]["suggested_zone"] == "seongsan"
+    assert result["summary"]["new_candidates_by_sigungu"] == {"제주시": 1, "서귀포시": 1}
+    assert "seoul_extra" not in result["summary"]
+
+
+def test_collect_place_candidates_jeju_summary_has_no_seoul_only_keys(monkeypatch) -> None:
+    no_sleep(monkeypatch)
+    disable_detail_cache_io(monkeypatch)
+    monkeypatch.setattr(cpc, "load_existing_places", lambda city: [])
+    pages_by_type = four_empty_types(**{"12": type_page([build_jeju_raw_item(contentid="1")])})
+    client = FakeTourApiClient(pages_by_type=pages_by_type)
+
+    result = cpc.collect_place_candidates(client, "jeju", skip_detail=True)
+
+    assert "seoul_extra" not in result["summary"]
+    assert set(result["summary"].keys()) == {
+        "collected_by_type",
+        "total_count_by_type",
+        "duplicates_removed_by_type",
+        "duplicates_removed_total",
+        "excluded_total",
+        "excluded_by_reason",
+        "already_in_catalog_total",
+        "new_candidates_total",
+        "new_candidates_by_suggested_area",
+        "new_candidates_by_sigungu",
+        "new_candidates_by_lcls_systm2",
+        "new_candidates_by_flag",
+        "stage1_api_call_count",
+        "stage2_api_call_count",
+        "api_call_count_total",
+        "partial_due_to_quota",
+    }

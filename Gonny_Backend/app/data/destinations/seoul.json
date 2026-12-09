@@ -7328,7 +7328,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-126510",
@@ -7376,7 +7381,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130226",
@@ -7424,7 +7434,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1059638",
@@ -7472,7 +7487,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-1177980",
@@ -7520,7 +7540,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130070",
@@ -7568,7 +7593,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-129811",
@@ -7616,7 +7646,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1017547",
@@ -7664,7 +7699,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2605803",
@@ -7712,7 +7752,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1030763",
@@ -7760,7 +7805,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-129798",
@@ -7808,7 +7858,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-4065859",
@@ -7856,7 +7911,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-126747",
@@ -7904,7 +7964,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-231972",
@@ -7952,7 +8017,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1059877",
@@ -8000,7 +8070,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-129703",
@@ -8048,7 +8123,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130274",
@@ -8096,7 +8176,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-126511",
@@ -8144,7 +8229,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-126484",
@@ -8192,7 +8282,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-3447859",
@@ -8242,7 +8337,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-2650231",
@@ -8290,7 +8390,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1054888",
@@ -8341,7 +8446,12 @@
       "season_months": [],
       "theme_tags": [
         "walk"
-      ]
+      ],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1939691",
@@ -8389,7 +8499,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-132183",
@@ -8437,7 +8552,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130926",
@@ -8485,7 +8605,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130448",
@@ -8533,7 +8658,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1603482",
@@ -8583,7 +8713,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-130823",
@@ -8631,7 +8766,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-127454",
@@ -8679,7 +8819,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-126509",
@@ -8727,7 +8872,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-126485",
@@ -8775,7 +8925,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-3444605",
@@ -8823,7 +8978,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-126827",
@@ -8871,7 +9031,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-231977",
@@ -8919,7 +9084,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-699279",
@@ -8967,7 +9137,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2693507",
@@ -9015,7 +9190,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1907518",
@@ -9063,7 +9243,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-970636",
@@ -9111,7 +9296,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-2758152",
@@ -9159,7 +9349,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1604652",
@@ -9207,7 +9402,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-129186",
@@ -9255,7 +9455,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-127643",
@@ -9303,7 +9508,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-3551183",
@@ -9351,7 +9561,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-127955",
@@ -9399,7 +9614,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-132200",
@@ -9447,7 +9667,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1605966",
@@ -9495,7 +9720,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-2718257",
@@ -9543,7 +9773,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2553819",
@@ -9594,7 +9829,12 @@
       "season_months": [],
       "theme_tags": [
         "walk"
-      ]
+      ],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2761544",
@@ -9642,7 +9882,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2773288",
@@ -9690,7 +9935,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2946075",
@@ -9738,7 +9988,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130071",
@@ -9786,7 +10041,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-129794",
@@ -9834,7 +10094,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1369066",
@@ -9882,7 +10147,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-2739481",
@@ -9930,7 +10200,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2500145",
@@ -9978,7 +10253,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-704506",
@@ -10026,7 +10306,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-129750",
@@ -10074,7 +10359,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2745594",
@@ -10122,7 +10412,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1603237",
@@ -10170,7 +10465,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-2759976",
@@ -10218,7 +10518,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-126499",
@@ -10266,7 +10571,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-2743751",
@@ -10317,7 +10627,12 @@
       "season_months": [],
       "theme_tags": [
         "sports"
-      ]
+      ],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1603336",
@@ -10365,7 +10680,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-2638475",
@@ -10413,7 +10733,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2765213",
@@ -10461,7 +10786,12 @@
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-126526",
@@ -10509,7 +10839,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-127616",
@@ -10557,7 +10892,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-250396",
@@ -10605,7 +10945,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130182",
@@ -10653,7 +10998,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1604580",
@@ -10703,7 +11053,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-3043794",
@@ -10751,7 +11106,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-3442142",
@@ -10800,7 +11160,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1606042",
@@ -10848,7 +11213,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-231938",
@@ -10896,7 +11266,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2606158",
@@ -10944,7 +11319,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2724392",
@@ -10992,7 +11372,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-3023349",
@@ -11040,7 +11425,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2605926",
@@ -11088,7 +11478,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2720179",
@@ -11136,7 +11531,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1202753",
@@ -11184,7 +11584,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-126825",
@@ -11232,7 +11637,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-127220",
@@ -11282,7 +11692,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-127859",
@@ -11330,7 +11745,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-129792",
@@ -11378,7 +11798,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-129799",
@@ -11426,7 +11851,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-129804",
@@ -11474,7 +11904,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130125",
@@ -11522,7 +11957,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130157",
@@ -11570,7 +12010,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130178",
@@ -11618,7 +12063,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130179",
@@ -11666,7 +12116,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130263",
@@ -11714,7 +12169,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130272",
@@ -11762,7 +12222,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130278",
@@ -11810,7 +12275,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130365",
@@ -11858,7 +12328,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130416",
@@ -11906,7 +12381,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130459",
@@ -11954,7 +12434,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130498",
@@ -12002,7 +12487,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130623",
@@ -12050,7 +12540,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130629",
@@ -12098,7 +12593,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130640",
@@ -12146,7 +12646,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130678",
@@ -12194,7 +12699,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130929",
@@ -12242,7 +12752,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130931",
@@ -12290,7 +12805,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130951",
@@ -12338,7 +12858,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1604824",
@@ -12386,7 +12911,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-1605908",
@@ -12436,7 +12966,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-1605920",
@@ -12486,7 +13021,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-1605942",
@@ -12534,7 +13074,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1866427",
@@ -12582,7 +13127,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1934593",
@@ -12630,7 +13180,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2015800",
@@ -12678,7 +13233,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-231976",
@@ -12726,7 +13286,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2553398",
@@ -12774,7 +13339,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2589349",
@@ -12824,7 +13394,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-2591809",
@@ -12874,7 +13449,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-2638474",
@@ -12922,7 +13502,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2678273",
@@ -12970,7 +13555,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2733968",
@@ -13018,7 +13608,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-2733983",
@@ -13066,7 +13661,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-2756578",
@@ -13114,7 +13714,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-2760301",
@@ -13162,7 +13767,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2765202",
@@ -13210,7 +13820,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2782735",
@@ -13258,7 +13873,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-3038260",
@@ -13306,7 +13926,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-3043788",
@@ -13354,7 +13979,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-3452906",
@@ -13404,7 +14034,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-4061713",
@@ -13454,7 +14089,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-822384",
@@ -13502,7 +14142,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-1013527",
@@ -13550,7 +14195,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1013559",
@@ -13598,7 +14248,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1590323",
@@ -13646,7 +14301,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2505619",
@@ -13694,7 +14354,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2992823",
@@ -13743,7 +14408,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-126512",
@@ -13791,7 +14461,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-126517",
@@ -13839,7 +14514,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-126522",
@@ -13887,7 +14567,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-127215",
@@ -13935,7 +14620,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-127216",
@@ -13983,7 +14673,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-129502",
@@ -14031,7 +14726,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-129506",
@@ -14079,7 +14779,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1395270",
@@ -14127,7 +14832,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1395466",
@@ -14175,7 +14885,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1603677",
@@ -14223,7 +14938,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1606009",
@@ -14271,7 +14991,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1829827",
@@ -14319,7 +15044,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2481866",
@@ -14367,7 +15097,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-250134",
@@ -14415,7 +15150,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-250338",
@@ -14463,7 +15203,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-250358",
@@ -14511,7 +15256,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-250362",
@@ -14559,7 +15309,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2591833",
@@ -14607,7 +15362,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2591862",
@@ -14658,7 +15418,12 @@
       "season_months": [],
       "theme_tags": [
         "walk"
-      ]
+      ],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2612119",
@@ -14709,7 +15474,12 @@
       "season_months": [],
       "theme_tags": [
         "walk"
-      ]
+      ],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2612154",
@@ -14760,7 +15530,12 @@
       "season_months": [],
       "theme_tags": [
         "walk"
-      ]
+      ],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2612170",
@@ -14811,7 +15586,12 @@
       "season_months": [],
       "theme_tags": [
         "walk"
-      ]
+      ],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2704696",
@@ -14862,7 +15642,12 @@
       "season_months": [],
       "theme_tags": [
         "walk"
-      ]
+      ],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2773297",
@@ -14913,7 +15698,12 @@
       "season_months": [],
       "theme_tags": [
         "walk"
-      ]
+      ],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2783558",
@@ -14961,7 +15751,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2992891",
@@ -15009,7 +15804,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2993536",
@@ -15057,7 +15857,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-3044977",
@@ -15105,7 +15910,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-3418283",
@@ -15153,7 +15963,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-3424542",
@@ -15201,7 +16016,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-3457334",
@@ -15249,7 +16069,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-4068707",
@@ -15300,7 +16125,12 @@
       "season_months": [],
       "theme_tags": [
         "walk"
-      ]
+      ],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-945987",
@@ -15348,7 +16178,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1102845",
@@ -15396,7 +16231,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-126533",
@@ -15444,7 +16284,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2037020",
@@ -15492,7 +16337,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2500201",
@@ -15540,7 +16390,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2500207",
@@ -15588,7 +16443,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2500229",
@@ -15636,7 +16496,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-250147",
@@ -15684,7 +16549,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2661492",
@@ -15732,7 +16602,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2721231",
@@ -15780,7 +16655,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2946517",
@@ -15828,7 +16708,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-2992822",
@@ -15876,7 +16761,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-3061967",
@@ -15924,7 +16814,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-3544787",
@@ -15974,7 +16869,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-699249",
@@ -16022,7 +16922,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-704507",
@@ -16070,7 +16975,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-1019041",
@@ -16118,7 +17028,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-1114020",
@@ -16166,7 +17081,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-1115042",
@@ -16216,7 +17136,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-1115203",
@@ -16266,7 +17191,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-1116758",
@@ -16314,7 +17244,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-1195655",
@@ -16365,7 +17300,12 @@
       "season_months": [],
       "theme_tags": [
         "walk"
-      ]
+      ],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-126479",
@@ -16415,7 +17355,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-126481",
@@ -16465,7 +17410,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-126482",
@@ -16515,7 +17465,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-126487",
@@ -16563,7 +17518,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-1265735",
@@ -16611,7 +17571,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-128021",
@@ -16659,7 +17624,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-128622",
@@ -16707,7 +17677,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-128968",
@@ -16755,7 +17730,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-129501",
@@ -16803,7 +17783,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-129507",
@@ -16851,7 +17836,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-129534",
@@ -16899,7 +17889,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "seoul-tour-129846",
@@ -16947,7 +17942,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-129898",
@@ -16995,7 +17995,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-129905",
@@ -17043,7 +18048,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-129906",
@@ -17091,7 +18101,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-129907",
@@ -17139,7 +18154,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-129908",
@@ -17187,7 +18207,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-129909",
@@ -17235,7 +18260,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-129917",
@@ -17283,7 +18313,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-129928",
@@ -17331,7 +18366,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130152",
@@ -17379,7 +18419,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130156",
@@ -17427,7 +18472,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130190",
@@ -17475,7 +18525,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130279",
@@ -17523,7 +18578,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130301",
@@ -17571,7 +18631,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130348",
@@ -17619,7 +18684,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130424",
@@ -17667,7 +18737,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130473",
@@ -17715,7 +18790,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130573",
@@ -17763,7 +18843,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seoul-tour-130585",
@@ -17811,7 +18896,12 @@
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
-      "theme_tags": []
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     }
   ],
   "featured_video": {

@@ -212,11 +212,13 @@ def test_resolve_additions_skips_a_close_similarly_named_duplicate() -> None:
 # --- real catalog sanity (addition already applied) ----------------------------
 
 
-def test_real_jeju_catalog_has_120_places_including_31_new_restaurants() -> None:
+def test_real_jeju_catalog_has_332_places_including_31_new_restaurants() -> None:
     payload = json.loads((DESTINATIONS_DIR / "jeju.json").read_text(encoding="utf-8"))
     places = [PlaceData.model_validate(p) for p in payload["places"]]
-    assert len(places) == 120
-    assert len({p.id for p in places}) == 120
+    # 332 = 120(이 테스트가 다루는 식당 31곳 포함) + J4(apply_place_expansion.py
+    # --city jeju --apply)가 추가한 신규 212곳(is_active=false).
+    assert len(places) == 332
+    assert len({p.id for p in places}) == 332
 
     new_restaurants = [p for p in places if p.id.startswith(NEW_ID_PREFIX)]
     assert len(new_restaurants) == 31

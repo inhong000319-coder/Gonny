@@ -87,10 +87,12 @@ class TestHeritageAndMuseumMainCap:
         museum_mains = [m for m in outcome.mains if m["contentid"].startswith("mu")]
         assert len(museum_mains) == 6
 
-    def test_jeju_config_has_heritage_cap_5_and_museum_cap_6(self):
+    def test_jeju_config_has_heritage_cap_6_and_museum_cap_6(self):
+        # heritage는 J3에서 5였으나 J4(요구사항 1)에서 classification_codes=
+        # ("HS01",)가 추가되며 6으로 올라갔다(§13/§14 변경 이력 참고).
         cfg = city_config.get_city_config("jeju")
         themes = {t.theme: t.cap for t in cfg.theme_main_caps}
-        assert themes["heritage"] == 5
+        assert themes["heritage"] == 6
         assert themes["museum"] == 6
 
 

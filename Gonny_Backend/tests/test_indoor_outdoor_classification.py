@@ -110,9 +110,16 @@ def test_seoul_busan_jeju_catalogs_have_unique_place_ids() -> None:
     # below for why the classified side moves by +218/+0 (all 218 carry a
     # real setting value from R6's TourAPI-classification mapping table,
     # same as the Busan expansion batches above).
+    #
+    # 1255 = 1043 + 212 Jeju expansion places (J4) added by
+    # scripts/apply_place_expansion.py (mains 60/alternates 152, all
+    # is_active=false) - see test_all_109_korean_focus_places_are_classified
+    # below for why the classified side moves by +212/+0 (all 212 carry a
+    # real setting value from the same R6-style classification mapping,
+    # same as the Seoul/Busan expansion batches above).
     ids = [place.id for place in load_korean_focus_places()]
 
-    assert len(ids) == 1043
+    assert len(ids) == 1255
     assert len(set(ids)) == len(ids), "duplicate place_id found across seoul/busan/jeju catalogs"
 
 
@@ -168,7 +175,15 @@ def test_all_109_korean_focus_places_are_classified() -> None:
     # classified side, never to unclassified: outdoor 313+94=407,
     # indoor 176+77=253, mixed 58+47=105, rain_sensitive_light 118+0=118.
     # Unclassified side (278) is unaffected.
-    EXPECTED_SETTING_COUNTS = {"outdoor": 407, "indoor": 253, "mixed": 105}
+    #
+    # scripts/apply_place_expansion.py's 212 Jeju expansion places (J4,
+    # mains 60/alternates 152) all carry a real setting value from the
+    # same R6-style classification mapping (outdoor 151 / indoor 36 /
+    # mixed 25, 0 with rain_sensitive_light=True) - added entirely to the
+    # classified side, never to unclassified: outdoor 407+151=558,
+    # indoor 253+36=289, mixed 105+25=130, rain_sensitive_light 118+0=118.
+    # Unclassified side (278) is unaffected.
+    EXPECTED_SETTING_COUNTS = {"outdoor": 558, "indoor": 289, "mixed": 130}
     EXPECTED_RAIN_SENSITIVE_LIGHT_TRUE_COUNT = 118
     EXPECTED_UNCLASSIFIED_RESTAURANT_COUNT = 278
 
@@ -176,7 +191,7 @@ def test_all_109_korean_focus_places_are_classified() -> None:
     classified_places = [place for place in places if place.setting is not None]
     unclassified_places = [place for place in places if place.setting is None]
 
-    assert len(classified_places) == 765
+    assert len(classified_places) == 977
     assert len(unclassified_places) == EXPECTED_UNCLASSIFIED_RESTAURANT_COUNT
 
     setting_counts: dict[str, int] = {}

@@ -117,9 +117,18 @@ def test_seoul_busan_jeju_catalogs_have_unique_place_ids() -> None:
     # below for why the classified side moves by +212/+0 (all 212 carry a
     # real setting value from the same R6-style classification mapping,
     # same as the Seoul/Busan expansion batches above).
+    #
+    # 1273 = 1255 + 18 Jeju restaurant-gap-fill places added by
+    # scripts/add_restaurants_from_selection_jeju.py (R1, is_active=true -
+    # this test counts every place regardless of active status) - these
+    # are restaurants like the 201+31+46 above, so they carry no setting
+    # value (unclassified, see test_all_109_korean_focus_places_are_classified
+    # below). The 212 J4 places above were activated in the same work (J5,
+    # scripts/apply_place_expansion.py --city jeju --activate all), which
+    # doesn't change this place-id count/uniqueness check.
     ids = [place.id for place in load_korean_focus_places()]
 
-    assert len(ids) == 1255
+    assert len(ids) == 1273
     assert len(set(ids)) == len(ids), "duplicate place_id found across seoul/busan/jeju catalogs"
 
 
@@ -183,9 +192,16 @@ def test_all_109_korean_focus_places_are_classified() -> None:
     # classified side, never to unclassified: outdoor 407+151=558,
     # indoor 253+36=289, mixed 105+25=130, rain_sensitive_light 118+0=118.
     # Unclassified side (278) is unaffected.
+    #
+    # scripts/add_restaurants_from_selection_jeju.py's 18 Jeju restaurants
+    # (R1) carry no setting value (restaurants, same as the 201+31+46
+    # above) - 278+18=296 unclassified. Classified side (977) and
+    # rain_sensitive_light (118) are unaffected. Activating the 212 J4
+    # places (J5, --activate all) doesn't change is_active-independent
+    # setting/rain_sensitive_light counts either.
     EXPECTED_SETTING_COUNTS = {"outdoor": 558, "indoor": 289, "mixed": 130}
     EXPECTED_RAIN_SENSITIVE_LIGHT_TRUE_COUNT = 118
-    EXPECTED_UNCLASSIFIED_RESTAURANT_COUNT = 278
+    EXPECTED_UNCLASSIFIED_RESTAURANT_COUNT = 296
 
     places = load_korean_focus_places()
     classified_places = [place for place in places if place.setting is not None]

@@ -1,0 +1,205 @@
+{
+  "city": "jeju",
+  "generated": "2026-12-10",
+  "source": "scripts/collect_restaurant_candidates_jeju.py",
+  "restaurants": [
+    {
+      "name": "죽성고을",
+      "content_id": "2854312",
+      "latitude": 33.4622526407,
+      "longitude": 126.5341066701,
+      "firstmenu": "시래기돌솥",
+      "fills_gap_place": "아라동 치유의 숲",
+      "area_suggestion": "jeju-city",
+      "distance_km": 2.845,
+      "filter_notes": ""
+    },
+    {
+      "name": "수다뜰",
+      "content_id": "1909258",
+      "latitude": 33.4720843046,
+      "longitude": 126.6101280521,
+      "firstmenu": "청태콩 콩국 생선구이 정식",
+      "fills_gap_place": "제주4·3평화공원",
+      "area_suggestion": "jeju-city",
+      "distance_km": 2.574,
+      "filter_notes": ""
+    },
+    {
+      "name": "자연과사람들 밀면",
+      "content_id": "2899509",
+      "latitude": 33.4604531502,
+      "longitude": 126.6613624463,
+      "firstmenu": "물밀면",
+      "fills_gap_place": "제주절물자연휴양림",
+      "area_suggestion": "dongbu",
+      "distance_km": 4.05,
+      "filter_notes": "반경 4km 확장"
+    },
+    {
+      "name": "제주명가두루치기",
+      "content_id": "2904424",
+      "latitude": 33.297817261,
+      "longitude": 126.5727224233,
+      "firstmenu": "명가상",
+      "fills_gap_place": "고살리 숲길",
+      "area_suggestion": "seogwipo-si",
+      "distance_km": 3.112,
+      "filter_notes": "반경 4km 확장"
+    },
+    {
+      "name": "하례감귤점빵협동조합",
+      "content_id": "2910852",
+      "latitude": 33.2713439657,
+      "longitude": 126.6233508455,
+      "firstmenu": "한라봉상웨빵",
+      "fills_gap_place": "휴애리자연생활공원",
+      "area_suggestion": "seogwipo-si",
+      "distance_km": 4.256,
+      "filter_notes": "반경 4km 확장"
+    },
+    {
+      "name": "옛날옛적 성산본점",
+      "content_id": "664154",
+      "latitude": 33.4143707081,
+      "longitude": 126.8999635852,
+      "firstmenu": "순살갈치조림",
+      "fills_gap_place": "신산환해장성",
+      "area_suggestion": "seongsan",
+      "distance_km": 3.445,
+      "filter_notes": "반경 4km 확장"
+    },
+    {
+      "name": "고관심해장국",
+      "content_id": "404193",
+      "latitude": 33.3011695739,
+      "longitude": 126.1795497299,
+      "firstmenu": "해장국",
+      "fills_gap_place": "수월봉",
+      "area_suggestion": "daejeong",
+      "distance_km": 1.661,
+      "filter_notes": ""
+    },
+    {
+      "name": "꿈낭밥집",
+      "content_id": "2851874",
+      "latitude": 33.4235908479,
+      "longitude": 126.4079783389,
+      "firstmenu": "보리굴비",
+      "fills_gap_place": "아이바가든",
+      "area_suggestion": "bukseo",
+      "distance_km": 1.718,
+      "filter_notes": ""
+    },
+    {
+      "name": "블루사이공",
+      "content_id": "2852038",
+      "latitude": 33.457014651,
+      "longitude": 126.4079907295,
+      "firstmenu": "포크반미",
+      "fills_gap_place": "제주 항파두리 항몽 유적",
+      "area_suggestion": "bukseo",
+      "distance_km": 0.531,
+      "filter_notes": ""
+    },
+    {
+      "name": "브로콜리지",
+      "content_id": "4185475",
+      "latitude": 33.3901019408,
+      "longitude": 126.3666308625,
+      "firstmenu": "흑돼지 400 돈가스",
+      "fills_gap_place": "제주힐링명상테마파크",
+      "area_suggestion": "bukseo",
+      "distance_km": 0.798,
+      "filter_notes": ""
+    },
+    {
+      "name": "반양",
+      "content_id": "2863775",
+      "latitude": 33.2812009307,
+      "longitude": 126.2261684923,
+      "firstmenu": "텃만꿍",
+      "fills_gap_place": "초콜릿 박물관",
+      "area_suggestion": "daejeong",
+      "distance_km": 2.716,
+      "filter_notes": ""
+    },
+    {
+      "name": "한라산아래첫마을 영농조합법인",
+      "content_id": "2845383",
+      "latitude": 33.3279647931,
+      "longitude": 126.3796254804,
+      "firstmenu": "제주메밀 비비작작면",
+      "fills_gap_place": "괴오름",
+      "area_suggestion": "jungmun-andeok",
+      "distance_km": 3.34,
+      "filter_notes": "반경 4km 확장"
+    },
+    {
+      "name": "금악 똣똣라면",
+      "content_id": "2870559",
+      "latitude": 33.3586525412,
+      "longitude": 126.296629544,
+      "firstmenu": "똣똣라면",
+      "fills_gap_place": "금오름",
+      "area_suggestion": "bukseo",
+      "distance_km": 0.929,
+      "filter_notes": ""
+    },
+    {
+      "name": "연리지가든",
+      "content_id": "3434312",
+      "latitude": 33.34464930657684,
+      "longitude": 126.20278243837885,
+      "firstmenu": "정육",
+      "fills_gap_place": "비체올린",
+      "area_suggestion": "bukseo",
+      "distance_km": 1.53,
+      "filter_notes": ""
+    },
+    {
+      "name": "키친아루요",
+      "content_id": "2781493",
+      "latitude": 33.4237624364,
+      "longitude": 126.4052844336,
+      "firstmenu": "나가사끼짬뽕",
+      "fills_gap_place": "아이바가든",
+      "area_suggestion": "bukseo",
+      "distance_km": 1.904,
+      "filter_notes": ""
+    },
+    {
+      "name": "마니주",
+      "content_id": "2851992",
+      "latitude": 33.4511727248,
+      "longitude": 126.4288592753,
+      "firstmenu": "마니주 특 회정식",
+      "fills_gap_place": "제주 항파두리 항몽 유적",
+      "area_suggestion": "jeju-city",
+      "distance_km": 1.851,
+      "filter_notes": ""
+    },
+    {
+      "name": "부스터스테이션",
+      "content_id": "4185508",
+      "latitude": 33.3901019408,
+      "longitude": 126.3666308625,
+      "firstmenu": "제주 흑돼지 샌드위치",
+      "fills_gap_place": "제주힐링명상테마파크",
+      "area_suggestion": "bukseo",
+      "distance_km": 0.798,
+      "filter_notes": ""
+    },
+    {
+      "name": "제주돗",
+      "content_id": "2765215",
+      "latitude": 33.3331777671,
+      "longitude": 126.2308359115,
+      "firstmenu": "흑돗목살",
+      "fills_gap_place": "비체올린",
+      "area_suggestion": "bukseo",
+      "distance_km": 2.153,
+      "filter_notes": ""
+    }
+  ]
+}

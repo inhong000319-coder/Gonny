@@ -20,8 +20,14 @@ from app.domains.rule_planner.services.service import RuleItineraryService
 # seoul 14 -> 36 (2026-12-08): scripts/apply_place_expansion.py --city seoul
 # --activate all --apply로 서울 확장 장소 218곳(메인 66/대안 152)을
 # 활성화했다 - 활동 후보 수 42 -> 108, recommended_max_days(슬롯 3개 기준)
-# 14 -> 36. busan/jeju는 이번 변경과 무관해 그대로다.
-EXPECTED_RECOMMENDED_MAX_DAYS = {"seoul": 36, "busan": 54, "jeju": 16}
+# 14 -> 36. busan은 이번 변경과 무관해 그대로다.
+#
+# jeju 16 -> 36 (2026-12-10, J5): scripts/apply_place_expansion.py --city
+# jeju --activate all --apply로 제주 확장 장소 212곳(메인 60/대안 152)을
+# 활성화했다 - 활동 후보 수 36 -> 108, recommended_max_days 16 -> 36(서울과
+# 같은 108 -> 36인 것은 두 도시의 메인/대안 합계가 각자 활성 비대안 활동
+# 후보 수에서 같은 108에 맞춰졌기 때문으로, 우연히 일치한다).
+EXPECTED_RECOMMENDED_MAX_DAYS = {"seoul": 36, "busan": 54, "jeju": 36}
 
 
 def _activity_candidate_count(city: str) -> int:

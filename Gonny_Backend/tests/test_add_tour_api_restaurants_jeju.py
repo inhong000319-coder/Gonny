@@ -212,15 +212,21 @@ def test_resolve_additions_skips_a_close_similarly_named_duplicate() -> None:
 # --- real catalog sanity (addition already applied) ----------------------------
 
 
-def test_real_jeju_catalog_has_332_places_including_31_new_restaurants() -> None:
+def test_real_jeju_catalog_has_350_places_including_31_new_restaurants() -> None:
     payload = json.loads((DESTINATIONS_DIR / "jeju.json").read_text(encoding="utf-8"))
     places = [PlaceData.model_validate(p) for p in payload["places"]]
-    # 332 = 120(이 테스트가 다루는 식당 31곳 포함) + J4(apply_place_expansion.py
-    # --city jeju --apply)가 추가한 신규 212곳(is_active=false).
-    assert len(places) == 332
-    assert len({p.id for p in places}) == 332
+    # 350 = 332(120 + J4가 추가한 신규 212곳, 이제 전부 활성 - J5) + R1
+    # (scripts/add_restaurants_from_selection_jeju.py --apply)가 추가한
+    # 식당 18곳(활성, google_rating=None). R1도 이 테스트가 다루는 31곳과
+    # 같은 id 접두사(NEW_ID_PREFIX="jeju-restaurant-tour-")를 쓰므로,
+    # 아래 new_restaurants는 접두사가 아니라 NEW_RESTAURANTS(이 31곳)의
+    # content_id로 걸러 R1의 18곳과 섞이지 않게 한다 - R1 식당은
+    # google_rating=None이라 231행의 "평점 >= 3.8" 단언을 통과하지 못한다.
+    assert len(places) == 350
+    assert len({p.id for p in places}) == 350
 
-    new_restaurants = [p for p in places if p.id.startswith(NEW_ID_PREFIX)]
+    original_31_content_ids = {c["content_id"] for c in NEW_RESTAURANTS}
+    new_restaurants = [p for p in places if p.content_id in original_31_content_ids]
     assert len(new_restaurants) == 31
 
     area_set = {p.area for p in places}

@@ -300,6 +300,23 @@ CITY_EXPLORATION_NAME_KEYWORDS: dict[str, dict[str, list[str]]] = {
     "jeju": JEJU_NAME_KEYWORD_GROUPS,
 }
 
+# 경주(Gonny 경주 확장 K1, 2026.12.10) - 제주와 같은 이유(주소에 구·군
+# 단위가 없음)로 주소 키워드 기반 area 제안을 쓰지 않는다. 경주 전용
+# area 표는 만들지 않는다(요구사항 4) - 구역은 K2에서 원자료를 보고 정한다.
+GYEONGJU_BOUNDS: dict[str, float] = get_city_config("gyeongju").bounds
+
+# lDongSignguCd(시군구 코드) -> 경주시. 실제 TourAPI 응답으로 검증하지
+# 못했다(네트워크 호출 금지) - 화면 표시용일 뿐이라 원본 ldong_signgu_cd
+# 값은 raw에 그대로 남는다.
+GYEONGJU_SIGUNGU_NAME_BY_CODE: dict[str, str] = {
+    "130": "경주시",
+}
+
+GYEONGJU_AREA_NOTE = "구역 미배정(K2에서 결정)"
+
+GYEONGJU_DEFAULT_OUT_PATH = PROJECT_ROOT / "local_only" / "reports" / "place_candidates_gyeongju_raw.json"
+GYEONGJU_DETAIL_CACHE_PATH = PROJECT_ROOT / "local_only" / "reports" / "place_detail_cache_gyeongju.json"
+
 # 요구사항 1 - 도시별 설정을 한 곳에 모은다. 부산 값은 기존 상수를 그대로
 # 가리킨다(값 복제가 아니라 참조라서, 기존 상수를 바꾸는 코드가 있다면
 # 여기도 자동으로 같이 바뀐다). "default_max_per_type"가 None이면
@@ -328,6 +345,15 @@ CITY_COLLECTION_CONFIG: dict[str, dict] = {
         "out_path": JEJU_DEFAULT_OUT_PATH,
         "default_max_per_type": JEJU_DEFAULT_MAX_PER_TYPE,
     },
+    "gyeongju": {
+        "bounds": GYEONGJU_BOUNDS,
+        "bounds_exclude_reason": "경주 대략 범위 밖",
+        # 경주도 제주처럼 주소 키워드로 area를 제안하지 않는다(K1 요구사항 4) -
+        # suggest_area_gyeongju는 항상 suggested_area=None을 돌려준다.
+        "area_suggestion_keywords": None,
+        "out_path": GYEONGJU_DEFAULT_OUT_PATH,
+        "default_max_per_type": None,
+    },
 }
 
 
@@ -340,6 +366,8 @@ def get_detail_cache_path(city: str) -> Path:
         return DETAIL_CACHE_PATH
     if city == "jeju":
         return JEJU_DETAIL_CACHE_PATH
+    if city == "gyeongju":
+        return GYEONGJU_DETAIL_CACHE_PATH
     return SEOUL_DETAIL_CACHE_PATH
 
 
@@ -383,6 +411,15 @@ def suggest_area_jeju(
     sigungu_name = JEJU_SIGUNGU_NAME_BY_CODE.get(ldong_signgu_cd) if ldong_signgu_cd else None
     suggested_zone = suggest_zone_jeju(latitude, longitude)
     return None, JEJU_AREA_NOTE, sigungu_name, suggested_zone
+
+
+def suggest_area_gyeongju(ldong_signgu_cd: str | None) -> tuple[None, str, str | None]:
+    """(K1 요구사항 4) 경주 전용 area 표를 만들지 않는다 - suggested_area는
+    항상 None이고, 좌표만 저장한다(구역은 K2에서 원자료를 보고 정한다).
+    제주와 달리 구역 시스템(8구역)이 없어 suggested_zone은 없다. Returns
+    (suggested_area=None, area_note, sigungu_name)."""
+    sigungu_name = GYEONGJU_SIGUNGU_NAME_BY_CODE.get(ldong_signgu_cd) if ldong_signgu_cd else None
+    return None, GYEONGJU_AREA_NOTE, sigungu_name
 
 
 class QuotaExceeded(Exception):
@@ -536,6 +573,29 @@ def filter_by_coordinates(items: list[dict], city: str = "busan") -> tuple[list[
     return kept, excluded
 
 
+def partition_signgu_mismatch(items: list[dict], expected_ldong_signgu_cd: str) -> tuple[list[dict], list[dict]]:
+    """(K1 요구사항 5) TourAPI가 lDongSignguCd 필터를 무시하고 더 넓은
+    지역(예: 경주 대신 경상북도 전체)을 돌려줄 가능성에 대한 안전장치 -
+    item["ldong_signgu_cd"]가 기대 값과 다르면 제외한다. 좌표 범위
+    필터(filter_by_coordinates)와 별개의 필터라 여기서는 좌표를 보지
+    않는다. 이 함수는 ldong_signgu_cd 설정이 있는 도시(현재 경주)에서만
+    호출되며, 없는 도시(서울·부산·제주)는 호출조차 되지 않아 동작이
+    그대로다."""
+    kept: list[dict] = []
+    excluded: list[dict] = []
+    for item in items:
+        if item.get("ldong_signgu_cd") == expected_ldong_signgu_cd:
+            kept.append(item)
+        else:
+            excluded.append(
+                {
+                    **item,
+                    "exclude_reason": f"시군구 불일치(기대 {expected_ldong_signgu_cd}, 실제 {item.get('ldong_signgu_cd')})",
+                }
+            )
+    return kept, excluded
+
+
 def find_catalog_duplicate(item: dict, existing_places: list[dict]) -> dict | None:
     """(요구사항 5) 기존 destinations/busan.json의 places와 비교만 한다
     (읽기 전용 - 이 스크립트는 그 파일을 절대 쓰지 않는다). 두 방식 중
@@ -587,13 +647,21 @@ def probe_total_count(
     ldong_regn_cd: str,
     content_type_id: str,
     call_counter: list[int],
+    *,
+    ldong_signgu_cd: str | None = None,
 ) -> int | None:
     """(요구사항 1) totalCount만 싸게 알아보는 호출(numOfRows=1). 재시도까지
     전부 실패하면 None(그래도 수집 자체는 FALLBACK_TARGET_IF_PROBE_FAILS로
-    계속 진행한다 - resolve_target_count 참고)."""
+    계속 진행한다 - resolve_target_count 참고).
+
+    ldong_signgu_cd(K1 요구사항 4, 기본 None) - 있으면 lDongSignguCd까지
+    같이 보낸다(경주처럼 시도 하나에 여러 시군구가 있을 때). None이면
+    기존 도시(서울·부산·제주)와 호출이 글자 그대로 같다."""
     for attempt in range(MAX_RETRIES_ON_API_ERROR):
         call_counter[0] += 1
-        _, total_count, status = client.fetch_area_based_list2(content_type_id, None, 1, 1, ldong_regn_cd=ldong_regn_cd)
+        _, total_count, status = client.fetch_area_based_list2(
+            content_type_id, None, 1, 1, ldong_regn_cd=ldong_regn_cd, ldong_signgu_cd=ldong_signgu_cd
+        )
         if status == "quota_exceeded":
             raise QuotaExceeded(call_counter[0])
         if status == "ok":
@@ -629,13 +697,18 @@ def fetch_type_candidates_single_call(
     content_type_id: str,
     num_rows: int,
     call_counter: list[int],
+    *,
+    ldong_signgu_cd: str | None = None,
 ) -> list[dict]:
     """(요구사항 1) "한 번의 호출로 크게 받는다" - numOfRows=num_rows,
-    pageNo=1 딱 한 번. 실패 시 기존과 같은 백오프 재시도."""
+    pageNo=1 딱 한 번. 실패 시 기존과 같은 백오프 재시도. ldong_signgu_cd는
+    probe_total_count와 같은 의미(K1 요구사항 4)."""
     items: list[dict] = []
     for attempt in range(MAX_RETRIES_ON_API_ERROR):
         call_counter[0] += 1
-        items, _, status = client.fetch_area_based_list2(content_type_id, None, 1, num_rows, ldong_regn_cd=ldong_regn_cd)
+        items, _, status = client.fetch_area_based_list2(
+            content_type_id, None, 1, num_rows, ldong_regn_cd=ldong_regn_cd, ldong_signgu_cd=ldong_signgu_cd
+        )
         if status == "quota_exceeded":
             raise QuotaExceeded(call_counter[0])
         if status == "ok":
@@ -658,11 +731,14 @@ def fetch_type_candidates_paginated_fallback(
     content_type_id: str,
     target: int,
     call_counter: list[int],
+    *,
+    ldong_signgu_cd: str | None = None,
 ) -> list[dict]:
     """한 번에 받기가 목표보다 적게 와서(서버 상한 가능성) 쓰는 폴백 -
     작은 페이지 크기(PAGE_SIZE)로 다시 처음부터 페이지네이션한다. arrange=
     "P" 정렬이 페이지마다 불안정해 겹치는 항목이 섞일 수 있지만, 호출부
-    (fetch_type_candidates)가 끝에 항상 contentid 중복 제거를 적용한다."""
+    (fetch_type_candidates)가 끝에 항상 contentid 중복 제거를 적용한다.
+    ldong_signgu_cd는 probe_total_count와 같은 의미(K1 요구사항 4)."""
     collected: list[dict] = []
     page = 1
     while len(collected) < target:
@@ -671,7 +747,7 @@ def fetch_type_candidates_paginated_fallback(
         for attempt in range(MAX_RETRIES_ON_API_ERROR):
             call_counter[0] += 1
             items, _, status = client.fetch_area_based_list2(
-                content_type_id, None, page, page_size, ldong_regn_cd=ldong_regn_cd
+                content_type_id, None, page, page_size, ldong_regn_cd=ldong_regn_cd, ldong_signgu_cd=ldong_signgu_cd
             )
             if status == "quota_exceeded":
                 raise QuotaExceeded(call_counter[0])
@@ -719,6 +795,7 @@ def fetch_type_candidates(
     call_counter: list[int],
     *,
     max_cap: int | None = None,
+    ldong_signgu_cd: str | None = None,
 ) -> tuple[list[dict], int | None, int]:
     """contentTypeId 하나에 대해: ① totalCount를 알아내고 ② 그걸 목표로
     한 번의 큰 호출로 받은 뒤 ③ 부족하면 페이지네이션으로 폴백하고 ④
@@ -727,18 +804,29 @@ def fetch_type_candidates(
     collect_place_candidates 전체에서 공유된다. quota_exceeded는 즉시
     QuotaExceeded로 올린다.
 
+    ldong_signgu_cd(K1 요구사항 4, 기본 None) - 있으면 세 호출 전부에
+    같이 넘긴다. None이면 기존 도시와 동작이 같다.
+
     Returns (deduped_items, total_count, duplicates_removed)."""
-    total_count = probe_total_count(client, ldong_regn_cd, content_type_id, call_counter)
+    total_count = probe_total_count(client, ldong_regn_cd, content_type_id, call_counter, ldong_signgu_cd=ldong_signgu_cd)
     target = resolve_target_count(content_type_id, total_count, max_cap)
 
-    items = fetch_type_candidates_single_call(client, ldong_regn_cd, content_type_id, target, call_counter) if target > 0 else []
+    items = (
+        fetch_type_candidates_single_call(
+            client, ldong_regn_cd, content_type_id, target, call_counter, ldong_signgu_cd=ldong_signgu_cd
+        )
+        if target > 0
+        else []
+    )
     if target > 0 and len(items) < target:
         print(
             f"!! [{content_type_id}] 한 번에 받은 건수({len(items)})가 목표({target})보다 적습니다 - "
             "서버 상한일 수 있어 페이지네이션으로 폴백합니다.",
             flush=True,
         )
-        items = fetch_type_candidates_paginated_fallback(client, ldong_regn_cd, content_type_id, target, call_counter)
+        items = fetch_type_candidates_paginated_fallback(
+            client, ldong_regn_cd, content_type_id, target, call_counter, ldong_signgu_cd=ldong_signgu_cd
+        )
 
     deduped, duplicates_removed = dedupe_by_contentid(items)
     return deduped, total_count, duplicates_removed
@@ -875,6 +963,8 @@ def build_summary(
     stage2_api_call_count: int,
     partial: bool,
     city: str = "busan",
+    ldong_signgu_cd: str | None = None,
+    signgu_mismatch_total: int = 0,
 ) -> dict:
     exclude_reason_counts = Counter(item["exclude_reason"] for item in excluded)
     suggested_area_counts = Counter((item.get("suggested_area") or "(미정)") for item in new_candidates)
@@ -903,6 +993,14 @@ def build_summary(
         "api_call_count_total": stage1_api_call_count + stage2_api_call_count,
         "partial_due_to_quota": partial,
     }
+    # K1 요구사항 5 - ldong_signgu_cd가 설정된 도시(현재 경주)만 이 키가
+    # 생긴다. 서울·부산·제주는 ldong_signgu_cd가 None이라 summary dict
+    # 모양이 기존과 한 글자도 다르지 않다.
+    if ldong_signgu_cd is not None:
+        summary["ldong_signgu_cd_filter"] = {
+            "expected": ldong_signgu_cd,
+            "mismatch_excluded_total": signgu_mismatch_total,
+        }
 
     # 서울 전용 집계(요구사항 6·7) - 새 키를 통째로 묶어서만 추가한다.
     # city="busan"이면 이 블록이 전혀 실행되지 않아 summary dict 모양이
@@ -954,6 +1052,9 @@ def collect_place_candidates(
     않는다(요구사항 8)."""
     max_per_type = max_per_type_by_content_type or {}
     ldong_regn_cd = TOUR_API_LDONG_REGN_CD_BY_CITY[city]
+    # K1 요구사항 4 - CityConfig에 ldong_signgu_cd가 있으면(현재 경주만)
+    # 수집 호출에 같이 넘긴다. 서울·부산·제주는 None이라 동작이 그대로다.
+    ldong_signgu_cd = get_city_config(city).ldong_signgu_cd
     existing_places = load_existing_places(city)
 
     call_counter = [0]
@@ -962,6 +1063,7 @@ def collect_place_candidates(
     per_type_duplicates_removed: dict[str, int] = {}
     all_kept: list[dict] = []
     all_excluded: list[dict] = []
+    signgu_mismatch_total = 0
     partial = False
 
     for content_type_id, label in COLLECT_CONTENT_TYPE_LABELS.items():
@@ -969,7 +1071,7 @@ def collect_place_candidates(
         print(f"=== {label}(contentTypeId={content_type_id}) 수집 시작 ===", flush=True)
         try:
             raw_items, total_count, duplicates_removed = fetch_type_candidates(
-                client, ldong_regn_cd, content_type_id, call_counter, max_cap=max_cap
+                client, ldong_regn_cd, content_type_id, call_counter, max_cap=max_cap, ldong_signgu_cd=ldong_signgu_cd
             )
         except QuotaExceeded:
             partial = True
@@ -978,6 +1080,15 @@ def collect_place_candidates(
         per_type_total_count[label] = total_count
         per_type_duplicates_removed[label] = duplicates_removed
         normalized = [normalize_raw_item(raw, content_type_id, city) for raw in raw_items]
+        if ldong_signgu_cd is not None:
+            normalized, signgu_mismatch = partition_signgu_mismatch(normalized, ldong_signgu_cd)
+            if signgu_mismatch:
+                print(
+                    f"!! [{content_type_id}] 시군구 불일치 {len(signgu_mismatch)}건 제외(기대 {ldong_signgu_cd})",
+                    flush=True,
+                )
+            all_excluded.extend(signgu_mismatch)
+            signgu_mismatch_total += len(signgu_mismatch)
         kept, excluded = filter_by_coordinates(normalized, city)
         per_type_collected[label] = len(kept)
         all_kept.extend(kept)
@@ -1008,6 +1119,12 @@ def collect_place_candidates(
             item["sigungu_name"] = sigungu_name
             item["area_mapping"] = None
             item["suggested_zone"] = suggested_zone
+        elif city == "gyeongju":
+            area, note, sigungu_name = suggest_area_gyeongju(item["ldong_signgu_cd"])
+            item["suggested_area"] = area
+            item["area_note"] = note
+            item["sigungu_name"] = sigungu_name
+            item["area_mapping"] = None
         else:
             item["suggested_area"], item["area_note"], item["sigungu_name"], item["area_mapping"] = suggest_area(
                 item["ldong_signgu_cd"], item["addr1"]
@@ -1075,6 +1192,8 @@ def collect_place_candidates(
         stage2_api_call_count=stage2_api_call_count,
         partial=partial,
         city=city,
+        ldong_signgu_cd=ldong_signgu_cd,
+        signgu_mismatch_total=signgu_mismatch_total,
     )
 
     return {
@@ -1107,7 +1226,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         )
     )
     parser.add_argument(
-        "--city", default="busan", choices=["busan", "seoul", "jeju"], help="수집할 도시 (기본: busan)"
+        "--city", default="busan", choices=["busan", "seoul", "jeju", "gyeongju"], help="수집할 도시 (기본: busan)"
     )
     parser.add_argument(
         "--list-only",
@@ -1166,6 +1285,9 @@ def main(argv: list[str] | None = None) -> None:
         f"{summary['duplicates_removed_by_type']}"
     )
     print(f"좌표 제외: {summary['excluded_total']}건 {summary['excluded_by_reason']}")
+    signgu_filter = summary.get("ldong_signgu_cd_filter")
+    if signgu_filter:
+        print(f"시군구 필터 적용: {signgu_filter['expected']}, 응답 중 다른 시군구 {signgu_filter['mismatch_excluded_total']}건")
     print(f"기존 카탈로그 중복: {summary['already_in_catalog_total']}건")
     print(f"신규 후보: {summary['new_candidates_total']}건")
     print(f"신규 후보 suggested_area 분포: {summary['new_candidates_by_suggested_area']}")

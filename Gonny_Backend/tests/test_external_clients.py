@@ -177,6 +177,35 @@ def test_fetch_area_based_list2_ldong_regn_cd_takes_priority_over_area_code() ->
     assert "areaCode" not in sent_params
 
 
+# --- TourApiClient.fetch_area_based_list2 (ldong_signgu_cd, Gonny 경주 ------
+# 확장 K1) ---------------------------------------------------------------
+
+
+def test_fetch_area_based_list2_omits_ldong_signgu_cd_when_not_given() -> None:
+    # ldong_signgu_cd를 생략하면(기본값 None) 기존 서울·부산·제주 호출과
+    # 요청이 글자 그대로 같아야 한다 - lDongSignguCd 키가 아예 없어야 한다.
+    client = build_tour_api_client()
+    mock_get = MagicMock(return_value=_mock_response(build_area_based_list_payload()))
+
+    with patch("httpx.Client.get", mock_get):
+        client.fetch_area_based_list2("12", None, 1, 100, ldong_regn_cd="26")
+
+    sent_params = mock_get.call_args.kwargs["params"]
+    assert "lDongSignguCd" not in sent_params
+
+
+def test_fetch_area_based_list2_sends_ldong_signgu_cd_when_given() -> None:
+    client = build_tour_api_client()
+    mock_get = MagicMock(return_value=_mock_response(build_area_based_list_payload()))
+
+    with patch("httpx.Client.get", mock_get):
+        client.fetch_area_based_list2("12", None, 1, 100, ldong_regn_cd="47", ldong_signgu_cd="130")
+
+    sent_params = mock_get.call_args.kwargs["params"]
+    assert sent_params["lDongRegnCd"] == "47"
+    assert sent_params["lDongSignguCd"] == "130"
+
+
 # --- TourApiClient.fetch_detail_image2 ---------------------------------
 
 

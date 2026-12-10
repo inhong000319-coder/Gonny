@@ -25,8 +25,8 @@ class FakeTourApiClient:
         self.area_based_list_calls: list[tuple] = []
         self.detail_intro_calls: list[tuple] = []
 
-    def fetch_area_based_list2(self, content_type_id, area_code, page_no, num_rows, *, ldong_regn_cd=None):
-        self.area_based_list_calls.append((content_type_id, area_code, page_no, num_rows, ldong_regn_cd))
+    def fetch_area_based_list2(self, content_type_id, area_code, page_no, num_rows, *, ldong_regn_cd=None, ldong_signgu_cd=None):
+        self.area_based_list_calls.append((content_type_id, area_code, page_no, num_rows, ldong_regn_cd, ldong_signgu_cd))
         if not self._pages:
             return [], 0, "ok"
         return self._pages.pop(0)

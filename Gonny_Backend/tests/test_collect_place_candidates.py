@@ -32,8 +32,8 @@ class FakeTourApiClient:
         self.detail_intro_calls: list[tuple] = []
         self.detail_common_calls: list[str] = []
 
-    def fetch_area_based_list2(self, content_type_id, area_code, page_no, num_rows, *, ldong_regn_cd=None):
-        self.area_based_list_calls.append((content_type_id, area_code, page_no, num_rows, ldong_regn_cd))
+    def fetch_area_based_list2(self, content_type_id, area_code, page_no, num_rows, *, ldong_regn_cd=None, ldong_signgu_cd=None):
+        self.area_based_list_calls.append((content_type_id, area_code, page_no, num_rows, ldong_regn_cd, ldong_signgu_cd))
         queue = self._pages_by_type.get(content_type_id, [])
         if not queue:
             return [], 0, "ok"
@@ -548,7 +548,7 @@ def test_fetch_type_candidates_sends_ldong_regn_cd_not_area_code(monkeypatch) ->
     no_sleep(monkeypatch)
     client = FakeTourApiClient(pages_by_type={"12": type_page([build_raw_item(contentid="1")])})
     cpc.fetch_type_candidates(client, "26", "12", call_counter=[0])
-    content_type_id, area_code, page_no, num_rows, ldong_regn_cd = client.area_based_list_calls[0]
+    content_type_id, area_code, page_no, num_rows, ldong_regn_cd, ldong_signgu_cd = client.area_based_list_calls[0]
     assert ldong_regn_cd == "26"
     assert area_code is None
 
@@ -1449,3 +1449,162 @@ def test_collect_place_candidates_jeju_summary_has_no_seoul_only_keys(monkeypatc
         "api_call_count_total",
         "partial_due_to_quota",
     }
+
+
+# --- Gonny 경주 확장 K1 (2026.12.10) - 시군구 코드 수집·안전장치 -------------
+
+
+def build_gyeongju_raw_item(**overrides) -> dict:
+    item = {
+        "contentid": "7000001",
+        "contenttypeid": "12",
+        "title": "불국사",
+        "addr1": "경상북도 경주시 진현동 산1",
+        "addr2": "",
+        "mapx": "129.332",
+        "mapy": "35.790",
+        "cat1": "A01",
+        "cat2": "A0101",
+        "cat3": "A01010100",
+        "firstimage": "https://example.com/image.jpg",
+        "lDongSignguCd": "130",
+        "lclsSystm1": "NA",
+        "lclsSystm2": "NA01",
+        "lclsSystm3": "NA010200",
+    }
+    item.update(overrides)
+    return item
+
+
+def test_city_configs_gyeongju_uses_signgu_filter_and_existing_cities_unchanged() -> None:
+    from place_expansion.city_config import CITY_CONFIGS
+
+    gyeongju = CITY_CONFIGS["gyeongju"]
+    assert gyeongju.ldong_regn_cd == "47"
+    assert gyeongju.ldong_signgu_cd == "130"
+    assert gyeongju.enable_new_area_proposals is False
+    assert gyeongju.main_target_t == 108
+
+    # 기존 도시는 ldong_signgu_cd가 전부 None이고(요구사항 2) 나머지 값도
+    # 바뀌지 않았다(회귀 확인).
+    assert CITY_CONFIGS["seoul"].ldong_signgu_cd is None
+    assert CITY_CONFIGS["busan"].ldong_signgu_cd is None
+    assert CITY_CONFIGS["jeju"].ldong_signgu_cd is None
+    assert CITY_CONFIGS["seoul"].ldong_regn_cd == "11"
+    assert CITY_CONFIGS["busan"].ldong_regn_cd == "26"
+    assert CITY_CONFIGS["jeju"].ldong_regn_cd == "50"
+
+
+def test_suggest_area_gyeongju_never_guesses_suggested_area_and_has_no_dedicated_table() -> None:
+    area, note, sigungu_name = cpc.suggest_area_gyeongju("130")
+    assert area is None
+    assert note == cpc.GYEONGJU_AREA_NOTE
+    assert sigungu_name == "경주시"
+
+
+def test_suggest_area_gyeongju_unknown_sigungu_code_has_no_name() -> None:
+    area, note, sigungu_name = cpc.suggest_area_gyeongju("999")
+    assert area is None
+    assert sigungu_name is None
+
+
+def test_suggest_area_gyeongju_without_signgu_code_has_no_name() -> None:
+    area, note, sigungu_name = cpc.suggest_area_gyeongju(None)
+    assert sigungu_name is None
+
+
+def test_partition_signgu_mismatch_keeps_matching_and_excludes_others() -> None:
+    items = [
+        cpc.normalize_raw_item(build_gyeongju_raw_item(contentid="1", lDongSignguCd="130"), "12", "gyeongju"),
+        cpc.normalize_raw_item(build_gyeongju_raw_item(contentid="2", lDongSignguCd="210"), "12", "gyeongju"),
+    ]
+    kept, excluded = cpc.partition_signgu_mismatch(items, "130")
+    assert [item["contentid"] for item in kept] == ["1"]
+    assert [item["contentid"] for item in excluded] == ["2"]
+    assert excluded[0]["exclude_reason"] == "시군구 불일치(기대 130, 실제 210)"
+
+
+def test_partition_signgu_mismatch_excludes_items_without_signgu_code() -> None:
+    items = [cpc.normalize_raw_item(build_gyeongju_raw_item(contentid="1", lDongSignguCd=""), "12", "gyeongju")]
+    kept, excluded = cpc.partition_signgu_mismatch(items, "130")
+    assert kept == []
+    assert len(excluded) == 1
+
+
+def test_parse_args_accepts_gyeongju_city() -> None:
+    args = cpc.parse_args(["--city", "gyeongju", "--list-only"])
+    assert args.city == "gyeongju"
+    assert args.list_only is True
+
+
+def test_city_collection_config_gyeongju_mirrors_jeju_structure() -> None:
+    config = cpc.CITY_COLLECTION_CONFIG["gyeongju"]
+    assert config["bounds"] == cpc.GYEONGJU_BOUNDS
+    assert config["area_suggestion_keywords"] is None
+    assert config["out_path"] == cpc.GYEONGJU_DEFAULT_OUT_PATH
+    # 기존 세 도시 설정은 그대로다(회귀 확인).
+    assert cpc.CITY_COLLECTION_CONFIG["busan"]["bounds"] == cpc.BUSAN_BOUNDS
+    assert cpc.CITY_COLLECTION_CONFIG["seoul"]["bounds"] == cpc.SEOUL_BOUNDS
+    assert cpc.CITY_COLLECTION_CONFIG["jeju"]["bounds"] == cpc.JEJU_BOUNDS
+
+
+def test_get_detail_cache_path_gyeongju_is_a_separate_path() -> None:
+    assert cpc.get_detail_cache_path("gyeongju") == cpc.GYEONGJU_DETAIL_CACHE_PATH
+    assert cpc.get_detail_cache_path("gyeongju") not in {cpc.DETAIL_CACHE_PATH, cpc.SEOUL_DETAIL_CACHE_PATH, cpc.JEJU_DETAIL_CACHE_PATH}
+
+
+def test_collect_place_candidates_gyeongju_sends_ldong_regn_cd_47_and_signgu_cd_130(monkeypatch) -> None:
+    no_sleep(monkeypatch)
+    disable_detail_cache_io(monkeypatch)
+    monkeypatch.setattr(cpc, "load_existing_places", lambda city: [])
+    pages_by_type = four_empty_types(**{"12": type_page([build_gyeongju_raw_item(contentid="1")])})
+    client = FakeTourApiClient(pages_by_type=pages_by_type)
+
+    cpc.collect_place_candidates(client, "gyeongju", skip_detail=True)
+
+    assert client.area_based_list_calls[0][4] == "47"
+    assert client.area_based_list_calls[0][5] == "130"
+
+
+def test_collect_place_candidates_gyeongju_excludes_signgu_mismatch_and_reports_count(monkeypatch) -> None:
+    no_sleep(monkeypatch)
+    disable_detail_cache_io(monkeypatch)
+    monkeypatch.setattr(cpc, "load_existing_places", lambda city: [])
+    matching = build_gyeongju_raw_item(contentid="1", lDongSignguCd="130")
+    mismatched = build_gyeongju_raw_item(contentid="2", lDongSignguCd="210")
+    pages_by_type = four_empty_types(**{"12": type_page([matching, mismatched])})
+    client = FakeTourApiClient(pages_by_type=pages_by_type)
+
+    result = cpc.collect_place_candidates(client, "gyeongju", skip_detail=True)
+
+    assert [c["contentid"] for c in result["candidates"]] == ["1"]
+    assert result["summary"]["ldong_signgu_cd_filter"] == {"expected": "130", "mismatch_excluded_total": 1}
+
+
+def test_collect_place_candidates_gyeongju_never_sets_suggested_area(monkeypatch) -> None:
+    no_sleep(monkeypatch)
+    disable_detail_cache_io(monkeypatch)
+    monkeypatch.setattr(cpc, "load_existing_places", lambda city: [])
+    pages_by_type = four_empty_types(**{"12": type_page([build_gyeongju_raw_item(contentid="1")])})
+    client = FakeTourApiClient(pages_by_type=pages_by_type)
+
+    result = cpc.collect_place_candidates(client, "gyeongju", skip_detail=True)
+
+    assert len(result["candidates"]) == 1
+    assert result["candidates"][0]["suggested_area"] is None
+    assert result["candidates"][0]["sigungu_name"] == "경주시"
+    assert result["candidates"][0]["area_mapping"] is None
+
+
+def test_collect_place_candidates_jeju_summary_has_no_signgu_filter_key(monkeypatch) -> None:
+    # 제주는 ldong_signgu_cd가 None이라 summary dict에 이 키가 전혀
+    # 생기지 않는다(회귀 확인 - K1이 기존 도시 동작을 바꾸지 않았음을 보임).
+    no_sleep(monkeypatch)
+    disable_detail_cache_io(monkeypatch)
+    monkeypatch.setattr(cpc, "load_existing_places", lambda city: [])
+    pages_by_type = four_empty_types(**{"12": type_page([build_jeju_raw_item(contentid="1")])})
+    client = FakeTourApiClient(pages_by_type=pages_by_type)
+
+    result = cpc.collect_place_candidates(client, "jeju", skip_detail=True)
+
+    assert "ldong_signgu_cd_filter" not in result["summary"]

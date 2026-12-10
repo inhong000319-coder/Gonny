@@ -40,6 +40,11 @@ class CityConfig:
     city: str
     ldong_regn_cd: str
     bounds: dict[str, float]
+    # 시군구 코드(법정동 lDongSignguCd) - 경주처럼 도시 자체가 시도가 아니라
+    # 더 큰 시도(경상북도) 안의 시군구인 경우에만 쓴다(Gonny 경주 확장 K1,
+    # 2026.12.10). None(기본값)이면 시도 코드만으로 수집하며, 기존 서울·
+    # 부산·제주는 전부 None이라 동작이 그대로다.
+    ldong_signgu_cd: str | None = None
     # 구역 중심 계산에 포함할 최소 기존 장소 수 (§7 - 전 도시 공통 3).
     min_places_for_area_center: int = 3
     # 구역 배정 거리 D(km)를 명시적으로 고정하고 싶을 때만 쓴다. None이면
@@ -241,6 +246,18 @@ CITY_CONFIGS: dict[str, CityConfig] = {
             "에코랜드테마파크",
         ),
         landmark_score_bonus_points=4,
+    ),
+    "gyeongju": CityConfig(
+        city="gyeongju",
+        ldong_regn_cd="47",
+        ldong_signgu_cd="130",
+        # 경주시 전역에 여유를 둔 범위(경주_확장_K1, 2026.12.10) - 수집 후
+        # 실측 확인 필요(destinations/gyeongju.json의 13곳은 좌표가 없어
+        # 지금은 비교할 실측 데이터가 없다).
+        bounds={"lat_min": 35.60, "lat_max": 36.15, "lng_min": 128.85, "lng_max": 129.60},
+        # 경주 주소도 제주와 같은 문제(구·군 단위가 없음, "경상북도 경주시
+        # …")라 행정구역 기반 신규 구역 제안을 끈다 - 구역은 K2에서 정한다.
+        enable_new_area_proposals=False,
     ),
 }
 

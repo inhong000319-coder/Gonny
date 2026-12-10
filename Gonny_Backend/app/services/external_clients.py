@@ -157,6 +157,7 @@ TOUR_API_LDONG_REGN_CD_BY_CITY = {
     "seoul": "11",
     "busan": "26",
     "jeju": "50",
+    "gyeongju": "47",
 }
 
 # TourAPI's lclsSystm2 classification codes for contentTypeId=32 (숙박),
@@ -323,6 +324,7 @@ class TourApiClient:
         num_rows: int = 100,
         *,
         ldong_regn_cd: str | None = None,
+        ldong_signgu_cd: str | None = None,
     ) -> tuple[list[dict], int | None, str]:
         """Generic single-page areaBasedList2 browse-by-region call for any
         contentTypeId, ranked by popularity (arrange="P"). Takes
@@ -337,6 +339,14 @@ class TourApiClient:
         before this argument existed: area_code is sent as areaCode, same
         as every existing caller already does.
 
+        ldong_signgu_cd (keyword-only, default None) additionally narrows
+        lDongRegnCd down to a single 시군구 (e.g. 경주시=130 within
+        경상북도=47) - needed for a city that is not itself a 시도 (Gonny
+        경주 확장 K1, 2026.12.10). When omitted, the request is unchanged
+        from before this argument existed. Whether areaBasedList2 actually
+        honors lDongSignguCd could not be verified without a live call -
+        see docs/장소_확장_자동화_규칙_v1_20261204.md §7.
+
         Returns (items, total_count, status) where status is "ok",
         "quota_exceeded" (see _QUOTA_EXCEEDED_MARKER), or "api_error" (any
         other request/response failure).
@@ -345,6 +355,8 @@ class TourApiClient:
             return [], None, "api_error"
 
         region_param = {"lDongRegnCd": ldong_regn_cd} if ldong_regn_cd is not None else {"areaCode": area_code}
+        if ldong_signgu_cd is not None:
+            region_param = {**region_param, "lDongSignguCd": ldong_signgu_cd}
         url = f"{self.base_url}/areaBasedList2"
         params = {
             "serviceKey": self.api_key,

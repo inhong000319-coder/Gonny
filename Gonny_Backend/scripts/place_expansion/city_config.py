@@ -22,7 +22,9 @@ class IslandExclusion:
 @dataclass(frozen=True)
 class ThemeMainCap:
     """메인 상한(테마별) - keywords 중 하나라도 이름에 포함되거나
-    paren_suffix_pattern(정규식)에 걸리면 이 테마에 속한다고 본다. 메인
+    paren_suffix_pattern(정규식)에 걸리거나 lcls_systm2가 classification_
+    codes 중 하나면 이 테마에 속한다고 본다(J4 - 분류 코드 기준 매칭 추가,
+    이름 키워드와 무관하게 해당 분류 코드 전체에 상한을 건다). 메인
     자격은 되지만 테마별 상한을 넘기면 사유 "theme_cap_exceeded:<theme>"로
     대안으로 내린다(rules.select_mains_and_alternates 참고)."""
 
@@ -30,6 +32,7 @@ class ThemeMainCap:
     cap: int
     keywords: tuple[str, ...] = ()
     paren_suffix_pattern: str | None = None
+    classification_codes: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -188,17 +191,24 @@ CITY_CONFIGS: dict[str, CityConfig] = {
             ThemeMainCap("museum", 6, keywords=("박물관", "미술관", "뮤지엄")),
             ThemeMainCap("beach", 8, keywords=("해수욕장", "해변")),
             ThemeMainCap("oreum", 10, keywords=("오름",), paren_suffix_pattern=r"\([^)]*봉[^)]*\)"),
-            # heritage(J3 신규, 요구사항 3) - 향교·성지·환해장성·진지·유적·
-            # 기념탑 키워드 + "성"·"정"으로 끝나는 이름(괄호 꼬리표 허용)을
-            # 잡는 단순 패턴(예외 없음, 작업 지시 그대로) - 소규모 유적
-            # 쏠림(정의향교·명월성지·정의현성·서귀진지·제주성지·삼양동
-            # 유적 등)을 줄인다. "모충사"처럼 이 패턴에 안 걸리는 소규모
-            # 유적도 있다(보고서에 명시, 억지로 패턴을 늘리지 않음).
+            # heritage(J3 신규, 요구사항 3 - 키워드/패턴) + HS01 분류 코드
+            # 전체(J4 신규, 요구사항 1 - classification_codes) - 두 기준
+            # 중 하나라도 맞으면 이 테마다. J4에서 상한을 5->6으로 올리고
+            # classification_codes=("HS01",)를 추가해, 키워드에 안 걸리는
+            # 소규모 유적("모충사"·"오현단"·"서귀포 김정희 유배지" 등)까지
+            # 포함해 HS01 전체를 하나의 상한으로 묶는다(이전에는 키워드
+            # 매칭 안 되는 HS01은 이 상한을 피해 갔다).
             ThemeMainCap(
-                "heritage", 5,
+                "heritage", 6,
                 keywords=("향교", "성지", "환해장성", "진지", "유적", "기념탑"),
                 paren_suffix_pattern=r"(성|정)(\([^)]*\))?$",
+                classification_codes=("HS01",),
             ),
+            # village_ve04(J4 신규, 요구사항 1) - VE04(거리·마을) 분류 코드
+            # 전체에 메인 상한 3 - 마을·골목류(오조마을·신양마을·호떡골목·
+            # 성읍녹차마을·보목마을·시인이생진시비거리·송악산둘레길 등)가
+            # 메인에 지나치게 많이 들어오는 것을 줄인다.
+            ThemeMainCap("village_ve04", 3, classification_codes=("VE04",)),
         ),
         market_duplicate_keywords=("시장",),
         market_duplicate_distance_km=0.5,

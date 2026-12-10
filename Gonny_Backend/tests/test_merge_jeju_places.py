@@ -213,7 +213,7 @@ def test_merge_rows_into_catalog_raises_on_duplicate_id_within_the_same_run() ->
 # --- real catalog sanity (merge already applied) -----------------------------
 
 
-def test_real_jeju_catalog_has_120_places_with_required_fields() -> None:
+def test_real_jeju_catalog_has_332_places_with_required_fields() -> None:
     import json
 
     payload = json.loads(
@@ -221,6 +221,8 @@ def test_real_jeju_catalog_has_120_places_with_required_fields() -> None:
     )
     places = [PlaceData.model_validate(p) for p in payload["places"]]
     # 89 was the count before scripts/add_tour_api_restaurants_jeju.py added
-    # 31 more restaurants (see test_add_tour_api_restaurants_jeju.py).
-    assert len(places) == 120
-    assert len({p.id for p in places}) == 120
+    # 31 more restaurants (see test_add_tour_api_restaurants_jeju.py). 120은
+    # J4(scripts/apply_place_expansion.py --city jeju --apply)가 신규 212곳
+    # (메인 60 + 대안 152, 전부 is_active=false)을 추가하기 전 개수다.
+    assert len(places) == 332
+    assert len({p.id for p in places}) == 332

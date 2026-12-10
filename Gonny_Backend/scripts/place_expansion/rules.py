@@ -633,10 +633,16 @@ def apply_market_duplicate_exclusion(
     return ExclusionResult(excluded=excluded, survivors=survivors)
 
 
-def match_theme_main_cap(title: str, theme_main_caps: tuple[ThemeMainCap, ...]) -> ThemeMainCap | None:
-    """이름이 어느 테마 상한(§7 ThemeMainCap)에 속하는지. 여러 테마에 동시에
-    맞으면 theme_main_caps 순서상 먼저 나오는 테마를 쓴다(결정성)."""
+def match_theme_main_cap(candidate_item: dict, theme_main_caps: tuple[ThemeMainCap, ...]) -> ThemeMainCap | None:
+    """후보가 어느 테마 상한(§7 ThemeMainCap)에 속하는지 - 분류 코드
+    (classification_codes, J4) 또는 이름 키워드/패턴 중 하나라도 맞으면
+    그 테마다. 여러 테마에 동시에 맞으면 theme_main_caps 순서상 먼저
+    나오는 테마를 쓴다(결정성)."""
+    title = candidate_item["title"]
+    lcls_systm2 = candidate_item["lcls_systm2"]
     for theme in theme_main_caps:
+        if theme.classification_codes and lcls_systm2 in theme.classification_codes:
+            return theme
         if any(keyword in title for keyword in theme.keywords):
             return theme
         if theme.paren_suffix_pattern and re.search(theme.paren_suffix_pattern, title):
@@ -1086,7 +1092,7 @@ def select_mains_and_alternates(
             cap_key = classification_cap_key(candidate_item["lcls_systm2"])
             classification_total_cap = compute_classification_cap(t, candidate_item["lcls_systm2"])
             classification_used = classification_new_main_count[cap_key]
-            theme = match_theme_main_cap(candidate_item["title"], theme_main_caps)
+            theme = match_theme_main_cap(candidate_item, theme_main_caps)
             if area_used >= area_total_cap:
                 demoted_to_alternate.append({**candidate_item, "tier_reason": "area_cap_exceeded"})
                 continue

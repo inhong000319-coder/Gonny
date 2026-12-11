@@ -999,3 +999,110 @@ class TestCityConfigSeparation:
         assert run("seoul", 37.57, 126.98) is True
         assert run("busan", 37.57, 126.98) is False
         assert run("busan", 35.10, 129.03) is True
+
+
+# --- Gonny 경주 확장 K3 요구사항 1·2 (도시 공통 메커니즘) ----------------------
+
+
+class TestApplyAlreadyInCatalogExclusion:
+    def test_matching_content_id_is_excluded(self):
+        candidates = [make_candidate(contentid="100"), make_candidate(contentid="200")]
+        existing = [make_place(content_id="100")]
+        result = rules.apply_already_in_catalog_exclusion(candidates, existing)
+        assert [c["contentid"] for c in result.excluded] == ["100"]
+        assert result.excluded[0]["exclusion_reason"] == "already_in_catalog"
+        assert [c["contentid"] for c in result.survivors] == ["200"]
+
+    def test_no_match_survives_unchanged(self):
+        candidates = [make_candidate(contentid="300")]
+        existing = [make_place(content_id="999")]
+        result = rules.apply_already_in_catalog_exclusion(candidates, existing)
+        assert result.excluded == []
+        assert result.survivors == candidates
+
+    def test_existing_places_without_content_id_is_a_noop(self):
+        """기존 장소에 content_id가 하나도 없으면(비교 대상 자체가 없음)
+        아무것도 제외하지 않는다 - K3 이전 동작과 동일."""
+        candidates = [make_candidate(contentid="100")]
+        existing = [make_place(content_id=None)]
+        result = rules.apply_already_in_catalog_exclusion(candidates, existing)
+        assert result.excluded == []
+        assert result.survivors == candidates
+
+    def test_empty_candidates_returns_empty(self):
+        result = rules.apply_already_in_catalog_exclusion([], [make_place(content_id="1")])
+        assert result.excluded == []
+        assert result.survivors == []
+
+
+class TestAlreadyInCatalogToggleInEngine:
+    def _raw(self, candidates: list[dict], city: str = "seoul") -> dict:
+        return {"city": city, "candidates": candidates, "excluded": [], "already_in_catalog": [], "summary": {}}
+
+    def test_enabled_by_default_excludes_duplicate_content_id(self):
+        candidates = [make_candidate(contentid="100"), make_candidate(contentid="200")]
+        existing_catalog = {"places": [make_place(content_id="100")]}
+        result = engine.run_engine("seoul", self._raw(candidates), existing_catalog, main_target_t_override=50)
+        assert [c["contentid"] for c in result.already_in_catalog_excluded] == ["100"]
+        all_contentids = {m["contentid"] for m in result.mains} | {a["contentid"] for a in result.alternates}
+        assert "100" not in all_contentids
+
+    def test_disabled_flag_restores_pre_k3_behavior(self):
+        """already_in_catalog_exclusion_enabled=False면 선제외가 전혀
+        돌지 않는다(부산 보정 스크립트가 쓰는 경로) - K3 이전처럼
+        중복 content_id 후보가 선택 단계까지 그대로 넘어간다."""
+        candidates = [make_candidate(contentid="100"), make_candidate(contentid="200")]
+        existing_catalog = {"places": [make_place(content_id="100")]}
+        result = engine.run_engine(
+            "seoul", self._raw(candidates), existing_catalog,
+            main_target_t_override=50, already_in_catalog_exclusion_enabled=False,
+        )
+        assert result.already_in_catalog_excluded == []
+
+    def test_gate_exclusion_sum_accounts_for_already_in_catalog_excluded(self):
+        candidates = [make_candidate(contentid="100"), make_candidate(contentid="200")]
+        existing_catalog = {"places": [make_place(content_id="100")]}
+        result = engine.run_engine("seoul", self._raw(candidates), existing_catalog, main_target_t_override=50)
+        # 입력 2건 = 메인/대안/제외(R1·중복·overrides·already_in_catalog) 합과 같아야 한다.
+        total_excluded = (
+            len(result.r1_excluded)
+            + len(result.duplicate_excluded)
+            + len(result.override_force_excluded)
+            + len(result.already_in_catalog_excluded)
+        )
+        assert len(result.mains) + len(result.alternates) + total_excluded == 2
+
+
+class TestCoordinateOverrides:
+    def _raw(self, candidates: list[dict], city: str = "seoul") -> dict:
+        return {"city": city, "candidates": candidates, "excluded": [], "already_in_catalog": [], "summary": {}}
+
+    def test_fills_missing_coordinates_and_avoids_coord_missing_exclusion(self):
+        candidates = [make_candidate(contentid="500", latitude=None, longitude=None)]
+        overrides = engine.Overrides(coordinate_overrides={"500": (37.1, 127.1)})
+        result = engine.run_engine(
+            "seoul", self._raw(candidates), {"places": []}, overrides=overrides, main_target_t_override=50,
+        )
+        assert result.overrides_applied["coordinate_overrides"] == ["500"]
+        reasons = {c["contentid"]: c["exclusion_reason"] for c in result.r1_excluded}
+        assert "500" not in reasons or reasons["500"] != "coord_missing"
+
+    def test_does_not_overwrite_existing_coordinates(self):
+        candidates = [make_candidate(contentid="600", latitude=37.573, longitude=126.979)]
+        overrides = engine.Overrides(coordinate_overrides={"600": (0.0, 0.0)})
+        result = engine.run_engine(
+            "seoul", self._raw(candidates), {"places": []}, overrides=overrides, main_target_t_override=50,
+        )
+        assert result.overrides_applied["coordinate_overrides"] == []
+        all_records = result.mains + result.alternates + result.r1_excluded + result.duplicate_excluded
+        matching = [c for c in all_records if c["contentid"] == "600"]
+        assert matching and matching[0]["latitude"] == 37.573 and matching[0]["longitude"] == 126.979
+
+    def test_absent_override_has_no_effect(self):
+        candidates = [make_candidate(contentid="700")]
+        result = engine.run_engine("seoul", self._raw(candidates), {"places": []}, main_target_t_override=50)
+        assert result.overrides_applied["coordinate_overrides"] == []
+
+    def test_from_dict_parses_coordinate_overrides(self):
+        overrides = engine.Overrides.from_dict({"coordinate_overrides": {"123": [35.5, 129.1]}})
+        assert overrides.coordinate_overrides == {"123": (35.5, 129.1)}

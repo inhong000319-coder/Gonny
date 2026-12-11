@@ -101,6 +101,11 @@ class CityConfig:
     # 유람선 등 해상 교통/투어 업체 이름. island_exclusions와 달리 섬 좌표
     # 범위 밖(주로 본섬 선착장)에 있어도 이름으로 걸러낸다.
     sea_tour_transport_name_patterns: tuple[str, ...] = ()
+    # 이름에 포함되면 완전 제외(사유 "name_exclusion:<패턴>", Gonny 경주
+    # 확장 K3 요구사항 3) - sea_tour_transport_name_patterns와 같은 완전
+    # 제외 방식이지만 "해상 교통/투어"로 한정되지 않는 범용 비관광 시설
+    # 이름 패턴(예: 원자력 홍보관류)에 쓴다.
+    name_exclusion_patterns: tuple[str, ...] = ()
     # 메인 불가(대안은 가능) 이름 패턴(요구사항 2) - rules.py의 전국 공통
     # NAME_PATTERN_ALTERNATE_ONLY와 별개로, 도시 설정으로만 추가한다.
     alternate_only_name_patterns: tuple[str, ...] = ()

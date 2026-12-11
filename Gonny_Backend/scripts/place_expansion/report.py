@@ -30,6 +30,7 @@ def decision_rows(result: EngineResult) -> list[dict]:
         + [{**r, "final_tier": "excluded"} for r in result.r1_excluded]
         + [{**r, "final_tier": "excluded"} for r in result.duplicate_excluded]
         + [{**r, "final_tier": "excluded"} for r in result.override_force_excluded]
+        + [{**r, "final_tier": "excluded"} for r in result.already_in_catalog_excluded]
     )
     rows = []
     for record in sorted(all_records, key=rules.contentid_sort_key):
@@ -89,6 +90,7 @@ def build_landmark_checklist_rows(result: EngineResult, landmark_checklist: tupl
         + [{**r, "final_tier": "excluded"} for r in result.r1_excluded]
         + [{**r, "final_tier": "excluded"} for r in result.duplicate_excluded]
         + [{**r, "final_tier": "excluded"} for r in result.override_force_excluded]
+        + [{**r, "final_tier": "excluded"} for r in result.already_in_catalog_excluded]
     )
     rows = []
     for name in landmark_checklist:
@@ -116,7 +118,10 @@ def build_markdown_report(result: EngineResult) -> str:
     lines.append("")
 
     lines.append("## 제외 사유별 개수")
-    excluded_all = result.r1_excluded + result.duplicate_excluded + result.override_force_excluded + result.rejected
+    excluded_all = (
+        result.r1_excluded + result.duplicate_excluded + result.override_force_excluded
+        + result.already_in_catalog_excluded + result.rejected
+    )
     reason_counts = _count_table(excluded_all, "exclusion_reason")
     for reason, count in reason_counts.items():
         lines.append(f"- {reason}: {count}")
@@ -125,7 +130,9 @@ def build_markdown_report(result: EngineResult) -> str:
     lines.append("## 메인/대안 개수")
     lines.append(f"- 메인(신규): {len(result.mains)} / 목표 {result.new_main_target}")
     lines.append(f"- 대안(신규): {len(result.alternates)} / 상한 {result.alternate_cap}")
-    lines.append(f"- 제외(최종): {len(result.rejected) + len(result.r1_excluded) + len(result.duplicate_excluded) + len(result.override_force_excluded)}")
+    lines.append(
+        f"- 제외(최종): {len(result.rejected) + len(result.r1_excluded) + len(result.duplicate_excluded) + len(result.override_force_excluded) + len(result.already_in_catalog_excluded)}"
+    )
     lines.append(f"- 구역 수(중심 계산됨): {result.area_count}, 구역 상한: {result.area_cap}, 구역 배정 거리 D: {result.distance_threshold_km:.3f}km")
     lines.append("")
 
@@ -187,10 +194,15 @@ def build_markdown_report(result: EngineResult) -> str:
         lines.append(f"- {item['contentid']} {item['title']} - {item['final_tier']} ({item['reason_code']})")
     lines.append("")
 
-    if result.overrides_applied["force_include"] or result.overrides_applied["force_exclude"]:
+    if (
+        result.overrides_applied["force_include"]
+        or result.overrides_applied["force_exclude"]
+        or result.overrides_applied.get("coordinate_overrides")
+    ):
         lines.append("## 적용된 overrides")
         lines.append(f"- force_include 적용: {result.overrides_applied['force_include']}")
         lines.append(f"- force_exclude 적용: {result.overrides_applied['force_exclude']}")
+        lines.append(f"- coordinate_overrides 적용: {result.overrides_applied.get('coordinate_overrides', [])}")
         lines.append("")
 
     city_config = get_city_config(result.city)

@@ -526,7 +526,18 @@ def run_engine(
     new_main_target = rules.compute_new_main_target(t, existing_main_total)
     alternate_cap = rules.compute_alternate_cap(t)
 
-    centers = rules.compute_area_centers(existing_places, city_config.min_places_for_area_center)
+    # K2b 요구사항 1 - area_center_overrides가 있으면(경주처럼 기존 장소가
+    # 너무 적어 좌표 평균으로 구역 중심을 못 구하는 도시) 그 값을 그대로
+    # 쓴다(기존 장소 수 최소 조건은 이 경우 적용하지 않는다). 비어 있으면
+    # (기존 서울·부산·제주) rules.compute_area_centers를 그대로 쓴다 -
+    # 이 분기 추가 전과 완전히 같다.
+    if city_config.area_center_overrides:
+        centers = [
+            rules.AreaCenter(area=override.slug, latitude=override.latitude, longitude=override.longitude)
+            for override in city_config.area_center_overrides
+        ]
+    else:
+        centers = rules.compute_area_centers(existing_places, city_config.min_places_for_area_center)
     distance_threshold_km = rules.compute_area_assignment_distance_km(
         centers, city_config.area_assignment_distance_km_override
     )

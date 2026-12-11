@@ -33,7 +33,7 @@
         "morning",
         "afternoon"
       ],
-      "area": "시내권",
+      "area": "downtown",
       "duration_hours": 2,
       "priority": 9,
       "pace": [
@@ -55,7 +55,10 @@
       ],
       "note_templates": [
         "{place_name}은(는) 경주에서 대표적인 장면을 가장 안정적으로 담기 좋은 장소예요."
-      ]
+      ],
+      "latitude": 35.8382,
+      "longitude": 129.2128,
+      "content_id": "1492402"
     },
     {
       "id": "cheomseongdae",
@@ -82,7 +85,7 @@
         "afternoon",
         "evening"
       ],
-      "area": "시내권",
+      "area": "downtown",
       "duration_hours": 1,
       "priority": 8,
       "pace": [
@@ -105,7 +108,10 @@
       ],
       "note_templates": [
         "{place_name}은(는) 경주에서 대표적인 장면을 가장 안정적으로 담기 좋은 장소예요."
-      ]
+      ],
+      "latitude": 35.8343303427,
+      "longitude": 129.2185345378,
+      "content_id": "126207"
     },
     {
       "id": "hwangridan-gil",
@@ -131,7 +137,7 @@
         "afternoon",
         "evening"
       ],
-      "area": "시내권",
+      "area": "downtown",
       "duration_hours": 2,
       "priority": 9,
       "pace": [
@@ -154,7 +160,10 @@
       ],
       "note_templates": [
         "{place_name}은(는) {area} 동선에서 먹거리와 분위기를 함께 즐기고 싶을 때 잘 어울려요."
-      ]
+      ],
+      "latitude": 35.8374082975,
+      "longitude": 129.2099537059,
+      "content_id": "2658227"
     },
     {
       "id": "donggung-wolji",
@@ -180,7 +189,7 @@
       "time_fit": [
         "evening"
       ],
-      "area": "시내권",
+      "area": "downtown",
       "duration_hours": 2,
       "priority": 10,
       "pace": [
@@ -203,7 +212,10 @@
       ],
       "note_templates": [
         "{place_name}은(는) 사진으로 남기기 좋은 장면을 일정에 더하고 싶을 때 만족도가 높아요."
-      ]
+      ],
+      "latitude": 35.83515821,
+      "longitude": 129.2283447039,
+      "content_id": "128526"
     },
     {
       "id": "woljeonggyo",
@@ -229,7 +241,7 @@
       "time_fit": [
         "evening"
       ],
-      "area": "시내권",
+      "area": "downtown",
       "duration_hours": 1,
       "priority": 7,
       "pace": [
@@ -251,7 +263,10 @@
       ],
       "note_templates": [
         "{place_name}은(는) 사진으로 남기기 좋은 장면을 일정에 더하고 싶을 때 만족도가 높아요."
-      ]
+      ],
+      "latitude": 35.8293,
+      "longitude": 129.2181,
+      "content_id": "2603509"
     },
     {
       "id": "bulguksa",
@@ -277,7 +292,7 @@
         "morning",
         "afternoon"
       ],
-      "area": "불국사권",
+      "area": "bulguksa",
       "duration_hours": 3,
       "priority": 10,
       "pace": [
@@ -299,7 +314,10 @@
       ],
       "note_templates": [
         "{place_name}은(는) 경주의 분위기와 결을 조금 더 깊게 느끼고 싶을 때 잘 맞아요."
-      ]
+      ],
+      "latitude": 35.7923023161,
+      "longitude": 129.3317253913,
+      "content_id": "126166"
     },
     {
       "id": "seokguram",
@@ -326,7 +344,7 @@
         "morning",
         "afternoon"
       ],
-      "area": "불국사권",
+      "area": "bulguksa",
       "duration_hours": 2,
       "priority": 8,
       "pace": [
@@ -349,7 +367,10 @@
       ],
       "note_templates": [
         "{place_name}은(는) 경주의 분위기와 결을 조금 더 깊게 느끼고 싶을 때 잘 맞아요."
-      ]
+      ],
+      "latitude": 35.7952411789,
+      "longitude": 129.3504717269,
+      "content_id": "126216"
     },
     {
       "id": "bomun-lake",
@@ -376,7 +397,7 @@
         "morning",
         "evening"
       ],
-      "area": "보문관광단지",
+      "area": "bomun",
       "duration_hours": 2,
       "priority": 7,
       "pace": [
@@ -399,7 +420,10 @@
       ],
       "note_templates": [
         "{place_name}은(는) 일정을 너무 빽빽하게 채우지 않고 조금 더 여유 있게 풀고 싶을 때 좋아요."
-      ]
+      ],
+      "latitude": 35.8447,
+      "longitude": 129.27,
+      "content_id": "126134"
     },
     {
       "id": "gyeongju-world",
@@ -422,7 +446,7 @@
       "time_fit": [
         "afternoon"
       ],
-      "area": "보문관광단지",
+      "area": "bomun",
       "duration_hours": 3,
       "priority": 6,
       "pace": [
@@ -444,7 +468,10 @@
       ],
       "note_templates": [
         "{place_name}은(는) 구경만 하는 일정 대신 체험 요소를 하나 넣고 싶을 때 잘 어울려요."
-      ]
+      ],
+      "latitude": 35.8363424335,
+      "longitude": 129.2821423971,
+      "content_id": "126228"
     },
     {
       "id": "gyeongju-museum",
@@ -470,7 +497,7 @@
         "morning",
         "afternoon"
       ],
-      "area": "시내권",
+      "area": "downtown",
       "duration_hours": 2,
       "priority": 8,
       "pace": [
@@ -493,7 +520,10 @@
       ],
       "note_templates": [
         "{place_name}은(는) 경주의 분위기와 결을 조금 더 깊게 느끼고 싶을 때 잘 맞아요."
-      ]
+      ],
+      "latitude": 35.8304796952,
+      "longitude": 129.2283703803,
+      "content_id": "129778"
     },
     {
       "id": "gyodong-ssambap",
@@ -519,7 +549,7 @@
         "afternoon",
         "evening"
       ],
-      "area": "시내권",
+      "area": "downtown",
       "duration_hours": 1,
       "priority": 7,
       "pace": [
@@ -568,7 +598,7 @@
         "afternoon",
         "evening"
       ],
-      "area": "시내권",
+      "area": "downtown",
       "duration_hours": 2,
       "priority": 8,
       "pace": [
@@ -590,7 +620,10 @@
       ],
       "note_templates": [
         "{place_name}은(는) 경주의 분위기와 결을 조금 더 깊게 느끼고 싶을 때 잘 맞아요."
-      ]
+      ],
+      "latitude": 35.8296308266,
+      "longitude": 129.2146933674,
+      "content_id": "128676"
     },
     {
       "id": "gyeongju-expo-grand-park",

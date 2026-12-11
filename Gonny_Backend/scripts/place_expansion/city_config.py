@@ -20,6 +20,20 @@ class IslandExclusion:
 
 
 @dataclass(frozen=True)
+class AreaCenterOverride:
+    """구역 중심을 기존 장소 좌표 평균(rules.compute_area_centers) 대신
+    직접 지정한다(Gonny 경주 확장 K2b, 2026.12.11) - 경주는 기존 장소가
+    13곳뿐이고 구역당 최소 장소 수(3곳) 조건을 못 채우는 구역이 있어
+    중심을 못 구한다. CityConfig.area_center_overrides가 비어 있지 않으면
+    engine.run_engine이 이 값을 그대로 쓴다(기존 장소 수 조건 자체를
+    적용하지 않는다)."""
+
+    slug: str
+    latitude: float
+    longitude: float
+
+
+@dataclass(frozen=True)
 class ThemeMainCap:
     """메인 상한(테마별) - keywords 중 하나라도 이름에 포함되거나
     paren_suffix_pattern(정규식)에 걸리거나 lcls_systm2가 classification_
@@ -45,6 +59,11 @@ class CityConfig:
     # 2026.12.10). None(기본값)이면 시도 코드만으로 수집하며, 기존 서울·
     # 부산·제주는 전부 None이라 동작이 그대로다.
     ldong_signgu_cd: str | None = None
+    # 구역 중심 직접 지정(K2b) - 비어 있으면(기본값) engine.run_engine이
+    # rules.compute_area_centers(기존 장소 좌표 평균, 구역당 최소 장소 수
+    # 조건 적용)를 그대로 쓴다 - 기존 서울·부산·제주는 전부 빈 튜플이라
+    # 동작이 그대로다.
+    area_center_overrides: tuple[AreaCenterOverride, ...] = ()
     # 구역 중심 계산에 포함할 최소 기존 장소 수 (§7 - 전 도시 공통 3).
     min_places_for_area_center: int = 3
     # 구역 배정 거리 D(km)를 명시적으로 고정하고 싶을 때만 쓴다. None이면
@@ -258,6 +277,24 @@ CITY_CONFIGS: dict[str, CityConfig] = {
         # 경주 주소도 제주와 같은 문제(구·군 단위가 없음, "경상북도 경주시
         # …")라 행정구역 기반 신규 구역 제안을 끈다 - 구역은 K2에서 정한다.
         enable_new_area_proposals=False,
+        # 구역 중심 직접 지정(K2b, 2026.12.11) - 기존 3곳(downtown·bomun·
+        # bulguksa)은 scripts/design_city_areas.py(K2a)가 매핑 파일 기반
+        # 실측으로 계산한 중심 그대로, 신규 3곳(donghae·north·west)은
+        # K2a의 신규 구역 제안·고아를 사람이 묶어 후보 수 가중 평균으로
+        # 계산한 값이다(local_only/reports/area_design_gyeongju/). 경주는
+        # 기존 장소가 13곳뿐이고 bomun·bulguksa는 min_places_for_area_center
+        # (3곳) 미달이라 rules.compute_area_centers로는 중심을 못 구한다.
+        area_center_overrides=(
+            AreaCenterOverride("downtown", 35.8335, 129.2187),
+            AreaCenterOverride("bomun", 35.8405, 129.2761),
+            AreaCenterOverride("bulguksa", 35.7938, 129.3411),
+            AreaCenterOverride("donghae", 35.7431, 129.4757),
+            AreaCenterOverride("north", 35.9975, 129.2110),
+            AreaCenterOverride("west", 35.8290, 129.0949),
+        ),
+        # 확정 구역 후보의 중심-후보 간 최대 거리가 11.6km(동해안 구역)라
+        # 이를 넘는 여유를 둔다(K2a 보고서 실측 기반, 2026.12.11).
+        area_assignment_distance_km_override=12.0,
     ),
 }
 

@@ -115,6 +115,19 @@ JEJU_AREA_NEIGHBORS = {
     "seogwipo-west": {"west-jeju"},
     "west-jeju": {"seogwipo-west"},
 }
+# 경주(K2b, 2026.12.11) - 전용 ROUTE_ORDER는 두지 않는다(policies/city에
+# 등록된 전용 정책 모듈이 없어 소비하는 곳이 없음). AREA_NEIGHBORS_BY_CITY는
+# _recommend_meals가 city 어떤 값이든 안전하게 빈 set으로 기본 처리하므로
+# 추가만 하면 된다. 이웃 쌍은 구역 중심 간 거리표가 아니라(예: bomun-west
+# 16.4km는 이웃이 아님) K2b 과제가 명시한 5개 쌍을 그대로 쓴다.
+GYEONGJU_AREA_NEIGHBORS = {
+    "downtown": {"bomun", "west"},
+    "bomun": {"downtown", "bulguksa", "north"},
+    "bulguksa": {"bomun", "donghae"},
+    "donghae": {"bulguksa"},
+    "north": {"bomun"},
+    "west": {"downtown"},
+}
 # Used by RuleItineraryService._recommend_meals to widen the meal-candidate
 # search from "same area as the day's activities" to "a neighboring area"
 # before falling back to the whole city - mirrors the *_AREA_NEIGHBORS
@@ -123,6 +136,7 @@ AREA_NEIGHBORS_BY_CITY: dict[str, dict[str, set[str]]] = {
     "seoul": SEOUL_AREA_NEIGHBORS,
     "busan": BUSAN_AREA_NEIGHBORS,
     "jeju": JEJU_AREA_NEIGHBORS,
+    "gyeongju": GYEONGJU_AREA_NEIGHBORS,
 }
 PLACE_NAME_KO = {
     "gyeongbokgung": "경복궁",
@@ -299,6 +313,11 @@ AREA_LABEL_KO = {
     "gangdong": "강동",
     "bomun": "보문",
     "mandai": "만다이",
+    "downtown": "시내권",
+    "bulguksa": "불국사",
+    "donghae": "동해안",
+    "north": "북부(안강·양동)",
+    "west": "서부(건천·산내)",
 }
 CONCEPT_LABEL_KO = {
     "food": "식사",

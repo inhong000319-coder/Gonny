@@ -263,6 +263,28 @@ def test_existing_catalog_area_is_known_even_if_not_hardcoded(tmp_path):
     assert len(read_catalog(catalog_path)["places"]) == 2
 
 
+def test_city_config_area_center_overrides_slug_is_accepted_as_known_area(tmp_path):
+    # 경주 K4a(2026.12.12) - 경주는 기존 카탈로그 13곳이 구역 6개 중
+    # 3개(bomun·bulguksa·downtown)만 실제로 쓰고 있어 나머지 3개
+    # (donghae·north·west)가 "기존 카탈로그가 실제로 쓰는 area"만으로는
+    # 알려지지 않은 구역으로 오탐된다 - 하지만 CityConfig.area_center_
+    # overrides(§7, K2b)에 이미 사람이 확정한 정식 구역이다.
+    catalog_path = tmp_path / "gyeongju.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(catalog_path, [build_place(id="existing-a", content_id="1", area="downtown",
+                                              latitude=35.83, longitude=129.21)])
+    write_proposal(
+        input_path,
+        city="gyeongju",
+        mains=[build_place(id="new-a", content_id="2", area="donghae", latitude=35.74, longitude=129.47)],
+    )
+
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, city="gyeongju", apply=True))
+
+    assert exit_code == 0
+    assert len(read_catalog(catalog_path)["places"]) == 2
+
+
 def test_proposal_new_area_slug_is_accepted_as_known_area(tmp_path):
     # proposal.new_areas가 채택한 구역 slug도 known area로 인정한다(요구사항 1
     # 문구 그대로) - 실제 엔진은 mains/alternates의 area에 이 slug를 쓰지

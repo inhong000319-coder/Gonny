@@ -91,9 +91,12 @@ def load_proposal(path: Path) -> dict[str, Any]:
     return data
 
 
-def known_areas_for(existing_places: list[dict[str, Any]], proposal: dict[str, Any]) -> set[str]:
+def known_areas_for(
+    existing_places: list[dict[str, Any]], proposal: dict[str, Any], city_config: Any = None,
+) -> set[str]:
     """이 카탈로그의 "알려진 구역" 집합 - 기존 장소가 실제로 쓰는 area 값 +
-    proposal.new_areas가 채택한 구역 slug. 뒤쪽은 방어적으로만 포함한다 - 현재
+    proposal.new_areas가 채택한 구역 slug + city_config.area_center_overrides의
+    slug(경주 K4a, 2026.12.12). 뒤쪽 둘은 방어적으로만 포함한다 - 현재
     엔진(engine.py의 build_place_record)은 new_areas에 속한 장소도
     place_data["area"]에 항상 "가장 가까운 기존 구역" 값을 그대로 쓰고,
     new_areas의 slug는 proposal.json의 별도 보고 섹션에만 기록하기 때문에(엔진
@@ -101,12 +104,23 @@ def known_areas_for(existing_places: list[dict[str, Any]], proposal: dict[str, A
     시점에는 이 집합의 뒤쪽 부분이 실제로 쓰일 일이 없다. 다만 요구사항 1이
     명시적으로 "기존 구역 + proposal.new_areas 채택 구역"이라고 적었고, 엔진이
     나중에 바뀌어 새 구역 slug를 area에 직접 넣는 날이 와도 이 스크립트가
-    깨지지 않게 남겨둔다."""
+    깨지지 않게 남겨둔다.
+
+    area_center_overrides 추가(경주 K4a) - 경주는 기존 카탈로그 13곳이 구역
+    6개 중 3개(bomun·bulguksa·downtown)만 실제로 쓰고 있어서(K2b 정규화 당시
+    매핑된 장소가 그 3곳에 몰려 있었다), "기존 장소가 실제로 쓰는 area 값"만
+    보면 나머지 3개(donghae·north·west)가 "알려지지 않은 구역"으로 오탐된다 -
+    하지만 그 3개도 CityConfig.area_center_overrides(§7, K2b)로 이미 사람이
+    확정한 정식 구역이다. city_config가 없거나 area_center_overrides가
+    비어 있으면(서울·부산·제주) 이 집합은 전혀 늘어나지 않는다."""
     areas = {place["area"] for place in existing_places if place.get("area")}
     for new_area in proposal.get("new_areas", []):
         slug = new_area.get("area_slug")
         if slug:
             areas.add(slug)
+    if city_config is not None:
+        for override in city_config.area_center_overrides:
+            areas.add(override.slug)
     return areas
 
 
@@ -299,7 +313,7 @@ def run_add(args: argparse.Namespace) -> int:
     catalog = json.loads(catalog_text)
     existing_places = catalog.get("places", [])
 
-    known_areas = known_areas_for(existing_places, proposal)
+    known_areas = known_areas_for(existing_places, proposal, city_config)
 
     try:
         to_add, already_applied = run_preflight_checks(

@@ -35,9 +35,12 @@ from test_place_expansion_rules_engine import make_candidate  # noqa: E402
 
 
 class TestGyeongjuK3Config:
+    """K3 시점 값 - K4a(2026.12.12)가 일부 숫자를 바꿔 아래 값은 그
+    결과로 갱신했다(새 메커니즘 자체의 테스트는 test_gyeongju_k4a.py)."""
+
     def test_name_exclusion_patterns(self):
         cfg = city_config.CITY_CONFIGS["gyeongju"]
-        assert cfg.name_exclusion_patterns == ("원자력홍보관",)
+        assert cfg.name_exclusion_patterns == ("원자력홍보관", "축구공원", "산림환경연구원")
 
     def test_name_exclusion_pattern_excludes_candidate(self):
         cfg = city_config.CITY_CONFIGS["gyeongju"]
@@ -47,29 +50,36 @@ class TestGyeongjuK3Config:
         assert result.excluded[0]["exclusion_reason"] == "name_exclusion:원자력홍보관"
         assert result.survivors == []
 
-    def test_theme_main_caps_three_entries(self):
+    def test_theme_main_caps_four_entries(self):
         cfg = city_config.CITY_CONFIGS["gyeongju"]
         themes = {cap.theme: cap for cap in cfg.theme_main_caps}
-        assert set(themes) == {"gallery_museum", "coastal", "tomb_kiln"}
-        assert themes["gallery_museum"].cap == 5
+        assert set(themes) == {"gallery_museum", "coastal", "tomb_kiln", "small_park"}
+        assert themes["gallery_museum"].cap == 2  # K4a: 5→4→2(대표 2곳은 theme_cap_exempt_names로 분리)
         assert themes["gallery_museum"].keywords == ("미술관", "박물관", "뮤지엄", "전시관")
         assert themes["gallery_museum"].classification_codes == ("VE07",)
         assert themes["coastal"].cap == 6
         assert themes["coastal"].classification_codes == ("NA02",)
         assert themes["tomb_kiln"].cap == 3
         assert themes["tomb_kiln"].keywords == ("왕릉", "고분", "와요지", "능")
+        assert themes["small_park"].cap == 3  # K4a 신규
+        assert themes["small_park"].classification_codes == ("VE03",)
 
     def test_landmark_score_bonus(self):
         cfg = city_config.CITY_CONFIGS["gyeongju"]
         assert cfg.landmark_score_bonus_points == 6
-        assert len(cfg.landmark_score_bonus_names) == 14
+        assert len(cfg.landmark_score_bonus_names) == 15  # K4a: 황성공원 추가(14→15)
         assert "경주 오릉" in cfg.landmark_score_bonus_names
+        assert "황성공원" in cfg.landmark_score_bonus_names
         assert "경주 월성" not in cfg.landmark_score_bonus_names  # 좌표 보정 전까지 대상 아님
 
-    def test_landmark_checklist_superset_of_bonus_names(self):
+    def test_landmark_checklist_unchanged_by_k4a(self):
+        """K4a는 landmark_score_bonus_names에만 황성공원을 추가했고
+        landmark_checklist(보고용)는 요구사항에 없어 그대로 뒀다 - 그래서
+        K3와 달리 더는 완전한 부분집합 관계가 아니다(황성공원은
+        checklist에 없음)."""
         cfg = city_config.CITY_CONFIGS["gyeongju"]
         assert len(cfg.landmark_checklist) == 20
-        assert set(cfg.landmark_score_bonus_names).issubset(set(cfg.landmark_checklist))
+        assert "황성공원" not in cfg.landmark_checklist
         for extra in ("양남 주상절리군", "경주 남산", "기림사", "경주 월성", "천마총(대릉원)", "경주 서악동 고분군"):
             assert extra in cfg.landmark_checklist
 

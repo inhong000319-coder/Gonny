@@ -1010,6 +1010,7 @@ def select_mains_and_alternates(
     area_cap = compute_area_cap(t, area_count)
     alternate_only_name_patterns = city_config.alternate_only_name_patterns if city_config else ()
     theme_main_caps = city_config.theme_main_caps if city_config else ()
+    theme_cap_exempt_names = city_config.theme_cap_exempt_names if city_config else ()
     enable_new_area_proposals = city_config.enable_new_area_proposals if city_config else True
 
     annotated: list[dict] = []
@@ -1130,6 +1131,10 @@ def select_mains_and_alternates(
             classification_total_cap = compute_classification_cap(t, candidate_item["lcls_systm2"])
             classification_used = classification_new_main_count[cap_key]
             theme = match_theme_main_cap(candidate_item, theme_main_caps)
+            if theme is not None and candidate_item["title"] in theme_cap_exempt_names:
+                # 요구사항(경주 K4a) - 이 이름은 테마 상한 경쟁에서 완전히
+                # 빠진다(상한을 쓰지도 채우지도 않음, 자동 메인 자격).
+                theme = None
             if area_used >= area_total_cap:
                 demoted_to_alternate.append({**candidate_item, "tier_reason": "area_cap_exceeded"})
                 continue

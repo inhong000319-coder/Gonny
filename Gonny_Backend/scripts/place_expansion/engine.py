@@ -8,7 +8,7 @@ import json
 import random
 import re
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from pydantic import ValidationError
@@ -59,14 +59,25 @@ NEW_AREA_STRONG_CANDIDATE_COUNT = 8
 class Overrides:
     force_include: frozenset[str] = frozenset()
     force_exclude: frozenset[str] = frozenset()
+    # 좌표 보정 입력(Gonny 경주 확장 K3 요구사항 2, 기본 비어 있음 -
+    # 영향 없음) - contentid -> (latitude, longitude). 좌표가 없는 후보에
+    # 값이 있으면 그 좌표를 쓰고 "좌표 없음(coord_missing)" 제외를 하지
+    # 않는다. 이미 좌표가 있는 후보는 덮어쓰지 않는다(사람이 명시적으로
+    # 준 보정값은 "빠진 값을 채우는" 용도로만 쓴다).
+    coordinate_overrides: dict[str, tuple[float, float]] = field(default_factory=dict)
 
     @staticmethod
     def from_dict(data: dict | None) -> "Overrides":
         if not data:
             return Overrides()
+        coordinate_overrides = {
+            str(contentid): (float(pair[0]), float(pair[1]))
+            for contentid, pair in (data.get("coordinate_overrides") or {}).items()
+        }
         return Overrides(
             force_include=frozenset(str(v) for v in data.get("force_include", [])),
             force_exclude=frozenset(str(v) for v in data.get("force_exclude", [])),
+            coordinate_overrides=coordinate_overrides,
         )
 
 
@@ -78,6 +89,7 @@ class EngineResult:
     r1_excluded: list[dict]
     duplicate_excluded: list[dict]
     override_force_excluded: list[dict]
+    already_in_catalog_excluded: list[dict]
     mains: list[dict]
     alternates: list[dict]
     rejected: list[dict]
@@ -276,12 +288,13 @@ def gate_exclusion_sum(
     r1_excluded: list[dict],
     duplicate_excluded: list[dict],
     override_force_excluded: list[dict],
+    already_in_catalog_excluded: list[dict],
     mains: list[dict],
     alternates: list[dict],
     rejected: list[dict],
 ) -> list[str]:
     accounted = (
-        len(r1_excluded) + len(duplicate_excluded) + len(override_force_excluded)
+        len(r1_excluded) + len(duplicate_excluded) + len(override_force_excluded) + len(already_in_catalog_excluded)
         + len(mains) + len(alternates) + len(rejected)
     )
     if accounted != total_input:
@@ -297,6 +310,7 @@ def run_all_gates(
     r1_excluded: list[dict],
     duplicate_excluded: list[dict],
     override_force_excluded: list[dict],
+    already_in_catalog_excluded: list[dict],
     total_input: int,
     existing_places: list[dict],
     vocabulary: dict[str, set[str]],
@@ -314,7 +328,8 @@ def run_all_gates(
     failures += gate_count_caps(mains, alternates, new_main_target, alternate_cap)
     failures += gate_weird_names(selected)
     failures += gate_exclusion_sum(
-        total_input, r1_excluded, duplicate_excluded, override_force_excluded, mains, alternates, rejected
+        total_input, r1_excluded, duplicate_excluded, override_force_excluded, already_in_catalog_excluded,
+        mains, alternates, rejected,
     )
     return failures
 
@@ -491,6 +506,7 @@ def run_engine(
     existing_catalog: dict,
     overrides: Overrides | None = None,
     main_target_t_override: int | None = None,
+    already_in_catalog_exclusion_enabled: bool = True,
 ) -> EngineResult:
     overrides = overrides or Overrides()
     city_config = get_city_config(city)
@@ -498,12 +514,43 @@ def run_engine(
     raw_candidates = raw_data["candidates"]
     total_input = len(raw_candidates)
 
+    # K3 요구사항 2 - 좌표 보정 입력(기본 비어 있음 - 영향 없음). 좌표가
+    # 없는 후보에 overrides.coordinate_overrides 값이 있으면 그 좌표로
+    # 채운다(이미 좌표가 있으면 덮어쓰지 않는다 - 빠진 값만 채운다).
+    # R1의 coord_missing 제외보다 먼저 적용해야 그 제외를 피할 수 있다.
+    coordinate_overrides_applied: list[str] = []
+    if overrides.coordinate_overrides:
+        patched_candidates = []
+        for c in raw_candidates:
+            override_coord = overrides.coordinate_overrides.get(c["contentid"])
+            if override_coord is not None and (c.get("latitude") is None or c.get("longitude") is None):
+                patched_candidates.append({**c, "latitude": override_coord[0], "longitude": override_coord[1]})
+                coordinate_overrides_applied.append(c["contentid"])
+            else:
+                patched_candidates.append(c)
+        raw_candidates = patched_candidates
+
     # overrides.force_exclude: 다른 어떤 검사보다 먼저, 무조건 제외.
     override_force_excluded = [
         {**c, "exclusion_reason": "override_force_exclude"}
         for c in raw_candidates if c["contentid"] in overrides.force_exclude
     ]
     remaining = [c for c in raw_candidates if c["contentid"] not in overrides.force_exclude]
+
+    # K3 요구사항 1 - 기존 카탈로그 중복 선제외(사유 already_in_catalog).
+    # 보통은 collect_place_candidates.py가 수집 시점에 이미 걸러서 여기서
+    # 걸리는 게 없다 - raw 파일이 기존 카탈로그에 content_id가 채워지기
+    # 전에 수집된 경우(경주 K1/K2b 실측 사례)의 안전망이다. R1보다 먼저
+    # 돈다. already_in_catalog_exclusion_enabled=False(기본 True)로 끌 수
+    # 있다 - 부산 보정 스크립트(calibrate_place_expansion.py)처럼 "확장
+    # 전" 카탈로그를 existing_catalog로 주는 호출부가 이 선제외 추가 전과
+    # 완전히 같은 동작을 내는지 직접 비교·확인할 때 쓴다.
+    if already_in_catalog_exclusion_enabled:
+        already_in_catalog_result = rules.apply_already_in_catalog_exclusion(remaining, existing_places)
+        already_in_catalog_excluded = already_in_catalog_result.excluded
+        remaining = already_in_catalog_result.survivors
+    else:
+        already_in_catalog_excluded = []
 
     # 요구사항 2 - 섬 좌표 원형/해상 교통 이름 패턴 제외(city_config에 값이
     # 없으면, 즉 서울·부산이면 아무것도 빠지지 않는다). R1보다 먼저 돈다 -
@@ -581,6 +628,7 @@ def run_engine(
         r1_excluded=r1_excluded,
         duplicate_excluded=duplicate_excluded,
         override_force_excluded=override_force_excluded,
+        already_in_catalog_excluded=already_in_catalog_excluded,
         total_input=total_input,
         existing_places=existing_places,
         vocabulary=vocabulary,
@@ -651,6 +699,7 @@ def run_engine(
             c["contentid"] for c in r1_result.survivors if c["contentid"] in overrides.force_include
         ),
         "force_exclude": sorted(c["contentid"] for c in override_force_excluded),
+        "coordinate_overrides": sorted(coordinate_overrides_applied),
     }
 
     return EngineResult(
@@ -660,6 +709,7 @@ def run_engine(
         r1_excluded=r1_excluded,
         duplicate_excluded=duplicate_excluded,
         override_force_excluded=override_force_excluded,
+        already_in_catalog_excluded=already_in_catalog_excluded,
         mains=main_records,
         alternates=alternate_records,
         rejected=rejected_records,

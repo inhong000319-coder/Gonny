@@ -101,6 +101,11 @@ class CityConfig:
     # 유람선 등 해상 교통/투어 업체 이름. island_exclusions와 달리 섬 좌표
     # 범위 밖(주로 본섬 선착장)에 있어도 이름으로 걸러낸다.
     sea_tour_transport_name_patterns: tuple[str, ...] = ()
+    # 이름에 포함되면 완전 제외(사유 "name_exclusion:<패턴>", Gonny 경주
+    # 확장 K3 요구사항 3) - sea_tour_transport_name_patterns와 같은 완전
+    # 제외 방식이지만 "해상 교통/투어"로 한정되지 않는 범용 비관광 시설
+    # 이름 패턴(예: 원자력 홍보관류)에 쓴다.
+    name_exclusion_patterns: tuple[str, ...] = ()
     # 메인 불가(대안은 가능) 이름 패턴(요구사항 2) - rules.py의 전국 공통
     # NAME_PATTERN_ALTERNATE_ONLY와 별개로, 도시 설정으로만 추가한다.
     alternate_only_name_patterns: tuple[str, ...] = ()
@@ -295,6 +300,49 @@ CITY_CONFIGS: dict[str, CityConfig] = {
         # 확정 구역 후보의 중심-후보 간 최대 거리가 11.6km(동해안 구역)라
         # 이를 넘는 여유를 둔다(K2a 보고서 실측 기반, 2026.12.11).
         area_assignment_distance_km_override=12.0,
+        # 경주 엔진 보강(K3, 2026.12.11) - K2b 시험 실행(gyeongju_engine_
+        # dry1) 결과를 보고 추가한 값. 비관광 시설 이름 제외(요구사항 3).
+        name_exclusion_patterns=("원자력홍보관",),
+        # 메인 상한(테마별, 요구사항 3) - K2b 시험 실행에서 사설 소규모
+        # 미술관·박물관류, 소규모 해변·항구류, 작은 왕릉·고분류가 메인에
+        # 지나치게 몰렸던 문제(분류별 메인 HS01 16·VE07 15·NA02 14, 점수
+        # 10~12대가 몰려 동점 구간에서 임의 순서가 됨)를 보고 정한 초기값 -
+        # 시험 실행 결과 기준이고 재조정 가능.
+        theme_main_caps=(
+            ThemeMainCap(
+                "gallery_museum", 5,
+                keywords=("미술관", "박물관", "뮤지엄", "전시관"),
+                classification_codes=("VE07",),
+            ),
+            ThemeMainCap("coastal", 6, classification_codes=("NA02",)),
+            ThemeMainCap("tomb_kiln", 3, keywords=("왕릉", "고분", "와요지", "능")),
+        ),
+        # 대표 명소 점수 보너스(요구사항 3) - 기존 카탈로그에 이미 있는
+        # 장소(대릉원·첨성대·불국사 등)는 제외한 목록. landmark_checklist
+        # (보고용, 아래)와는 목록이 다르다 - 이 목록은 실제로 점수에
+        # 영향을 준다. points=6은 사설 박물관류 점수가 보통 12점이라
+        # 제주 기본값(4)으로는 theme_main_caps에 걸려도 못 따라잡기
+        # 때문에 올렸다.
+        landmark_score_bonus_names=(
+            "경주 오릉", "경주 계림", "분황사", "황룡사역사문화관", "경주쪽샘유적발굴관",
+            "경주역사유적지구 [유네스코 세계유산]", "경주 양동마을 [유네스코 세계유산]",
+            "옥산서원(경주)", "경주 감은사지", "경주 문무대왕릉", "봉길대왕암해변",
+            "경주 이견대", "경주국립공원", "골굴암 타포니 (경북 동해안 국가지질공원)",
+        ),
+        landmark_score_bonus_points=6,
+        # 보고용 체크리스트(요구사항 3) - 위 가산 목록 + 사진 정책
+        # (not_type1_photo)에 걸려 "사용자 판단 필요"로 따로 표시할 대표
+        # 명소(양남 주상절리군·경주 남산·기림사) + 참고용(경주 월성 - 좌표
+        # 없음, 천마총(대릉원)·경주 서악동 고분군 - classification_cap_
+        # exceeded로 대안행).
+        landmark_checklist=(
+            "경주 오릉", "경주 계림", "분황사", "황룡사역사문화관", "경주쪽샘유적발굴관",
+            "경주역사유적지구 [유네스코 세계유산]", "경주 양동마을 [유네스코 세계유산]",
+            "옥산서원(경주)", "경주 감은사지", "경주 문무대왕릉", "봉길대왕암해변",
+            "경주 이견대", "경주국립공원", "골굴암 타포니 (경북 동해안 국가지질공원)",
+            "양남 주상절리군", "경주 남산", "기림사", "경주 월성", "천마총(대릉원)",
+            "경주 서악동 고분군",
+        ),
     ),
 }
 

@@ -440,11 +440,37 @@ class ExclusionResult:
     survivors: list[dict]
 
 
+def apply_already_in_catalog_exclusion(candidates: list[dict], existing_places: list[dict]) -> ExclusionResult:
+    """(Gonny 경주 확장 K3 요구사항 1) raw 후보의 contentid가 기존 카탈로그
+    장소의 content_id와 같으면 사유 "already_in_catalog"로 제외한다 -
+    engine.run_engine이 R1보다 먼저 돌린다.
+
+    collect_place_candidates.py는 수집 시점에 이미 같은 방식(content_id
+    비교)으로 already_in_catalog를 걸러 raw json의 candidates에서 뺀다 -
+    보통은 이 함수에 들어오는 입력에 중복이 전혀 없다. 하지만 raw 파일이
+    기존 카탈로그가 content_id를 받기 전에 수집됐다면(경주 K1 원자료가
+    K2b에서 기존 장소에 content_id를 채우기 전에 수집된 경우가 실제
+    사례다) 그 시점엔 비교 대상이 없어 걸러지지 않은 항목이 남아 있을 수
+    있다 - 이 함수는 그런 "낡은 원자료" 상황에 대한 안전망이다."""
+    existing_content_ids = {p["content_id"] for p in existing_places if p.get("content_id")}
+    if not existing_content_ids:
+        return ExclusionResult(excluded=[], survivors=list(candidates))
+    excluded: list[dict] = []
+    survivors: list[dict] = []
+    for candidate in candidates:
+        if candidate["contentid"] in existing_content_ids:
+            excluded.append({**candidate, "exclusion_reason": "already_in_catalog"})
+        else:
+            survivors.append(candidate)
+    return ExclusionResult(excluded=excluded, survivors=survivors)
+
+
 def apply_r1_exclusions(candidates: list[dict], force_include: frozenset[str] = frozenset()) -> ExclusionResult:
     """R1 - flags/이름 패턴/분류 unmapped/이미지 없음을 차례로 검사한다.
-    카탈로그 중복은 collect_place_candidates.py가 이미 걸러서 여기 입력에는
-    안 들어있다고 가정한다(already_in_catalog는 engine.py가 애초에 넘기지
-    않는다). 후보끼리 중복은 이 함수가 끝난 뒤 apply_candidate_duplicate_
+    카탈로그 중복은 collect_place_candidates.py가 이미 걸러서 보통 여기
+    입력에는 안 들어있다고 가정한다(engine.run_engine이 이 함수보다 먼저
+    apply_already_in_catalog_exclusion으로 다시 한번 안전망을 건다 - K3).
+    후보끼리 중복은 이 함수가 끝난 뒤 apply_candidate_duplicate_
     exclusion으로 별도 처리한다(좌표가 있어야 비교할 수 있어서).
 
     force_include(요구사항 7)는 이름 패턴·플래그 제외만 해제한다 - 분류
@@ -570,10 +596,17 @@ def match_any_pattern(title: str, patterns: tuple[str, ...]) -> str | None:
 
 def apply_city_specific_exclusions(candidates: list[dict], city_config: CityConfig) -> ExclusionResult:
     """(요구사항 2) 섬 좌표 원형 제외(사유 island_ferry:<섬 이름>) + 해상
-    교통/투어 이름 패턴 제외(사유 sea_tour_transport:<패턴>). city_config에
-    두 목록이 모두 비어 있으면(기본값) survivors==candidates로 아무 것도
+    교통/투어 이름 패턴 제외(사유 sea_tour_transport:<패턴>) + 이름 패턴
+    완전 제외(사유 name_exclusion:<패턴>, Gonny 경주 확장 K3 요구사항 3 -
+    원자력 홍보관류처럼 비관광 시설인데 R1 전국 공통 패턴(EXCLUDE_NAME_
+    PATTERNS)에는 없는 경우를 도시 설정으로만 추가한다). city_config에 세
+    목록이 모두 비어 있으면(기본값) survivors==candidates로 아무 것도
     빠지지 않는다."""
-    if not city_config.island_exclusions and not city_config.sea_tour_transport_name_patterns:
+    if (
+        not city_config.island_exclusions
+        and not city_config.sea_tour_transport_name_patterns
+        and not city_config.name_exclusion_patterns
+    ):
         return ExclusionResult(excluded=[], survivors=list(candidates))
 
     excluded: list[dict] = []
@@ -586,6 +619,10 @@ def apply_city_specific_exclusions(candidates: list[dict], city_config: CityConf
         pattern = match_any_pattern(candidate["title"], city_config.sea_tour_transport_name_patterns)
         if pattern is not None:
             excluded.append({**candidate, "exclusion_reason": f"sea_tour_transport:{pattern}"})
+            continue
+        name_exclusion_pattern = match_any_pattern(candidate["title"], city_config.name_exclusion_patterns)
+        if name_exclusion_pattern is not None:
+            excluded.append({**candidate, "exclusion_reason": f"name_exclusion:{name_exclusion_pattern}"})
             continue
         survivors.append(candidate)
     return ExclusionResult(excluded=excluded, survivors=survivors)

@@ -33,6 +33,16 @@ RETRY_BACKOFF_SECONDS = 2.0
 # 있음). 1유형이 아니거나 필드 자체가 없으면 그 이미지는 쓰지 않는다.
 LICENSE_BY_CPYRHT_DIV_CD = {"Type1": "kogl1"}
 
+# 이 스크립트가 처리할 도시 목록(경주 K4a 요구사항 7, 2026.12.12) -
+# TOUR_API_ADDRESS_PREFIX_BY_CITY(서울·부산·제주만 있음)를 그대로 순회
+# 대상으로 쓰면 그 사전을 같이 쓰는 scripts/fetch_place_coordinates.py·
+# scripts/fetch_place_operating_hours.py도 똑같이 경주까지 켜져 버린다
+# (이번 요구사항은 이 파일만 대상). 그래서 이 파일만의 도시 목록을
+# 따로 둔다. fetch_images_for_city는 content_id로만 TourAPI를 호출해
+# TOUR_API_ADDRESS_PREFIX_BY_CITY의 값(주소 접두어)을 쓰지 않으므로,
+# 경주 주소 접두어가 그 사전에 없어도 문제가 되지 않는다.
+CITIES = (*TOUR_API_ADDRESS_PREFIX_BY_CITY, "gyeongju")
+
 
 def load_tour_api_key_from_env_file() -> str | None:
     """Scripts don't run through docker-compose's env_file loading, so read
@@ -217,7 +227,7 @@ def main() -> None:
     client = TourApiClient(settings)
 
     summaries = []
-    for city in TOUR_API_ADDRESS_PREFIX_BY_CITY:
+    for city in CITIES:
         print(f"{city} 처리 중...")
         summary = fetch_images_for_city(client, city)
         summaries.append(summary)

@@ -10,7 +10,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from app.domains.destination_catalog.schemas import PlaceData
 from app.domains.destination_catalog.services.repository import DestinationCatalogRepository
 
-KOREAN_FOCUS_CITIES = {"seoul", "busan", "jeju"}
+KOREAN_FOCUS_CITIES = {"seoul", "busan", "jeju", "gyeongju"}
 
 
 def load_korean_focus_places() -> list[PlaceData]:
@@ -126,10 +126,18 @@ def test_seoul_busan_jeju_catalogs_have_unique_place_ids() -> None:
     # below). The 212 J4 places above were activated in the same work (J5,
     # scripts/apply_place_expansion.py --city jeju --activate all), which
     # doesn't change this place-id count/uniqueness check.
+    # 1493 = 1273 + 220 Gyeongju places (K4a, scripts/apply_place_expansion.py
+    # --city gyeongju --apply): 13 original (predate any TourAPI
+    # classification, setting=None, same as this file's other unclassified
+    # buckets) + 207 new expansion places (mains 60/alternates 147, all
+    # is_active=false) that DO carry a real setting value from the same
+    # R6-style classification mapping as the Seoul/Busan/Jeju expansion
+    # batches above (see test_all_109_korean_focus_places_are_classified
+    # below).
     ids = [place.id for place in load_korean_focus_places()]
 
-    assert len(ids) == 1273
-    assert len(set(ids)) == len(ids), "duplicate place_id found across seoul/busan/jeju catalogs"
+    assert len(ids) == 1493
+    assert len(set(ids)) == len(ids), "duplicate place_id found across seoul/busan/jeju/gyeongju catalogs"
 
 
 def test_all_109_korean_focus_places_are_classified() -> None:
@@ -199,15 +207,28 @@ def test_all_109_korean_focus_places_are_classified() -> None:
     # rain_sensitive_light (118) are unaffected. Activating the 212 J4
     # places (J5, --activate all) doesn't change is_active-independent
     # setting/rain_sensitive_light counts either.
-    EXPECTED_SETTING_COUNTS = {"outdoor": 558, "indoor": 289, "mixed": 130}
+    # scripts/apply_place_expansion.py's 207 Gyeongju expansion places (K4a,
+    # mains 60/alternates 147) all carry a real setting value from the same
+    # R6-style classification mapping (outdoor 68 / indoor 32 / mixed 107,
+    # 0 with rain_sensitive_light=True) - added entirely to the classified
+    # side: outdoor 558+68=626, indoor 289+32=321, mixed 130+107=237,
+    # rain_sensitive_light 118+0=118. Gyeongju's 13 original places (unlike
+    # every other city's "original" batch in this file, which are all
+    # pre-TourAPI-classification non-restaurants too) are also unclassified
+    # (setting=None) - they predate any classification effort, same reason
+    # as the restaurant entries, even though they aren't restaurants
+    # themselves. Despite the variable's name (coined when every
+    # unclassified place happened to be a restaurant), this bucket is really
+    # "no setting value yet", not "is a restaurant" - 296+13=309 unclassified.
+    EXPECTED_SETTING_COUNTS = {"outdoor": 626, "indoor": 321, "mixed": 237}
     EXPECTED_RAIN_SENSITIVE_LIGHT_TRUE_COUNT = 118
-    EXPECTED_UNCLASSIFIED_RESTAURANT_COUNT = 296
+    EXPECTED_UNCLASSIFIED_RESTAURANT_COUNT = 309
 
     places = load_korean_focus_places()
     classified_places = [place for place in places if place.setting is not None]
     unclassified_places = [place for place in places if place.setting is None]
 
-    assert len(classified_places) == 977
+    assert len(classified_places) == 1184
     assert len(unclassified_places) == EXPECTED_UNCLASSIFIED_RESTAURANT_COUNT
 
     setting_counts: dict[str, int] = {}

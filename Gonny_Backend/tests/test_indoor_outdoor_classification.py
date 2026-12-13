@@ -133,10 +133,14 @@ def test_seoul_busan_jeju_catalogs_have_unique_place_ids() -> None:
     # is_active=false) that DO carry a real setting value from the same
     # R6-style classification mapping as the Seoul/Busan/Jeju expansion
     # batches above (see test_all_109_korean_focus_places_are_classified
-    # below).
+    # below). K4b (replacing the 207 with a different 207 via
+    # --remove-inactive + apply) doesn't change this total. K5a
+    # (2026.12.13) deletes 2 of the 13 original Gyeongju places entirely
+    # (gyodong-ssambap, gyeongju-expo-grand-park - no coordinates, never
+    # matched to TourAPI raw data) - 1493 - 2 = 1491.
     ids = [place.id for place in load_korean_focus_places()]
 
-    assert len(ids) == 1493
+    assert len(ids) == 1491
     assert len(set(ids)) == len(ids), "duplicate place_id found across seoul/busan/jeju/gyeongju catalogs"
 
 
@@ -220,9 +224,15 @@ def test_all_109_korean_focus_places_are_classified() -> None:
     # themselves. Despite the variable's name (coined when every
     # unclassified place happened to be a restaurant), this bucket is really
     # "no setting value yet", not "is a restaurant" - 296+13=309 unclassified.
+    # K5a (2026.12.13) deletes 2 of those 13 original places entirely
+    # (gyodong-ssambap, gyeongju-expo-grand-park - no coordinates) - both
+    # were unclassified (setting=None), so only the unclassified side
+    # moves: 309-2=307. The classified side (1184) and
+    # EXPECTED_SETTING_COUNTS/EXPECTED_RAIN_SENSITIVE_LIGHT_TRUE_COUNT are
+    # unaffected.
     EXPECTED_SETTING_COUNTS = {"outdoor": 626, "indoor": 321, "mixed": 237}
     EXPECTED_RAIN_SENSITIVE_LIGHT_TRUE_COUNT = 118
-    EXPECTED_UNCLASSIFIED_RESTAURANT_COUNT = 309
+    EXPECTED_UNCLASSIFIED_RESTAURANT_COUNT = 307
 
     places = load_korean_focus_places()
     classified_places = [place for place in places if place.setting is not None]

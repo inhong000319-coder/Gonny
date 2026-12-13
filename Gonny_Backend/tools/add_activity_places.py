@@ -56,30 +56,6 @@ ACTIVITY_PLACE_MAP: dict[str, list[dict[str, object]]] = {
             ],
         }
     ],
-    "gyeongju": [
-        {
-            "id": "gyeongju-expo-grand-park",
-            "name": "Gyeongju Expo Grand Park",
-            "category": ["activity", "local_experience", "culture", "photo"],
-            "budget_level": ["medium"],
-            "suitable_for": ["solo", "couple", "friend", "family"],
-            "time_fit": ["afternoon", "evening"],
-            "area": "bomun",
-            "duration_hours": 3,
-            "priority": 8,
-            "pace": ["easy"],
-            "mobility": ["taxi-needed"],
-            "summary": "경주 역사 분위기를 미디어아트와 전시, 야간 콘텐츠로 풀어낸 복합 체험 공간이에요.",
-            "official_url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=93384",
-            "booking_hint": "보문단지 동선과 같이 묶으면 낮부터 밤까지 자연스럽게 이어가기 좋아요.",
-            "slot_bias": {"afternoon": 8, "evening": 9, "morning": -4},
-            "mood_keywords": ["입체적인", "야간에도 좋은", "경주다운"],
-            "highlight_tags": ["경주 체험형 공원", "미디어아트", "보문단지 코스"],
-            "note_templates": [
-                "{place_name}은(는) 경주에서 유적 관람만으로는 아쉬울 때 체험형 콘텐츠를 더하기 좋아요."
-            ],
-        }
-    ],
     "seoul": [
         {
             "id": "lotte-world-adventure",

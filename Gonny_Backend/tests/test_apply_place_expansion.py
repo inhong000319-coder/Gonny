@@ -5,6 +5,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
@@ -13,11 +15,14 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from apply_place_expansion import (  # noqa: E402
+    parse_args,
+    remove_places_from_text,
     resolve_activation_targets,
     run_activate,
     run_add,
     run_fill_slot_bias,
     run_refit_time_fit,
+    run_remove_inactive,
 )
 
 from app.domains.destination_catalog.schemas import ALTERNATE_TIER  # noqa: E402
@@ -105,6 +110,7 @@ def make_args(
     fill_slot_bias: bool = False,
     refit_time_fit: bool = False,
     raw_candidates: Path | None = None,
+    remove_inactive: bool = False,
 ) -> argparse.Namespace:
     return argparse.Namespace(
         city=city,
@@ -115,6 +121,7 @@ def make_args(
         fill_slot_bias=fill_slot_bias,
         refit_time_fit=refit_time_fit,
         raw_candidates=raw_candidates,
+        remove_inactive=remove_inactive,
     )
 
 
@@ -982,3 +989,153 @@ def test_refit_time_fit_aborts_without_writing_when_proposal_id_missing_from_cat
 
     assert exit_code == 1
     assert catalog_path.read_bytes() == before
+
+
+# --- 비활성 장소 제거 모드 (경주 K4b) ----------------------------------------
+
+
+def test_remove_inactive_dry_run_does_not_write(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(
+        catalog_path,
+        [build_place(id="existing-a", content_id="1"), build_place(id="to-remove", content_id="2")],
+    )
+    write_proposal(input_path, mains=[build_place(id="to-remove", content_id="2")])
+
+    before = catalog_path.read_bytes()
+    exit_code = run_remove_inactive(
+        make_args(input_path=input_path, catalog_path=catalog_path, apply=False, remove_inactive=True)
+    )
+
+    assert exit_code == 0
+    assert catalog_path.read_bytes() == before
+    assert len(read_catalog(catalog_path)["places"]) == 2
+
+
+def test_remove_inactive_apply_removes_only_targets_and_keeps_others(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(
+        catalog_path,
+        [
+            build_place(id="existing-a", content_id="1"),
+            build_place(id="to-remove-middle", content_id="2"),
+            build_place(id="existing-b", content_id="3", area="hongdae"),
+            build_place(id="to-remove-last", content_id="4"),
+        ],
+    )
+    write_proposal(
+        input_path,
+        mains=[build_place(id="to-remove-middle", content_id="2")],
+        alternates=[build_place(id="to-remove-last", content_id="4", mvp_tier=ALTERNATE_TIER)],
+    )
+
+    exit_code = run_remove_inactive(
+        make_args(input_path=input_path, catalog_path=catalog_path, apply=True, remove_inactive=True)
+    )
+    assert exit_code == 0
+
+    catalog = read_catalog(catalog_path)
+    ids = {p["id"] for p in catalog["places"]}
+    assert ids == {"existing-a", "existing-b"}
+    # 파일 전체가 여전히 유효한 JSON이고, 남은 장소의 다른 필드도 그대로다.
+    by_id = {p["id"]: p for p in catalog["places"]}
+    assert by_id["existing-b"]["area"] == "hongdae"
+
+
+def test_remove_inactive_apply_is_byte_identical_to_catalog_before_the_matching_add(tmp_path):
+    """추가 모드로 넣은 장소를 같은 proposal로 제거하면 추가하기 전 파일과
+    바이트 단위로 완전히 같아야 한다(경주 K4b 요구사항 5a가 실제로 기대하는
+    것과 동일한 왕복 검증)."""
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(
+        catalog_path,
+        [build_place(id="existing-a", content_id="1"), build_place(id="existing-b", content_id="2", area="hongdae")],
+    )
+    before_add_bytes = catalog_path.read_bytes()
+
+    write_proposal(
+        input_path,
+        mains=[build_place(id="new-a", content_id="3")],
+        alternates=[build_place(id="new-b", content_id="4", mvp_tier=ALTERNATE_TIER)],
+    )
+    run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+    assert len(read_catalog(catalog_path)["places"]) == 4
+
+    exit_code = run_remove_inactive(
+        make_args(input_path=input_path, catalog_path=catalog_path, apply=True, remove_inactive=True)
+    )
+    assert exit_code == 0
+    assert catalog_path.read_bytes() == before_add_bytes
+
+
+def test_remove_inactive_aborts_without_writing_when_any_target_is_active(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(
+        catalog_path,
+        [build_place(id="existing-a", content_id="1"), build_place(id="now-active", content_id="2", is_active=True)],
+    )
+    write_proposal(input_path, mains=[build_place(id="now-active", content_id="2")])
+
+    before = catalog_path.read_bytes()
+    exit_code = run_remove_inactive(
+        make_args(input_path=input_path, catalog_path=catalog_path, apply=True, remove_inactive=True)
+    )
+
+    assert exit_code == 1
+    assert catalog_path.read_bytes() == before
+    assert len(read_catalog(catalog_path)["places"]) == 2
+
+
+def test_remove_inactive_is_idempotent(tmp_path):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(
+        catalog_path,
+        [build_place(id="existing-a", content_id="1"), build_place(id="to-remove", content_id="2")],
+    )
+    write_proposal(input_path, mains=[build_place(id="to-remove", content_id="2")])
+
+    run_remove_inactive(make_args(input_path=input_path, catalog_path=catalog_path, apply=True, remove_inactive=True))
+    after_first = catalog_path.read_bytes()
+
+    exit_code = run_remove_inactive(
+        make_args(input_path=input_path, catalog_path=catalog_path, apply=True, remove_inactive=True)
+    )
+    after_second = catalog_path.read_bytes()
+
+    assert exit_code == 0
+    assert after_first == after_second
+    assert len(read_catalog(catalog_path)["places"]) == 1
+
+
+def test_remove_places_from_text_is_idempotent_when_ids_already_absent():
+    text = json.dumps({"places": [{"id": "a"}, {"id": "b"}]}, ensure_ascii=False, indent=2)
+    once = remove_places_from_text(text, {"a"})
+    twice = remove_places_from_text(once, {"a"})
+    assert once == twice
+    assert json.loads(once)["places"] == [{"id": "b"}]
+
+
+def test_remove_places_from_text_removing_all_items_leaves_valid_empty_array():
+    text = json.dumps({"places": [{"id": "a"}, {"id": "b"}]}, ensure_ascii=False, indent=2)
+    result = remove_places_from_text(text, {"a", "b"})
+    assert json.loads(result)["places"] == []
+
+
+def test_remove_inactive_rejects_simultaneous_use_with_other_modes():
+    with pytest.raises(SystemExit):
+        parse_args(
+            [
+                "--city",
+                "seoul",
+                "--input",
+                "proposal.json",
+                "--remove-inactive",
+                "--activate",
+                "main",
+            ]
+        )

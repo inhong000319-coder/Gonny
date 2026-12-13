@@ -4,13 +4,19 @@
 exclusion_enabled 토글, coordinate_overrides)의 테스트는
 tests/test_place_expansion_rules_engine.py에 있다(공통 코드 커밋에 포함).
 
-이 파일의 커버리지:
-  1. CITY_CONFIGS["gyeongju"]의 K3 추가값(name_exclusion_patterns,
-     theme_main_caps 3개, landmark_score_bonus_names/points,
-     landmark_checklist).
-  2. rules.apply_city_specific_exclusions의 name_exclusion_patterns 동작
-     (경주 설정으로 실제 매칭).
-  3. 서울·부산·제주 CityConfig가 K3로 바뀌지 않았음을 확인.
+K4b(2026.12.12)가 이 파일이 검증하던 값 대부분을 제거/이동했다 -
+theme_main_caps 3개·landmark_score_bonus_*는 제거(기본값 복귀,
+test_gyeongju_k4a.py에서 검증), name_exclusion_patterns 3개는 공통
+EXCLUDE_NAME_PATTERNS로 이동(이 파일에서 "이제 비어 있음"으로 갱신).
+landmark_checklist(보고용)만 K3 그대로 남아 있다.
+
+이 파일의 커버리지(K4b 이후):
+  1. CITY_CONFIGS["gyeongju"]가 K4b로 name_exclusion_patterns/
+     theme_main_caps/landmark_score_bonus_*를 더는 갖지 않음.
+  2. landmark_checklist(보고용)는 K3 그대로 20곳.
+  3. 서울·부산·제주 CityConfig가 K3로 바뀌지 않았음을 확인(K4b로도 영향
+     없음 - name_exclusion_patterns는 세 도시 모두 K3 이전부터 이미
+     빈 값이었다).
 
 네트워크·실제 .env·DB 접속 없음(요구사항 10과 동일한 제약).
 """
@@ -35,53 +41,47 @@ from test_place_expansion_rules_engine import make_candidate  # noqa: E402
 
 
 class TestGyeongjuK3Config:
-    """K3 시점 값 - K4a(2026.12.12)가 일부 숫자를 바꿔 아래 값은 그
-    결과로 갱신했다(새 메커니즘 자체의 테스트는 test_gyeongju_k4a.py)."""
+    """K3 시점 값 - K4b(2026.12.12)가 name_exclusion_patterns를 공통으로
+    옮기고 theme_main_caps·landmark_score_bonus_*를 제거했다(새 상태는
+    test_gyeongju_k4a.py가 검증). 이 클래스는 "K4b 이후 더는 이 값들을
+    경주 설정에서 갖지 않는다"로 갱신했다."""
 
-    def test_name_exclusion_patterns(self):
+    def test_name_exclusion_patterns_moved_to_common_by_k4b(self):
         cfg = city_config.CITY_CONFIGS["gyeongju"]
-        assert cfg.name_exclusion_patterns == ("원자력홍보관", "축구공원", "산림환경연구원")
+        assert cfg.name_exclusion_patterns == ()
 
-    def test_name_exclusion_pattern_excludes_candidate(self):
-        cfg = city_config.CITY_CONFIGS["gyeongju"]
+    def test_name_exclusion_pattern_still_excludes_via_common_r1(self):
+        """경주 설정 자체에는 이제 이름 제외 패턴이 없지만, 공통
+        EXCLUDE_NAME_PATTERNS(rules.py)로 옮겨졌으므로 R1
+        (apply_r1_exclusions) 단계에서는 여전히 제외된다 - 경주 전용
+        apply_city_specific_exclusions가 아니라 모든 도시가 거치는
+        공통 경로다."""
         candidates = [make_candidate(contentid="1", title="경주 원자력홍보관")]
-        result = rules.apply_city_specific_exclusions(candidates, cfg)
-        assert len(result.excluded) == 1
-        assert result.excluded[0]["exclusion_reason"] == "name_exclusion:원자력홍보관"
+        result = rules.apply_r1_exclusions(candidates)
         assert result.survivors == []
+        assert len(result.excluded) == 1
+        assert result.excluded[0]["exclusion_reason"] == "name_pattern:원자력홍보관"
 
-    def test_theme_main_caps_four_entries(self):
+    def test_theme_main_caps_removed_by_k4b(self):
         cfg = city_config.CITY_CONFIGS["gyeongju"]
-        themes = {cap.theme: cap for cap in cfg.theme_main_caps}
-        assert set(themes) == {"gallery_museum", "coastal", "tomb_kiln", "small_park"}
-        assert themes["gallery_museum"].cap == 2  # K4a: 5→4→2(대표 2곳은 theme_cap_exempt_names로 분리)
-        assert themes["gallery_museum"].keywords == ("미술관", "박물관", "뮤지엄", "전시관")
-        assert themes["gallery_museum"].classification_codes == ("VE07",)
-        assert themes["coastal"].cap == 6
-        assert themes["coastal"].classification_codes == ("NA02",)
-        assert themes["tomb_kiln"].cap == 3
-        assert themes["tomb_kiln"].keywords == ("왕릉", "고분", "와요지", "능")
-        assert themes["small_park"].cap == 3  # K4a 신규
-        assert themes["small_park"].classification_codes == ("VE03",)
+        assert cfg.theme_main_caps == ()
 
-    def test_landmark_score_bonus(self):
+    def test_landmark_score_bonus_removed_by_k4b(self):
         cfg = city_config.CITY_CONFIGS["gyeongju"]
-        assert cfg.landmark_score_bonus_points == 6
-        assert len(cfg.landmark_score_bonus_names) == 15  # K4a: 황성공원 추가(14→15)
-        assert "경주 오릉" in cfg.landmark_score_bonus_names
-        assert "황성공원" in cfg.landmark_score_bonus_names
-        assert "경주 월성" not in cfg.landmark_score_bonus_names  # 좌표 보정 전까지 대상 아님
+        assert cfg.landmark_score_bonus_points == 4  # 기본값
+        assert cfg.landmark_score_bonus_names == ()
 
-    def test_landmark_checklist_unchanged_by_k4a(self):
-        """K4a는 landmark_score_bonus_names에만 황성공원을 추가했고
-        landmark_checklist(보고용)는 요구사항에 없어 그대로 뒀다 - 그래서
-        K3와 달리 더는 완전한 부분집합 관계가 아니다(황성공원은
-        checklist에 없음)."""
+    def test_landmark_checklist_unchanged_by_k4a_and_k4b(self):
+        """landmark_checklist(보고용)는 K4a·K4b 어느 쪽 요구사항에도 없어
+        K3 그대로 20곳이다."""
         cfg = city_config.CITY_CONFIGS["gyeongju"]
         assert len(cfg.landmark_checklist) == 20
-        assert "황성공원" not in cfg.landmark_checklist
-        for extra in ("양남 주상절리군", "경주 남산", "기림사", "경주 월성", "천마총(대릉원)", "경주 서악동 고분군"):
+        for extra in (
+            "경주 오릉", "양남 주상절리군", "경주 남산", "기림사",
+            "경주 월성", "천마총(대릉원)", "경주 서악동 고분군",
+        ):
             assert extra in cfg.landmark_checklist
+        assert "황성공원" not in cfg.landmark_checklist  # K4a가 landmark_score_bonus_names에만 추가했었음(checklist는 아님)
 
 
 # --- 3. 서울·부산·제주 CityConfig 불변 확인 ----------------------------------

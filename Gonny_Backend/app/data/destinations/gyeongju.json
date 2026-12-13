@@ -681,10 +681,10 @@
       ]
     },
     {
-      "id": "gyeongju-tour-127484",
-      "name": "경주국립공원",
+      "id": "gyeongju-tour-2774281",
+      "name": "보문숲머리먹거리촌",
       "activity_type": [
-        "자연·트레킹"
+        "문화·역사"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -713,10 +713,10 @@
       "mobility": [
         "walkable"
       ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.8439305508424,
-      "longitude": 129.289465119394,
-      "content_id": "127484",
+      "summary": "문화·역사.",
+      "latitude": 35.8345810158,
+      "longitude": 129.2552505279,
+      "content_id": "2774281",
       "open_hours": null,
       "closed_days": null,
       "setting": "outdoor",
@@ -731,10 +731,10 @@
       }
     },
     {
-      "id": "gyeongju-tour-2614474",
-      "name": "골굴암 타포니 (경북 동해안 국가지질공원)",
+      "id": "gyeongju-tour-126229",
+      "name": "경주민속공예촌",
       "activity_type": [
-        "자연·트레킹"
+        "문화·역사"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -751,8 +751,8 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
       "area": "bulguksa",
       "duration_hours": 2,
@@ -763,21 +763,19 @@
       "mobility": [
         "walkable"
       ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.8051,
-      "longitude": 129.4116,
-      "content_id": "2614474",
+      "summary": "문화·역사.",
+      "latitude": 35.8043148333,
+      "longitude": 129.3114093234,
+      "content_id": "126229",
       "open_hours": null,
       "closed_days": null,
-      "setting": "outdoor",
+      "setting": "mixed",
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
+        "afternoon": 8
       }
     },
     {
@@ -975,10 +973,10 @@
       }
     },
     {
-      "id": "gyeongju-tour-2774281",
-      "name": "보문숲머리먹거리촌",
+      "id": "gyeongju-tour-127484",
+      "name": "경주국립공원",
       "activity_type": [
-        "문화·역사"
+        "자연·트레킹"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -1007,10 +1005,10 @@
       "mobility": [
         "walkable"
       ],
-      "summary": "문화·역사.",
-      "latitude": 35.8345810158,
-      "longitude": 129.2552505279,
-      "content_id": "2774281",
+      "summary": "자연·트레킹.",
+      "latitude": 35.8439305508424,
+      "longitude": 129.289465119394,
+      "content_id": "127484",
       "open_hours": null,
       "closed_days": null,
       "setting": "outdoor",
@@ -1025,8 +1023,8 @@
       }
     },
     {
-      "id": "gyeongju-tour-126229",
-      "name": "경주민속공예촌",
+      "id": "gyeongju-tour-1621820",
+      "name": "경주 성덕왕릉",
       "activity_type": [
         "문화·역사"
       ],
@@ -1058,12 +1056,1532 @@
         "walkable"
       ],
       "summary": "문화·역사.",
-      "latitude": 35.8043148333,
-      "longitude": 129.3114093234,
-      "content_id": "126229",
+      "latitude": 35.7873,
+      "longitude": 129.2812,
+      "content_id": "1621820",
       "open_hours": null,
       "closed_days": null,
       "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-128679",
+      "name": "나정고운모래해변",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자연·트레킹.",
+      "latitude": 35.7829416855,
+      "longitude": 129.4917548499,
+      "content_id": "128679",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-2742072",
+      "name": "삼릉숲",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자연·트레킹.",
+      "latitude": 35.7967457383,
+      "longitude": 129.2095031354,
+      "content_id": "2742072",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-2904146",
+      "name": "안강시장",
+      "activity_type": [
+        "쇼핑"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "north",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "쇼핑.",
+      "latitude": 35.9901532407,
+      "longitude": 129.2226150836,
+      "content_id": "2904146",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-2789998",
+      "name": "화랑의 언덕",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "west",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자연·트레킹.",
+      "latitude": 35.7720435049,
+      "longitude": 129.0843239308,
+      "content_id": "2789998",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-130509",
+      "name": "우양미술관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "bomun",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.841600216,
+      "longitude": 129.2859307783,
+      "content_id": "130509",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-1621842",
+      "name": "경주 효소왕릉",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "bulguksa",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.7869,
+      "longitude": 129.2797,
+      "content_id": "1621842",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-128680",
+      "name": "전촌솔밭해변",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자연·트레킹.",
+      "latitude": 35.7857,
+      "longitude": 129.4913,
+      "content_id": "128680",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-2778053",
+      "name": "신라왕경숲",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자연·트레킹.",
+      "latitude": 35.8399260342,
+      "longitude": 129.2388339333,
+      "content_id": "2778053",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-126212",
+      "name": "옥산서원(경주)",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "north",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 36.0117943198,
+      "longitude": 129.1631762738,
+      "content_id": "126212",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-2049478",
+      "name": "한국대중음악박물관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "bomun",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.84,
+      "longitude": 129.2896,
+      "content_id": "2049478",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-3032563",
+      "name": "불리단길",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "bulguksa",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.7844260634,
+      "longitude": 129.3270359029,
+      "content_id": "3032563",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-1621854",
+      "name": "관성솔밭해변",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자연·트레킹.",
+      "latitude": 35.6597,
+      "longitude": 129.4522,
+      "content_id": "1621854",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-3032505",
+      "name": "경북천년숲정원",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자연·트레킹.",
+      "latitude": 35.8119093136,
+      "longitude": 129.2421248589,
+      "content_id": "3032505",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-1621764",
+      "name": "동강서원",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "north",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.9992566134,
+      "longitude": 129.2917312086,
+      "content_id": "1621764",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-2752134",
+      "name": "솔거미술관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "bomun",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.8322527041,
+      "longitude": 129.2888670876,
+      "content_id": "2752134",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-125405",
+      "name": "토함산자연휴양림",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "bulguksa",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자연·트레킹.",
+      "latitude": 35.7619602935,
+      "longitude": 129.3649527101,
+      "content_id": "125405",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-2756648",
+      "name": "나아해변",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자연·트레킹.",
+      "latitude": 35.701,
+      "longitude": 129.4732,
+      "content_id": "2756648",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-3486762",
+      "name": "오아르미술관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "downtown",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.840548251964755,
+      "longitude": 129.20763579635073,
+      "content_id": "3486762",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-319577",
+      "name": "경주 독락당",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "north",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 36.0165159213,
+      "longitude": 129.1600764285,
+      "content_id": "319577",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-2997651",
+      "name": "천마의 궁전",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "bomun",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.832,
+      "longitude": 129.2916,
+      "content_id": "2997651",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-2614474",
+      "name": "골굴암 타포니 (경북 동해안 국가지질공원)",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "bulguksa",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자연·트레킹.",
+      "latitude": 35.8051,
+      "longitude": 129.4116,
+      "content_id": "2614474",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-3569951",
+      "name": "지경리해변(경주)",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자연·트레킹.",
+      "latitude": 35.65275438406264,
+      "longitude": 129.4498301366172,
+      "content_id": "3569951",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-990516",
+      "name": "경주 성동시장",
+      "activity_type": [
+        "쇼핑"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "쇼핑.",
+      "latitude": 35.8453940583,
+      "longitude": 129.216311961,
+      "content_id": "990516",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-131066",
+      "name": "하곡지",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "north",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자연·트레킹.",
+      "latitude": 35.9824,
+      "longitude": 129.1542,
+      "content_id": "131066",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-1621809",
+      "name": "경주 신무왕릉",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "bomun",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.8125,
+      "longitude": 129.2597,
+      "content_id": "1621809",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-2756910",
+      "name": "추억의 달동네",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "bulguksa",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.803536052327175,
+      "longitude": 129.31204462744068,
+      "content_id": "2756910",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-2756602",
+      "name": "감포공설시장",
+      "activity_type": [
+        "쇼핑"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "쇼핑.",
+      "latitude": 35.8041088214,
+      "longitude": 129.5020143838,
+      "content_id": "2756602",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-126208",
+      "name": "경주 포석정지",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "downtown",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.8072,
+      "longitude": 129.2129,
+      "content_id": "126208",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-2784642",
+      "name": "금곡사(경주)",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "north",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.93472152100236,
+      "longitude": 129.17716631564073,
+      "content_id": "2784642",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-250267",
+      "name": "경주 동방동 와요지",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "bomun",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.8098,
+      "longitude": 129.2588,
+      "content_id": "250267",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-3032708",
+      "name": "동리목월문학관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "bulguksa",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.7858250764,
+      "longitude": 129.3335608117,
+      "content_id": "3032708",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "indoor",
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
@@ -1169,1182 +2687,6 @@
       }
     },
     {
-      "id": "gyeongju-tour-126212",
-      "name": "옥산서원(경주)",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "north",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 36.0117943198,
-      "longitude": 129.1631762738,
-      "content_id": "126212",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "mixed",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-2789998",
-      "name": "화랑의 언덕",
-      "activity_type": [
-        "자연·트레킹"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "west",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.7720435049,
-      "longitude": 129.0843239308,
-      "content_id": "2789998",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-130509",
-      "name": "우양미술관",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "bomun",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.841600216,
-      "longitude": 129.2859307783,
-      "content_id": "130509",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "indoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-1621820",
-      "name": "경주 성덕왕릉",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "bulguksa",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.7873,
-      "longitude": 129.2812,
-      "content_id": "1621820",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "mixed",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-128637",
-      "name": "경주 감은사지",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "donghae",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.7483222,
-      "longitude": 129.4766275,
-      "content_id": "128637",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "mixed",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-128116",
-      "name": "경주 계림",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "downtown",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.8326027781,
-      "longitude": 129.2189678803,
-      "content_id": "128116",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "mixed",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-2904146",
-      "name": "안강시장",
-      "activity_type": [
-        "쇼핑"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "north",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "쇼핑.",
-      "latitude": 35.9901532407,
-      "longitude": 129.2226150836,
-      "content_id": "2904146",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-2049478",
-      "name": "한국대중음악박물관",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "bomun",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.84,
-      "longitude": 129.2896,
-      "content_id": "2049478",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "indoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-128651",
-      "name": "경주 이견대",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "donghae",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.74417112,
-      "longitude": 129.4836956201,
-      "content_id": "128651",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "mixed",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-127619",
-      "name": "황성공원",
-      "activity_type": [
-        "휴양·힐링"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "downtown",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "휴양·힐링.",
-      "latitude": 35.8589974318,
-      "longitude": 129.2142423633,
-      "content_id": "127619",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-1621764",
-      "name": "동강서원",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "north",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.9992566134,
-      "longitude": 129.2917312086,
-      "content_id": "1621764",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "mixed",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-3032563",
-      "name": "불리단길",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "bulguksa",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.7844260634,
-      "longitude": 129.3270359029,
-      "content_id": "3032563",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-128679",
-      "name": "나정고운모래해변",
-      "activity_type": [
-        "자연·트레킹"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "donghae",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.7829416855,
-      "longitude": 129.4917548499,
-      "content_id": "128679",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-2760939",
-      "name": "황룡사역사문화관",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "downtown",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.8382513346,
-      "longitude": 129.2306978513,
-      "content_id": "2760939",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "indoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-319577",
-      "name": "경주 독락당",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "north",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 36.0165159213,
-      "longitude": 129.1600764285,
-      "content_id": "319577",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "mixed",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-125405",
-      "name": "토함산자연휴양림",
-      "activity_type": [
-        "자연·트레킹"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "bulguksa",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.7619602935,
-      "longitude": 129.3649527101,
-      "content_id": "125405",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-128680",
-      "name": "전촌솔밭해변",
-      "activity_type": [
-        "자연·트레킹"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "donghae",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.7857,
-      "longitude": 129.4913,
-      "content_id": "128680",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-3036287",
-      "name": "경주쪽샘유적발굴관",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "downtown",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.8399541038,
-      "longitude": 129.2143085971,
-      "content_id": "3036287",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "indoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-131066",
-      "name": "하곡지",
-      "activity_type": [
-        "자연·트레킹"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "north",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.9824,
-      "longitude": 129.1542,
-      "content_id": "131066",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-1621854",
-      "name": "관성솔밭해변",
-      "activity_type": [
-        "자연·트레킹"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "donghae",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.6597,
-      "longitude": 129.4522,
-      "content_id": "1621854",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-2742072",
-      "name": "삼릉숲",
-      "activity_type": [
-        "자연·트레킹"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "downtown",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.7967457383,
-      "longitude": 129.2095031354,
-      "content_id": "2742072",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-2784642",
-      "name": "금곡사(경주)",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "north",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.93472152100236,
-      "longitude": 129.17716631564073,
-      "content_id": "2784642",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "mixed",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-2756648",
-      "name": "나아해변",
-      "activity_type": [
-        "자연·트레킹"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "donghae",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.701,
-      "longitude": 129.4732,
-      "content_id": "2756648",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-2778053",
-      "name": "신라왕경숲",
-      "activity_type": [
-        "자연·트레킹"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "downtown",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.8399260342,
-      "longitude": 129.2388339333,
-      "content_id": "2778053",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
       "id": "gyeongju-tour-2603463",
       "name": "경주 동궁원",
       "activity_type": [
@@ -2443,108 +2785,8 @@
       }
     },
     {
-      "id": "gyeongju-tour-3032505",
-      "name": "경북천년숲정원",
-      "activity_type": [
-        "자연·트레킹"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "downtown",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.8119093136,
-      "longitude": 129.2421248589,
-      "content_id": "3032505",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-2756602",
-      "name": "감포공설시장",
-      "activity_type": [
-        "쇼핑"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "donghae",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "쇼핑.",
-      "latitude": 35.8041088214,
-      "longitude": 129.5020143838,
-      "content_id": "2756602",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-317503",
-      "name": "분황사",
+      "id": "gyeongju-tour-128637",
+      "name": "경주 감은사지",
       "activity_type": [
         "문화·역사"
       ],
@@ -2566,104 +2808,6 @@
         "morning",
         "afternoon"
       ],
-      "area": "downtown",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.8407687575,
-      "longitude": 129.233669042,
-      "content_id": "317503",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "mixed",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-2732162",
-      "name": "관광역사공원",
-      "activity_type": [
-        "휴양·힐링"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "bomun",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "휴양·힐링.",
-      "latitude": 35.8526,
-      "longitude": 129.2703,
-      "content_id": "2732162",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-129166",
-      "name": "송대말 등대",
-      "activity_type": [
-        "휴양·힐링"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
       "area": "donghae",
       "duration_hours": 2,
       "priority": 8,
@@ -2673,110 +2817,10 @@
       "mobility": [
         "walkable"
       ],
-      "summary": "휴양·힐링.",
-      "latitude": 35.8073,
-      "longitude": 129.5114,
-      "content_id": "129166",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-990516",
-      "name": "경주 성동시장",
-      "activity_type": [
-        "쇼핑"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "downtown",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "쇼핑.",
-      "latitude": 35.8453940583,
-      "longitude": 129.216311961,
-      "content_id": "990516",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "standard",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-126208",
-      "name": "경주 포석정지",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "downtown",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
       "summary": "문화·역사.",
-      "latitude": 35.8072,
-      "longitude": 129.2129,
-      "content_id": "126208",
+      "latitude": 35.7483222,
+      "longitude": 129.4766275,
+      "content_id": "128637",
       "open_hours": null,
       "closed_days": null,
       "setting": "mixed",
@@ -2837,6 +2881,450 @@
       }
     },
     {
+      "id": "gyeongju-tour-2015553",
+      "name": "보문정(경주)",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자연·트레킹.",
+      "latitude": 35.8412808731,
+      "longitude": 129.2892499205,
+      "content_id": "2015553",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-2732162",
+      "name": "관광역사공원",
+      "activity_type": [
+        "휴양·힐링"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "휴양·힐링.",
+      "latitude": 35.8526,
+      "longitude": 129.2703,
+      "content_id": "2732162",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-128677",
+      "name": "감포항",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자연·트레킹.",
+      "latitude": 35.8042149598,
+      "longitude": 129.5046035642,
+      "content_id": "128677",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-2756704",
+      "name": "또봇정크아트뮤지엄",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "bomun",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.8318,
+      "longitude": 129.2903,
+      "content_id": "2756704",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-129166",
+      "name": "송대말 등대",
+      "activity_type": [
+        "휴양·힐링"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "휴양·힐링.",
+      "latitude": 35.8073,
+      "longitude": 129.5114,
+      "content_id": "129166",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-2756965",
+      "name": "키덜트뮤지엄",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "bomun",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.8526041253,
+      "longitude": 129.2681460184,
+      "content_id": "2756965",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-2756619",
+      "name": "파도소리길",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자연·트레킹.",
+      "latitude": 35.6899,
+      "longitude": 129.4749,
+      "content_id": "2756619",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-2997641",
+      "name": "살롱헤리티지",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "bomun",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.833,
+      "longitude": 129.2923,
+      "content_id": "2997641",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-2756667",
+      "name": "전촌항",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자연·트레킹.",
+      "latitude": 35.7915268457,
+      "longitude": 129.4951598367,
+      "content_id": "2756667",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
       "id": "gyeongju-tour-3006835",
       "name": "물레방아광장",
       "activity_type": [
@@ -2887,10 +3375,10 @@
       }
     },
     {
-      "id": "gyeongju-tour-128634",
-      "name": "경주 배동 삼릉",
+      "id": "gyeongju-tour-2756836",
+      "name": "코라드 청정누리 공원 코라디움",
       "activity_type": [
-        "문화·역사"
+        "휴양·힐링"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -2907,10 +3395,10 @@
         "family"
       ],
       "time_fit": [
-        "morning",
-        "afternoon"
+        "afternoon",
+        "evening"
       ],
-      "area": "downtown",
+      "area": "donghae",
       "duration_hours": 2,
       "priority": 8,
       "pace": [
@@ -2919,19 +3407,121 @@
       "mobility": [
         "walkable"
       ],
-      "summary": "문화·역사.",
-      "latitude": 35.7974,
-      "longitude": 129.2089,
-      "content_id": "128634",
+      "summary": "휴양·힐링.",
+      "latitude": 35.7327307738,
+      "longitude": 129.4819544484,
+      "content_id": "2756836",
       "open_hours": null,
       "closed_days": null,
-      "setting": "mixed",
+      "setting": "outdoor",
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "afternoon": 8
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-3006866",
+      "name": "물너울공원",
+      "activity_type": [
+        "휴양·힐링"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "휴양·힐링.",
+      "latitude": 35.8520411289,
+      "longitude": 129.2658497341,
+      "content_id": "3006866",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-3559531",
+      "name": "읍천항",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자연·트레킹.",
+      "latitude": 35.6914,
+      "longitude": 129.4757,
+      "content_id": "3559531",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
       }
     },
     {
@@ -2974,6 +3564,56 @@
       "open_hours": null,
       "closed_days": null,
       "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-4163559",
+      "name": "하서항",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자연·트레킹.",
+      "latitude": 35.6793654373,
+      "longitude": 129.4689902376,
+      "content_id": "4163559",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
       "is_active": false,
       "mvp_tier": "standard",
       "season_months": [],
@@ -3387,10 +4027,10 @@
       }
     },
     {
-      "id": "gyeongju-tour-3336522",
-      "name": "통일전 은행나무길",
+      "id": "gyeongju-tour-127619",
+      "name": "황성공원",
       "activity_type": [
-        "자연·트레킹"
+        "휴양·힐링"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -3419,10 +4059,10 @@
       "mobility": [
         "walkable"
       ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.7981980832,
-      "longitude": 129.2422734978,
-      "content_id": "3336522",
+      "summary": "휴양·힐링.",
+      "latitude": 35.8589974318,
+      "longitude": 129.2142423633,
+      "content_id": "127619",
       "open_hours": null,
       "closed_days": null,
       "setting": "outdoor",
@@ -3434,6 +4074,200 @@
         "morning": -4,
         "afternoon": 8,
         "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-2756706",
+      "name": "흥무공원",
+      "activity_type": [
+        "휴양·힐링"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "휴양·힐링.",
+      "latitude": 35.8456,
+      "longitude": 129.1952,
+      "content_id": "2756706",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 8,
+        "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-2760939",
+      "name": "황룡사역사문화관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "downtown",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.8382513346,
+      "longitude": 129.2306978513,
+      "content_id": "2760939",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-3036159",
+      "name": "플레이스 씨",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "downtown",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.82626,
+      "longitude": 129.206683,
+      "content_id": "3036159",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-3036287",
+      "name": "경주쪽샘유적발굴관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "downtown",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.8399541038,
+      "longitude": 129.2143085971,
+      "content_id": "3036287",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
       }
     },
     {
@@ -3637,10 +4471,10 @@
       }
     },
     {
-      "id": "gyeongju-tour-2774279",
-      "name": "분황사 청보리밭",
+      "id": "gyeongju-tour-1257271",
+      "name": "경주예술의전당",
       "activity_type": [
-        "자연·트레킹"
+        "문화·역사"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -3669,15 +4503,15 @@
       "mobility": [
         "walkable"
       ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.8404215712,
-      "longitude": 129.2333940779,
-      "content_id": "2774279",
+      "summary": "문화·역사.",
+      "latitude": 35.8616689641,
+      "longitude": 129.2057745204,
+      "content_id": "1257271",
       "open_hours": null,
       "closed_days": null,
-      "setting": "outdoor",
+      "setting": "indoor",
       "is_active": false,
-      "mvp_tier": "alternate",
+      "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
@@ -3687,104 +4521,8 @@
       }
     },
     {
-      "id": "gyeongju-tour-2752134",
-      "name": "솔거미술관",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "bomun",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.8322527041,
-      "longitude": 129.2888670876,
-      "content_id": "2752134",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "indoor",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-2997651",
-      "name": "천마의 궁전",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "bomun",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.832,
-      "longitude": 129.2916,
-      "content_id": "2997651",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "indoor",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-3486762",
-      "name": "오아르미술관",
+      "id": "gyeongju-tour-128116",
+      "name": "경주 계림",
       "activity_type": [
         "문화·역사"
       ],
@@ -3816,12 +4554,12 @@
         "walkable"
       ],
       "summary": "문화·역사.",
-      "latitude": 35.840548251964755,
-      "longitude": 129.20763579635073,
-      "content_id": "3486762",
+      "latitude": 35.8326027781,
+      "longitude": 129.2189678803,
+      "content_id": "128116",
       "open_hours": null,
       "closed_days": null,
-      "setting": "indoor",
+      "setting": "mixed",
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
@@ -3831,10 +4569,10 @@
       }
     },
     {
-      "id": "gyeongju-tour-3569951",
-      "name": "지경리해변(경주)",
+      "id": "gyeongju-tour-128634",
+      "name": "경주 배동 삼릉",
       "activity_type": [
-        "자연·트레킹"
+        "문화·역사"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -3851,10 +4589,10 @@
         "family"
       ],
       "time_fit": [
-        "afternoon",
-        "evening"
+        "morning",
+        "afternoon"
       ],
-      "area": "donghae",
+      "area": "downtown",
       "duration_hours": 2,
       "priority": 8,
       "pace": [
@@ -3863,21 +4601,19 @@
       "mobility": [
         "walkable"
       ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.65275438406264,
-      "longitude": 129.4498301366172,
-      "content_id": "3569951",
+      "summary": "문화·역사.",
+      "latitude": 35.7974,
+      "longitude": 129.2089,
+      "content_id": "128634",
       "open_hours": null,
       "closed_days": null,
-      "setting": "outdoor",
+      "setting": "mixed",
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
       "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
+        "afternoon": 8
       }
     },
     {
@@ -3917,6 +4653,54 @@
       "latitude": 35.798022,
       "longitude": 129.240565,
       "content_id": "128636",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
+      }
+    },
+    {
+      "id": "gyeongju-tour-128651",
+      "name": "경주 이견대",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "donghae",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.74417112,
+      "longitude": 129.4836956201,
+      "content_id": "128651",
       "open_hours": null,
       "closed_days": null,
       "setting": "mixed",
@@ -4169,102 +4953,6 @@
       }
     },
     {
-      "id": "gyeongju-tour-1621809",
-      "name": "경주 신무왕릉",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "bomun",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.8125,
-      "longitude": 129.2597,
-      "content_id": "1621809",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "mixed",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-1621842",
-      "name": "경주 효소왕릉",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "bulguksa",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.7869,
-      "longitude": 129.2797,
-      "content_id": "1621842",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "mixed",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
       "id": "gyeongju-tour-231927",
       "name": "경주석장동암각화",
       "activity_type": [
@@ -4301,54 +4989,6 @@
       "latitude": 35.8611101563,
       "longitude": 129.2006243362,
       "content_id": "231927",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "mixed",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-250267",
-      "name": "경주 동방동 와요지",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "bomun",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.8098,
-      "longitude": 129.2588,
-      "content_id": "250267",
       "open_hours": null,
       "closed_days": null,
       "setting": "mixed",
@@ -4793,258 +5433,10 @@
       }
     },
     {
-      "id": "gyeongju-tour-128677",
-      "name": "감포항",
+      "id": "gyeongju-tour-2774279",
+      "name": "분황사 청보리밭",
       "activity_type": [
         "자연·트레킹"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "donghae",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.8042149598,
-      "longitude": 129.5046035642,
-      "content_id": "128677",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-2015553",
-      "name": "보문정(경주)",
-      "activity_type": [
-        "자연·트레킹"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "bomun",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.8412808731,
-      "longitude": 129.2892499205,
-      "content_id": "2015553",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-2756619",
-      "name": "파도소리길",
-      "activity_type": [
-        "자연·트레킹"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "donghae",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.6899,
-      "longitude": 129.4749,
-      "content_id": "2756619",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-2756667",
-      "name": "전촌항",
-      "activity_type": [
-        "자연·트레킹"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "donghae",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.7915268457,
-      "longitude": 129.4951598367,
-      "content_id": "2756667",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-2756704",
-      "name": "또봇정크아트뮤지엄",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "bomun",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.8318,
-      "longitude": 129.2903,
-      "content_id": "2756704",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "indoor",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-2756706",
-      "name": "흥무공원",
-      "activity_type": [
-        "휴양·힐링"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -5073,10 +5465,10 @@
       "mobility": [
         "walkable"
       ],
-      "summary": "휴양·힐링.",
-      "latitude": 35.8456,
-      "longitude": 129.1952,
-      "content_id": "2756706",
+      "summary": "자연·트레킹.",
+      "latitude": 35.8404215712,
+      "longitude": 129.2333940779,
+      "content_id": "2774279",
       "open_hours": null,
       "closed_days": null,
       "setting": "outdoor",
@@ -5088,152 +5480,6 @@
         "morning": -4,
         "afternoon": 8,
         "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-2756836",
-      "name": "코라드 청정누리 공원 코라디움",
-      "activity_type": [
-        "휴양·힐링"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "donghae",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "휴양·힐링.",
-      "latitude": 35.7327307738,
-      "longitude": 129.4819544484,
-      "content_id": "2756836",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-2756910",
-      "name": "추억의 달동네",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "bulguksa",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.803536052327175,
-      "longitude": 129.31204462744068,
-      "content_id": "2756910",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "indoor",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-2756965",
-      "name": "키덜트뮤지엄",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "bomun",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.8526041253,
-      "longitude": 129.2681460184,
-      "content_id": "2756965",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "indoor",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
       }
     },
     {
@@ -5287,54 +5533,6 @@
       }
     },
     {
-      "id": "gyeongju-tour-2997641",
-      "name": "살롱헤리티지",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "bomun",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.833,
-      "longitude": 129.2923,
-      "content_id": "2997641",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "indoor",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
       "id": "gyeongju-tour-3006865",
       "name": "송대말등대 빛 체험전시관",
       "activity_type": [
@@ -5383,256 +5581,10 @@
       }
     },
     {
-      "id": "gyeongju-tour-3006866",
-      "name": "물너울공원",
-      "activity_type": [
-        "휴양·힐링"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "bomun",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "휴양·힐링.",
-      "latitude": 35.8520411289,
-      "longitude": 129.2658497341,
-      "content_id": "3006866",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-3032708",
-      "name": "동리목월문학관",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "bulguksa",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.7858250764,
-      "longitude": 129.3335608117,
-      "content_id": "3032708",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "indoor",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-3036159",
-      "name": "플레이스 씨",
-      "activity_type": [
-        "문화·역사"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "downtown",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "문화·역사.",
-      "latitude": 35.82626,
-      "longitude": 129.206683,
-      "content_id": "3036159",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "indoor",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "afternoon": 8
-      }
-    },
-    {
-      "id": "gyeongju-tour-3559531",
-      "name": "읍천항",
+      "id": "gyeongju-tour-3336522",
+      "name": "통일전 은행나무길",
       "activity_type": [
         "자연·트레킹"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "donghae",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.6914,
-      "longitude": 129.4757,
-      "content_id": "3559531",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-4163559",
-      "name": "하서항",
-      "activity_type": [
-        "자연·트레킹"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "donghae",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "자연·트레킹.",
-      "latitude": 35.6793654373,
-      "longitude": 129.4689902376,
-      "content_id": "4163559",
-      "open_hours": null,
-      "closed_days": null,
-      "setting": "outdoor",
-      "is_active": false,
-      "mvp_tier": "alternate",
-      "season_months": [],
-      "theme_tags": [],
-      "slot_bias": {
-        "morning": -4,
-        "afternoon": 8,
-        "evening": 9
-      }
-    },
-    {
-      "id": "gyeongju-tour-1257271",
-      "name": "경주예술의전당",
-      "activity_type": [
-        "문화·역사"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -5661,13 +5613,13 @@
       "mobility": [
         "walkable"
       ],
-      "summary": "문화·역사.",
-      "latitude": 35.8616689641,
-      "longitude": 129.2057745204,
-      "content_id": "1257271",
+      "summary": "자연·트레킹.",
+      "latitude": 35.7981980832,
+      "longitude": 129.2422734978,
+      "content_id": "3336522",
       "open_hours": null,
       "closed_days": null,
-      "setting": "indoor",
+      "setting": "outdoor",
       "is_active": false,
       "mvp_tier": "alternate",
       "season_months": [],
@@ -6470,6 +6422,54 @@
         "morning": -4,
         "afternoon": 8,
         "evening": 9
+      }
+    },
+    {
+      "id": "gyeongju-tour-2762755",
+      "name": "삼불사",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "downtown",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "문화·역사.",
+      "latitude": 35.8019923624,
+      "longitude": 129.2107584221,
+      "content_id": "2762755",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "afternoon": 8
       }
     },
     {

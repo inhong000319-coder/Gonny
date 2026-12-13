@@ -1,14 +1,19 @@
 """Gonny 경주 확장 K4a 테스트(2026.12.12) - 요구사항 1.
 
+K4b(2026.12.12)가 CITY_CONFIGS["gyeongju"]의 메인 구성 손질(theme_main_
+caps·theme_cap_exempt_names·landmark_score_bonus_names/_points)을 전부
+제거했다 - 측정 근거 없이 "메인 목록이 어색해 보인다"는 판단으로 넣은
+값들이었기 때문(K4b 요구사항 1). 아래 TestGyeongjuK4aConfig는 K4a 시점
+값을 더는 단언할 수 없어, "K4b가 제거해 기본값으로 돌아갔다"로 갱신했다
+(파일·테스트 함수 자체는 지우지 않는다).
+
 커버리지:
   1. CityConfig.theme_cap_exempt_names(도시 공통 메커니즘, 기본 비어
      있음) - 이름이 목록에 있으면 theme_main_caps 경쟁에서 완전히
-     빠진다(상한을 쓰지도 채우지도 않음).
-  2. CITY_CONFIGS["gyeongju"]의 K4a 추가/변경값(name_exclusion_patterns
-     2개 추가, theme_main_caps에 small_park 신규 + gallery_museum 2로
-     조정, theme_cap_exempt_names, landmark_score_bonus_names에
-     황성공원 추가).
-  3. 서울·부산·제주 theme_cap_exempt_names가 비어 있음(K4a로 영향 없음).
+     빠진다(상한을 쓰지도 채우지도 않음). 이 메커니즘 자체는 K4b에서도
+     지우지 않았다(CityConfig 필드 정의만 남기고 경주에서만 안 씀).
+  2. CITY_CONFIGS["gyeongju"]가 K4b 이후 이 값들을 기본값으로 갖는지.
+  3. 서울·부산·제주 theme_cap_exempt_names가 비어 있음(K4a·K4b로 영향 없음).
 
 네트워크·실제 .env·DB 접속 없음(요구사항 10과 동일한 제약).
 """
@@ -91,41 +96,31 @@ class TestThemeCapExemptNames:
 
 
 class TestGyeongjuK4aConfig:
-    def test_name_exclusion_patterns_includes_k4a_additions(self):
-        cfg = city_config.CITY_CONFIGS["gyeongju"]
-        assert "축구공원" in cfg.name_exclusion_patterns
-        assert "산림환경연구원" in cfg.name_exclusion_patterns
+    """K4a가 추가했던 값들은 K4b가 전부 제거했다(요구사항 1) - 이름 제외
+    패턴 3개는 공통 EXCLUDE_NAME_PATTERNS로 옮겨져 이제 경주 설정
+    자체에는 없다(test_gyeongju_k4b.py가 공통 쪽에서 검증)."""
 
-    def test_name_exclusion_excludes_soccer_park_and_research_institute(self):
+    def test_name_exclusion_patterns_now_empty_after_k4b(self):
         cfg = city_config.CITY_CONFIGS["gyeongju"]
-        candidates = [
-            make_candidate(contentid="1", title="경주축구공원"),
-            make_candidate(contentid="2", title="경상북도 산림환경연구원"),
-        ]
-        result = rules.apply_city_specific_exclusions(candidates, cfg)
-        reasons = {c["contentid"]: c["exclusion_reason"] for c in result.excluded}
-        assert reasons["1"] == "name_exclusion:축구공원"
-        assert reasons["2"] == "name_exclusion:산림환경연구원"
-        assert result.survivors == []
+        assert cfg.name_exclusion_patterns == ()
 
-    def test_small_park_theme_cap(self):
+    def test_theme_main_caps_now_empty_after_k4b(self):
         cfg = city_config.CITY_CONFIGS["gyeongju"]
-        small_park = next(t for t in cfg.theme_main_caps if t.theme == "small_park")
-        assert small_park.cap == 3
-        assert small_park.classification_codes == ("VE03",)
+        assert cfg.theme_main_caps == ()
 
-    def test_gallery_museum_cap_lowered_to_two(self):
+    def test_theme_cap_exempt_names_now_empty_after_k4b(self):
         cfg = city_config.CITY_CONFIGS["gyeongju"]
-        gallery_museum = next(t for t in cfg.theme_main_caps if t.theme == "gallery_museum")
-        assert gallery_museum.cap == 2
+        assert cfg.theme_cap_exempt_names == ()
 
-    def test_theme_cap_exempt_names(self):
+    def test_landmark_score_bonus_names_now_empty_after_k4b(self):
         cfg = city_config.CITY_CONFIGS["gyeongju"]
-        assert cfg.theme_cap_exempt_names == ("황룡사역사문화관", "경주쪽샘유적발굴관")
+        assert cfg.landmark_score_bonus_names == ()
+        assert cfg.landmark_score_bonus_points == 4  # 기본값으로 복귀
 
-    def test_landmark_score_bonus_includes_hwangseong_park(self):
+    def test_landmark_checklist_kept_as_report_only(self):
+        """landmark_checklist(보고용)는 K4b 요구사항에 없어 그대로 뒀다."""
         cfg = city_config.CITY_CONFIGS["gyeongju"]
-        assert "황성공원" in cfg.landmark_score_bonus_names
+        assert len(cfg.landmark_checklist) == 20
 
 
 # --- 3. 서울·부산·제주 영향 없음 ---------------------------------------------

@@ -9,7 +9,5 @@
   "bomun-lake": {"content_id": "126134"},
   "gyeongju-world": {"content_id": "126228"},
   "gyeongju-museum": {"content_id": "129778"},
-  "gyeongju-gyochon": {"content_id": "128676", "note": "확인 필요 - 원자료 이름이 \"경주 교촌마을\"로, 카탈로그 이름(교촌한옥마을)과 다르게 표기돼 있어 추정 매칭"},
-  "gyodong-ssambap": {"content_id": null, "note": "원자료에 없음"},
-  "gyeongju-expo-grand-park": {"content_id": null, "note": "원자료에 없음"}
+  "gyeongju-gyochon": {"content_id": "128676", "note": "확인 필요 - 원자료 이름이 \"경주 교촌마을\"로, 카탈로그 이름(교촌한옥마을)과 다르게 표기돼 있어 추정 매칭"}
 }

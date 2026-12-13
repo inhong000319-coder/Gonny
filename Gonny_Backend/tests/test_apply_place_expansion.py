@@ -1126,6 +1126,26 @@ def test_remove_places_from_text_removing_all_items_leaves_valid_empty_array():
     assert json.loads(result)["places"] == []
 
 
+def test_remove_places_from_text_works_on_active_places_too():
+    """remove_places_from_text 자체는 is_active를 전혀 보지 않는다(함수
+    수준에서는 활성 장소도 그냥 지운다) - run_remove_inactive의
+    "대상 중 하나라도 is_active=true면 중단" 검사는 이 함수를 감싸는
+    상위 오케스트레이션의 책임이다. 경주 K5a(2026.12.13 요구사항 3)가
+    활성 상태인 좌표 없는 기존 장소 2곳을 지울 때 run_remove_inactive가
+    아니라 이 함수를 직접 쓴 이유가 바로 이것이다."""
+    places = [
+        {"id": "a", "name": "A", "is_active": True},
+        {"id": "b", "name": "B", "is_active": True},
+        {"id": "c", "name": "C", "is_active": False},
+    ]
+    text = json.dumps({"places": places}, ensure_ascii=False, indent=2)
+    result = remove_places_from_text(text, {"b"})
+    remaining = json.loads(result)["places"]
+    assert [p["id"] for p in remaining] == ["a", "c"]
+    assert remaining[0] == places[0]
+    assert remaining[1] == places[2]
+
+
 def test_remove_inactive_rejects_simultaneous_use_with_other_modes():
     with pytest.raises(SystemExit):
         parse_args(

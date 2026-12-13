@@ -217,7 +217,6 @@ PLACE_NAME_KO = {
     "chiang-mai-celadon-workshop": "치앙마이 셀라돈 워크숍",
     "skyline-luge-busan": "스카이라인 루지 부산",
     "haslla-art-world": "하슬라아트월드",
-    "gyeongju-expo-grand-park": "경주엑스포대공원",
     "mahanakhon-skywalk": "마하나콘 스카이워크",
     "night-safari-singapore": "싱가포르 나이트 사파리",
 }

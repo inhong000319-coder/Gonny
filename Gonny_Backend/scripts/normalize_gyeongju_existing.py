@@ -1,14 +1,17 @@
 """경주 기존 카탈로그(app/data/destinations/gyeongju.json) 정리 스크립트
 (Gonny 경주 확장 K2b 요구사항 4, 2026.12.11).
 
-경주 13곳의 area 필드를 K2a에서 정한 slug로 바꾸고(시내권→downtown,
-불국사권→bulguksa, 보문관광단지·bomun→bomun), scripts/data/gyeongju_
-existing_matches.json에 content_id가 있는 11곳에는 수집 원자료
+경주 13곳(K5a, 2026.12.13 - 좌표 없는 2곳(gyodong-ssambap,
+gyeongju-expo-grand-park)을 삭제해 지금은 11곳)의 area 필드를 K2a에서
+정한 slug로 바꾸고(시내권→downtown, 불국사권→bulguksa,
+보문관광단지·bomun→bomun), scripts/data/gyeongju_existing_matches.json에
+content_id가 있는 곳(지금은 11곳 전부)에는 수집 원자료
 (local_only/reports/place_candidates_gyeongju_raw.json)의 latitude·
 longitude·content_id를 그대로 채운다(이름이 아니라 매핑 파일의 content_id로
-원자료를 찾는다 - 이름 매칭으로 좌표를 추정하지 않는다). 매핑이 null인 2곳
-(gyodong-ssambap, gyeongju-expo-grand-park)은 area만 바꾸고 좌표·content_id는
-넣지 않는다.
+원자료를 찾는다 - 이름 매칭으로 좌표를 추정하지 않는다). 매핑이 null인
+경우는 area만 바꾸고 좌표·content_id는 넣지 않는다(K5a 삭제 전에는
+gyodong-ssambap·gyeongju-expo-grand-park 2곳이 이 경우였다 - 지금은
+매핑 파일에서도 함께 지워져 해당 없음).
 
 기본은 --dry-run(파일에 쓰지 않고 보고서만 출력)이고 --apply를 줘야 실제로
 쓴다. 두 번 --apply해도(멱등) 두 번째 실행에서는 변경이 없다. area·좌표·
@@ -100,8 +103,8 @@ def build_updates(
 
         if place_id not in matches:
             raise NormalizeError(
-                f"매핑 파일에 '{place_id}'가 없습니다(scripts/data/gyeongju_existing_matches.json "
-                "전체를 13곳 모두 다루도록 갱신해야 합니다)."
+                f"매핑 파일에 '{place_id}'가 없습니다(scripts/data/gyeongju_existing_matches.json이 "
+                "입력으로 준 카탈로그 장소를 전부 다루도록 갱신해야 합니다)."
             )
         match = matches[place_id]
         content_id = match.get("content_id")

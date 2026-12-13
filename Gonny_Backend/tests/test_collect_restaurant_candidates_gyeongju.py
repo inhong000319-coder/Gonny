@@ -316,6 +316,62 @@ def test_collect_restaurant_candidates_full_mode_selects_candidate(monkeypatch, 
     assert cache_path.exists()
 
 
+def test_collect_restaurant_candidates_full_mode_ignores_main_places_without_coordinates(monkeypatch, tmp_path) -> None:
+    """실제 경주 카탈로그의 기존 13곳 중 2곳(교동 쌈밥 골목, Gyeongju Expo
+    Grand Park)은 좌표가 전혀 없다(K2b 당시 이미 알려진 한계) - load_main_places()는
+    이 둘도 "메인 장소"로 포함하므로(mvp_tier 필드 자체가 없음), 그대로
+    select_candidates_for_area에 넘기면 main_place["latitude"]에서
+    KeyError가 난다(실제로 사용자가 collect_restaurant_candidates_gyeongju.py를
+    실행해서 재현한 문제). 좌표 없는 메인 장소가 섞여 있어도 죽지 않고,
+    좌표 있는 다른 메인 장소 기준으로 정상 선정돼야 한다."""
+    no_sleep(monkeypatch)
+    monkeypatch.setattr(crcg, "DETAIL_CACHE_PATH", tmp_path / "cache.json")
+    monkeypatch.setattr(crcg, "load_gyeongju_existing_restaurants", lambda: [])
+    no_coords_main_place = {
+        "id": "no-coords-1",
+        "name": "교동 쌈밥 골목",
+        "area": "downtown",
+        "activity_type": ["문화·역사"],
+        # 실제 카탈로그와 동일하게 latitude/longitude/mvp_tier 키 자체가 없다
+        # (None 값이 아니라 키 부재 - dict.get()이 아니라 ["..."]로 접근하면
+        # KeyError가 난다).
+    }
+    monkeypatch.setattr(
+        crcg,
+        "load_main_places",
+        lambda: [
+            main_place(id="main-1", area="downtown", latitude=35.8335, longitude=129.2187),
+            no_coords_main_place,
+        ],
+    )
+
+    raw_items = [
+        {
+            "contentid": "500003",
+            "title": "새 식당",
+            "addr1": "경상북도 경주시",
+            "addr2": "",
+            "mapx": "129.2187",
+            "mapy": "35.8335",
+            "lDongSignguCd": "130",
+            "lclsSystm1": "FD",
+            "lclsSystm2": "FD01",
+            "lclsSystm3": "FD010100",
+        }
+    ]
+    client = FakeTourApiClient(
+        pages=[(raw_items, 1, "ok"), (raw_items, 1, "ok")],
+        detail_intro_by_id={"500003": ({"firstmenu": "한정식"}, "ok")},
+    )
+
+    result = crcg.collect_restaurant_candidates(client, list_only=False)
+
+    assert result["summary"]["selected_candidate_count"] == 1
+    assert result["selection_records"][0]["content_id"] == "500003"
+    # area_targets는 좌표 없는 메인 장소도 그대로 센다(area 집계는 영향 없음).
+    assert result["area_targets"]["downtown"]["activity_place_count"] == 2
+
+
 def test_collect_restaurant_candidates_full_mode_excludes_chain_name_before_selection(monkeypatch, tmp_path) -> None:
     no_sleep(monkeypatch)
     monkeypatch.setattr(crcg, "DETAIL_CACHE_PATH", tmp_path / "cache.json")

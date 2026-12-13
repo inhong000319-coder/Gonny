@@ -407,10 +407,15 @@ def collect_restaurant_candidates(client: TourApiClient, *, list_only: bool = Fa
         for c in area_candidates:
             c["_area"] = area
 
+    # select_candidates_for_area는 메인 장소 좌표로 3km 이내 후보를 찾는다
+    # (라운드로빈 단계) - 기존 13곳 중 좌표가 전혀 없는 2곳(교동 쌈밥 골목,
+    # Gyeongju Expo Grand Park - K2b에서 이미 알려진 한계)은 area 집계
+    # (compute_area_targets)에는 그대로 들어가지만, 좌표가 없어 거리를 잴 수
+    # 없으므로 이 라운드로빈 대상에서는 제외한다.
     main_places_by_area: dict[str, list[dict]] = {area: [] for area in area_slugs()}
     for place in main_places:
         area = place.get("area")
-        if area in main_places_by_area:
+        if area in main_places_by_area and place.get("latitude") is not None and place.get("longitude") is not None:
             main_places_by_area[area].append(place)
 
     cache = load_detail_cache(DETAIL_CACHE_PATH)

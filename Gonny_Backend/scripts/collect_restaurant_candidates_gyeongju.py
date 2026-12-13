@@ -112,9 +112,12 @@ def load_gyeongju_existing_restaurants() -> list[dict]:
 
 
 def load_main_places() -> list[dict]:
-    """"메인 장소" = 기존 13곳 + 신규 메인 60곳(mvp_tier가 "alternate"가
-    아닌 활동 장소 전부) - is_active와 무관하다(신규 메인은 아직
-    is_active=false). 식당(activity_type에 "미식")은 제외한다."""
+    """"메인 장소" = 카탈로그 전체에서 mvp_tier가 "alternate"가 아닌 활동
+    장소 전부(기존 13곳 + 신규 메인) - is_active와 무관하다(신규 메인은
+    아직 is_active=false). 식당(activity_type에 "미식")은 제외한다.
+    load_existing_places(CITY)가 매번 카탈로그 파일을 새로 읽으므로, 신규
+    메인 배치가 바뀌어도(경주 K4b, 2026.12.12 - 60곳에서 78곳으로 교체)
+    이 함수는 코드 수정 없이 그 시점의 카탈로그를 그대로 반영한다."""
     places = load_existing_places(CITY)
     return [
         p for p in places

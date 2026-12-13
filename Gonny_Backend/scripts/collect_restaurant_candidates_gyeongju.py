@@ -25,13 +25,16 @@ collect_restaurant_candidates_jeju.py의 이름 기반 자동 품질 필터(체�
 - 두 스크립트 모두 한 글자도 바꾸지 않았다. 구역별 목표 수 계산·라운드
 로빈 커버리지·조회순 채움은 경주 전용이라 이 파일에 새로 둔다.
 
-자동 필터(제주와 동일): 대표 메뉴(firstmenu) 없음 제외, 체인·브랜드점
-이름 제외, 폐업 의심 이름 제외, 카페·베이커리·펍류 이름 제외, 좌표 없음
-제외. 평점은 수집하지 않는다(2026.12.10 결정, 제주와 동일).
+자동 필터: 대표 메뉴(firstmenu) 없음 제외, 카페 분류(lcls_systm2=="FD05")
+제외(부산·제주 도구에 이미 있는 공통 규칙 - 경주 K5a, 2026.12.13 요구사항
+1에서 뺀 걸 뒤늦게 추가했다), 체인·브랜드점 이름 제외, 폐업 의심 이름
+제외, 카페·베이커리·펍류 이름 제외(제주와 동일), 좌표 없음 제외. 평점은
+수집하지 않는다(2026.12.10 결정, 제주와 동일).
 
 네트워크 호출 없이 테스트 가능(FakeTourApiClient로 모든 네트워크 경계를
-대체). 이 스크립트 자체는 실제로 실행하지 않았다(이번 작업 범위는 코드·
-테스트까지 - 실행은 사용자가 로컬에서 한다).
+대체). 이번 K5a 작업 자체는 실제로 실행하지 않았다(코드·테스트까지만 -
+실행은 사용자가 로컬에서 한다, K4a 이후 실제 1차 실행에서 카페 분류 필터
+누락과 좌표 없는 메인 장소 2곳의 KeyError가 드러났다).
 
 Usage:
     python scripts/collect_restaurant_candidates_gyeongju.py --help
@@ -73,6 +76,7 @@ from collect_place_candidates import (  # noqa: E402
     save_detail_cache,
 )
 from collect_restaurant_candidates_busan import (  # noqa: E402
+    CAFE_LCLS_SYSTM2,
     RESTAURANT_CONTENT_TYPE_ID,
     _build_selection,
     fetch_restaurant_detail,
@@ -155,6 +159,20 @@ def assign_candidates_to_areas(candidates: list[dict]) -> dict[str, list[dict]]:
         area = nearest_area_slug(candidate["latitude"], candidate["longitude"])
         by_area[area].append(candidate)
     return by_area
+
+
+def apply_cafe_classification_filter(candidates: list[dict]) -> tuple[list[dict], list[dict]]:
+    """카페 분류(lcls_systm2 == CAFE_LCLS_SYSTM2, "FD05")인 후보를 선정 전에
+    제외한다 - 부산·제주 식당 도구에 이미 있는 공통 규칙인데 K4a에서 경주
+    도구를 만들 때 빠졌다(경주 K5a, 2026.12.13 요구사항 1). 부산 도구의
+    CAFE_LCLS_SYSTM2를 그대로 재사용한다(부산·제주 도구 자체는 수정하지
+    않는다). lcls_systm2는 목록 조회(areaBasedList2) 응답의 lclsSystm2를
+    normalize_raw_item이 그대로 복사한 값이라 상세 조회 없이 걸러진다.
+    이름 키워드 필터(cafe_bar_type_name)보다 먼저 적용해 같은 후보가 두
+    사유로 동시에 집계되지 않게 한다."""
+    survivors = [c for c in candidates if c.get("lcls_systm2") != CAFE_LCLS_SYSTM2]
+    excluded = [c for c in candidates if c.get("lcls_systm2") == CAFE_LCLS_SYSTM2]
+    return survivors, excluded
 
 
 def _check_firstmenu(
@@ -306,7 +324,7 @@ def build_markdown_report(result: dict) -> str:
         lines.append(f"- 좌표 제외: {result.get('coordinate_excluded_count')}건")
         lines.append(f"- 기존 식당 중복 제외: {result.get('existing_restaurant_duplicate_count')}건")
         lines.append(f"- 신규 후보: {result.get('new_candidate_count')}건")
-        lines.append(f"- 자동 품질 필터(이름 기반): {result.get('quality_filter_counts')}")
+        lines.append(f"- 자동 품질 필터(이름·분류 기반): {result.get('quality_filter_counts')}")
         return "\n".join(lines) + "\n"
 
     summary = result["summary"]
@@ -381,7 +399,9 @@ def collect_restaurant_candidates(client: TourApiClient, *, list_only: bool = Fa
         item["exclude_reason"] = item.get("exclude_reason") or "좌표 없음 또는 경주 범위 밖"
 
     new_candidates, existing_duplicates = _partition_existing_restaurant_duplicates(kept, existing_restaurants)
-    quality_survivors, quality_excluded = apply_quality_name_filters(new_candidates)
+    non_cafe_candidates, cafe_classification_excluded = apply_cafe_classification_filter(new_candidates)
+    quality_survivors, quality_excluded = apply_quality_name_filters(non_cafe_candidates)
+    quality_excluded["cafe_classification"] = cafe_classification_excluded
 
     stage1_api_call_count = call_counter[0]
 
@@ -534,10 +554,10 @@ def main(argv: list[str] | None = None) -> None:
         print(f"좌표 제외: {result.get('coordinate_excluded_count')}건")
         print(f"기존 식당 중복 제외: {result.get('existing_restaurant_duplicate_count')}건")
         print(f"신규 후보: {result.get('new_candidate_count')}건")
-        print(f"자동 품질 필터(이름 기반): {result.get('quality_filter_counts')}")
+        print(f"자동 품질 필터(이름·분류 기반): {result.get('quality_filter_counts')}")
     else:
         summary = result["summary"]
-        print(f"\n자동 품질 필터(이름 기반): {result['quality_filter_counts']}")
+        print(f"\n자동 품질 필터(이름·분류 기반): {result['quality_filter_counts']}")
         print(f"no_firstmenu 제외: {summary['no_firstmenu_excluded_count']}건")
         print(f"최종 선정: {summary['selected_candidate_count']}건 (구역별 {summary['selected_by_area']})")
         print(

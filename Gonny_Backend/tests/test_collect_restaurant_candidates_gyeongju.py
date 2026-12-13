@@ -109,6 +109,24 @@ def test_load_gyeongju_existing_restaurants_filters_by_activity_type(monkeypatch
     assert [p["id"] for p in result] == ["restaurant-1"]
 
 
+# --- apply_cafe_classification_filter (경주 K5a, 2026.12.13 요구사항 1) ---
+
+
+def test_apply_cafe_classification_filter_excludes_fd05_only() -> None:
+    fd05 = new_candidate(contentid="1", lcls_systm2="FD05")
+    fd01 = new_candidate(contentid="2", lcls_systm2="FD01")
+    no_code = new_candidate(contentid="3", lcls_systm2=None)
+
+    survivors, excluded = crcg.apply_cafe_classification_filter([fd05, fd01, no_code])
+
+    assert [c["contentid"] for c in survivors] == ["2", "3"]
+    assert [c["contentid"] for c in excluded] == ["1"]
+
+
+def test_apply_cafe_classification_filter_uses_busan_constant() -> None:
+    assert crcg.CAFE_LCLS_SYSTM2 == "FD05"
+
+
 # --- nearest_area_slug / compute_area_targets / assign_candidates_to_areas
 
 
@@ -317,12 +335,14 @@ def test_collect_restaurant_candidates_full_mode_selects_candidate(monkeypatch, 
 
 
 def test_collect_restaurant_candidates_full_mode_ignores_main_places_without_coordinates(monkeypatch, tmp_path) -> None:
-    """실제 경주 카탈로그의 기존 13곳 중 2곳(교동 쌈밥 골목, Gyeongju Expo
-    Grand Park)은 좌표가 전혀 없다(K2b 당시 이미 알려진 한계) - load_main_places()는
-    이 둘도 "메인 장소"로 포함하므로(mvp_tier 필드 자체가 없음), 그대로
+    """경주 기존 13곳 중 2곳(교동 쌈밥 골목, Gyeongju Expo Grand Park)은
+    좌표가 전혀 없었다(K2b 당시 이미 알려진 한계) - load_main_places()는
+    이 둘도 "메인 장소"로 포함했으므로(mvp_tier 필드 자체가 없음), 그대로
     select_candidates_for_area에 넘기면 main_place["latitude"]에서
-    KeyError가 난다(실제로 사용자가 collect_restaurant_candidates_gyeongju.py를
-    실행해서 재현한 문제). 좌표 없는 메인 장소가 섞여 있어도 죽지 않고,
+    KeyError가 났다(실제로 사용자가 collect_restaurant_candidates_gyeongju.py를
+    실행해서 재현한 문제). 이 두 곳은 K5a(2026.12.13)에서 카탈로그에서
+    삭제됐지만, 좌표 없는 메인 장소가 또 생겨도 이 회귀가 재발하지 않게
+    테스트는 그대로 둔다 - 좌표 없는 메인 장소가 섞여 있어도 죽지 않고,
     좌표 있는 다른 메인 장소 기준으로 정상 선정돼야 한다."""
     no_sleep(monkeypatch)
     monkeypatch.setattr(crcg, "DETAIL_CACHE_PATH", tmp_path / "cache.json")
@@ -370,6 +390,68 @@ def test_collect_restaurant_candidates_full_mode_ignores_main_places_without_coo
     assert result["selection_records"][0]["content_id"] == "500003"
     # area_targets는 좌표 없는 메인 장소도 그대로 센다(area 집계는 영향 없음).
     assert result["area_targets"]["downtown"]["activity_place_count"] == 2
+
+
+def test_collect_restaurant_candidates_full_mode_excludes_fd05_before_selection(monkeypatch, tmp_path) -> None:
+    """경주 K5a(2026.12.13 요구사항 1) - 사용자가 실제로 실행한 결과에서
+    대표 메뉴가 음료·디저트류인데 이름에 카페 키워드가 없어
+    cafe_bar_type_name 필터를 통과한 카페(FD05)가 선정에 섞여 들어갔다
+    (No Words, 인터폴 등 13곳 실측 확인). lclsSystm2는 목록 조회 응답에
+    이미 있어 상세 조회 전에 걸러져야 한다(상세 조회 호출이 없어야 함)."""
+    no_sleep(monkeypatch)
+    monkeypatch.setattr(crcg, "DETAIL_CACHE_PATH", tmp_path / "cache.json")
+    monkeypatch.setattr(crcg, "load_gyeongju_existing_restaurants", lambda: [])
+    monkeypatch.setattr(
+        crcg, "load_main_places", lambda: [main_place(id="main-1", area="downtown", latitude=35.8335, longitude=129.2187)],
+    )
+    raw_items = [
+        {
+            "contentid": "500010",
+            "title": "이름에 카페 키워드가 없는 카페",  # 이름 필터는 못 잡는다
+            "addr1": "경상북도 경주시",
+            "addr2": "",
+            "mapx": "129.2187",
+            "mapy": "35.8335",
+            "lDongSignguCd": "130",
+            "lclsSystm1": "FD",
+            "lclsSystm2": "FD05",
+            "lclsSystm3": "FD050100",
+        }
+    ]
+    client = FakeTourApiClient(pages=[(raw_items, 1, "ok"), (raw_items, 1, "ok")])
+
+    result = crcg.collect_restaurant_candidates(client, list_only=False)
+
+    assert result["quality_filter_counts"]["cafe_classification"] == 1
+    assert result["quality_filter_counts"]["cafe_bar_type_name"] == 0  # 중복 집계 없음
+    assert result["summary"]["selected_candidate_count"] == 0
+    assert client.detail_intro_calls == []  # 목록 단계에서 걸러져 상세 조회가 없다
+
+
+def test_collect_restaurant_candidates_list_only_reports_cafe_classification_count(monkeypatch) -> None:
+    no_sleep(monkeypatch)
+    monkeypatch.setattr(crcg, "load_gyeongju_existing_restaurants", lambda: [])
+    monkeypatch.setattr(crcg, "load_main_places", lambda: [main_place(id="main-1", area="downtown")])
+    raw_items = [
+        {
+            "contentid": "500011",
+            "title": "카페 없는 이름",
+            "addr1": "경상북도 경주시",
+            "addr2": "",
+            "mapx": "129.2187",
+            "mapy": "35.8335",
+            "lDongSignguCd": "130",
+            "lclsSystm1": "FD",
+            "lclsSystm2": "FD05",
+            "lclsSystm3": "FD050100",
+        }
+    ]
+    client = FakeTourApiClient(pages=[(raw_items, 1, "ok"), (raw_items, 1, "ok")])
+
+    result = crcg.collect_restaurant_candidates(client, list_only=True)
+
+    assert result["mode"] == "list-only"
+    assert result["quality_filter_counts"]["cafe_classification"] == 1
 
 
 def test_collect_restaurant_candidates_full_mode_excludes_chain_name_before_selection(monkeypatch, tmp_path) -> None:

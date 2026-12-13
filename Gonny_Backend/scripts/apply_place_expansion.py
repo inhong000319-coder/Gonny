@@ -14,7 +14,7 @@ add_busan_expansion_places.py(PR-C)의 구조를 재사용·일반화한다 - �
     오탐으로 거부할 수 있다).
   - 좌표 범위는 하드코딩 대신 scripts/place_expansion/city_config에서 읽는다.
 
-네 가지 모드:
+다섯 가지 모드:
   (기본) 추가 모드 - proposal의 mains+alternates를 is_active=false 그대로
     {city}.json places 배열 뒤에 추가한다. 기존 항목은 바이트 단위로 손대지
     않는다. time_fit은 place_expansion.time_fit_rules로 먼저 보정하고(이름
@@ -35,6 +35,13 @@ add_busan_expansion_places.py(PR-C)의 구조를 재사용·일반화한다 - �
     lcls_systm2 포함)를 주면 분류 코드를 우선으로 쓰고, 안 주면 이름
     키워드만으로 판단한다. time_fit이 바뀐 장소는 slot_bias를 비우고
     place_expansion.slot_bias로 다시 채운다(바뀌지 않은 장소는 그대로).
+  --remove-inactive - proposal의 mains+alternates에 있는 id만 카탈로그
+    places 배열에서 뺀다(경주 K4b, 2026.12.12 - 추가 모드로 들어간 비활성
+    배치를 다른 배치로 교체할 때 씀). 대상 중 하나라도 is_active=true면
+    사람이 이미 활성화한 장소일 수 있으므로 아무것도 쓰지 않고 중단한다.
+    대상이 아닌 나머지 장소는 바이트 단위로 그대로 둔다(추가 모드의 바이트
+    보존 삽입과 대칭 - remove_places_from_text). 이미 없는 id는 건너뛴다
+    (멱등). 다른 모드와 동시에 쓸 수 없다.
 
 둘 다 기본은 --dry-run(파일에 쓰지 않고 결과만 출력)이고, --apply를 줘야 실제로
 쓴다. 검증 실패·사전 검사 위반은 전부-아니면-전무: 하나라도 걸리면 아무것도
@@ -56,10 +63,17 @@ SCRIPTS_DIR = PROJECT_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+# _find_matching_bracket/_detect_item_style는 이름 앞 밑줄상 "내부용"이지만,
+# remove_places_from_text(제거 모드, 경주 K4b)가 splice_new_places_into_text와
+# 정확히 같은 방식으로 배열 항목 경계를 찾아야 바이트 보존이 대칭이 되므로
+# 그대로 가져와 재사용한다(복붙하면 나중에 괄호 짝 찾기 로직이 둘로 갈라짐).
 from add_busan_expansion_places import (  # noqa: E402
     PreflightError,
+    _detect_item_style,
+    _find_matching_bracket,
     count_activity_candidates,
     load_json_dict,
+    locate_places_array,
     normalize_name_for_dup_check,
     splice_new_places_into_text,
     summarize_by,
@@ -389,6 +403,124 @@ def run_add(args: argparse.Namespace) -> int:
     return 0
 
 
+# --- 비활성 장소 제거 모드 (경주 K4b, 2026.12.12 - 추가 모드로 들어간
+# 비활성 배치를 다른 배치로 교체할 때, 먼저 이 모드로 옛 배치를 뺀다) -------
+
+
+def _iter_top_level_item_spans(text: str, open_index: int, close_index: int) -> list[tuple[int, int]]:
+    """places 배열 안(open_index와 close_index 사이)의 최상위 객체 {...}들의
+    (여는 '{' 인덱스, 닫는 '}' 인덱스) 목록을 순서대로 돈다."""
+    spans = []
+    index = open_index + 1
+    while index < close_index:
+        if text[index] == "{":
+            end = _find_matching_bracket(text, index)
+            spans.append((index, end))
+            index = end + 1
+        else:
+            index += 1
+    return spans
+
+
+def remove_places_from_text(text: str, ids_to_remove: set[str]) -> str:
+    """기존 바이트를 재직렬화하지 않고, ids_to_remove에 해당하는 항목만
+    "places" 배열에서 빼낸다 - splice_new_places_into_text(추가)의 바이트
+    보존 삽입과 대칭이다. 남는 항목의 본문은 전혀 손대지 않고, 항목 사이
+    구분자(쉼표+공백)만 필요한 만큼 그대로 이어 붙인다.
+
+    유일한 특수 처리: 제거 대상이 배열의 "맨 끝" 항목까지 포함하면, 새로
+    마지막이 되는 항목의 뒤쪽 구분자(원래는 다음 항목으로 이어지는
+    "쉼표+공백")를 배열 전체의 원래 "닫는 괄호 앞 공백"으로 바꿔 끼운다 -
+    안 그러면 쉼표가 ']' 바로 앞에 남아 잘못된 JSON이 된다. 그 외의 경우
+    (중간 항목 제거, 맨 앞 항목 제거)는 특수 처리가 필요 없다 - 모든 항목이
+    같은 구분자 스타일을 공유하므로, 어떤 항목의 "뒤쪽 구분자"든 그대로
+    다음에 남는 항목 앞에 이어 붙이면 그 자체로 올바른 구분자가 된다."""
+    if not ids_to_remove:
+        return text
+
+    open_index, close_index = locate_places_array(text)
+    spans = _iter_top_level_item_spans(text, open_index, close_index)
+    if not spans:
+        return text
+
+    items = [(start, end, json.loads(text[start : end + 1]).get("id")) for start, end in spans]
+    n = len(items)
+    kept_indices = [i for i in range(n) if items[i][2] not in ids_to_remove]
+    if len(kept_indices) == n:
+        return text  # 대상 id가 하나도 배열에 없었음(이미 제거됨 - 멱등)
+
+    if not kept_indices:
+        newline_style, item_indent = _detect_item_style(text, open_index, close_index)
+        new_inside = newline_style + item_indent[:-2]
+        return text[: open_index + 1] + new_inside + text[close_index:]
+
+    leading_glue = text[open_index + 1 : items[0][0]]
+    trailing_glue_overall = text[items[-1][1] + 1 : close_index]
+
+    def glue_after(i: int) -> str:
+        if i == n - 1:
+            return trailing_glue_overall
+        return text[items[i][1] + 1 : items[i + 1][0]]
+
+    segments = [text[items[i][0] : items[i][1] + 1] + glue_after(i) for i in kept_indices]
+    if kept_indices[-1] != n - 1:
+        last = kept_indices[-1]
+        segments[-1] = text[items[last][0] : items[last][1] + 1] + trailing_glue_overall
+
+    new_inside = leading_glue + "".join(segments)
+    return text[: open_index + 1] + new_inside + text[close_index:]
+
+
+def run_remove_inactive(args: argparse.Namespace) -> int:
+    city = args.city
+    input_path = Path(args.input)
+    catalog_path = Path(args.catalog) if args.catalog else default_catalog_path(city)
+
+    proposal = load_proposal(input_path)
+    if proposal.get("city") and proposal["city"] != city:
+        print(f"=== proposal의 city({proposal['city']!r})가 --city({city!r})와 다릅니다 - 아무것도 쓰지 않습니다 ===")
+        return 1
+
+    target_ids = {place["id"] for place in proposal["mains"] + proposal["alternates"]}
+
+    with catalog_path.open("r", encoding="utf-8", newline="") as f:
+        catalog_text = f.read()
+    catalog = json.loads(catalog_text)
+    places = catalog.get("places", [])
+    existing_by_id = {place["id"]: place for place in places}
+
+    present_ids = sorted(pid for pid in target_ids if pid in existing_by_id)
+    already_absent = sorted(target_ids - set(present_ids))
+    active_targets = sorted(pid for pid in present_ids if existing_by_id[pid].get("is_active"))
+
+    print(f"=== {city} 비활성 장소 제거 ({'apply' if args.apply else 'dry-run'}) ===")
+    print(f"proposal 대상: {len(target_ids)}곳")
+    print(f"카탈로그에 있음: {len(present_ids)}곳")
+    print(f"이미 없음(건너뜀 - 멱등): {len(already_absent)}곳")
+
+    if active_targets:
+        print(f"\n=== is_active=true인 대상이 있습니다 - 아무것도 쓰지 않습니다 ===\n{active_targets}")
+        return 1
+
+    print(f"제거할 장소: {len(present_ids)}곳")
+    for pid in present_ids:
+        print(f"  - {pid} ({existing_by_id[pid].get('name')})")
+
+    if not args.apply:
+        print("\n(dry-run) 실제로 쓰려면 --apply를 추가하세요.")
+        return 0
+
+    if not present_ids:
+        print("\n제거할 장소가 없어 파일을 쓰지 않았습니다.")
+        return 0
+
+    new_text = remove_places_from_text(catalog_text, set(present_ids))
+    with catalog_path.open("w", encoding="utf-8", newline="") as f:
+        f.write(new_text)
+    print(f"\n{catalog_path}에서 {len(present_ids)}곳을 제거했습니다.")
+    return 0
+
+
 # --- 활성화 모드 (이번 작업에서는 실행하지 않음 - 코드·테스트만) -------------
 
 
@@ -645,10 +777,19 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="--refit-time-fit 전용 - collect_place_candidates.py류 원자료 경로(contentid별 lcls_systm2 포함). "
         "주면 분류 코드를 우선으로 쓰고, 안 주면 이름 키워드만으로 판단한다.",
     )
+    parser.add_argument(
+        "--remove-inactive",
+        action="store_true",
+        help="추가/활성화 대신 비활성 장소 제거 모드로 실행한다 - proposal의 mains+alternates에 있는 "
+        "id만 카탈로그 places 배열에서 뺀다(대상 중 하나라도 is_active=true면 중단, 다른 모드와 "
+        "함께 쓸 수 없음).",
+    )
     args = parser.parse_args(argv)
-    modes_selected = sum([bool(args.fill_slot_bias), bool(args.activate), bool(args.refit_time_fit)])
+    modes_selected = sum(
+        [bool(args.fill_slot_bias), bool(args.activate), bool(args.refit_time_fit), bool(args.remove_inactive)]
+    )
     if modes_selected > 1:
-        parser.error("--fill-slot-bias, --activate, --refit-time-fit는 동시에 하나만 쓸 수 있습니다.")
+        parser.error("--fill-slot-bias, --activate, --refit-time-fit, --remove-inactive는 동시에 하나만 쓸 수 있습니다.")
     return args
 
 
@@ -660,6 +801,8 @@ def main() -> int:
         return run_activate(args)
     if args.refit_time_fit:
         return run_refit_time_fit(args)
+    if args.remove_inactive:
+        return run_remove_inactive(args)
     return run_add(args)
 
 

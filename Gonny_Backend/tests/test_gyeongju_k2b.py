@@ -293,9 +293,25 @@ class TestGyeongjuAreaConstants:
         assert AREA_NEIGHBORS_BY_CITY["busan"] is BUSAN_AREA_NEIGHBORS
         assert AREA_NEIGHBORS_BY_CITY["jeju"] is JEJU_AREA_NEIGHBORS
 
-    def test_no_gyeongju_policy_module_registered(self):
-        """경주 전용 정책 모듈은 만들지 않는다는 제약(요구사항 5) - 등록돼
-        있지 않아야 한다."""
+    def test_gyeongju_policy_module_is_registered_but_minimal(self):
+        """K2b 시점(요구사항 5)엔 경주 전용 정책 모듈이 없었다 - 소비하는
+        곳이 없었기 때문이다. K6(2026.12.14)에서 극단 거리 감점만을 위해
+        등록됐으므로, 여기서는 "등록은 됐지만 구역 순서·이웃 보너스 같은
+        로직은 추가하지 않았다"는 그 당시 제약의 취지만 확인한다(§22
+        참고) - preferred_area_order 등 5개 훅은 extreme_distance_penalty
+        와 달리 hasattr 선택적 방식으로 바뀌어(policies/city/__init__.py),
+        정의하지 않아도 "정책 없음"과 같은 기본값으로 동작한다."""
         from app.domains.rule_planner.services.policies.city import CITY_POLICIES
 
-        assert "gyeongju" not in CITY_POLICIES
+        assert "gyeongju" in CITY_POLICIES
+        gyeongju_policy = CITY_POLICIES["gyeongju"]
+        assert hasattr(gyeongju_policy, "extreme_distance_penalty")
+        for unexpected_hook in (
+            "preferred_area_order",
+            "preferred_area_match_bonus",
+            "same_area_continuity_bonus",
+            "neighbor_area_bonus",
+            "evening_food_bonus",
+            "pick_day_area",
+        ):
+            assert not hasattr(gyeongju_policy, unexpected_hook)

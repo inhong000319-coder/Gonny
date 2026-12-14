@@ -1,7 +1,8 @@
-"""scripts/data/gyeongju_restaurant_expansion.json(collect_restaurant_
-candidates_gyeongju.py의 결과물)을 읽어 경주 카탈로그(app/data/destinations/
-gyeongju.json)에 "비활성"(is_active=false) 식당으로 추가한다(Gonny 경주
-확장 K4a, 2026.12.12, 요구사항 5).
+"""collect_restaurant_candidates_gyeongju.py의 선정 결과(--input, 기본은
+local_only/reports/gyeongju_restaurant_expansion.json - K5b 요구사항 5로
+TourAPI 수집 결과물은 더는 git에 커밋하지 않는다)를 읽어 경주 카탈로그
+(app/data/destinations/gyeongju.json)에 "비활성"(is_active=false) 식당으로
+추가한다(Gonny 경주 확장 K4a, 2026.12.12, 요구사항 5 / K5b, 2026.12.13).
 
 제주 반영 도구(add_restaurants_from_selection_jeju.py)와 같은 규칙을
 따른다: id "gyeongju-restaurant-tour-<content_id>", google_rating/
@@ -9,10 +10,16 @@ google_rating_count는 None, summary는 "{nearest_main_place} 인근, 대표
 메뉴는 {firstmenu}", dry-run 기본/--apply, 멱등(id·content_id 중복
 건너뜀), find_dedup_match 기준(300m + 이름 유사도 0.45) 중복 건너뜀,
 기존 장소 바이트 보존(add_busan_expansion_places.splice_new_places_into_
-text 재사용), area는 nearest_area(기존 area 중 하나)로 결정 - 전부
-제주 도구와 동일해서 제주 스크립트를 그대로 import해서 재사용한다
-(한 글자도 바꾸지 않았다). **유일한 차이**: 이번엔 is_active=False로
-추가한다(요구사항 - "신규 장소·식당을 활성화하지 않는다").
+text 재사용) - 전부 제주 도구와 동일해서 제주 스크립트를 그대로
+import해서 재사용한다. **차이점**: (1) is_active=False로 추가한다
+(요구사항 - "신규 장소·식당을 활성화하지 않는다"), (2) area는
+nearest_area가 아니라 선정 결과 레코드 자체의 area 필드(수집 도구가
+area_center_overrides 기준으로 이미 계산해 둔 값)를 쓴다 - nearest_area
+계산값은 참고용 불일치 보고에만 쓴다(경주 area는 area_center_overrides로
+정의되어 "가장 가까운 기존 장소의 area"와 다를 수 있기 때문, Gonny
+경주 확장 K5b, 2026.12.13), (3) find_dedup_match는 기존 카탈로그 식당뿐
+아니라 같은 배치에서 이미 추가하기로 한 항목도 비교 대상으로 삼는다
+(배치 내부에 30m 거리의 중복 항목이 실제로 발견되었다 - K5b 요구사항 1).
 
 경주만의 문제: compute_reference_fields/most_common_budget_level이
 쓸 "기존 경주 식당"이 지금 0곳이다(이번이 첫 배치) - 제주/부산 도구의
@@ -25,9 +32,10 @@ text 재사용), area는 nearest_area(기존 area 중 하나)로 결정 - 전부
 넘어간다"는 성질까지 가져서 더 낫다고 판단했다.
 
 기본은 dry-run(파일을 쓰지 않음), --apply를 줘야 실제로 쓴다. 네트워크
-호출 없음. 이번 라운드에는 실제 선정 결과 JSON이 없어(수집 도구 자체를
-실행하지 않았다) 이 스크립트도 실행하지 않았다 - 합성한 선정 JSON으로
-테스트만 했다.
+호출 없음. K5b(2026.12.13)에서 사용자가 로컬에서 수집 도구를 실제로
+돌려 얻은 선정 결과(scripts/data/gyeongju_restaurant_expansion.json,
+71건 - 이미 git에 커밋된 파일이라 이번 반영에서는 --input으로 이 경로를
+직접 가리켜서 썼다)를 반영했다.
 
 Usage:
     python scripts/add_restaurants_from_selection_gyeongju.py --help
@@ -68,7 +76,7 @@ RESTAURANT_ID_PREFIX = "gyeongju-restaurant-"
 NEW_ID_PREFIX = "gyeongju-restaurant-tour-"
 DEDUP_DISTANCE_KM = 0.3
 DEDUP_NAME_SIMILARITY_THRESHOLD = 0.45
-DEFAULT_INPUT_PATH = PROJECT_ROOT / "scripts" / "data" / "gyeongju_restaurant_expansion.json"
+DEFAULT_INPUT_PATH = PROJECT_ROOT / "local_only" / "reports" / "gyeongju_restaurant_expansion.json"
 DEFAULT_CATALOG_PATH = PROJECT_ROOT / "app" / "data" / "destinations" / f"{CITY}.json"
 # 경주 식당이 0곳일 때 기준값을 빌려올 도시(모듈 docstring 참고).
 FALLBACK_REFERENCE_CITIES = ("seoul", "busan", "jeju")
@@ -150,9 +158,16 @@ def build_new_place(candidate: dict, reference: dict, area: str, budget_level: s
     }
 
 
-def resolve_additions(catalog: dict, selection: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
-    """Pure(파일 I/O 없음) 결정 로직 - (to_add, already_merged, dedup_skipped)
-    를 반환한다. area가 기존 area 집합 밖이면(있을 수 없는 상황) PreflightError."""
+def resolve_additions(
+    catalog: dict, selection: list[dict]
+) -> tuple[list[dict], list[dict], list[dict], list[dict]]:
+    """Pure(파일 I/O 없음) 결정 로직 - (to_add, already_merged, dedup_skipped,
+    area_discrepancies)를 반환한다. area는 선정 결과 레코드 자체의 area
+    필드를 쓴다(K5b 요구사항 2 - nearest_area는 보고용 비교에만 쓴다).
+    area가 기존 area 집합 밖이면(있을 수 없는 상황) PreflightError.
+    find_dedup_match는 기존 카탈로그 식당뿐 아니라 같은 배치에서 이미
+    추가하기로 한 항목도 비교 대상으로 삼는다(K5b 요구사항 1 - 입력 순서상
+    먼저 온 쪽을 남기고 뒤의 것을 dedup_skipped로 보낸다)."""
     places = catalog["places"]
     existing_ids = {p["id"] for p in places}
     existing_content_ids = {p["content_id"] for p in places if p.get("content_id")}
@@ -164,6 +179,7 @@ def resolve_additions(catalog: dict, selection: list[dict]) -> tuple[list[dict],
     to_add: list[dict[str, Any]] = []
     already_merged: list[dict] = []
     dedup_skipped: list[dict] = []
+    area_discrepancies: list[dict] = []
     seen_content_ids_in_batch: set[str] = set()
 
     for candidate in selection:
@@ -177,20 +193,30 @@ def resolve_additions(catalog: dict, selection: list[dict]) -> tuple[list[dict],
             continue
         dup = find_dedup_match(
             {"latitude": candidate["latitude"], "longitude": candidate["longitude"], "name": candidate["name"]},
-            restaurants,
+            restaurants + to_add,
         )
         if dup is not None:
             dedup_skipped.append({"name": candidate["name"], "match": dup})
             continue
-        area, dist_km = nearest_area(candidate["latitude"], candidate["longitude"], places)
+        area = candidate["area"]
         if area not in area_set:
             raise PreflightError(f"{candidate['name']}: area {area!r}가 기존 area 집합({area_set}) 밖입니다")
+        nearest, dist_km = nearest_area(candidate["latitude"], candidate["longitude"], places)
+        if nearest != area:
+            area_discrepancies.append(
+                {
+                    "name": candidate["name"],
+                    "selection_area": area,
+                    "nearest_area": nearest,
+                    "distance_km": round(dist_km, 3),
+                }
+            )
         place = build_new_place(candidate, reference, area, budget_level)
         to_add.append(place)
         seen_content_ids_in_batch.add(content_id)
-        print(f"  {candidate['name']:24s} -> area={area:15s} (nearest existing place {dist_km:.2f}km), id={place['id']}")
+        print(f"  {candidate['name']:24s} -> area={area:15s} (선정 결과 area), id={place['id']}")
 
-    return to_add, already_merged, dedup_skipped
+    return to_add, already_merged, dedup_skipped, area_discrepancies
 
 
 def validate_new_places_schema(places: list[dict]) -> list[str]:
@@ -225,7 +251,7 @@ def run_add(args: argparse.Namespace) -> int:
     print(f"입력: {len(selection)}건")
 
     try:
-        to_add, already_merged, dedup_skipped = resolve_additions(catalog, selection)
+        to_add, already_merged, dedup_skipped, area_discrepancies = resolve_additions(catalog, selection)
     except PreflightError as error:
         print(f"\n=== 사전 검사 실패 - 아무것도 쓰지 않습니다 ===\n{error}")
         return 1
@@ -241,6 +267,13 @@ def run_add(args: argparse.Namespace) -> int:
     print(f"이미 반영됨(건너뜀): {len(already_merged)}건")
     print(f"중복으로 건너뜀: {len(dedup_skipped)}건")
     print(f"area별: {dict(Counter(p['area'] for p in to_add))}")
+    if area_discrepancies:
+        print(f"\n선정 결과 area와 nearest_area 계산값이 다른 경우(참고용, 막지 않음): {len(area_discrepancies)}건")
+        for item in area_discrepancies:
+            print(
+                f"  {item['name']}: 선정 결과={item['selection_area']}, "
+                f"nearest_area={item['nearest_area']} (거리 {item['distance_km']}km)"
+            )
 
     if not args.apply:
         print("\n(dry-run) 실제로 쓰려면 --apply를 추가하세요.")

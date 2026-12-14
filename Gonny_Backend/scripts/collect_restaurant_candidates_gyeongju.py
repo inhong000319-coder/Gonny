@@ -87,7 +87,7 @@ from collect_restaurant_candidates_jeju import (  # noqa: E402
 from place_expansion.city_config import get_city_config  # noqa: E402
 
 CITY = "gyeongju"
-DEFAULT_OUT_PATH = PROJECT_ROOT / "scripts" / "data" / "gyeongju_restaurant_expansion.json"
+DEFAULT_OUT_PATH = PROJECT_ROOT / "local_only" / "reports" / "gyeongju_restaurant_expansion.json"
 DEFAULT_RAW_PATH = PROJECT_ROOT / "local_only" / "reports" / "restaurant_candidates_gyeongju_raw.json"
 DEFAULT_REPORT_PATH = PROJECT_ROOT / "local_only" / "reports" / "restaurant_selection_gyeongju_report.md"
 DETAIL_CACHE_PATH = PROJECT_ROOT / "local_only" / "reports" / "restaurant_detail_cache_gyeongju.json"
@@ -278,7 +278,7 @@ def _nearest_main_place(candidate: dict, main_places: list[dict]) -> tuple[dict,
 
 
 def build_selection_records(selected: list[dict]) -> list[dict]:
-    """scripts/data/gyeongju_restaurant_expansion.json에 쓸 항목
+    """local_only/reports/gyeongju_restaurant_expansion.json에 쓸 항목
     형식(요구사항 - 이름·구역·대표 메뉴·가장 가까운 메인 장소와 거리)."""
     records = []
     for item in selected:
@@ -503,9 +503,10 @@ def _partition_existing_restaurant_duplicates(
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "경주 신규 확장 메인 60곳 + 기존 13곳을 기준으로 구역별 목표 수를 계산하고, "
-            "TourAPI 음식점 후보를 자동 필터로만 선정해 scripts/data/gyeongju_restaurant_expansion.json "
-            "과 local_only/reports/에 결과를 쓴다. destinations/gyeongju.json은 수정하지 않는다."
+            "경주 신규 확장 메인 장소 + 기존 장소를 기준으로 구역별 목표 수를 계산하고, "
+            "TourAPI 음식점 후보를 자동 필터로만 선정해 local_only/reports/gyeongju_restaurant_expansion.json "
+            "과 local_only/reports/에 결과를 쓴다(K5b, 2026.12.13 - TourAPI 수집 결과물은 더는 git에 "
+            "커밋하지 않는다). destinations/gyeongju.json은 수정하지 않는다."
         )
     )
     parser.add_argument(

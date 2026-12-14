@@ -7,11 +7,12 @@ from app.domains.destination_catalog.schemas import PlaceData
 from app.domains.rule_planner.schemas import NormalizedRuleRequest
 
 from ...travel_estimate import haversine_distance_km
-from . import busan, jeju, seoul
+from . import busan, gyeongju, jeju, seoul
 
 
 CITY_POLICIES: dict[str, ModuleType] = {
     "busan": busan,
+    "gyeongju": gyeongju,
     "jeju": jeju,
     "seoul": seoul,
 }
@@ -22,11 +23,18 @@ def _policy_for(request: NormalizedRuleRequest) -> ModuleType | None:
 
 
 def preferred_area_order(request: NormalizedRuleRequest, area_scores: dict[str, int]) -> list[str]:
+    """정책 모듈이 등록돼 있어도 preferred_area_order를 정의하지 않으면
+    (hasattr) "정책 없음"과 같은 기본 정렬을 쓴다 - 경주 K6(2026.12.14)에서
+    extreme_distance_penalty만 정의한 gyeongju.py를 등록하면서, 이 함수를
+    포함한 아래 5개 훅 전부가 "등록된 모듈이면 반드시 정의한다"는 전제로
+    짜여 있어 AttributeError로 크래시하는 걸 발견해 extreme_distance_penalty
+    와 같은 hasattr 선택적 방식으로 통일했다. seoul/busan/jeju는 5개를
+    전부 정의하므로 동작이 바뀌지 않는다(기존 테스트로 확인)."""
     ranked_areas = [area for area, _ in sorted(area_scores.items(), key=lambda item: item[1], reverse=True)]
     policy = _policy_for(request)
-    if policy is not None:
-        return policy.preferred_area_order(request, area_scores)
-    return ranked_areas
+    if policy is None or not hasattr(policy, "preferred_area_order"):
+        return ranked_areas
+    return policy.preferred_area_order(request, area_scores)
 
 
 def preferred_area_match_bonus(
@@ -37,9 +45,9 @@ def preferred_area_match_bonus(
     if not preferred_area or preferred_area != place_area:
         return 0
     policy = _policy_for(request)
-    if policy is not None:
-        return policy.preferred_area_match_bonus()
-    return 9
+    if policy is None or not hasattr(policy, "preferred_area_match_bonus"):
+        return 9
+    return policy.preferred_area_match_bonus()
 
 
 def same_area_continuity_bonus(
@@ -50,9 +58,9 @@ def same_area_continuity_bonus(
     if not previous_area or previous_area != place_area:
         return 0
     policy = _policy_for(request)
-    if policy is not None:
-        return policy.same_area_continuity_bonus()
-    return 10
+    if policy is None or not hasattr(policy, "same_area_continuity_bonus"):
+        return 10
+    return policy.same_area_continuity_bonus()
 
 
 def neighbor_area_bonus(
@@ -61,9 +69,9 @@ def neighbor_area_bonus(
     place_area: str,
 ) -> int:
     policy = _policy_for(request)
-    if policy is not None:
-        return policy.neighbor_area_bonus(previous_area, place_area)
-    return 0
+    if policy is None or not hasattr(policy, "neighbor_area_bonus"):
+        return 0
+    return policy.neighbor_area_bonus(previous_area, place_area)
 
 
 def evening_food_bonus(
@@ -72,9 +80,9 @@ def evening_food_bonus(
     categories: set[str],
 ) -> int:
     policy = _policy_for(request)
-    if policy is not None:
-        return policy.evening_food_bonus(time_slot, categories)
-    return 0
+    if policy is None or not hasattr(policy, "evening_food_bonus"):
+        return 0
+    return policy.evening_food_bonus(time_slot, categories)
 
 
 def extreme_distance_penalty(

@@ -138,9 +138,14 @@ def test_seoul_busan_jeju_catalogs_have_unique_place_ids() -> None:
     # (2026.12.13) deletes 2 of the 13 original Gyeongju places entirely
     # (gyodong-ssambap, gyeongju-expo-grand-park - no coordinates, never
     # matched to TourAPI raw data) - 1493 - 2 = 1491.
+    # K5b (2026.12.13) adds 70 new Gyeongju restaurants via
+    # scripts/add_restaurants_from_selection_gyeongju.py (is_active=false,
+    # same batch nature as every other city's restaurant-gap-fill additions
+    # above - no setting value, see test_all_109_korean_focus_places_are_
+    # classified below) - 1491 + 70 = 1561.
     ids = [place.id for place in load_korean_focus_places()]
 
-    assert len(ids) == 1491
+    assert len(ids) == 1561
     assert len(set(ids)) == len(ids), "duplicate place_id found across seoul/busan/jeju/gyeongju catalogs"
 
 
@@ -230,9 +235,15 @@ def test_all_109_korean_focus_places_are_classified() -> None:
     # moves: 309-2=307. The classified side (1184) and
     # EXPECTED_SETTING_COUNTS/EXPECTED_RAIN_SENSITIVE_LIGHT_TRUE_COUNT are
     # unaffected.
+    # K5b (2026.12.13) adds 70 new Gyeongju restaurants via
+    # scripts/add_restaurants_from_selection_gyeongju.py (is_active=false) -
+    # restaurants like every other city's gap-fill batch above, so they
+    # carry no setting value: 307+70=377 unclassified. The classified side
+    # (1184) and EXPECTED_SETTING_COUNTS/EXPECTED_RAIN_SENSITIVE_LIGHT_TRUE_
+    # COUNT are unaffected.
     EXPECTED_SETTING_COUNTS = {"outdoor": 626, "indoor": 321, "mixed": 237}
     EXPECTED_RAIN_SENSITIVE_LIGHT_TRUE_COUNT = 118
-    EXPECTED_UNCLASSIFIED_RESTAURANT_COUNT = 307
+    EXPECTED_UNCLASSIFIED_RESTAURANT_COUNT = 377
 
     places = load_korean_focus_places()
     classified_places = [place for place in places if place.setting is not None]

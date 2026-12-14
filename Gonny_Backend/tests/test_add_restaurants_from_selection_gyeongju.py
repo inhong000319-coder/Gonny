@@ -76,6 +76,7 @@ def selection_candidate(**overrides) -> dict:
     data = {
         "name": "신규 식당",
         "content_id": "500001",
+        "area": "downtown",
         "latitude": 35.8336,
         "longitude": 129.2188,
         "firstmenu": "한정식",
@@ -188,7 +189,7 @@ def test_build_new_place_has_required_fields_and_is_inactive() -> None:
 
 def test_resolve_additions_adds_new_non_duplicate_candidate() -> None:
     catalog = fake_catalog()
-    to_add, already_merged, dedup_skipped = arsg.resolve_additions(catalog, [selection_candidate()])
+    to_add, already_merged, dedup_skipped, _area_discrepancies = arsg.resolve_additions(catalog, [selection_candidate()])
     assert len(to_add) == 1
     assert to_add[0]["id"] == "gyeongju-restaurant-tour-500001"
     assert to_add[0]["is_active"] is False
@@ -201,7 +202,7 @@ def test_resolve_additions_skips_when_id_already_exists_idempotent() -> None:
     catalog["places"].append(
         existing_restaurant_place(id="gyeongju-restaurant-tour-500001", content_id="500001", name="신규 식당")
     )
-    to_add, already_merged, dedup_skipped = arsg.resolve_additions(catalog, [selection_candidate()])
+    to_add, already_merged, dedup_skipped, _area_discrepancies = arsg.resolve_additions(catalog, [selection_candidate()])
     assert to_add == []
     assert len(already_merged) == 1
 
@@ -211,7 +212,7 @@ def test_resolve_additions_skips_when_content_id_already_exists() -> None:
     catalog["places"].append(
         existing_restaurant_place(id="gyeongju-restaurant-other-id", content_id="500001", name="다른 이름")
     )
-    to_add, already_merged, dedup_skipped = arsg.resolve_additions(catalog, [selection_candidate()])
+    to_add, already_merged, dedup_skipped, _area_discrepancies = arsg.resolve_additions(catalog, [selection_candidate()])
     assert to_add == []
     assert len(already_merged) == 1
 
@@ -219,7 +220,7 @@ def test_resolve_additions_skips_when_content_id_already_exists() -> None:
 def test_resolve_additions_skips_duplicate_within_the_same_batch() -> None:
     catalog = fake_catalog()
     duplicate_batch = [selection_candidate(), selection_candidate()]
-    to_add, already_merged, dedup_skipped = arsg.resolve_additions(catalog, duplicate_batch)
+    to_add, already_merged, dedup_skipped, _area_discrepancies = arsg.resolve_additions(catalog, duplicate_batch)
     assert len(to_add) == 1
     assert len(already_merged) == 1
 
@@ -233,9 +234,95 @@ def test_resolve_additions_skips_fuzzy_duplicate_of_existing_restaurant() -> Non
         longitude=129.218701,
         content_id="999999",
     )
-    to_add, already_merged, dedup_skipped = arsg.resolve_additions(catalog, [near_duplicate])
+    to_add, already_merged, dedup_skipped, _area_discrepancies = arsg.resolve_additions(catalog, [near_duplicate])
     assert to_add == []
     assert len(dedup_skipped) == 1
+
+
+# --- resolve_additions: 배치 내부 중복(서로 다른 content_id, K5b 요구사항 1) ---
+
+
+def test_resolve_additions_skips_fuzzy_duplicate_within_same_batch_different_content_ids() -> None:
+    """content_id는 다르지만(갈치조림 토박이식당/토박이식당처럼) 30m 거리에
+    이름 유사도가 높은 두 입력 순서상 먼저 온 쪽만 남는다(실제 K5b 데이터에서
+    발견된 사례)."""
+    catalog = fake_catalog()
+    first = selection_candidate(name="토박이식당", content_id="600001", latitude=35.8524, longitude=129.2633)
+    second = selection_candidate(
+        name="갈치조림 토박이식당", content_id="600002", latitude=35.85243, longitude=129.26336
+    )
+    to_add, already_merged, dedup_skipped, _area_discrepancies = arsg.resolve_additions(catalog, [first, second])
+    assert [p["content_id"] for p in to_add] == ["600001"]
+    assert already_merged == []
+    assert len(dedup_skipped) == 1
+    assert dedup_skipped[0]["name"] == "갈치조림 토박이식당"
+    assert dedup_skipped[0]["match"]["existing_id"] == "gyeongju-restaurant-tour-600001"
+
+
+def test_resolve_additions_keeps_both_batch_candidates_when_far_apart() -> None:
+    catalog = fake_catalog()
+    first = selection_candidate(name="식당가", content_id="600003", latitude=35.8524, longitude=129.2633)
+    far_away = selection_candidate(name="식당나", content_id="600004", latitude=35.90, longitude=129.40)
+    to_add, _already_merged, dedup_skipped, _area_discrepancies = arsg.resolve_additions(catalog, [first, far_away])
+    assert {p["content_id"] for p in to_add} == {"600003", "600004"}
+    assert dedup_skipped == []
+
+
+def test_resolve_additions_keeps_both_batch_candidates_when_name_dissimilar() -> None:
+    catalog = fake_catalog()
+    first = selection_candidate(name="국밥집", content_id="600005", latitude=35.8524, longitude=129.2633)
+    nearby_different_name = selection_candidate(
+        name="커피전문점", content_id="600006", latitude=35.85241, longitude=129.26331
+    )
+    to_add, _already_merged, dedup_skipped, _area_discrepancies = arsg.resolve_additions(
+        catalog, [first, nearby_different_name]
+    )
+    assert {p["content_id"] for p in to_add} == {"600005", "600006"}
+    assert dedup_skipped == []
+
+
+# --- resolve_additions: area는 선정 결과 자체 값(K5b 요구사항 2) -------------
+
+
+def catalog_with_two_areas() -> dict:
+    return {
+        "places": [
+            non_restaurant_place(id="gyeongju-attraction-downtown", area="downtown", latitude=35.8350, longitude=129.2200),
+            non_restaurant_place(
+                id="gyeongju-attraction-bomun", content_id="900101", area="bomun", latitude=35.8500, longitude=129.2800
+            ),
+        ]
+    }
+
+
+def test_resolve_additions_uses_selection_record_area_even_when_nearest_area_differs() -> None:
+    catalog = catalog_with_two_areas()
+    # downtown 장소 바로 옆이라 nearest_area는 downtown을 계산하지만, 선정
+    # 결과 자체의 area는 bomun - bomun을 써야 한다.
+    candidate = selection_candidate(area="bomun", latitude=35.835001, longitude=129.220001)
+    to_add, _already_merged, _dedup_skipped, area_discrepancies = arsg.resolve_additions(catalog, [candidate])
+    assert len(to_add) == 1
+    assert to_add[0]["area"] == "bomun"
+    assert len(area_discrepancies) == 1
+    assert area_discrepancies[0]["selection_area"] == "bomun"
+    assert area_discrepancies[0]["nearest_area"] == "downtown"
+
+
+def test_resolve_additions_reports_no_discrepancy_when_areas_agree() -> None:
+    catalog = catalog_with_two_areas()
+    candidate = selection_candidate(area="downtown", latitude=35.835001, longitude=129.220001)
+    _to_add, _already_merged, _dedup_skipped, area_discrepancies = arsg.resolve_additions(catalog, [candidate])
+    assert area_discrepancies == []
+
+
+def test_resolve_additions_raises_when_area_not_in_known_set() -> None:
+    catalog = fake_catalog()
+    candidate = selection_candidate(area="atlantis")
+    try:
+        arsg.resolve_additions(catalog, [candidate])
+        assert False, "알려지지 않은 area는 PreflightError를 던져야 한다"
+    except arsg.PreflightError as error:
+        assert "atlantis" in str(error)
 
 
 # --- 스키마 검증 ---------------------------------------------------------------
@@ -243,7 +330,7 @@ def test_resolve_additions_skips_fuzzy_duplicate_of_existing_restaurant() -> Non
 
 def test_validate_new_places_schema_passes_for_well_formed_places() -> None:
     catalog = fake_catalog()
-    to_add, _already_merged, _dedup_skipped = arsg.resolve_additions(catalog, [selection_candidate()])
+    to_add, _already_merged, _dedup_skipped, _area_discrepancies = arsg.resolve_additions(catalog, [selection_candidate()])
     assert arsg.validate_new_places_schema(to_add) == []
 
 

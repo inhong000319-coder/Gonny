@@ -20,7 +20,11 @@ ACCOMMODATIONS_DIR = PROJECT_ROOT / "app" / "data" / "accommodations"
 # 정확한 기대값으로 바꿔 회귀를 더 정밀하게 잡는다. 서울은 대표 호텔 중
 # "레스케이프 호텔(L'Escape Hotel)"이 풀의 표기(아포스트로피 문자 차이)와
 # 정확히 일치하지 않아 건너뛰어 49가 아닌 48곳만 추가됐다(15+48=63).
-EXPECTED_ACCOMMODATION_COUNT: dict[str, int] = {"seoul": 63, "busan": 38, "jeju": 50}
+#
+# 경주(K7, 2026.12.14): fetch_accommodation_catalog.py --city gyeongju 수집
+# 결과 15곳 중 27m 거리·이름만 공백 차이인 중복 1쌍(경주 오릉 한옥/
+# 경주오릉한옥)을 제외한 14곳.
+EXPECTED_ACCOMMODATION_COUNT: dict[str, int] = {"seoul": 63, "busan": 38, "jeju": 50, "gyeongju": 14}
 
 
 def build_accommodation(**overrides) -> AccommodationData:
@@ -100,7 +104,7 @@ def _load_city_catalog(city: str) -> CityAccommodationCatalog:
 
 
 def test_each_city_has_the_expected_accommodation_count() -> None:
-    for city in ["seoul", "busan", "jeju"]:
+    for city in ["seoul", "busan", "jeju", "gyeongju"]:
         catalog = _load_city_catalog(city)
         assert len(catalog.accommodations) == EXPECTED_ACCOMMODATION_COUNT[city], city
 
@@ -109,7 +113,7 @@ def test_each_city_has_at_least_two_accommodation_types() -> None:
     # The per-type share cap that used to live here was tied to the raw
     # TourAPI selection. Manual type corrections (scripts/fix_accommodation_types.py)
     # legitimately push Seoul's 호텔 share above 60%, so only presence is checked.
-    for city in ["seoul", "busan", "jeju"]:
+    for city in ["seoul", "busan", "jeju", "gyeongju"]:
         catalog = _load_city_catalog(city)
         types = {accommodation.accommodation_type for accommodation in catalog.accommodations}
         assert len(types) >= 2, f"{city}: only one accommodation_type present"
@@ -122,7 +126,7 @@ def test_accommodation_areas_overlap_existing_destination_catalog_areas() -> Non
     # jeju_zones's 8 zone codes (not destinations/jeju.json's 4-category
     # area field), so jeju's known_areas is widened to include those too.
     destinations_dir = PROJECT_ROOT / "app" / "data" / "destinations"
-    for city in ["seoul", "busan", "jeju"]:
+    for city in ["seoul", "busan", "jeju", "gyeongju"]:
         destination_payload = json.loads((destinations_dir / f"{city}.json").read_text(encoding="utf-8"))
         known_areas = {place["area"] for place in destination_payload["places"]}
         if city == "jeju":
@@ -134,7 +138,7 @@ def test_accommodation_areas_overlap_existing_destination_catalog_areas() -> Non
 
 
 def test_accommodations_have_coordinates_and_content_id() -> None:
-    for city in ["seoul", "busan", "jeju"]:
+    for city in ["seoul", "busan", "jeju", "gyeongju"]:
         catalog = _load_city_catalog(city)
         for accommodation in catalog.accommodations:
             assert accommodation.latitude is not None, accommodation.id
@@ -166,7 +170,7 @@ def test_most_accommodations_have_checkin_checkout_populated() -> None:
     # situation seen with PlaceData.open_hours), but the large majority
     # should be populated given checkintime/checkouttime were confirmed
     # available for contentTypeId=32 in general.
-    for city in ["seoul", "busan", "jeju"]:
+    for city in ["seoul", "busan", "jeju", "gyeongju"]:
         catalog = _load_city_catalog(city)
         with_checkin = sum(1 for accommodation in catalog.accommodations if accommodation.checkin_time)
         assert with_checkin >= len(catalog.accommodations) * 0.7, city

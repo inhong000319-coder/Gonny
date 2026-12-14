@@ -178,7 +178,8 @@
         "morning": -3,
         "afternoon": 6,
         "evening": 6
-      }
+      },
+      "meal_eligible": false
     },
     {
       "id": "donggung-wolji",
@@ -630,7 +631,8 @@
         "morning": -3,
         "afternoon": 6,
         "evening": 6
-      }
+      },
+      "meal_eligible": false
     },
     {
       "id": "gyeongju-tour-2774281",

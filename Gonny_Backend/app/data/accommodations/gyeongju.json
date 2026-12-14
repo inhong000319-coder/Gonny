@@ -1,0 +1,388 @@
+{
+  "city": "gyeongju",
+  "accommodations": [
+    {
+      "id": "2017064",
+      "name": "141미니호텔",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8421797175,
+      "longitude": 129.2164360087,
+      "content_id": "2017064",
+      "accommodation_type": "모텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "low"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple"
+      ],
+      "checkin_time": "16:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2604602",
+      "name": "경주 교동한옥집",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8288753044,
+      "longitude": 129.2117519987,
+      "content_id": "2604602",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "바비큐"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "1972448",
+      "name": "경주휴원",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8271220352,
+      "longitude": 129.1902060635,
+      "content_id": "1972448",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "주차가능",
+        "취사가능"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "143006",
+      "name": "더케이호텔 경주",
+      "city": "gyeongju",
+      "area": "bomun",
+      "latitude": 35.8381610436,
+      "longitude": 129.2902089475,
+      "content_id": "143006",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium",
+        "high"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2662883",
+      "name": "경주 오릉 한옥",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8255395072,
+      "longitude": 129.2074719412,
+      "content_id": "2662883",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "음료서비스"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2706685",
+      "name": "앨리게스트하우스",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8437511762,
+      "longitude": 129.2147145529,
+      "content_id": "2706685",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "음료서비스",
+        "자전거대여"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "16:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2652445",
+      "name": "리버틴호텔 경주",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8404260103,
+      "longitude": 129.2027267474,
+      "content_id": "2652445",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능",
+        "음료서비스"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "16:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2663054",
+      "name": "경주 춘추관",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8227338704,
+      "longitude": 129.1858046122,
+      "content_id": "2663054",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "세미나실",
+        "체육시설"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2637847",
+      "name": "발렌타인",
+      "city": "gyeongju",
+      "area": "bomun",
+      "latitude": 35.8407606007,
+      "longitude": 129.2912154591,
+      "content_id": "2637847",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "14:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2446529",
+      "name": "경주수호정",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8368132387,
+      "longitude": 129.2110685007,
+      "content_id": "2446529",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "14:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "143008",
+      "name": "베니키아 스위스로젠 호텔",
+      "city": "gyeongju",
+      "area": "bomun",
+      "latitude": 35.8405474536,
+      "longitude": 129.2925397965,
+      "content_id": "143008",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "1873982",
+      "name": "신라부티크호텔 프리미엄",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8413716844,
+      "longitude": 129.2015058058,
+      "content_id": "1873982",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능",
+        "사우나",
+        "음료서비스",
+        "PC실"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2700309",
+      "name": "경주읍성한옥",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8495228502,
+      "longitude": 129.2114958716,
+      "content_id": "2700309",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능",
+        "바비큐"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "16:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "142894",
+      "name": "코모도호텔 경주",
+      "city": "gyeongju",
+      "area": "bomun",
+      "latitude": 35.8441887821,
+      "longitude": 129.2851057809,
+      "content_id": "142894",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium",
+        "high"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    }
+  ]
+}

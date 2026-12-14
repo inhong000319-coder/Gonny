@@ -10755,6 +10755,2596 @@
         "afternoon": 8,
         "evening": 9
       }
+    },
+    {
+      "id": "gyeongju-restaurant-tour-134159",
+      "name": "이풍녀 구로쌈밥",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "첨성대 인근, 대표 메뉴는 쌈밥",
+      "latitude": 35.835956091,
+      "longitude": 129.2177870162,
+      "content_id": "134159",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2904510",
+      "name": "정록쌈밥",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "대릉원 인근, 대표 메뉴는 제육쌈밥",
+      "latitude": 35.8387470924,
+      "longitude": 129.2138376697,
+      "content_id": "2904510",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2766532",
+      "name": "기와메밀막국수",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "동궁과 월지 인근, 대표 메뉴는 물막국수",
+      "latitude": 35.8405365659,
+      "longitude": 129.2321898096,
+      "content_id": "2766532",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2736679",
+      "name": "진수성찬(경주)",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "교촌한옥마을 인근, 대표 메뉴는 최가 알배기 암꽃게 간장게장",
+      "latitude": 35.8301108415,
+      "longitude": 129.2153152236,
+      "content_id": "2736679",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-133967",
+      "name": "수석정",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "국립경주박물관 인근, 대표 메뉴는 떡갈비정식",
+      "latitude": 35.8256678398,
+      "longitude": 129.2372774725,
+      "content_id": "133967",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2876533",
+      "name": "부용",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주예술의전당 인근, 대표 메뉴는 삼선간짜장",
+      "latitude": 35.8645346396,
+      "longitude": 129.2025845881,
+      "content_id": "2876533",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2840332",
+      "name": "우렁각시쌈밥",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주 포석정지 인근, 대표 메뉴는 우렁이 강된장 쌈밥",
+      "latitude": 35.7977316308,
+      "longitude": 129.2041786068,
+      "content_id": "2840332",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2014746",
+      "name": "하연지",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주 오릉 인근, 대표 메뉴는 원효상(연잎밥)",
+      "latitude": 35.824168242,
+      "longitude": 129.2110027615,
+      "content_id": "2014746",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2736673",
+      "name": "향화정",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "천마총(대릉원) 인근, 대표 메뉴는 꼬막무침비빔밥",
+      "latitude": 35.8380365863,
+      "longitude": 129.2091838791,
+      "content_id": "2736673",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2876611",
+      "name": "수라밀면",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "황성공원 인근, 대표 메뉴는 특짬뽕",
+      "latitude": 35.8582276205,
+      "longitude": 129.2244249615,
+      "content_id": "2876611",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2902470",
+      "name": "호랑이카츠",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주 쌈밥거리 인근, 대표 메뉴는 안심카츠정식",
+      "latitude": 35.8377297647,
+      "longitude": 129.209396409,
+      "content_id": "2902470",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2840275",
+      "name": "장군암소숯불",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "화랑마을 인근, 대표 메뉴는 장군 갈비살",
+      "latitude": 35.8497225422,
+      "longitude": 129.1966305955,
+      "content_id": "2840275",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2876559",
+      "name": "삼릉고향손칼국수",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "삼릉숲 인근, 대표 메뉴는 우리밀 손칼국수",
+      "latitude": 35.7948,
+      "longitude": 129.2056,
+      "content_id": "2876559",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2773625",
+      "name": "금산재 칼국수",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "흥무공원 인근, 대표 메뉴는 들깨칼국수",
+      "latitude": 35.8464,
+      "longitude": 129.1941,
+      "content_id": "2773625",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2876287",
+      "name": "구황반점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "황룡사역사문화관 인근, 대표 메뉴는 짜장면",
+      "latitude": 35.8415185451591,
+      "longitude": 129.227222403503,
+      "content_id": "2876287",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-132984",
+      "name": "물방아삼계탕",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "신라왕경숲 인근, 대표 메뉴는 삼계탕",
+      "latitude": 35.844207256967,
+      "longitude": 129.234632741136,
+      "content_id": "132984",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-4158757",
+      "name": "카리카츠",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주 금리단길 인근, 대표 메뉴는 히레까스, 고구마치즈까스, 모듬초밥 10p, 캘리포니아롤, 김치우동",
+      "latitude": 35.8424148508,
+      "longitude": 129.2147437148,
+      "content_id": "4158757",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2736664",
+      "name": "토함혜",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경북천년숲정원 인근, 대표 메뉴는 정식",
+      "latitude": 35.8258397542,
+      "longitude": 129.2382768871,
+      "content_id": "2736664",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2902868",
+      "name": "진미식당",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "플레이스 씨 인근, 대표 메뉴는 불고기 쌈밥",
+      "latitude": 35.828953031,
+      "longitude": 129.2095577581,
+      "content_id": "2902868",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2838855",
+      "name": "고향밀면 본점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주쪽샘유적발굴관 인근, 대표 메뉴는 물밀면",
+      "latitude": 35.8415460751,
+      "longitude": 129.2144402697,
+      "content_id": "2838855",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2876348",
+      "name": "다인매운등갈비찜",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주 비단벌레 전동차 인근, 대표 메뉴는 매운등갈비찜",
+      "latitude": 35.8362194313,
+      "longitude": 129.2172405315,
+      "content_id": "2876348",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2932676",
+      "name": "오륙돈",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "황촌마을활력소 인근, 대표 메뉴는 돈곰탕",
+      "latitude": 35.8432503471292,
+      "longitude": 129.214545623798,
+      "content_id": "2932676",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2736670",
+      "name": "소옥",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "downtown",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경상북도교육청 발명체험교육관 인근, 대표 메뉴는 소갈비찜",
+      "latitude": 35.8344611915,
+      "longitude": 129.2124414691,
+      "content_id": "2736670",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2736662",
+      "name": "낙지마실",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "보문호 산책길 인근, 대표 메뉴는 낙곱새",
+      "latitude": 35.851579884,
+      "longitude": 129.2629771976,
+      "content_id": "2736662",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-133962",
+      "name": "보문민속식당",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주 보문관광단지 인근, 대표 메뉴는 한돈포크밸리 생삼겹살",
+      "latitude": 35.8449026402,
+      "longitude": 129.28791383,
+      "content_id": "133962",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2840523",
+      "name": "보문한우",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주국립공원 인근, 대표 메뉴는 한우육회",
+      "latitude": 35.8397143854,
+      "longitude": 129.2888944436,
+      "content_id": "2840523",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-4153031",
+      "name": "서민식당",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주APEC기념공원 인근, 대표 메뉴는 통삼겹숯불갈비, 한우숯불떡갈비, 양념쭈꾸미볶음",
+      "latitude": 35.8336867058,
+      "longitude": 129.2921553011,
+      "content_id": "4153031",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-4063506",
+      "name": "보문갈비",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "우양미술관 인근, 대표 메뉴는 수제 양념 돼지갈비",
+      "latitude": 35.8369910775,
+      "longitude": 129.2853493467,
+      "content_id": "4063506",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-1878721",
+      "name": "고두반",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주 신무왕릉 인근, 대표 메뉴는 고두산수라상",
+      "latitude": 35.7939274226,
+      "longitude": 129.2771688351,
+      "content_id": "1878721",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-4153091",
+      "name": "송백식당",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주시 관광특구 인근, 대표 메뉴는 동태탕, 자연산추어탕, 순두부찌개",
+      "latitude": 35.8352907599,
+      "longitude": 129.2847705363,
+      "content_id": "4153091",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-4165910",
+      "name": "plat246",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "보문정(경주) 인근, 대표 메뉴는 뽀모도로 파스타, 바질페스토 피자, 볼로네제파스타",
+      "latitude": 35.8586506003,
+      "longitude": 129.2899167568,
+      "content_id": "4165910",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2904373",
+      "name": "운수대통",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "한국대중음악박물관 인근, 대표 메뉴는 한우 주먹시",
+      "latitude": 35.8538512224705,
+      "longitude": 129.269337537098,
+      "content_id": "2904373",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2730210",
+      "name": "조돌칼국수",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주 동궁원 인근, 대표 메뉴는 동죽칼국수",
+      "latitude": 35.8511496998,
+      "longitude": 129.2617503249,
+      "content_id": "2730210",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2905359",
+      "name": "가마솥 양푼이 밥상",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "관광역사공원 인근, 대표 메뉴는 꼬막+간장게장 정식",
+      "latitude": 35.8531563853,
+      "longitude": 129.2645478217,
+      "content_id": "2905359",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-4166101",
+      "name": "오백년누룽지백숙 경주점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "솔거미술관 인근, 대표 메뉴는 토종닭 누룽지백숙",
+      "latitude": 35.8158003781,
+      "longitude": 129.3069304275,
+      "content_id": "4166101",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2904490",
+      "name": "전촌참가자미회",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "키덜트뮤지엄 인근, 대표 메뉴는 참가자미회",
+      "latitude": 35.8535372728,
+      "longitude": 129.2642241374,
+      "content_id": "2904490",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2805190",
+      "name": "산해",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "보문숲머리먹거리촌 인근, 대표 메뉴는 석쇠구이",
+      "latitude": 35.8412329969,
+      "longitude": 129.250761427,
+      "content_id": "2805190",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2838717",
+      "name": "갈치조림 토박이식당",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "물레방아광장 인근, 대표 메뉴는 제주통갈치구이한상",
+      "latitude": 35.8523094677,
+      "longitude": 129.2636461324,
+      "content_id": "2838717",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2876431",
+      "name": "동궁 반점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "물너울공원 인근, 대표 메뉴는 순두부짬뽕밥",
+      "latitude": 35.8527623527,
+      "longitude": 129.263596441,
+      "content_id": "2876431",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2839075",
+      "name": "물천한우",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bomun",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "코스믹 리조트 인근, 대표 메뉴는 집된장 한우찌개",
+      "latitude": 35.870029912,
+      "longitude": 129.2753807091,
+      "content_id": "2839075",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-133956",
+      "name": "부산식당",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bulguksa",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "불국사 인근, 대표 메뉴는 차돌된장정식",
+      "latitude": 35.7868093582,
+      "longitude": 129.3268854302,
+      "content_id": "133956",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2840349",
+      "name": "우렁각시",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bulguksa",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주민속공예촌 인근, 대표 메뉴는 우렁강된장",
+      "latitude": 35.8020470953,
+      "longitude": 129.3132015858,
+      "content_id": "2840349",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2736657",
+      "name": "불국사밀면",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bulguksa",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주 성덕왕릉 인근, 대표 메뉴는 물밀면+석쇠불고기",
+      "latitude": 35.7763350799,
+      "longitude": 129.3003736006,
+      "content_id": "2736657",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2838772",
+      "name": "경주밀면 본점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bulguksa",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주 효소왕릉 인근, 대표 메뉴는 밀면+석쇠불고기",
+      "latitude": 35.7732364265,
+      "longitude": 129.3030700348,
+      "content_id": "2838772",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2902130",
+      "name": "하루방뚝배기",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bulguksa",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "추억의 달동네 인근, 대표 메뉴는 제주몸국",
+      "latitude": 35.8014471636,
+      "longitude": 129.3130543947,
+      "content_id": "2902130",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-4152893",
+      "name": "명성한식당",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bulguksa",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "불리단길 인근, 대표 메뉴는 산채불고기, 불고기정식, 돌솥비빔밥",
+      "latitude": 35.7853191607,
+      "longitude": 129.3274399796,
+      "content_id": "4152893",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2938582",
+      "name": "난식당1974",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bulguksa",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "동리목월문학관 인근, 대표 메뉴는 아보카도명란비빔밥",
+      "latitude": 35.7850632990663,
+      "longitude": 129.328942267231,
+      "content_id": "2938582",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2824393",
+      "name": "경춘재",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bulguksa",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "석굴암 인근, 대표 메뉴는 해물돌솥비빔밥",
+      "latitude": 35.7869113973172,
+      "longitude": 129.326703271719,
+      "content_id": "2824393",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2807685",
+      "name": "청룡 장모님 한식당",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "bulguksa",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "불국사 인근, 대표 메뉴는 떡갈비정식",
+      "latitude": 35.7863080273941,
+      "longitude": 129.326966004407,
+      "content_id": "2807685",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-4165975",
+      "name": "만수로회센터",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "봉길대왕암해변 인근, 대표 메뉴는 고급모듬회",
+      "latitude": 35.7423751791,
+      "longitude": 129.4812735126,
+      "content_id": "4165975",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2902264",
+      "name": "해암회식당",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주 문무대왕릉 인근, 대표 메뉴는 모듬 해물장",
+      "latitude": 35.7446627473,
+      "longitude": 129.4846705145,
+      "content_id": "2902264",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2905427",
+      "name": "감포이견대횟집",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주 감은사지 인근, 대표 메뉴는 고급모둠회",
+      "latitude": 35.7459959252,
+      "longitude": 129.4847926866,
+      "content_id": "2905427",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2906658",
+      "name": "명성수산",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "감포항 인근, 대표 메뉴는 대게",
+      "latitude": 35.8043727153522,
+      "longitude": 129.503891978059,
+      "content_id": "2906658",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-4166198",
+      "name": "총각짬뽕",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "나정고운모래해변 인근, 대표 메뉴는 총각짬뽕, 탕수육",
+      "latitude": 35.7818063929,
+      "longitude": 129.4902056845,
+      "content_id": "4166198",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2904463",
+      "name": "장터밥상",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전촌솔밭해변 인근, 대표 메뉴는 연탄불고기백반",
+      "latitude": 35.7855163623,
+      "longitude": 129.4908076415,
+      "content_id": "2904463",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-4153232",
+      "name": "연희밥상",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "송대말 등대 인근, 대표 메뉴는 가자미찌개, 갈치조림찌개, 생아구탕",
+      "latitude": 35.8090264387,
+      "longitude": 129.5074622277,
+      "content_id": "4153232",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2906650",
+      "name": "먹거리해물생칼국수",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "수협 활어직판장 인근, 대표 메뉴는 해물칼국수",
+      "latitude": 35.804186576,
+      "longitude": 129.501292227,
+      "content_id": "2906650",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2902305",
+      "name": "형제반점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "감포공설시장 인근, 대표 메뉴는 중화비빔밥",
+      "latitude": 35.8025562210268,
+      "longitude": 129.501678349434,
+      "content_id": "2902305",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2840258",
+      "name": "진주냉면 남가옥",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "파도소리길 인근, 대표 메뉴는 물냉면",
+      "latitude": 35.6870832334,
+      "longitude": 129.4734593436,
+      "content_id": "2840258",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-4153255",
+      "name": "청해중식당",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "나아해변 인근, 대표 메뉴는 해물덮밥, 중화비빔밥, 잡채밥",
+      "latitude": 35.6866954309,
+      "longitude": 129.4737105002,
+      "content_id": "4153255",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2902527",
+      "name": "황포식당",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전촌항 인근, 대표 메뉴는 회정식",
+      "latitude": 35.7880327126,
+      "longitude": 129.4898548797,
+      "content_id": "2902527",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2807929",
+      "name": "은아회타운",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "코라드 청정누리 공원 코라디움 인근, 대표 메뉴는 모둠회",
+      "latitude": 35.7448182880624,
+      "longitude": 129.484859381214,
+      "content_id": "2807929",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2840402",
+      "name": "양남해물칼국수",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "donghae",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "읍천항 인근, 대표 메뉴는 해물칼국수",
+      "latitude": 35.6848918083,
+      "longitude": 129.4725456035,
+      "content_id": "2840402",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2902200",
+      "name": "한우114숯불",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "north",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주 양동마을 [유네스코 세계유산] 인근, 대표 메뉴는 구이용 한우",
+      "latitude": 35.9922034523,
+      "longitude": 129.228234609,
+      "content_id": "2902200",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2904171",
+      "name": "안강할매고디탕",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "north",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "하곡지 인근, 대표 메뉴는 고디탕",
+      "latitude": 35.9802698476,
+      "longitude": 129.1401099149,
+      "content_id": "2904171",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2904001",
+      "name": "승진식당",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "north",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "안강시장 인근, 대표 메뉴는 돼지두루치기",
+      "latitude": 35.990118,
+      "longitude": 129.225101,
+      "content_id": "2904001",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2563238",
+      "name": "외바우",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "north",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "안강시장 인근, 대표 메뉴는 버섯불삼겹새우철판",
+      "latitude": 36.0011212421,
+      "longitude": 129.1955837561,
+      "content_id": "2563238",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-2902912",
+      "name": "청산한우",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "north",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "동강서원 인근, 대표 메뉴는 갈비살",
+      "latitude": 35.96619174119873,
+      "longitude": 129.29175968422214,
+      "content_id": "2902912",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-725787",
+      "name": "웰빙황토우렁이쌈밥",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "west",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경주 금척리 고분군 인근, 대표 메뉴는 우렁이쌈밥정식",
+      "latitude": 35.9031958024,
+      "longitude": 129.1470059388,
+      "content_id": "725787",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "gyeongju-restaurant-tour-855074",
+      "name": "문복산가든",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "west",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "화랑의 언덕 인근, 대표 메뉴는 한우구이",
+      "latitude": 35.6628102281,
+      "longitude": 129.0536504434,
+      "content_id": "855074",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": false,
+      "mood": [],
+      "visual_feature": []
     }
   ],
   "featured_video": {

@@ -174,6 +174,46 @@ def test_transit_minutes_are_unchanged_for_every_city_including_jeju() -> None:
     assert estimate_mode_minutes("transit", 10.0, "jeju") == 62
 
 
+# --- gyeongju CAR_SPEED_KMH_BY_CITY (2026-12-15 네이버지도 실측 보정) ------
+
+
+def test_gyeongju_car_minutes_match_naver_map_measurements_within_5_minutes() -> None:
+    # 네이버지도 자동차 실측 4구간(2026-12-15, 사용자 측정). 직선거리는
+    # 실측 수치가 아니라 카탈로그 좌표로 직접 계산한다(jeju 테스트와 같은
+    # 방식, 과제 지시).
+    destinations = _load_catalog_json("destinations/gyeongju.json")["places"]
+    by_id = {p["id"]: p for p in destinations}
+
+    # (출발지 id, 도착지 id, 네이버지도 실측 car 분) - 2026-12-15.
+    measured_segments = [
+        ("daereungwon", "bulguksa", 20),
+        ("daereungwon", "bomun-lake", 17),
+        ("bulguksa", "gyeongju-tour-126218", 25),  # 경주 문무대왕릉
+        ("daereungwon", "gyeongju-tour-127855", 28),  # 경주 양동마을 [유네스코 세계유산]
+    ]
+    for origin_id, destination_id, measured in measured_segments:
+        origin = by_id[origin_id]
+        destination = by_id[destination_id]
+        distance_km = haversine_distance_km(
+            origin["latitude"], origin["longitude"], destination["latitude"], destination["longitude"]
+        )
+        estimated = estimate_mode_minutes("car", distance_km, "gyeongju")
+        assert abs(estimated - measured) <= 5, (origin_id, destination_id, distance_km, estimated, measured)
+
+
+def test_seoul_busan_jeju_car_minutes_unchanged_by_the_gyeongju_addition() -> None:
+    # gyeongju만 추가했다 - 서울·부산·제주 car 속도는 그대로다(골든값).
+    assert estimate_mode_minutes("car", 10.0, "seoul") == 47
+    assert estimate_mode_minutes("car", 10.0, "busan") == 39
+    assert estimate_mode_minutes("car", 10.0, "jeju") == 20
+
+
+def test_transit_minutes_are_unchanged_for_gyeongju_too() -> None:
+    # TRANSIT_SPEED_KMH_BY_CITY에는 gyeongju 항목이 없다 - seoul 기본값으로
+    # 떨어진다(DEFAULT_CITY_TRANSPORT_PROFILE).
+    assert estimate_mode_minutes("transit", 10.0, "gyeongju") == estimate_mode_minutes("transit", 10.0, "seoul")
+
+
 # --- Day-travel assembly (service.py, white-box on the new helpers) -------
 
 

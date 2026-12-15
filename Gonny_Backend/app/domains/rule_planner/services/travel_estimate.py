@@ -318,7 +318,15 @@ TRANSIT_SPEED_KMH_BY_CITY: dict[str, float] = {"seoul": 25.0, "busan": 22.0, "je
 # 1.5~1.8배였으나, 65.0으로는 62/20/21/20분(오차 +1/+4/+1/0분)이 된다. 표본이
 # 4구간뿐이라 다른 권역 조합에서는 오차가 더 클 수 있다. 서울·부산은 바꾸지
 # 않았다.
-CAR_SPEED_KMH_BY_CITY: dict[str, float] = {"seoul": 20.0, "busan": 25.0, "jeju": 65.0}
+#
+# gyeongju: 네이버지도 자동차 실측 4구간(2026-12-15, 사용자 측정) - 대릉원
+# ->불국사 20분/대릉원->보문호 17분/불국사->문무대왕릉 25분/대릉원->양동마을
+# 28분. 카탈로그 좌표 기준 직선거리는 각각 11.88/5.21/15.23/18.00km다.
+# CAR_FIXED_MINUTES(8분)과 ROUTE_DETOUR_FACTOR(1.3)를 그대로 두고 최소제곱으로
+# 맞추면 69.9km/h이고, 70.0으로는 21/14/25/28분(오차 +1/-3/0/0분, 전부 5분
+# 이내)이 된다. 표본이 4구간뿐이라 다른 권역 조합에서는 오차가 더 클 수
+# 있다. 서울·부산·제주는 바꾸지 않았다.
+CAR_SPEED_KMH_BY_CITY: dict[str, float] = {"seoul": 20.0, "busan": 25.0, "jeju": 65.0, "gyeongju": 70.0}
 
 TRANSPORT_PROFILES: dict[str, dict[str, object]] = {
     "transit": {"fixed_minutes": TRANSIT_FIXED_MINUTES, "speed_kmh_by_city": TRANSIT_SPEED_KMH_BY_CITY},

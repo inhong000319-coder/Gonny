@@ -63,12 +63,13 @@ if str(SCRIPTS_DIR) not in sys.path:
 from app.domains.destination_catalog.schemas import PlaceData  # noqa: E402
 from pydantic import ValidationError  # noqa: E402
 
-from add_busan_expansion_places import splice_new_places_into_text  # noqa: E402
+from add_busan_expansion_places import locate_places_array, splice_new_places_into_text  # noqa: E402
 from add_tour_api_restaurants_jeju import (  # noqa: E402
     find_dedup_match,
     most_common_value,
     nearest_area,
 )
+from apply_place_expansion import _iter_top_level_item_spans  # noqa: E402
 from collect_place_candidates import load_existing_places  # noqa: E402
 
 CITY = "gyeongju"
@@ -289,6 +290,71 @@ def run_add(args: argparse.Namespace) -> int:
     return 0
 
 
+def activate_restaurants_in_text(text: str, target_ids: set[str]) -> tuple[str, list[str], list[str]]:
+    """바이트 보존 방식으로 target_ids에 해당하는 항목의 "is_active": false
+    리터럴만 "is_active": true로 바꾼다(추가 모드의 splice_new_places_into_
+    text, apply_place_expansion.remove_places_from_text와 같은 계열의
+    "내부 필드만 바꾸는" 바이트 보존 변형 - 항목 경계 탐색은 두 함수가
+    쓰는 _iter_top_level_item_spans/locate_places_array를 그대로 재사용해
+    괄호 짝 찾기 로직이 갈라지지 않게 한다). target_ids에 없거나 이미
+    활성인 항목은 바이트 하나도 건드리지 않는다(멱등).
+
+    Returns (new_text, activated_ids, already_active_ids) - 두 id 리스트는
+    입력 순서를 보존한다."""
+    open_index, close_index = locate_places_array(text)
+    spans = _iter_top_level_item_spans(text, open_index, close_index)
+
+    activated: list[str] = []
+    already_active: list[str] = []
+    pieces: list[str] = [text[: open_index + 1]]
+    cursor = open_index + 1
+    for start, end in spans:
+        pieces.append(text[cursor:start])
+        item_text = text[start : end + 1]
+        item_id = json.loads(item_text).get("id")
+        if item_id in target_ids:
+            if '"is_active": false' in item_text:
+                item_text = item_text.replace('"is_active": false', '"is_active": true', 1)
+                activated.append(item_id)
+            else:
+                already_active.append(item_id)
+        pieces.append(item_text)
+        cursor = end + 1
+    pieces.append(text[cursor:close_index])
+    new_text = "".join(pieces) + text[close_index:]
+    return new_text, activated, already_active
+
+
+def run_activate_restaurants(args: argparse.Namespace) -> int:
+    catalog_path = Path(args.catalog) if getattr(args, "catalog", None) else DEFAULT_CATALOG_PATH
+
+    with catalog_path.open("r", encoding="utf-8", newline="") as f:
+        catalog_text = f.read()
+    catalog = json.loads(catalog_text)
+    target_ids = {place["id"] for place in catalog["places"] if place["id"].startswith(NEW_ID_PREFIX)}
+
+    print(f"=== {CITY} 식당 활성화 ({'apply' if args.apply else 'dry-run'}) ===")
+    print(f"대상({NEW_ID_PREFIX}* 접두): {len(target_ids)}곳")
+
+    new_text, activated, already_active = activate_restaurants_in_text(catalog_text, target_ids)
+    print(f"새로 활성화할 식당: {len(activated)}곳")
+    if already_active:
+        print(f"이미 활성 상태(건너뜀): {len(already_active)}곳")
+
+    if not args.apply:
+        print("\n(dry-run) 실제로 쓰려면 --apply를 추가하세요.")
+        return 0
+
+    if not activated:
+        print("\n활성화할 식당이 없어 파일을 쓰지 않았습니다.")
+        return 0
+
+    with catalog_path.open("w", encoding="utf-8", newline="") as f:
+        f.write(new_text)
+    print(f"\n{catalog_path}에서 {len(activated)}곳을 활성화했습니다.")
+    return 0
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
@@ -313,11 +379,21 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=None,
         help="테스트용 - gyeongju.json 대신 쓸 카탈로그 경로 (기본: app/data/destinations/gyeongju.json)",
     )
+    parser.add_argument(
+        "--activate",
+        action="store_true",
+        help=(
+            f"추가 대신, 카탈로그에 이미 있는 {NEW_ID_PREFIX}* 식당 전부를 활성화한다"
+            "(K8, 2026.12.15). --input은 무시된다. 기본은 dry-run, --apply를 줘야 실제로 쓴다."
+        ),
+    )
     return parser.parse_args(argv)
 
 
 def main() -> int:
     args = parse_args()
+    if args.activate:
+        return run_activate_restaurants(args)
     return run_add(args)
 
 

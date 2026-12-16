@@ -17,13 +17,25 @@ A_START_DATE = date(2026, 6, 1)  # day_number 1 -> 2026-06-01, day 2 -> 06-02, .
 
 class FakeWeatherClient:
     """Stand-in for OpenWeatherClient - returns canned forecasts, or
-    raises, without any real network access."""
+    raises, without any real network access. Records every call's
+    (destination, lat, lon) so tests can assert which lookup form
+    build_weather_report actually used (Gonny 공통 규칙 V1, 2026.12.16 -
+    좌표 조회 분기 확인용)."""
 
     def __init__(self, forecasts: list[dict] | None = None, raise_error: bool = False):
         self._forecasts = forecasts if forecasts is not None else []
         self._raise_error = raise_error
+        self.calls: list[dict] = []
 
-    def fetch_5day_forecast(self, destination: str, *, allow_mock_fallback: bool = True) -> list[dict]:
+    def fetch_5day_forecast(
+        self,
+        destination: str | None = None,
+        *,
+        lat: float | None = None,
+        lon: float | None = None,
+        allow_mock_fallback: bool = True,
+    ) -> list[dict]:
+        self.calls.append({"destination": destination, "lat": lat, "lon": lon})
         if self._raise_error:
             raise RuntimeError("simulated failure")
         return self._forecasts
@@ -259,3 +271,59 @@ def test_suggested_alternatives_prefer_same_area_and_respect_budget_and_companio
     suggestions = alerts[0].suggested_alternatives
     assert suggestions[0] == best_match.name
     assert unmatched_same_area.name not in suggestions
+
+
+# --- 도시 프로필 기반 날씨 조회 (Gonny 공통 규칙 V1, 2026.12.16) -----------
+
+
+def test_seoul_still_queries_openweather_by_name_not_coordinates() -> None:
+    """서울(weather_query="Seoul,KR" 있음)은 기존과 글자 그대로 같은
+    요청 파라미터(q=Seoul,KR)로 조회해야 한다 - 프로필 분리로 이 경로가
+    바뀌면 안 된다."""
+    place = build_place(id="p", area="a", setting="outdoor")
+    catalog = build_catalog([place])
+    request = build_request(city="seoul")
+    weather_client = FakeWeatherClient([forecast_for(0, condition="clear", precipitation_mm=0.0)])
+
+    build_weather_alerts(
+        request=request,
+        day_place_map={1: [place]},
+        city_catalog=catalog,
+        weather_client=weather_client,
+    )
+
+    assert weather_client.calls == [{"destination": "Seoul,KR", "lat": None, "lon": None}]
+
+
+def test_gyeongju_queries_openweather_by_coordinates() -> None:
+    """경주는 weather_query가 없고 weather_lat_lng만 있어, 이름이 아니라
+    좌표(lat=35.86, lon=129.22)로 조회해야 한다(네트워크 없이 목킹)."""
+    place = build_place(id="p", area="a", setting="outdoor")
+    catalog = CityPlaceCatalog(continent="asia", country="korea", city="gyeongju", places=[place])
+    request = build_request(city="gyeongju")
+    weather_client = FakeWeatherClient([forecast_for(0, condition="clear", precipitation_mm=0.0)])
+
+    build_weather_alerts(
+        request=request,
+        day_place_map={1: [place]},
+        city_catalog=catalog,
+        weather_client=weather_client,
+    )
+
+    assert weather_client.calls == [{"destination": None, "lat": 35.86, "lon": 129.22}]
+
+
+def test_city_with_no_weather_source_never_calls_the_client() -> None:
+    place = build_place(id="p", area="a", setting="outdoor")
+    catalog = CityPlaceCatalog(continent="asia", country="korea", city="nowhere", places=[place])
+    request = build_request(city="nowhere")
+    weather_client = FakeWeatherClient([forecast_for(0, condition="clear", precipitation_mm=0.0)])
+
+    build_weather_alerts(
+        request=request,
+        day_place_map={1: [place]},
+        city_catalog=catalog,
+        weather_client=weather_client,
+    )
+
+    assert weather_client.calls == []

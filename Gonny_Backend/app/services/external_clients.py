@@ -40,9 +40,28 @@ class OpenWeatherClient:
     def __init__(self, settings: Settings) -> None:
         self.api_key = settings.openweather_api_key
 
-    def fetch_5day_forecast(self, destination: str, *, allow_mock_fallback: bool = True) -> list[dict]:
+    def fetch_5day_forecast(
+        self,
+        destination: str | None = None,
+        *,
+        lat: float | None = None,
+        lon: float | None = None,
+        allow_mock_fallback: bool = True,
+    ) -> list[dict]:
         """Returns one representative 3-hour block per forecast day
         (OpenWeatherMap's free 5-day/3-hour endpoint).
+
+        destination: OpenWeatherMap's `q` query param (e.g. "Seoul,KR") -
+        every pre-existing caller still passes this positionally, unchanged.
+
+        lat/lon (keyword-only, Gonny 공통 규칙 V1, 2026.12.16): coordinate
+        lookup for a city with no clean "City,KR" name to query by (e.g.
+        gyeongju - see city_profiles.CityProfile.weather_lat_lng). Only one
+        of destination or lat/lon should be given; if both are, destination
+        wins (same `q` request as before). If neither is given, this
+        returns [] (or mock data, per allow_mock_fallback) without making a
+        request - mirrors the "no lookup available" case already handled
+        by build_weather_alerts() for a city profile with neither field set.
 
         allow_mock_fallback controls what happens when there's no API key
         or the request fails: by default (True) this falls back to
@@ -55,8 +74,14 @@ class OpenWeatherClient:
         if not self.api_key:
             return self._mock_forecast() if allow_mock_fallback else []
 
+        if destination is not None:
+            params = {"q": destination, "appid": self.api_key, "units": "metric"}
+        elif lat is not None and lon is not None:
+            params = {"lat": lat, "lon": lon, "appid": self.api_key, "units": "metric"}
+        else:
+            return self._mock_forecast() if allow_mock_fallback else []
+
         url = "https://api.openweathermap.org/data/2.5/forecast"
-        params = {"q": destination, "appid": self.api_key, "units": "metric"}
         try:
             with httpx.Client(timeout=8.0) as client:
                 resp = client.get(url, params=params)

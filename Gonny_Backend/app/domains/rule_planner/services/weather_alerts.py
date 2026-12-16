@@ -14,6 +14,8 @@ from datetime import date, datetime, timedelta
 from typing import Callable, Literal
 from zoneinfo import ZoneInfo
 
+from app.domains.destination_catalog import city_profiles as _city_profiles
+from app.domains.destination_catalog.city_profiles import CITY_PROFILES
 from app.domains.destination_catalog.schemas import CityPlaceCatalog, PlaceData
 from app.domains.rule_planner.schemas import (
     NormalizedRuleRequest,
@@ -28,15 +30,13 @@ from .community_feedback import PlaceFeedbackSignal
 from .constants import PLACE_NAME_KO, TIME_SLOTS
 from .slot_alternatives import neighbors_in_slot_sequence, rank_slot_candidates
 
-# OpenWeatherMap's `q` query param, for the only cities the rule_planner
-# actually serves (DestinationCatalogRepository.VISIBLE_CITY_CODES). Any
-# other request.city (not one of these) has no forecast lookup and simply
-# never produces weather alerts - see build_weather_alerts().
-WEATHER_QUERY_CITY_BY_CODE = {
-    "seoul": "Seoul,KR",
-    "busan": "Busan,KR",
-    "jeju": "Jeju,KR",
-}
+# OpenWeatherMap's `q` query param, for the cities with one
+# (city_profiles.CityProfile.weather_query) - city_profiles.
+# WEATHER_QUERY_CITY_BY_CODE에서 계산한다(Gonny 공통 규칙 V1,
+# 2026.12.16, 이름·타입·값은 그대로). 이 dict에 없는 도시(weather_query가
+# None인 도시, 예: gyeongju)는 weather_lat_lng 좌표 조회로 대체하고, 그것도
+# 없으면 지금처럼 예보를 조회하지 않는다 - see build_weather_alerts().
+WEATHER_QUERY_CITY_BY_CODE: dict[str, str] = dict(_city_profiles.WEATHER_QUERY_CITY_BY_CODE)
 
 # KMA(기상청) 예보용어해설(https://www.kma.go.kr/kma/biz/forecast05.jsp)의
 # 강수강도 분류 - 1시간 강수량 기준: 약한 비 3mm 미만 / 보통 비 3mm 이상
@@ -235,9 +235,22 @@ def _build_weather_report(
 
     resolved_today = _resolve_today(today)
     query_city = WEATHER_QUERY_CITY_BY_CODE.get(request.city)
+    city_profile = CITY_PROFILES.get(request.city)
+    weather_lat_lng = city_profile.weather_lat_lng if city_profile else None
+    has_weather_source = query_city is not None or weather_lat_lng is not None
     # allow_mock_fallback=False: a missing key or failed call must mean
     # "no data", never fabricated mock weather (see fetch_5day_forecast).
-    forecasts = weather_client.fetch_5day_forecast(query_city, allow_mock_fallback=False) if query_city else []
+    # query_city(OpenWeatherMap "City,KR" 쿼리)가 있으면 기존 방식, 없고
+    # weather_lat_lng가 있으면 좌표 조회(경주처럼 깔끔한 쿼리 이름이 없는
+    # 도시용, Gonny 공통 규칙 V1 2026.12.16), 둘 다 없으면 지금처럼
+    # 조회하지 않는다.
+    if query_city is not None:
+        forecasts = weather_client.fetch_5day_forecast(query_city, allow_mock_fallback=False)
+    elif weather_lat_lng is not None:
+        lat, lon = weather_lat_lng
+        forecasts = weather_client.fetch_5day_forecast(lat=lat, lon=lon, allow_mock_fallback=False)
+    else:
+        forecasts = []
     forecast_by_date = {forecast["forecast_date"]: forecast for forecast in forecasts}
 
     statuses: list[RuleDayWeatherStatus] = []
@@ -246,7 +259,7 @@ def _build_weather_report(
         if day_date < resolved_today:
             statuses.append(RuleDayWeatherStatus(day_number=day_number, date=day_date, status="past"))
             continue
-        if query_city is None or not forecasts:
+        if not has_weather_source or not forecasts:
             statuses.append(RuleDayWeatherStatus(day_number=day_number, date=day_date, status="unavailable"))
             continue
         forecast = forecast_by_date.get(day_date)

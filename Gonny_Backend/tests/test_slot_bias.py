@@ -11,10 +11,12 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from place_expansion.slot_bias import (  # noqa: E402
+    MIN_OWN_CITY_SAMPLE,
     build_fill_plan,
     compute_reference_stats,
     is_fill_target,
     is_slot_bias_empty,
+    resolve_reference_places,
 )
 
 
@@ -117,3 +119,37 @@ def test_is_fill_target_ignores_active_status():
     assert is_fill_target(place(id="a", is_active=False, slot_bias={})) is True
     assert is_fill_target(place(id="b", slot_bias={"morning": 1})) is False
     assert is_fill_target(place(id="c", activity_type=["미식"], slot_bias={})) is False
+
+
+# --- resolve_reference_places: 최소 표본(MIN_OWN_CITY_SAMPLE) 경계 ------------
+
+
+def _own_places_with_sample(n: int) -> list[dict]:
+    return [place(id=f"own-{i}", time_fit=["morning"], slot_bias={"morning": 5}) for i in range(n)]
+
+
+def test_resolve_reference_places_uses_fallback_below_threshold():
+    own_places = _own_places_with_sample(MIN_OWN_CITY_SAMPLE - 1)
+    fallback_places = [place(id="other-city")]
+    reference_places, basis = resolve_reference_places(own_places, fallback_places, set())
+    assert basis == "fallback_combined"
+    assert reference_places == fallback_places
+
+
+def test_resolve_reference_places_uses_own_city_at_threshold():
+    own_places = _own_places_with_sample(MIN_OWN_CITY_SAMPLE)
+    fallback_places = [place(id="other-city")]
+    reference_places, basis = resolve_reference_places(own_places, fallback_places, set())
+    assert basis == "own_city"
+    assert reference_places == own_places
+
+
+def test_resolve_reference_places_excludes_fill_targets_from_sample_count():
+    # 표본 30곳이지만 그중 5곳이 이번 채움 대상이면 실제 표본은 25곳 -
+    # 기준에 못 미쳐 fallback을 쓴다.
+    own_places = _own_places_with_sample(MIN_OWN_CITY_SAMPLE)
+    target_ids = {p["id"] for p in own_places[:5]}
+    fallback_places = [place(id="other-city")]
+    reference_places, basis = resolve_reference_places(own_places, fallback_places, target_ids)
+    assert basis == "fallback_combined"
+    assert reference_places == fallback_places

@@ -80,19 +80,33 @@ from add_busan_expansion_places import (  # noqa: E402
     validate_schema,
 )
 
+from app.domains.destination_catalog.city_profiles import VISIBLE_CITY_CODES  # noqa: E402
 from app.domains.destination_catalog.schemas import ALTERNATE_TIER  # noqa: E402
 from app.domains.destination_catalog.services.repository import compute_recommended_max_days  # noqa: E402
+from collect_place_candidates import load_existing_places  # noqa: E402
 from place_expansion.city_config import get_city_config  # noqa: E402
 from place_expansion.slot_bias import (  # noqa: E402
     TIME_SLOTS,
     build_fill_plan,
     compute_reference_stats,
     is_fill_target,
+    resolve_reference_places,
 )
 from place_expansion.time_fit_rules import build_refit_plan, resolve_time_fit  # noqa: E402
 
 VALID_MVP_TIERS = {"standard", ALTERNATE_TIER}
 VALID_BOOKING_VALUES = {None, "required", "recommended"}
+
+
+def load_fallback_reference_places(target_city: str) -> list[dict[str, Any]]:
+    """그 도시 자신의 slot_bias 표본이 place_expansion.slot_bias.
+    MIN_OWN_CITY_SAMPLE 미만일 때만 쓴다 - 노출 중인 다른 도시 전체 합계
+    (normalize_existing_places.py의 같은 이름 함수와 같은 규칙, Gonny
+    공통 규칙 V3)."""
+    places: list[dict[str, Any]] = []
+    for other_city in sorted(VISIBLE_CITY_CODES - {target_city}):
+        places.extend(load_existing_places(other_city))
+    return places
 
 
 def load_proposal(path: Path) -> dict[str, Any]:
@@ -351,11 +365,19 @@ def run_add(args: argparse.Namespace) -> int:
             place["time_fit"] = new_time_fit
             time_fit_changed += 1
 
-    # slot_bias 자동 채움 (도시 공통 규칙, place_expansion.slot_bias) - 기존
-    # 카탈로그(existing_places)만 기준 모집단으로 쓴다. is_active=false인
+    # slot_bias 자동 채움 (도시 공통 규칙, place_expansion.slot_bias) - 기준
+    # 모집단은 resolve_reference_places(Gonny 공통 규칙 V3)로 정한다: 기존
+    # 카탈로그(existing_places) 자신의 표본이 MIN_OWN_CITY_SAMPLE(30)곳
+    # 이상이면 그걸, 아니면 노출 중인 다른 도시 전체 합계를 쓴다 - 서울·
+    # 부산·제주·경주는 전부 그 도시 표본이 30곳을 훨씬 넘어 own_city 그대로,
+    # 표본이 적은 신규 도시만 fallback_combined로 바뀐다. is_active=false인
     # to_add에도 미리 채워 둬서, 나중에 활성화할 때 다시 비어 있는 채로
     # 남지 않게 한다. 반올림 평균 산출이므로 실제로 쓰는 값만 채워진다.
-    slot_bias_plan = build_fill_plan(reference_places=existing_places, target_places=to_add)
+    fallback_reference_places = load_fallback_reference_places(city)
+    reference_places, reference_basis = resolve_reference_places(
+        existing_places, fallback_reference_places, {p["id"] for p in to_add}
+    )
+    slot_bias_plan = build_fill_plan(reference_places=reference_places, target_places=to_add)
     slot_bias_by_id = {item["id"]: item["new_slot_bias"] for item in slot_bias_plan}
     for place in to_add:
         if place["id"] in slot_bias_by_id:
@@ -373,7 +395,7 @@ def run_add(args: argparse.Namespace) -> int:
     print(f"tier별: {summarize_by(to_add, 'mvp_tier')}")
     print(f"area별: {summarize_by(to_add, 'area')}")
     print(f"time_fit 자동 보정(시설형 문화, 이름 키워드 기준): {time_fit_changed}곳")
-    print(f"slot_bias 자동 채움: {len(slot_bias_plan)}곳 (나머지는 표본 0이라 비어 있는 채로 추가됨)")
+    print(f"slot_bias 자동 채움: {len(slot_bias_plan)}곳 (나머지는 표본 0이라 비어 있는 채로 추가됨, 기준 모집단: {reference_basis})")
     print(f"활동 후보 수: {before_count} -> {after_count}")
     print(f"recommended_max_days: {before_recommended_days} -> {after_recommended_days}")
 
@@ -607,13 +629,21 @@ def run_fill_slot_bias(args: argparse.Namespace) -> int:
 
     target_places = [by_id[pid] for pid in proposal_ids]
     already_filled = [place for place in target_places if place.get("slot_bias")]
-    plan = build_fill_plan(reference_places=places, target_places=target_places)
+
+    # 기준 모집단은 resolve_reference_places(Gonny 공통 규칙 V3)로 정한다 -
+    # 추가 모드(run_add)와 같은 규칙(MIN_OWN_CITY_SAMPLE=30).
+    fallback_reference_places = load_fallback_reference_places(city)
+    reference_places, reference_basis = resolve_reference_places(
+        places, fallback_reference_places, proposal_ids
+    )
+    plan = build_fill_plan(reference_places=reference_places, target_places=target_places)
     plan_by_id = {item["id"]: item["new_slot_bias"] for item in plan}
     no_sample = [place["id"] for place in target_places if is_fill_target(place) and place["id"] not in plan_by_id]
 
-    stats = compute_reference_stats(places)
+    stats = compute_reference_stats(reference_places)
 
     print(f"=== {city} slot_bias 채우기 ({'apply' if args.apply else 'dry-run'}) ===")
+    print(f"기준 모집단: {reference_basis}")
     print(f"proposal 대상: {len(target_places)}곳")
     print(f"이미 채워져 있음(건너뜀): {len(already_filled)}곳")
     print(f"채울 장소: {len(plan)}곳")

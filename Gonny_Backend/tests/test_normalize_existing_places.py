@@ -137,10 +137,13 @@ def test_build_meal_review_candidates_requires_food_plus_other_type_and_empty_me
 
 
 def test_resolve_reference_places_prefers_own_sample_when_available() -> None:
+    # MIN_OWN_CITY_SAMPLE(30) 이상이어야 own_city를 쓴다(Gonny 공통 규칙
+    # V3) - 30곳의 own-with-bias-N으로 그 기준을 채운다.
     own_places = [
-        {"id": "own-with-bias", "is_active": True, "activity_type": ["문화·역사"], "slot_bias": {"morning": 5}},
-        {"id": "fill-target", "is_active": True, "activity_type": ["문화·역사"], "slot_bias": {}},
+        {"id": f"own-with-bias-{i}", "is_active": True, "activity_type": ["문화·역사"], "slot_bias": {"morning": 5}}
+        for i in range(30)
     ]
+    own_places.append({"id": "fill-target", "is_active": True, "activity_type": ["문화·역사"], "slot_bias": {}})
     fallback_places = [{"id": "other-city-place"}]
     reference_places, basis = resolve_reference_places(own_places, fallback_places, {"fill-target"})
     assert basis == "own_city"

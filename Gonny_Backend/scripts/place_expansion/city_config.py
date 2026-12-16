@@ -106,29 +106,37 @@ class CityConfig:
     # 제외 방식이지만 "해상 교통/투어"로 한정되지 않는 범용 비관광 시설
     # 이름 패턴(예: 원자력 홍보관류)에 쓴다.
     name_exclusion_patterns: tuple[str, ...] = ()
+    # 새 도시에 쓰지 않음(판단 옵션, 설계안 4.8, Gonny 공통 규칙 V2
+    # 2026.12.16) - 측정 근거 없이 "메인 목록이 어색해 보인다"는 사람의
+    # 판단으로 조정하는 값이다. 경주는 K4b(2026.12.12)에서 이런 판단
+    # 옵션을 전부 제거하고 공통 규칙(R1~R6)만으로 다시 돌렸다.
+    #
     # 메인 불가(대안은 가능) 이름 패턴(요구사항 2) - rules.py의 전국 공통
     # NAME_PATTERN_ALTERNATE_ONLY와 별개로, 도시 설정으로만 추가한다.
     alternate_only_name_patterns: tuple[str, ...] = ()
-    # alternate_only_name_patterns에 걸린 후보 전체(이 그룹만)의 대안 합계
-    # 상한. None이면 상한 없음(전체 alternate_cap만 적용). 초과분은
-    # 사유 "theme_cap_exceeded:<alternate_only_pattern_cap_theme>"로 완전히
-    # 제외한다(대안도 못 됨).
+    # 새 도시에 쓰지 않음(판단 옵션, 설계안 4.8) - alternate_only_name_
+    # patterns에 걸린 후보 전체(이 그룹만)의 대안 합계 상한. None이면 상한
+    # 없음(전체 alternate_cap만 적용). 초과분은 사유 "theme_cap_exceeded:
+    # <alternate_only_pattern_cap_theme>"로 완전히 제외한다(대안도 못 됨).
     alternate_only_pattern_cap: int | None = None
     alternate_only_pattern_cap_theme: str = "trail"
-    # 메인 상한(테마별, 요구사항 2) - 메인 자격은 되지만 이 상한을 넘기면
-    # 대안으로 내린다(사유 theme_cap_exceeded:<theme>).
+    # 새 도시에 쓰지 않음(판단 옵션, 설계안 4.8) - 메인 상한(테마별,
+    # 요구사항 2) - 메인 자격은 되지만 이 상한을 넘기면 대안으로 내린다
+    # (사유 theme_cap_exceeded:<theme>).
     theme_main_caps: tuple[ThemeMainCap, ...] = ()
-    # theme_main_caps 경쟁에서 완전히 제외할 이름(경주 K4a, 2026.12.12) -
-    # 대표 명소인데 구역별로 완전히 분리된 R4 라운드로빈 큐 순서 때문에
-    # (J3에서 이미 확인한 동작, 버그 아님) 다른 구역의 점수가 더 낮은
-    # 테마 동류 후보에게 상한을 먼저 뺏기는 사례를 사람이 지정해 바로잡는
-    # 용도다. 이름이 이 목록에 있으면 theme_main_caps 판정 자체를 건너뛰고
-    # (상한을 쓰지도, 채우지도 않음) 다른 메인 자격 조건만 통과하면 자동
-    # 메인이 된다. 기본값이 비어 있어 서울·부산·제주는 영향이 없다.
+    # 새 도시에 쓰지 않음(판단 옵션, 설계안 4.8) - theme_main_caps 경쟁에서
+    # 완전히 제외할 이름(경주 K4a, 2026.12.12) - 대표 명소인데 구역별로
+    # 완전히 분리된 R4 라운드로빈 큐 순서 때문에(J3에서 이미 확인한 동작,
+    # 버그 아님) 다른 구역의 점수가 더 낮은 테마 동류 후보에게 상한을 먼저
+    # 뺏기는 사례를 사람이 지정해 바로잡는 용도다. 이름이 이 목록에 있으면
+    # theme_main_caps 판정 자체를 건너뛰고(상한을 쓰지도, 채우지도 않음)
+    # 다른 메인 자격 조건만 통과하면 자동 메인이 된다. 기본값이 비어 있어
+    # 서울·부산·제주는 영향이 없다.
     theme_cap_exempt_names: tuple[str, ...] = ()
-    # 기존 카탈로그의 "시장" 장소와 이름이 겹치는 후보를 가까운 거리
-    # 안이면 중복으로 제외한다(요구사항 2) - 특정 장소 이름을 하드코딩하지
-    # 않고 키워드로 기존 카탈로그에서 비교 대상을 찾는다.
+    # 새 도시에 쓰지 않음(판단 옵션, 설계안 4.8) - 기존 카탈로그의 "시장"
+    # 장소와 이름이 겹치는 후보를 가까운 거리 안이면 중복으로 제외한다
+    # (요구사항 2) - 특정 장소 이름을 하드코딩하지 않고 키워드로 기존
+    # 카탈로그에서 비교 대상을 찾는다.
     market_duplicate_keywords: tuple[str, ...] = ()
     market_duplicate_distance_km: float = 0.5
     # 보고용 체크리스트(요구사항 3) - 티어에는 영향 없고, report.md에 각
@@ -139,22 +147,24 @@ class CityConfig:
     # --- 제주 엔진 선정 품질 보강(J3, 2026.12.10) 전용 옵션 - 기본값은
     # 전부 "끔/영향 없음"이라 서울·부산은 이 블록 추가 전과 동작이 같다. ---
 
-    # 이름 앞 min_prefix_len자 이상이 같고 shared_name_cluster_distance_km
-    # 이내이며 lcls_systm2가 이 분류 코드 중 하나인 후보들의 군집에서,
-    # 점수가 가장 높은 하나만 메인 자격을 유지하고 나머지는 사유
-    # "shared_name_cluster"로 대안행(완전 제외는 아님) - rules.
-    # compute_shared_name_cluster_losers 참고. "해안·마을·길·오름 계열"을
-    # 제목 문자열이 아니라 분류 코드로 판정한다(요구사항 3b, 2026.12.10
-    # 사용자 확인 - 제목에 "해안/마을/길/오름" 4글자가 그대로 없는 예시가
-    # 있어(금능해수욕장·금능포구·사라봉·사라봉공원) 분류 코드 기준을
-    # 선택했다). 비어 있으면(기본값) 아무 영향이 없다.
+    # 새 도시에 쓰지 않음(판단 옵션, 설계안 4.8, Gonny 공통 규칙 V2
+    # 2026.12.16) - 이름 앞 min_prefix_len자 이상이 같고
+    # shared_name_cluster_distance_km 이내이며 lcls_systm2가 이 분류 코드
+    # 중 하나인 후보들의 군집에서, 점수가 가장 높은 하나만 메인 자격을
+    # 유지하고 나머지는 사유 "shared_name_cluster"로 대안행(완전 제외는
+    # 아님) - rules.compute_shared_name_cluster_losers 참고. "해안·마을·
+    # 길·오름 계열"을 제목 문자열이 아니라 분류 코드로 판정한다(요구사항
+    # 3b, 2026.12.10 사용자 확인 - 제목에 "해안/마을/길/오름" 4글자가
+    # 그대로 없는 예시가 있어(금능해수욕장·금능포구·사라봉·사라봉공원)
+    # 분류 코드 기준을 선택했다). 비어 있으면(기본값) 아무 영향이 없다.
     shared_name_cluster_classification_codes: tuple[str, ...] = ()
     shared_name_cluster_min_prefix_len: int = 2
     shared_name_cluster_distance_km: float = 0.6
-    # 대표 명소 이름 목록(요구사항 3) - 제목에 부분 포함되면 점수에 고정
-    # 보너스를 더한다(메인 자격 여부는 그대로, 점수만 변경 - R3 키워드
-    # 가산과 중복 적용될 수 있다). landmark_checklist(보고용, 22개)와는
-    # 목록이 다를 수 있다 - 이 목록은 실제로 점수에 영향을 준다.
+    # 새 도시에 쓰지 않음(판단 옵션, 설계안 4.8) - 대표 명소 이름 목록
+    # (요구사항 3) - 제목에 부분 포함되면 점수에 고정 보너스를 더한다
+    # (메인 자격 여부는 그대로, 점수만 변경 - R3 키워드 가산과 중복
+    # 적용될 수 있다). landmark_checklist(보고용, 22개)와는 목록이 다를
+    # 수 있다 - 이 목록은 실제로 점수에 영향을 준다.
     landmark_score_bonus_names: tuple[str, ...] = ()
     landmark_score_bonus_points: int = 4
 

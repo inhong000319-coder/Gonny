@@ -1,6 +1,11 @@
 """경주 기존 카탈로그(app/data/destinations/gyeongju.json) 정리 스크립트
 (Gonny 경주 확장 K2b 요구사항 4, 2026.12.11).
 
+이 스크립트는 지우지 않았지만, 새 도시에는 scripts/normalize_existing_
+places.py --city <city> --matches ... --raw ...를 쓴다(Gonny 공통 규칙
+V2, 2026.12.16) - area·좌표·content_id 채움 규칙을 그 도구의 (c)(d)로
+일반화했다.
+
 경주 13곳(K5a, 2026.12.13 - 좌표 없는 2곳(gyodong-ssambap,
 gyeongju-expo-grand-park)을 삭제해 지금은 11곳)의 area 필드를 K2a에서
 정한 slug로 바꾸고(시내권→downtown, 불국사권→bulguksa,

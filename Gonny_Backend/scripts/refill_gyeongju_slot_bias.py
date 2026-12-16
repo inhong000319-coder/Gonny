@@ -2,6 +2,11 @@
 207)의 slot_bias를 공통 규칙(scripts/place_expansion/slot_bias.py)으로
 다시 채운다.
 
+이 스크립트는 지우지 않았지만, 새 도시에는 scripts/normalize_existing_
+places.py --city <city>를 쓴다(Gonny 공통 규칙 V2, 2026.12.16) - 기준
+모집단 규칙(자기 표본 우선, 없으면 노출 중인 다른 도시 전체)을 그
+도구의 (b)로 일반화하면서 도시 목록을 하드코딩하지 않게 했다.
+
 배경: K4a 적용 당시 기준 모집단(경주 자신의 활성·비식당·slot_bias 있는
 장소)이 딱 1곳(gyeongju-expo-grand-park, slot_bias={"afternoon":8,
 "evening":9,"morning":-4})이었는데, 그 장소가 K5a에서 좌표 없음을 이유로

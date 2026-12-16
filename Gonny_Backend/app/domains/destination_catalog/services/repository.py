@@ -17,7 +17,7 @@ from app.domains.destination_catalog.schemas import (
 
 DATA_DIR = Path(__file__).resolve().parents[3] / "data" / "destinations"
 ACTIVITY_CATEGORIES = {"activity", "theme_park", "local_experience"}
-VISIBLE_CITY_CODES = {"seoul", "busan", "jeju"}
+VISIBLE_CITY_CODES = {"seoul", "busan", "jeju", "gyeongju"}
 
 # 하루 일정의 슬롯 수(아침/오후/저녁 고정) - #139. 일정 성향별로 슬롯 수가
 # 달라질 수 있어 compute_recommended_max_days의 인자로 뺐고, 지금은 이

@@ -190,7 +190,7 @@ def test_build_city_places_skips_place_with_no_name(tmp_path, monkeypatch) -> No
 def test_get_seasonal_feed_omits_city_without_a_catalog_file(tmp_path, monkeypatch) -> None:
     _setup(monkeypatch, tmp_path)
     _write_destinations(tmp_path, "seoul", [_place("a", "A", priority=1)])
-    # busan/jeju 카탈로그 파일이 없다.
+    # busan/jeju/gyeongju 카탈로그 파일이 없다.
     service = SeasonalFeedService()
 
     feed = service.get_seasonal_feed()
@@ -200,13 +200,13 @@ def test_get_seasonal_feed_omits_city_without_a_catalog_file(tmp_path, monkeypat
 
 def test_get_seasonal_feed_returns_cities_in_fixed_order(tmp_path, monkeypatch) -> None:
     _setup(monkeypatch, tmp_path)
-    for city in ("jeju", "seoul", "busan"):  # 파일을 쓰는 순서를 뒤섞어도
+    for city in ("jeju", "gyeongju", "seoul", "busan"):  # 파일을 쓰는 순서를 뒤섞어도
         _write_destinations(tmp_path, city, [_place("a", "A", priority=1)])
     service = SeasonalFeedService()
 
     feed = service.get_seasonal_feed()
 
-    assert [city.city for city in feed.cities] == ["seoul", "busan", "jeju"]
+    assert [city.city for city in feed.cities] == ["seoul", "busan", "jeju", "gyeongju"]
 
 
 def test_get_seasonal_feed_is_deterministic_across_calls(tmp_path, monkeypatch) -> None:

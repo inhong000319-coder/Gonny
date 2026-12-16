@@ -292,7 +292,7 @@ def test_public_catalog_options_only_include_korean_focus_cities() -> None:
     service = RuleItineraryService()
     options = service.list_catalog_options()
 
-    assert {option.city for option in options} == {"seoul", "busan", "jeju"}
+    assert {option.city for option in options} == {"seoul", "busan", "jeju", "gyeongju"}
 
 
 def test_activity_concept_prefers_activity_places_in_middle_of_trip() -> None:

@@ -224,6 +224,14 @@ class CatalogCityOption(BaseModel):
     continent: str
     country: str
     city: str
+    # 사람이 읽는 한글 표시명(city_profiles.CityProfile.label_ko) - 프로필이
+    # 없는 도시(해외 도시 등 아직 프로필을 안 만든 곳)는 None, 프론트가
+    # 기존 하드코딩 표(cityKo 등)로 대체한다.
+    city_label: str | None = None
+    # 일정 생성 폼이 날짜별 이동수단을 처음 보여줄 때 쓰는 기본값("transit"
+    # 또는 "car") - city_profiles.CityProfile.default_day_transport. 사용자가
+    # 날짜별로 바꾸는 동작 자체는 이 필드와 무관하다.
+    default_day_transport: str = "transit"
     aliases: list[str]
     accommodation_type_counts: dict[str, int] = Field(default_factory=dict)
     # 장소를 가득 채워 추천할 수 있는 최대 일수의 근사치(#139) - 같은

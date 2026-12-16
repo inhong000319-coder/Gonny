@@ -115,6 +115,10 @@ class DestinationCatalogRepository:
                 continent=catalog.continent,
                 country=catalog.country,
                 city=catalog.city,
+                city_label=(profile.label_ko if (profile := CITY_PROFILES.get(catalog.city)) else None),
+                default_day_transport=(
+                    profile.default_day_transport if (profile := CITY_PROFILES.get(catalog.city)) else "transit"
+                ),
                 aliases=catalog.aliases,
                 recommended_max_days=compute_recommended_max_days(
                     sum(

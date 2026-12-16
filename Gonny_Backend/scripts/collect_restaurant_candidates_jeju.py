@@ -1,4 +1,9 @@
-"""제주 신규 확장 후보(scripts/data/jeju_expansion_places.json의 메인 60곳,
+"""공통 도구로 대체됨(Gonny 공통 규칙 V3, 2026.12.17) - 새 도시의 식당
+수집에는 scripts/collect_restaurant_candidates.py --city <city>를 쓴다.
+이 파일은 삭제하지 않고 과거 제주 작업 기록으로 남겨둔다. 아래는 이
+파일 자체의 원래 설명이다.
+
+제주 신규 확장 후보(scripts/data/jeju_expansion_places.json의 메인 60곳,
 #199/J4로 비활성 반영됨)와 기존 활성 비식당 장소를 대상으로 식당 공백을
 분석하고, TourAPI 음식점(contentTypeId=39) 후보를 자동 필터만으로 선정한다
 (R1). 사람이 평점을 채우는 shortlist CSV 단계는 없다 - 평점 대신 firstmenu

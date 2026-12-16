@@ -1,4 +1,9 @@
-"""부산에서 식당 데이터가 부족한 5개 구역(기장 gijang·가덕도 gadeok·강서
+"""공통 도구로 대체됨(Gonny 공통 규칙 V3, 2026.12.17) - 새 도시의 식당
+수집에는 scripts/collect_restaurant_candidates.py --city <city>를 쓴다.
+이 파일은 삭제하지 않고 과거 부산 작업 기록으로 남겨둔다. 아래는 이
+파일 자체의 원래 설명이다.
+
+부산에서 식당 데이터가 부족한 5개 구역(기장 gijang·가덕도 gadeok·강서
 gangseo·구포 gupo·서면 seomyeon) 주변의 TourAPI 음식점(contentTypeId=39)
 후보를 읽기 전용으로 수집해, 사람이 Google 평점·리뷰 수·가격대를 채울
 shortlist CSV를 만든다. destinations/*.json 카탈로그는 전혀 수정하지

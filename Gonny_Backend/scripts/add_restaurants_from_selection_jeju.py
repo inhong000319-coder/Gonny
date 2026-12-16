@@ -1,4 +1,9 @@
-"""scripts/data/jeju_restaurant_expansion.json(collect_restaurant_candidates_
+"""공통 도구로 대체됨(Gonny 공통 규칙 V3, 2026.12.17) - 새 도시의 식당
+선정 결과 반영에는 scripts/add_restaurants_from_selection.py --city
+<city>를 쓴다. 이 파일은 삭제하지 않고 과거 제주 작업 기록으로 남겨둔다.
+아래는 이 파일 자체의 원래 설명이다.
+
+scripts/data/jeju_restaurant_expansion.json(collect_restaurant_candidates_
 jeju.py의 결과물)을 읽어 제주 카탈로그(app/data/destinations/jeju.json)에
 "활성"(is_active=true) 식당으로 추가한다(R1 요구사항 2).
 

@@ -82,6 +82,11 @@ type CatalogCityOption = {
   // 장소가 3슬롯을 다 채울 수 있는 최대 일수(기본 0 = 안내 없음). 0/없음이면
   // 표시하지 않는다 - 넘겨도 오류는 아니고 식사 위주 빈 날이 생길 뿐이다.
   recommended_max_days?: number;
+  // city_profiles.CityProfile에서 채워진다(Gonny 공통 규칙 V1,
+  // 2026.12.16) - 응답에 없을 수도 있어 둘 다 optional이다. 이 폼의
+  // cityKo 표시명 표는 이 필드와 무관하게 그대로 둔다(범위 밖).
+  city_label?: string;
+  default_day_transport?: "transit" | "car";
 };
 
 type RuleItineraryCatalogResponse = {
@@ -1421,7 +1426,11 @@ function groupMealsByDay(meals: RuleMealRecommendation[]) {
 
 // --- Mode-aware day travel (day_travel) ------------------------------------
 
-function defaultDayTravelMode(city: string): "transit" | "car" {
+function defaultDayTravelMode(city: string, cityOptions: CatalogCityOption[] = []): "transit" | "car" {
+  const match = cityOptions.find((option) => option.city === city)?.default_day_transport;
+  if (match === "transit" || match === "car") {
+    return match;
+  }
   return city === "jeju" ? "car" : "transit";
 }
 
@@ -2471,10 +2480,11 @@ export function TripCreateForm() {
 
     const defaults: Record<number, "transit" | "car"> = {};
     for (const dayTravel of result.day_travel) {
-      defaults[dayTravel.day_number] = result.transport_by_day?.[dayTravel.day_number - 1] ?? defaultDayTravelMode(result.city);
+      defaults[dayTravel.day_number] =
+        result.transport_by_day?.[dayTravel.day_number - 1] ?? defaultDayTravelMode(result.city, catalog);
     }
     setDayTravelMode(defaults);
-  }, [result]);
+  }, [result, catalog]);
 
   // "한 번 가져온 결과는 같은 일정에 대해 재사용하고, 일정을 다시 만들면
   // 초기화한다" - every new result (a fresh generate, or clearing back to
@@ -2605,7 +2615,7 @@ export function TripCreateForm() {
     const cityStillVisible = cities.some((option) => option.city === form.city);
     if (!cityStillVisible) {
       setForm((prev) => {
-        const defaultMode = defaultDayTravelMode("");
+        const defaultMode = defaultDayTravelMode("", catalog);
         const days = parseNights(prev.duration_label) + 1;
         return {
           ...prev,
@@ -2703,7 +2713,7 @@ export function TripCreateForm() {
       const next: PlannerFormState = { ...prev, [key]: value };
 
       if (key === "city") {
-        const defaultMode = defaultDayTravelMode(value as string);
+        const defaultMode = defaultDayTravelMode(value as string, catalog);
         const days = parseNights(prev.duration_label) + 1;
         next.accommodation_types = [];
         next.transport_modes = [defaultMode];
@@ -3759,7 +3769,7 @@ export function TripCreateForm() {
                 }
 
                 const dayTravel = dayTravelByDay.get(dayNumber);
-                const mode = dayTravelMode[dayNumber] ?? defaultDayTravelMode(result.city);
+                const mode = dayTravelMode[dayNumber] ?? defaultDayTravelMode(result.city, catalog);
                 const dayMeals = mealsByDay.get(dayNumber);
                 // 교체 반영(effective) 식사 - 활동의 effectiveDayItems와 같은
                 // 패턴. buildDayTimelineEntries/travelLegKey가 이 교체된

@@ -61,6 +61,12 @@
   min-height: 48px;
 }
 
+.lp-quickstart-field-error {
+  margin: 0;
+  font-size: var(--font-small);
+  color: var(--muted);
+}
+
 .lp-hero-secondary-link {
   color: var(--muted);
   text-decoration: underline;

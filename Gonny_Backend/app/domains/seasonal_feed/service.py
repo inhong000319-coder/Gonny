@@ -12,10 +12,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from app.domains.destination_catalog.city_profiles import CITY_PROFILES, SUPPORTED_CITIES
 from app.domains.rule_planner.services.place_images import load_city_place_images, resolve_place_image
 from .schemas import CityPlaces, PlaceImage, PlaceItem, SeasonalFeedResponse
-
-SUPPORTED_CITIES = ["seoul", "busan", "jeju", "gyeongju"]
 
 DESTINATIONS_DIR = Path(__file__).resolve().parents[2] / "data" / "destinations"
 

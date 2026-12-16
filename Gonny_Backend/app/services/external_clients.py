@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 import httpx
 
 from app.core.settings import Settings
+from app.domains.destination_catalog import city_profiles as _city_profiles
 
 
 def _condition_from_openweather(main_value: str) -> str:
@@ -139,11 +140,11 @@ TOUR_API_ADDRESS_PREFIX_BY_CITY = {
 # (totalCount=235/65/56 for seoul/busan/jeju lodging), unlike
 # searchKeyword2's areaCode, which silently drops records with an empty
 # cat1 (see TOUR_API_ADDRESS_PREFIX_BY_CITY above for that bug).
-TOUR_API_AREA_CODE_BY_CITY = {
-    "seoul": "1",
-    "busan": "6",
-    "jeju": "39",
-}
+#
+# 두 상수(TOUR_API_AREA_CODE_BY_CITY·TOUR_API_LDONG_REGN_CD_BY_CITY) 모두
+# city_profiles.CITY_PROFILES에서 계산한다(Gonny 공통 규칙 V1, 2026.12.16)
+# - 이름·타입·값은 그대로다.
+TOUR_API_AREA_CODE_BY_CITY: dict[str, str] = dict(_city_profiles.TOUR_API_AREA_CODE_BY_CITY)
 
 # lDongRegnCd (법정동 시도 코드) values, an alternative region filter for
 # areaBasedList2. Verified live (scripts/diagnose_area_based_list.py,
@@ -153,12 +154,7 @@ TOUR_API_AREA_CODE_BY_CITY = {
 # (same root cause already documented for lodging in
 # add_tour_api_lodging.py's LDONG_REGN_CD_BY_CITY, which this duplicates
 # for general reuse via fetch_area_based_list2's ldong_regn_cd argument).
-TOUR_API_LDONG_REGN_CD_BY_CITY = {
-    "seoul": "11",
-    "busan": "26",
-    "jeju": "50",
-    "gyeongju": "47",
-}
+TOUR_API_LDONG_REGN_CD_BY_CITY: dict[str, str] = dict(_city_profiles.TOUR_API_LDONG_REGN_CD_BY_CITY)
 
 # TourAPI's lclsSystm2 classification codes for contentTypeId=32 (숙박),
 # verified live via the lclsSystmCode2 endpoint (lclsSystm1=AC) - this is

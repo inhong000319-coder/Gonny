@@ -1,4 +1,4 @@
-"""탐색 화면(서울·부산·제주 대표 여행지)을 위한 정적 데이터 서비스.
+"""탐색 화면(서울·부산·제주·경주 대표 여행지)을 위한 정적 데이터 서비스.
 
 2026-12-03 결정: 서버 실행 중에는 TourAPI를 부르지 않는다. 장소 목록은
 app/data/destinations/{city}.json 카탈로그에서, 사진은 scripts/
@@ -15,7 +15,7 @@ from pathlib import Path
 from app.domains.rule_planner.services.place_images import load_city_place_images, resolve_place_image
 from .schemas import CityPlaces, PlaceImage, PlaceItem, SeasonalFeedResponse
 
-SUPPORTED_CITIES = ["seoul", "busan", "jeju"]
+SUPPORTED_CITIES = ["seoul", "busan", "jeju", "gyeongju"]
 
 DESTINATIONS_DIR = Path(__file__).resolve().parents[2] / "data" / "destinations"
 

@@ -13,8 +13,7 @@
       "id": "daereungwon",
       "name": "대릉원",
       "activity_type": [
-        "sightseeing",
-        "culture"
+        "문화·역사"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -69,8 +68,7 @@
       "id": "cheomseongdae",
       "name": "첨성대",
       "activity_type": [
-        "sightseeing",
-        "culture"
+        "문화·역사"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -127,8 +125,8 @@
       "id": "hwangridan-gil",
       "name": "황리단길",
       "activity_type": [
-        "food",
-        "shopping"
+        "미식",
+        "쇼핑"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -185,8 +183,8 @@
       "id": "donggung-wolji",
       "name": "동궁과 월지",
       "activity_type": [
-        "culture",
-        "relax"
+        "문화·역사",
+        "휴양·힐링"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -242,8 +240,8 @@
       "id": "woljeonggyo",
       "name": "월정교",
       "activity_type": [
-        "culture",
-        "relax"
+        "문화·역사",
+        "휴양·힐링"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -298,8 +296,7 @@
       "id": "bulguksa",
       "name": "불국사",
       "activity_type": [
-        "culture",
-        "sightseeing"
+        "문화·역사"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -354,9 +351,8 @@
       "id": "seokguram",
       "name": "석굴암",
       "activity_type": [
-        "culture",
-        "sightseeing",
-        "nature"
+        "문화·역사",
+        "자연·트레킹"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -412,8 +408,8 @@
       "id": "bomun-lake",
       "name": "보문호 산책길",
       "activity_type": [
-        "relax",
-        "nature"
+        "휴양·힐링",
+        "자연·트레킹"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -470,7 +466,7 @@
       "id": "gyeongju-world",
       "name": "경주월드",
       "activity_type": [
-        "activity"
+        "액티비티"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -523,8 +519,7 @@
       "id": "gyeongju-museum",
       "name": "국립경주박물관",
       "activity_type": [
-        "culture",
-        "sightseeing"
+        "문화·역사"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -580,8 +575,8 @@
       "id": "gyeongju-gyochon",
       "name": "교촌한옥마을",
       "activity_type": [
-        "culture",
-        "food"
+        "문화·역사",
+        "미식"
       ],
       "mood": [],
       "mood_evening_override": [],

@@ -326,6 +326,14 @@ TRANSIT_SPEED_KMH_BY_CITY: dict[str, float] = {"seoul": 25.0, "busan": 22.0, "je
 # 맞추면 69.9km/h이고, 70.0으로는 21/14/25/28분(오차 +1/-3/0/0분, 전부 5분
 # 이내)이 된다. 표본이 4구간뿐이라 다른 권역 조합에서는 오차가 더 클 수
 # 있다. 서울·부산·제주는 바꾸지 않았다.
+#
+# gyeongju 대중교통(TRANSIT_SPEED_KMH_BY_CITY)은 실측하지 않았다 - 카카오맵
+# 4구간(2026-12-15 화요일 밤 22시경, 같은 구간) 실측값은 53/25/43/70분이고,
+# TRANSIT_FIXED_MINUTES(10분)·ROUTE_DETOUR_FACTOR(1.3)를 그대로 둔 최소제곱
+# 속도는 26.0km/h(오차 -7.4/+0.6/+12.7/-6.0분으로 car 쪽 5분 이내 기준을
+# 못 맞춘다 - 밤 시간 측정이라 배차 간격 영향이 컸을 수 있다)라 기존 기본값
+# 25.0(서울 기본 프로필로 떨어짐)과 거의 같다. 표본 신뢰도가 낮아 값은
+# 바꾸지 않는다.
 CAR_SPEED_KMH_BY_CITY: dict[str, float] = {"seoul": 20.0, "busan": 25.0, "jeju": 65.0, "gyeongju": 70.0}
 
 TRANSPORT_PROFILES: dict[str, dict[str, object]] = {

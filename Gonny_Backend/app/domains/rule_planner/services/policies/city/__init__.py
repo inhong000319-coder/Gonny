@@ -3,6 +3,7 @@ from __future__ import annotations
 from types import ModuleType
 
 from app.domains.accommodation_catalog.schemas import AccommodationData
+from app.domains.destination_catalog.city_profiles import CITY_PROFILES
 from app.domains.destination_catalog.schemas import PlaceData
 from app.domains.rule_planner.schemas import NormalizedRuleRequest
 
@@ -16,6 +17,21 @@ CITY_POLICIES: dict[str, ModuleType] = {
     "jeju": jeju,
     "seoul": seoul,
 }
+
+# 공유 극단 거리 감점 공식(Gonny 공통 규칙 V2, 2026.12.16) - busan.py/
+# jeju.py/gyeongju.py의 extreme_distance_penalty(distance_km)이 전부 이
+# base/per-km 값을 쓰고 있음을 확인하고(각 모듈 자체 상수는 그대로 둠),
+# 정책 모듈에 이 훅이 없지만 CityProfile.extreme_distance_km은 있는 새
+# 도시를 위해 여기 한 곳에만 둔다.
+EXTREME_DISTANCE_BASE_PENALTY = -30
+EXTREME_DISTANCE_PENALTY_PER_EXTRA_KM = -2
+
+
+def _profile_extreme_distance_penalty(distance_km: float, threshold_km: float) -> int:
+    if distance_km <= threshold_km:
+        return 0
+    overage_km = distance_km - threshold_km
+    return EXTREME_DISTANCE_BASE_PENALTY + round(overage_km * EXTREME_DISTANCE_PENALTY_PER_EXTRA_KM)
 
 
 def _policy_for(request: NormalizedRuleRequest) -> ModuleType | None:
@@ -98,14 +114,21 @@ def extreme_distance_penalty(
     shared bonus.
 
     0 for any city whose policy module doesn't define
-    extreme_distance_penalty(distance_km) - today that's every city except
-    Jeju and Busan, so Seoul (and any city with no policy module at all)
-    is completely unaffected by construction, not just by convention.
+    extreme_distance_penalty(distance_km) AND whose CityProfile has no
+    extreme_distance_km (today that's every city except Jeju/Busan/
+    Gyeongju, so Seoul, and any city with no policy module and no profile
+    value, is completely unaffected by construction, not just by
+    convention). A city with no policy-module function but a profile
+    extreme_distance_km (Gonny 공통 규칙 V2, 2026.12.16) gets the shared
+    formula instead - see _profile_extreme_distance_penalty above.
     """
     if other_place is None:
         return 0
     policy = _policy_for(request)
-    if policy is None or not hasattr(policy, "extreme_distance_penalty"):
+    has_policy_fn = policy is not None and hasattr(policy, "extreme_distance_penalty")
+    profile = CITY_PROFILES.get(request.city)
+    threshold_km = profile.extreme_distance_km if profile is not None else None
+    if not has_policy_fn and threshold_km is None:
         return 0
     if (
         other_place.latitude is None
@@ -115,7 +138,9 @@ def extreme_distance_penalty(
     ):
         return 0
     distance_km = haversine_distance_km(other_place.latitude, other_place.longitude, place.latitude, place.longitude)
-    return policy.extreme_distance_penalty(distance_km)
+    if has_policy_fn:
+        return policy.extreme_distance_penalty(distance_km)
+    return _profile_extreme_distance_penalty(distance_km, threshold_km)
 
 
 def pick_day_area(

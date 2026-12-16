@@ -46,6 +46,16 @@ class CityProfile:
     # TourAPI searchKeyword2 등에서 쓰는 법정동 코드. None이면
     # TOUR_API_LDONG_REGN_CD_BY_CITY에서 빠진다.
     tour_api_ldong_regn_cd: str | None = None
+    # 극단 거리 감점 임계값(km) - Gonny 공통 규칙 V2(2026.12.16). 정책
+    # 모듈(policies/city/<city>.py)이 extreme_distance_penalty(distance_km)
+    # 를 직접 정의하면 이 값은 쓰이지 않는다(policies/city/__init__.py가
+    # 정책 모듈을 우선한다) - busan/jeju/gyeongju는 이미 정책 모듈에
+    # 값이 있으므로 여기는 전부 None으로 둔다. 정책 모듈이 없는(또는
+    # 이 훅을 정의하지 않는) 새 도시가 이 값을 쓰면
+    # policies.city.EXTREME_DISTANCE_BASE_PENALTY/
+    # EXTREME_DISTANCE_PENALTY_PER_EXTRA_KM 공식으로 감점을 계산한다.
+    # None이면(기본값) 감점이 전혀 없다(Seoul처럼).
+    extreme_distance_km: float | None = None
 
 
 CITY_PROFILES: dict[str, CityProfile] = {

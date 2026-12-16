@@ -270,3 +270,70 @@ def test_fetch_detail_image2_returns_api_error_without_api_key() -> None:
 
     assert items is None
     assert status == "api_error"
+
+
+# --- TourApiClient.fetch_lodging_candidates (전체 페이지 수집, Gonny ------
+# 공통 규칙 V3) ------------------------------------------------------------
+
+
+def build_lodging_page_payload(items: list[dict], *, total_count: int) -> dict:
+    return {
+        "response": {
+            "header": {"resultCode": "0000", "resultMsg": "OK"},
+            "body": {"totalCount": total_count, "items": {"item": items} if items else ""},
+        }
+    }
+
+
+def test_fetch_lodging_candidates_default_stays_single_page() -> None:
+    # fetch_all_pages를 안 주면(기본값 False) 이 인자가 생기기 전과 동작이
+    # 완전히 같아야 한다 - 호출 1번, totalCount와 무관하게 멈춘다.
+    client = build_tour_api_client()
+    mock_get = MagicMock(
+        return_value=_mock_response(
+            build_lodging_page_payload([{"contentid": "1"}, {"contentid": "2"}], total_count=120)
+        )
+    )
+
+    with patch("httpx.Client.get", mock_get):
+        items = client.fetch_lodging_candidates("seoul", num_rows=50)
+
+    assert mock_get.call_count == 1
+    assert [item["contentid"] for item in items] == ["1", "2"]
+
+
+def test_fetch_lodging_candidates_fetch_all_pages_stops_at_total_count() -> None:
+    client = build_tour_api_client()
+    mock_get = MagicMock(
+        side_effect=[
+            _mock_response(build_lodging_page_payload([{"contentid": "1"}, {"contentid": "2"}], total_count=5)),
+            _mock_response(build_lodging_page_payload([{"contentid": "3"}, {"contentid": "4"}], total_count=5)),
+            _mock_response(build_lodging_page_payload([{"contentid": "5"}], total_count=5)),
+        ]
+    )
+
+    with patch("httpx.Client.get", mock_get):
+        items = client.fetch_lodging_candidates("seoul", num_rows=2, fetch_all_pages=True)
+
+    assert mock_get.call_count == 3
+    assert [item["contentid"] for item in items] == ["1", "2", "3", "4", "5"]
+    page_numbers = [call.kwargs["params"]["pageNo"] for call in mock_get.call_args_list]
+    assert page_numbers == [1, 2, 3]
+
+
+def test_fetch_lodging_candidates_fetch_all_pages_stops_on_empty_page() -> None:
+    # totalCount가 실제 결과보다 과대하게 잡혀 있어도(TourAPI에서 실제로
+    # 벌어지는 일) 빈 페이지를 받으면 더는 요청하지 않고 멈춘다.
+    client = build_tour_api_client()
+    mock_get = MagicMock(
+        side_effect=[
+            _mock_response(build_lodging_page_payload([{"contentid": "1"}], total_count=99)),
+            _mock_response(build_lodging_page_payload([], total_count=99)),
+        ]
+    )
+
+    with patch("httpx.Client.get", mock_get):
+        items = client.fetch_lodging_candidates("seoul", num_rows=1, fetch_all_pages=True)
+
+    assert mock_get.call_count == 2
+    assert [item["contentid"] for item in items] == ["1"]

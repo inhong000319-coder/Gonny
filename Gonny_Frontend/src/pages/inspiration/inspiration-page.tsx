@@ -15,6 +15,7 @@ const cityLabelKo: Record<string, string> = {
   seoul: "서울",
   busan: "부산",
   jeju: "제주",
+  gyeongju: "경주",
 };
 
 function toCityLabel(city: string) {
@@ -103,7 +104,7 @@ export function InspirationPage() {
   return (
     <AppShell>
       <section className="ip-hero">
-        <h1>서울·부산·제주 대표 여행지</h1>
+        <h1>국내 대표 여행지</h1>
         <p>도시별 대표 장소를 사진으로 살펴보세요.</p>
       </section>
 

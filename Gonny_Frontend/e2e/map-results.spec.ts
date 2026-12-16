@@ -11,7 +11,7 @@ import { expect, type Page, test } from "@playwright/test";
 // 불필요)에서 실제로 통과를 확인했다 - 여기 남겨둔 버전은 "진짜 생성
 // 알고리즘이 돌아간 결과"로도 같은 동작을 한 번 더 확인하려는 목적이다.
 
-async function generateItinerary(page: Page, city: "seoul" | "busan" | "jeju", durationLabel: string) {
+async function generateItinerary(page: Page, city: "seoul" | "busan" | "jeju" | "gyeongju", durationLabel: string) {
   await page.goto("/");
   const [citySelect, durationSelect] = await page.locator(".lp-quickstart-field select").all();
   await citySelect.selectOption(city);
@@ -24,7 +24,7 @@ async function generateItinerary(page: Page, city: "seoul" | "busan" | "jeju", d
 }
 
 test.describe("결과 화면 지도 (백엔드 필요)", () => {
-  for (const city of ["seoul", "busan", "jeju"] as const) {
+  for (const city of ["seoul", "busan", "jeju", "gyeongju"] as const) {
     test(`${city} - 핀 수가 좌표 있는 항목 수와 같다`, async ({ page }) => {
       await generateItinerary(page, city, "2박 3일");
       const mapRoot = page.locator(".tc-result-side .gonny-map-root");

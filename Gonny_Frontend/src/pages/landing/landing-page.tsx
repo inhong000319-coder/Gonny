@@ -72,6 +72,7 @@ const CITY_OPTIONS = [
   { value: "seoul", label: "서울" },
   { value: "busan", label: "부산" },
   { value: "jeju", label: "제주" },
+  { value: "gyeongju", label: "경주" },
 ];
 
 const DURATION_OPTIONS = ["1박 2일", "2박 3일", "3박 4일"];

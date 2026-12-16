@@ -14,6 +14,9 @@ export type PlaceItem = {
 
 export type CityPlaces = {
   city: string;
+  // city_profiles.CityProfile에서 채워진다(Gonny 공통 규칙 V1,
+  // 2026.12.16) - 없을 수도 있어 optional이다.
+  city_label?: string;
   places: PlaceItem[];
 };
 
@@ -62,6 +65,7 @@ function normalizeCityPlaces(payload: unknown): CityPlaces | null {
   }
   return {
     city: payload.city,
+    city_label: typeof payload.city_label === "string" ? payload.city_label : undefined,
     places: payload.places.map(normalizePlaceItem).filter((place): place is PlaceItem => place !== null),
   };
 }

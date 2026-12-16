@@ -18,8 +18,11 @@ const cityLabelKo: Record<string, string> = {
   gyeongju: "경주",
 };
 
-function toCityLabel(city: string) {
-  return cityLabelKo[city] ?? city;
+// city_label은 GET /seasonal-feed 응답(city_profiles 기반, Gonny 공통
+// 규칙 V1, 2026.12.16)에 있으면 우선 쓰고, 없으면 기존 cityLabelKo 표로
+// 대체한다.
+function toCityLabel(city: string, cityLabel?: string) {
+  return cityLabel ?? cityLabelKo[city] ?? city;
 }
 
 type PlaceLike = { title: string; activity_tags: string[]; image: { url: string } | null };
@@ -42,19 +45,20 @@ function selectCards<T extends { image: { url: string } | null; key: string }>(
 
 type CityCardsProps = {
   city: string;
+  cityLabel?: string;
   places: PlaceLike[];
   failedKeys: Set<string>;
   onImageError: (key: string) => void;
 };
 
-function CitySection({ city, places, failedKeys, onImageError }: CityCardsProps) {
+function CitySection({ city, cityLabel, places, failedKeys, onImageError }: CityCardsProps) {
   const keyed = toKeyedPlaces(city, places);
   const cards = selectCards(keyed, failedKeys);
   const showGrid = cards.length >= MIN_PHOTOS_FOR_GRID;
 
   return (
     <section className="ip-city-section">
-      <h2>{toCityLabel(city)}</h2>
+      <h2>{toCityLabel(city, cityLabel)}</h2>
       {showGrid ? (
         <div className="ip-destination-grid">
           {cards.map((place) => {
@@ -119,6 +123,7 @@ export function InspirationPage() {
           {cities.map((city) => (
             <CitySection
               city={city.city}
+              cityLabel={city.city_label}
               failedKeys={failedKeys}
               key={city.city}
               onImageError={handleImageError}

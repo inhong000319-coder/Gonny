@@ -5,6 +5,7 @@ from pathlib import Path
 
 from fastapi import HTTPException, status
 
+from app.domains.destination_catalog.city_profiles import CITY_PROFILES, VISIBLE_CITY_CODES
 from app.domains.destination_catalog.schemas import (
     ALTERNATE_TIER,
     CatalogCityOption,
@@ -17,7 +18,6 @@ from app.domains.destination_catalog.schemas import (
 
 DATA_DIR = Path(__file__).resolve().parents[3] / "data" / "destinations"
 ACTIVITY_CATEGORIES = {"activity", "theme_park", "local_experience"}
-VISIBLE_CITY_CODES = {"seoul", "busan", "jeju", "gyeongju"}
 
 # 하루 일정의 슬롯 수(아침/오후/저녁 고정) - #139. 일정 성향별로 슬롯 수가
 # 달라질 수 있어 compute_recommended_max_days의 인자로 뺐고, 지금은 이
@@ -115,6 +115,10 @@ class DestinationCatalogRepository:
                 continent=catalog.continent,
                 country=catalog.country,
                 city=catalog.city,
+                city_label=(profile.label_ko if (profile := CITY_PROFILES.get(catalog.city)) else None),
+                default_day_transport=(
+                    profile.default_day_transport if (profile := CITY_PROFILES.get(catalog.city)) else "transit"
+                ),
                 aliases=catalog.aliases,
                 recommended_max_days=compute_recommended_max_days(
                     sum(

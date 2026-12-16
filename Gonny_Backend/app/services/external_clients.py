@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 import httpx
 
 from app.core.settings import Settings
+from app.domains.destination_catalog import city_profiles as _city_profiles
 
 
 def _condition_from_openweather(main_value: str) -> str:
@@ -39,9 +40,28 @@ class OpenWeatherClient:
     def __init__(self, settings: Settings) -> None:
         self.api_key = settings.openweather_api_key
 
-    def fetch_5day_forecast(self, destination: str, *, allow_mock_fallback: bool = True) -> list[dict]:
+    def fetch_5day_forecast(
+        self,
+        destination: str | None = None,
+        *,
+        lat: float | None = None,
+        lon: float | None = None,
+        allow_mock_fallback: bool = True,
+    ) -> list[dict]:
         """Returns one representative 3-hour block per forecast day
         (OpenWeatherMap's free 5-day/3-hour endpoint).
+
+        destination: OpenWeatherMap's `q` query param (e.g. "Seoul,KR") -
+        every pre-existing caller still passes this positionally, unchanged.
+
+        lat/lon (keyword-only, Gonny 공통 규칙 V1, 2026.12.16): coordinate
+        lookup for a city with no clean "City,KR" name to query by (e.g.
+        gyeongju - see city_profiles.CityProfile.weather_lat_lng). Only one
+        of destination or lat/lon should be given; if both are, destination
+        wins (same `q` request as before). If neither is given, this
+        returns [] (or mock data, per allow_mock_fallback) without making a
+        request - mirrors the "no lookup available" case already handled
+        by build_weather_alerts() for a city profile with neither field set.
 
         allow_mock_fallback controls what happens when there's no API key
         or the request fails: by default (True) this falls back to
@@ -54,8 +74,14 @@ class OpenWeatherClient:
         if not self.api_key:
             return self._mock_forecast() if allow_mock_fallback else []
 
+        if destination is not None:
+            params = {"q": destination, "appid": self.api_key, "units": "metric"}
+        elif lat is not None and lon is not None:
+            params = {"lat": lat, "lon": lon, "appid": self.api_key, "units": "metric"}
+        else:
+            return self._mock_forecast() if allow_mock_fallback else []
+
         url = "https://api.openweathermap.org/data/2.5/forecast"
-        params = {"q": destination, "appid": self.api_key, "units": "metric"}
         try:
             with httpx.Client(timeout=8.0) as client:
                 resp = client.get(url, params=params)
@@ -139,11 +165,11 @@ TOUR_API_ADDRESS_PREFIX_BY_CITY = {
 # (totalCount=235/65/56 for seoul/busan/jeju lodging), unlike
 # searchKeyword2's areaCode, which silently drops records with an empty
 # cat1 (see TOUR_API_ADDRESS_PREFIX_BY_CITY above for that bug).
-TOUR_API_AREA_CODE_BY_CITY = {
-    "seoul": "1",
-    "busan": "6",
-    "jeju": "39",
-}
+#
+# 두 상수(TOUR_API_AREA_CODE_BY_CITY·TOUR_API_LDONG_REGN_CD_BY_CITY) 모두
+# city_profiles.CITY_PROFILES에서 계산한다(Gonny 공통 규칙 V1, 2026.12.16)
+# - 이름·타입·값은 그대로다.
+TOUR_API_AREA_CODE_BY_CITY: dict[str, str] = dict(_city_profiles.TOUR_API_AREA_CODE_BY_CITY)
 
 # lDongRegnCd (법정동 시도 코드) values, an alternative region filter for
 # areaBasedList2. Verified live (scripts/diagnose_area_based_list.py,
@@ -153,12 +179,7 @@ TOUR_API_AREA_CODE_BY_CITY = {
 # (same root cause already documented for lodging in
 # add_tour_api_lodging.py's LDONG_REGN_CD_BY_CITY, which this duplicates
 # for general reuse via fetch_area_based_list2's ldong_regn_cd argument).
-TOUR_API_LDONG_REGN_CD_BY_CITY = {
-    "seoul": "11",
-    "busan": "26",
-    "jeju": "50",
-    "gyeongju": "47",
-}
+TOUR_API_LDONG_REGN_CD_BY_CITY: dict[str, str] = dict(_city_profiles.TOUR_API_LDONG_REGN_CD_BY_CITY)
 
 # TourAPI's lclsSystm2 classification codes for contentTypeId=32 (숙박),
 # verified live via the lclsSystmCode2 endpoint (lclsSystm1=AC) - this is

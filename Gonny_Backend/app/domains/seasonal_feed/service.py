@@ -12,10 +12,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from app.domains.destination_catalog.city_profiles import CITY_PROFILES, SUPPORTED_CITIES
 from app.domains.rule_planner.services.place_images import load_city_place_images, resolve_place_image
 from .schemas import CityPlaces, PlaceImage, PlaceItem, SeasonalFeedResponse
-
-SUPPORTED_CITIES = ["seoul", "busan", "jeju", "gyeongju"]
 
 DESTINATIONS_DIR = Path(__file__).resolve().parents[2] / "data" / "destinations"
 
@@ -78,15 +77,17 @@ def _build_city_places(city: str) -> CityPlaces | None:
         if len(with_photo) >= _PLACES_PER_CITY:
             break
 
+    city_label = profile.label_ko if (profile := CITY_PROFILES.get(city)) else None
+
     if len(with_photo) >= _MIN_PHOTO_PLACES:
-        return CityPlaces(city=city, places=with_photo)
+        return CityPlaces(city=city, city_label=city_label, places=with_photo)
 
     # 사진 있는 장소가 3곳 미만이면 이 도시는 사진 없이 priority 상위
     # 6곳을 이름만 내려준다 - 사진 있는 곳 몇 개만 섞어 보여주지 않는다.
     without_photo = [item for place in places[:_PLACES_PER_CITY] if (item := _to_place_item(place, None)) is not None]
     if not without_photo:
         return None
-    return CityPlaces(city=city, places=without_photo)
+    return CityPlaces(city=city, city_label=city_label, places=without_photo)
 
 
 class SeasonalFeedService:

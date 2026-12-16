@@ -32,6 +32,9 @@ class CityPlaces(BaseModel):
     # frontend localizes this the same way it already does for other
     # city codes elsewhere (e.g. rule_planner's RuleItineraryResponse.city).
     city: str
+    # 사람이 읽는 한글 표시명(city_profiles.CityProfile.label_ko) - 프로필이
+    # 없으면 None, 프론트가 기존 cityLabelKo 표로 대체한다.
+    city_label: str | None = None
     places: list[PlaceItem]
 
 

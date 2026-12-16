@@ -3,6 +3,7 @@ from __future__ import annotations
 from math import asin, cos, radians, sin, sqrt
 
 from app.domains.accommodation_catalog.schemas import AccommodationData
+from app.domains.destination_catalog import city_profiles as _city_profiles
 from app.domains.destination_catalog.schemas import PlaceData
 from app.domains.rule_planner.schemas import RuleTravelOption
 
@@ -309,32 +310,11 @@ WALK_OPTION_MAX_MINUTES = 20
 TRANSIT_FIXED_MINUTES = 10
 CAR_FIXED_MINUTES = 8
 DEFAULT_CITY_TRANSPORT_PROFILE = "seoul"
-TRANSIT_SPEED_KMH_BY_CITY: dict[str, float] = {"seoul": 25.0, "busan": 22.0, "jeju": 15.0}
-# jeju: 네이버지도 자동차 실측 4구간(2026-11-17, 평일 낮, 출발지 타미우스골프&빌리지
-# 기준) - 월정리 해변 61분/오설록 티뮤지엄 16분/여미지식물원 20분/사우스바운더
-# 20분 - 으로 역산한 유효 속도. estimate_mode_minutes가 이미 적용하는 굴곡률
-# (ROUTE_DETOUR_FACTOR 1.3)과 CAR_FIXED_MINUTES(8분, 주차·정차 보정)를 그대로 둔
-# 채 이 속도 하나로 맞췄다 - 35.0(추정)일 때 109/29/33/31분으로 실측의
-# 1.5~1.8배였으나, 65.0으로는 62/20/21/20분(오차 +1/+4/+1/0분)이 된다. 표본이
-# 4구간뿐이라 다른 권역 조합에서는 오차가 더 클 수 있다. 서울·부산은 바꾸지
-# 않았다.
-#
-# gyeongju: 네이버지도 자동차 실측 4구간(2026-12-15, 사용자 측정) - 대릉원
-# ->불국사 20분/대릉원->보문호 17분/불국사->문무대왕릉 25분/대릉원->양동마을
-# 28분. 카탈로그 좌표 기준 직선거리는 각각 11.88/5.21/15.23/18.00km다.
-# CAR_FIXED_MINUTES(8분)과 ROUTE_DETOUR_FACTOR(1.3)를 그대로 두고 최소제곱으로
-# 맞추면 69.9km/h이고, 70.0으로는 21/14/25/28분(오차 +1/-3/0/0분, 전부 5분
-# 이내)이 된다. 표본이 4구간뿐이라 다른 권역 조합에서는 오차가 더 클 수
-# 있다. 서울·부산·제주는 바꾸지 않았다.
-#
-# gyeongju 대중교통(TRANSIT_SPEED_KMH_BY_CITY)은 실측하지 않았다 - 카카오맵
-# 4구간(2026-12-15 화요일 밤 22시경, 같은 구간) 실측값은 53/25/43/70분이고,
-# TRANSIT_FIXED_MINUTES(10분)·ROUTE_DETOUR_FACTOR(1.3)를 그대로 둔 최소제곱
-# 속도는 26.0km/h(오차 -7.4/+0.6/+12.7/-6.0분으로 car 쪽 5분 이내 기준을
-# 못 맞춘다 - 밤 시간 측정이라 배차 간격 영향이 컸을 수 있다)라 기존 기본값
-# 25.0(서울 기본 프로필로 떨어짐)과 거의 같다. 표본 신뢰도가 낮아 값은
-# 바꾸지 않는다.
-CAR_SPEED_KMH_BY_CITY: dict[str, float] = {"seoul": 20.0, "busan": 25.0, "jeju": 65.0, "gyeongju": 70.0}
+# 도시별 속도는 city_profiles.CITY_PROFILES에서 계산한다(Gonny 공통 규칙
+# V1, 2026.12.16) - 이름·타입·값은 그대로고, 실측 근거 주석은 각 도시
+# 프로필 옆으로 옮겼다(city_profiles.py의 jeju/gyeongju 항목 참고).
+TRANSIT_SPEED_KMH_BY_CITY: dict[str, float] = dict(_city_profiles.TRANSIT_SPEED_KMH_BY_CITY)
+CAR_SPEED_KMH_BY_CITY: dict[str, float] = dict(_city_profiles.CAR_SPEED_KMH_BY_CITY)
 
 TRANSPORT_PROFILES: dict[str, dict[str, object]] = {
     "transit": {"fixed_minutes": TRANSIT_FIXED_MINUTES, "speed_kmh_by_city": TRANSIT_SPEED_KMH_BY_CITY},

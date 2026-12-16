@@ -1,6 +1,7 @@
 import { FormEvent, type CSSProperties, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { PublicLayout } from "../../app/layouts/public-layout";
+import { apiClient } from "../../shared/api/client";
 import { Button } from "../../shared/components/ui/button";
 import { useCommunityJournalsQuery } from "../../features/community/hooks/use-community-journals-query";
 import { SafeImage } from "../../shared/components/media/safe-image";
@@ -68,12 +69,30 @@ const HERO_MAP_LINES: MapLine[] = [
   },
 ];
 
-const CITY_OPTIONS = [
-  { value: "seoul", label: "서울" },
-  { value: "busan", label: "부산" },
-  { value: "jeju", label: "제주" },
-  { value: "gyeongju", label: "경주" },
-];
+// 도시 목록은 GET /rule-itinerary/options에서 가져온다(Gonny 공통 규칙
+// V1, 2026.12.16) - city_label이 없는 항목은 코드를 그대로 라벨로 쓴다.
+type LandingCityOption = { value: string; label: string };
+
+function isCatalogCityEntry(value: unknown): value is { city: string; city_label?: string } {
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+  return typeof (value as Record<string, unknown>).city === "string";
+}
+
+function normalizeCityOptions(payload: unknown): LandingCityOption[] {
+  if (!payload || typeof payload !== "object") {
+    return [];
+  }
+  const cities = (payload as { cities?: unknown }).cities;
+  if (!Array.isArray(cities)) {
+    return [];
+  }
+  return cities.filter(isCatalogCityEntry).map((entry) => ({
+    value: entry.city,
+    label: entry.city_label ?? entry.city,
+  }));
+}
 
 const DURATION_OPTIONS = ["1박 2일", "2박 3일", "3박 4일"];
 
@@ -102,9 +121,51 @@ function dayColorStyle(day: number): CSSProperties {
 
 export function LandingPage() {
   const navigate = useNavigate();
-  const [city, setCity] = useState(CITY_OPTIONS[0].value);
+  const [cityOptions, setCityOptions] = useState<LandingCityOption[]>([]);
+  const [cityOptionsLoading, setCityOptionsLoading] = useState(true);
+  const [cityOptionsError, setCityOptionsError] = useState("");
+  const [city, setCity] = useState("");
   const [duration, setDuration] = useState(DURATION_OPTIONS[1]);
   const [companion, setCompanion] = useState(COMPANION_OPTIONS[2].value);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadCityOptions() {
+      setCityOptionsLoading(true);
+      setCityOptionsError("");
+      try {
+        const response = await apiClient.get<unknown>("/rule-itinerary/options");
+        const nextOptions = normalizeCityOptions(response.data);
+        if (cancelled) {
+          return;
+        }
+        setCityOptions(nextOptions);
+        if (nextOptions.length === 0) {
+          setCityOptionsError("도시 목록을 아직 불러오지 못했어요.");
+        } else {
+          setCity((current) => (current && nextOptions.some((option) => option.value === current)
+            ? current
+            : nextOptions[0].value));
+        }
+      } catch (loadError) {
+        if (cancelled) {
+          return;
+        }
+        setCityOptions([]);
+        setCityOptionsError(loadError instanceof Error ? loadError.message : "도시 목록을 불러오지 못했어요.");
+      } finally {
+        if (!cancelled) {
+          setCityOptionsLoading(false);
+        }
+      }
+    }
+
+    void loadCityOptions();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // 랜딩 첫 화면 성능을 위해, 히어로의 지도 청크는 히어로가 실제로
   // 화면에 들어온 뒤에만 불러온다(IntersectionObserver) - 그 전엔 스켈레톤.
@@ -165,13 +226,25 @@ export function LandingPage() {
             <form className="lp-quickstart" onSubmit={handleQuickStart}>
               <label className="lp-quickstart-field">
                 <span>도시</span>
-                <select className="select" onChange={(event) => setCity(event.target.value)} value={city}>
-                  {CITY_OPTIONS.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
+                <select
+                  className="select"
+                  disabled={cityOptionsLoading || cityOptions.length === 0}
+                  onChange={(event) => setCity(event.target.value)}
+                  value={city}
+                >
+                  {cityOptionsLoading ? (
+                    <option value="">도시 목록을 불러오고 있어요.</option>
+                  ) : cityOptions.length === 0 ? (
+                    <option value="">표시할 도시가 없어요.</option>
+                  ) : (
+                    cityOptions.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))
+                  )}
                 </select>
+                {cityOptionsError ? <p className="lp-quickstart-field-error">{cityOptionsError}</p> : null}
               </label>
               <label className="lp-quickstart-field">
                 <span>기간</span>
@@ -193,7 +266,9 @@ export function LandingPage() {
                   ))}
                 </select>
               </label>
-              <Button type="submit">일정 만들기 시작</Button>
+              <Button disabled={!city} type="submit">
+                일정 만들기 시작
+              </Button>
             </form>
 
             <Link className="lp-hero-secondary-link" to="/inspiration">

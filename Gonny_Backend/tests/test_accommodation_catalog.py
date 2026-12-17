@@ -21,10 +21,10 @@ ACCOMMODATIONS_DIR = PROJECT_ROOT / "app" / "data" / "accommodations"
 # "레스케이프 호텔(L'Escape Hotel)"이 풀의 표기(아포스트로피 문자 차이)와
 # 정확히 일치하지 않아 건너뛰어 49가 아닌 48곳만 추가됐다(15+48=63).
 #
-# 경주(K7, 2026.12.14): fetch_accommodation_catalog.py --city gyeongju 수집
-# 결과 15곳 중 27m 거리·이름만 공백 차이인 중복 1쌍(경주 오릉 한옥/
-# 경주오릉한옥)을 제외한 14곳.
-EXPECTED_ACCOMMODATION_COUNT: dict[str, int] = {"seoul": 63, "busan": 38, "jeju": 50, "gyeongju": 14}
+# 경주(V3, 2026.12.17): fetch_accommodation_catalog.py --city gyeongju
+# (전체 페이지네이션 + 구역별 라운드로빈 선정 + 중복 제거)로 재수집한
+# 뒤 --apply-catalog --replace-existing로 교체한 36곳.
+EXPECTED_ACCOMMODATION_COUNT: dict[str, int] = {"seoul": 63, "busan": 38, "jeju": 50, "gyeongju": 36}
 
 
 def build_accommodation(**overrides) -> AccommodationData:

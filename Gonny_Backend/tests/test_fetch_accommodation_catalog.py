@@ -22,9 +22,11 @@ from fetch_accommodation_catalog import (  # noqa: E402
     city_catalog_output_path,
     fetch_candidates_with_retry,
     find_duplicate_candidate,
+    load_catalog_from_report,
     match_area_by_coordinate,
     parse_args,
     partition_duplicate_candidates,
+    process_city,
     resolve_area,
     select_diverse_candidates,
 )
@@ -51,6 +53,21 @@ class FakeClientNoNetwork:
             (content_type_id, area_code, page_no, num_rows, ldong_regn_cd, ldong_signgu_cd)
         )
         return self._area_based_list2_items, None, self._area_based_list2_status
+
+
+class FakeClientWithDetails(FakeClientNoNetwork):
+    """FakeClientNoNetwork에 fetch_lodging_details를 더한다 - content_id별로
+    미리 준비한 상세 응답(또는 실패를 뜻하는 None)을 돌려주고 호출 순서를
+    기록한다(Gonny 공통 규칙 V4 요구사항 2 - 상세 조회 캐시 테스트용)."""
+
+    def __init__(self, *, details_by_content_id=None, **kwargs):
+        super().__init__(**kwargs)
+        self._details_by_content_id = details_by_content_id or {}
+        self.detail_calls: list[str] = []
+
+    def fetch_lodging_details(self, content_id: str):
+        self.detail_calls.append(content_id)
+        return self._details_by_content_id.get(content_id)
 
 
 # --- 수집: 도시 설정에 ldong_signgu_cd가 있으면 그 코드로, 없으면 기존 방식 --
@@ -320,8 +337,14 @@ def test_main_without_city_never_touches_real_accommodation_files(monkeypatch, t
     monkeypatch.setattr(fac, "load_tour_api_key_from_env_file", lambda: "fake-key")
     monkeypatch.setattr(fac, "process_city", lambda client, city: (_sample_catalog(city), {
         "fetched": 1, "area_matched": 1, "duplicates_removed": 0, "selected": 1,
+        "detail_cached": 0, "detail_fetched_new": 1, "detail_failed": 0, "detail_rate_limited": False,
     }))
-    monkeypatch.setattr(fac, "parse_args", lambda argv=None: fac.argparse.Namespace(city=None, apply_catalog=False, replace_existing=False))
+    monkeypatch.setattr(
+        fac, "parse_args",
+        lambda argv=None: fac.argparse.Namespace(
+            city=None, apply_catalog=False, replace_existing=False, from_report=False,
+        ),
+    )
 
     real_accommodations_dir = fac.ACCOMMODATIONS_DIR
     before = {
@@ -338,3 +361,234 @@ def test_main_without_city_never_touches_real_accommodation_files(monkeypatch, t
     assert before == after
     # 대신 로컬 리포트 디렉터리에는 써야 한다.
     assert any(report_dir.rglob("accommodation_candidates.json"))
+
+
+# --- 상세 조회 캐시(Gonny 공통 규칙 V4 요구사항 2) ---------------------------
+
+
+def _gyeongju_raw_item(contentid: str, title: str, *, offset: float = 0.0) -> dict:
+    city_config = CITY_CONFIGS["gyeongju"]
+    bomun_center = next(o for o in city_config.area_center_overrides if o.slug == "bomun")
+    return {
+        "contentid": contentid,
+        "title": title,
+        "mapx": str(bomun_center.longitude + offset),
+        "mapy": str(bomun_center.latitude + offset),
+        "lclsSystm2": "AC01",
+        "addr1": "경주시 보문로",
+    }
+
+
+def test_process_city_uses_cache_and_skips_network_for_cached_content_id(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_CACHE_DIR", tmp_path / "cache")
+    item = _gyeongju_raw_item("1", "경주호텔")
+    cache_path = fac.detail_cache_path("gyeongju")
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    cache_path.write_text(
+        json.dumps({"1": {"checkintime": "15:00", "checkouttime": "11:00"}}), encoding="utf-8"
+    )
+
+    client = FakeClientWithDetails(area_based_list2_result=([item], "ok"))
+    catalog, stats = process_city(client, "gyeongju")
+
+    assert stats["detail_cached"] == 1
+    assert stats["detail_fetched_new"] == 0
+    assert client.detail_calls == []  # 캐시에 있으니 네트워크를 전혀 안 부른다
+    assert catalog.accommodations[0].checkin_time == "15:00"
+
+
+def test_process_city_fetches_new_detail_and_persists_to_cache(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_CACHE_DIR", tmp_path / "cache")
+    item = _gyeongju_raw_item("2", "경주펜션")
+    client = FakeClientWithDetails(
+        area_based_list2_result=([item], "ok"),
+        details_by_content_id={"2": {"checkintime": "16:00", "checkouttime": "12:00"}},
+    )
+    catalog, stats = process_city(client, "gyeongju")
+
+    assert stats["detail_fetched_new"] == 1
+    assert stats["detail_cached"] == 0
+    assert client.detail_calls == ["2"]
+    assert catalog.accommodations[0].checkin_time == "16:00"
+    assert fac.load_detail_cache("gyeongju")["2"]["checkintime"] == "16:00"
+
+
+def test_process_city_excludes_accommodation_when_detail_fetch_fails(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(fac, "MAX_RETRIES_ON_API_ERROR", 1)
+    monkeypatch.setattr(fac, "RETRY_BACKOFF_SECONDS", 0)
+    item = _gyeongju_raw_item("3", "경주모텔")
+    client = FakeClientWithDetails(area_based_list2_result=([item], "ok"), details_by_content_id={})
+    catalog, stats = process_city(client, "gyeongju")
+
+    assert stats["detail_failed"] == 1
+    assert stats["detail_fetched_new"] == 0
+    assert len(catalog.accommodations) == 0  # 상세 조회 실패분은 결과에 넣지 않는다
+
+
+def test_process_city_stops_after_consecutive_detail_failures(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(fac, "MAX_RETRIES_ON_API_ERROR", 1)
+    monkeypatch.setattr(fac, "RETRY_BACKOFF_SECONDS", 0)
+    monkeypatch.setattr(fac, "MAX_CONSECUTIVE_DETAIL_FAILURES", 3)
+    items = [_gyeongju_raw_item(str(i), f"경주숙소{i}", offset=i * 0.01) for i in range(5)]
+    client = FakeClientWithDetails(area_based_list2_result=(items, "ok"), details_by_content_id={})
+    catalog, stats = process_city(client, "gyeongju")
+
+    assert stats["detail_failed"] == 3
+    assert stats["detail_rate_limited"] is True
+    assert len(catalog.accommodations) == 0
+    # 3건 연속 실패 후 멈췄으니 나머지 2곳은 아예 조회하지 않는다.
+    assert client.detail_calls == ["0", "1", "2"]
+
+
+# --- --apply-catalog --from-report(Gonny 공통 규칙 V4 요구사항 3) ----------
+
+
+def test_load_catalog_from_report_missing_file_returns_guidance(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+    catalog, errors = load_catalog_from_report("gyeongju")
+    assert catalog is None
+    assert any("먼저 --city gyeongju로 수집" in error for error in errors)
+
+
+def test_load_catalog_from_report_rejects_schema_violation(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+    report_path = fac.city_catalog_output_path("gyeongju")
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text('{"city": "gyeongju"}', encoding="utf-8")  # accommodations 필드가 없다
+
+    catalog, errors = load_catalog_from_report("gyeongju")
+    assert catalog is None
+    assert any("스키마 검증 실패" in error for error in errors)
+
+
+def test_load_catalog_from_report_rejects_city_mismatch(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+    report_path = fac.city_catalog_output_path("gyeongju")
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(_sample_catalog("busan").model_dump()), encoding="utf-8")
+
+    catalog, errors = load_catalog_from_report("gyeongju")
+    assert catalog is None
+    assert any("city 값이 일치하지 않습니다" in error for error in errors)
+
+
+def test_load_catalog_from_report_rejects_duplicate_content_id(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+    duplicated = CityAccommodationCatalog(
+        city="gyeongju",
+        accommodations=[
+            AccommodationData(
+                id="1", name="a", city="gyeongju", area="downtown", latitude=1, longitude=1,
+                content_id="100", accommodation_type="호텔",
+            ),
+            AccommodationData(
+                id="2", name="b", city="gyeongju", area="downtown", latitude=1, longitude=1,
+                content_id="100", accommodation_type="호텔",
+            ),
+        ],
+    )
+    report_path = fac.city_catalog_output_path("gyeongju")
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(duplicated.model_dump()), encoding="utf-8")
+
+    catalog, errors = load_catalog_from_report("gyeongju")
+    assert catalog is None
+    assert any("content_id 중복" in error for error in errors)
+
+
+def test_load_catalog_from_report_rejects_missing_coordinates(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+    no_coords = CityAccommodationCatalog(
+        city="gyeongju",
+        accommodations=[
+            AccommodationData(
+                id="1", name="a", city="gyeongju", area="downtown",
+                content_id="100", accommodation_type="호텔",
+            ),
+        ],
+    )
+    report_path = fac.city_catalog_output_path("gyeongju")
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(no_coords.model_dump()), encoding="utf-8")
+
+    catalog, errors = load_catalog_from_report("gyeongju")
+    assert catalog is None
+    assert any("좌표 없는 숙소" in error for error in errors)
+
+
+def test_load_catalog_from_report_succeeds_for_valid_report(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+    report_path = fac.city_catalog_output_path("gyeongju")
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(_sample_catalog("gyeongju").model_dump()), encoding="utf-8")
+
+    catalog, errors = load_catalog_from_report("gyeongju")
+    assert errors == []
+    assert catalog.city == "gyeongju"
+
+
+def test_parse_args_accepts_from_report() -> None:
+    args = parse_args(["--city", "gyeongju", "--apply-catalog", "--from-report"])
+    assert args.from_report is True
+
+
+def test_main_from_report_without_apply_catalog_prints_guidance_and_does_nothing(monkeypatch, capsys) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(
+        fac, "parse_args",
+        lambda argv=None: fac.argparse.Namespace(
+            city="gyeongju", apply_catalog=False, replace_existing=False, from_report=True,
+        ),
+    )
+    fac.main()
+    captured = capsys.readouterr()
+    assert "--from-report" in captured.out
+
+
+def test_main_from_report_applies_without_any_network_or_api_key_lookup(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+    new_catalog_path = tmp_path / "gyeongju.json"
+    monkeypatch.setattr(fac, "catalog_path", lambda city: new_catalog_path)
+    report_path = fac.city_catalog_output_path("gyeongju")
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(_sample_catalog("gyeongju").model_dump()), encoding="utf-8")
+
+    def _fail_if_called():
+        raise AssertionError("--from-report는 TourAPI 키를 조회하면 안 된다")
+
+    monkeypatch.setattr(fac, "load_tour_api_key_from_env_file", _fail_if_called)
+    monkeypatch.setattr(
+        fac, "parse_args",
+        lambda argv=None: fac.argparse.Namespace(
+            city="gyeongju", apply_catalog=True, replace_existing=False, from_report=True,
+        ),
+    )
+
+    fac.main()
+
+    assert json.loads(new_catalog_path.read_text(encoding="utf-8"))["accommodations"][0]["id"] == "1"

@@ -17,7 +17,6 @@ from fetch_accommodation_catalog import (  # noqa: E402
     ACCOMMODATIONS_DIR,
     EXISTING_CATALOG_CITIES,
     LOCAL_ONLY_REPORTS_DIR,
-    activity_area_count,
     apply_catalog,
     catalog_path,
     city_catalog_output_path,
@@ -263,7 +262,7 @@ def test_partition_duplicate_candidates_keeps_first_occurrence() -> None:
     assert duplicates[0]["exclude_reason"] == "duplicate"
 
 
-# --- 구역 간 라운드로빈 선정 + 상한 -------------------------------------------
+# --- 구역 간 라운드로빈 선정, 상한 없음(Gonny 공통 규칙 V4) -----------------
 
 
 def test_select_diverse_candidates_round_robins_across_areas_one_at_a_time() -> None:
@@ -282,45 +281,32 @@ def test_select_diverse_candidates_round_robins_across_areas_one_at_a_time() -> 
     assert areas_in_first_two == {"downtown", "bomun"}
 
 
-def test_select_diverse_candidates_cap_is_min_of_absolute_and_area_count_times_six() -> None:
+def test_select_diverse_candidates_selects_all_candidates_regardless_of_count() -> None:
+    # 구역당/총량 상한을 없앴다(V4 - min(40, 구역 수*6)은 측정 근거 없는
+    # 제안값이었고, 경주 36곳에서 잘렸는데 84개 시나리오 지표는 숙소
+    # 14곳과 36곳에서 같았다). area_count는 받아도 무시된다.
     items = [candidate(contentid=str(i), title=f"호텔{i}", _area="downtown") for i in range(100)]
-    # area_count=1이면 상한은 min(40, 1*6)=6.
     selected = select_diverse_candidates(items, area_count=1)
-    assert len(selected) == 6
+    assert len(selected) == 100
 
 
-def test_select_diverse_candidates_cap_never_exceeds_absolute_cap_of_40() -> None:
+def test_select_diverse_candidates_selects_all_across_many_areas() -> None:
     items = [
         candidate(contentid=f"a{i}", title=f"호텔a{i}", _area=f"area{i % 20}")
         for i in range(200)
     ]
-    # area_count=20이면 20*6=120이지만 절대 상한 40을 넘지 않는다.
     selected = select_diverse_candidates(items, area_count=20)
-    assert len(selected) == 40
+    assert len(selected) == 200
 
 
-def test_select_diverse_candidates_defaults_area_count_to_areas_present_in_candidates() -> None:
+def test_select_diverse_candidates_ignores_area_count_argument() -> None:
     items = [candidate(contentid=str(i), title=f"호텔{i}", _area="downtown") for i in range(20)]
-    selected = select_diverse_candidates(items)  # area_count 생략 -> 후보 안의 구역 수(1) 사용
-    assert len(selected) == 6
+    selected = select_diverse_candidates(items)  # area_count 생략해도 전부 선정된다
+    assert len(selected) == 20
 
 
 def test_select_diverse_candidates_returns_empty_for_no_candidates() -> None:
     assert select_diverse_candidates([], area_count=5) == []
-
-
-def test_activity_area_count_counts_distinct_areas_among_main_places(monkeypatch) -> None:
-    import collect_restaurant_candidates as crc
-
-    monkeypatch.setattr(
-        crc, "load_main_places",
-        lambda city: [
-            {"id": "1", "area": "downtown"},
-            {"id": "2", "area": "downtown"},
-            {"id": "3", "area": "bomun"},
-        ],
-    )
-    assert activity_area_count("gyeongju") == 2
 
 
 # --- --city 없이 실행해도 기존 숙소 파일을 건드리지 않는다 ------------------

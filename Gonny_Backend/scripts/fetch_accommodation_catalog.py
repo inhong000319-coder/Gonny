@@ -60,10 +60,6 @@ MAX_RETRIES_ON_API_ERROR = 5
 RETRY_BACKOFF_SECONDS = 2.0
 CANDIDATES_PER_CITY = 50
 MIN_SELECTED_PER_CITY = 10
-# 구역 간 라운드로빈 상한(Gonny 공통 규칙 V3 - 요구사항 3) -
-# min(ABSOLUTE_SELECTION_CAP, 활동 장소가 있는 구역 수 * PER_AREA_SELECTION_CAP).
-PER_AREA_SELECTION_CAP = 6
-ABSOLUTE_SELECTION_CAP = 40
 # 중복 판정 기준(식당 공통 도구와 같은 값 -
 # collect_restaurant_candidates.find_within_batch_duplicate).
 DEDUP_DISTANCE_KM = 0.3
@@ -315,43 +311,35 @@ def _round_robin_by_type(candidates: list[dict], limit: int) -> list[dict]:
 
 def select_diverse_candidates(candidates: list[dict], *, area_count: int | None = None) -> list[dict]:
     """구역 간 라운드로빈으로 한 곳씩 뽑되, 구역 안에서는 기존 유형
-    다양성 로직(_round_robin_by_type)을 그대로 쓴다(Gonny 공통 규칙 V3
-    요구사항 3). 상한은 min(ABSOLUTE_SELECTION_CAP, area_count *
-    PER_AREA_SELECTION_CAP) - area_count를 안 주면(과거 호출 호환) 후보에
-    실제로 등장하는 구역 수를 쓴다. 후보가 없는 구역은 이 라운드로빈에
-    끼지 않는다(돌 차례가 없을 뿐)."""
+    다양성 로직(_round_robin_by_type)을 그대로 쓴다. 상한 없이 조건(구역
+    배정·유형 매핑·좌표 필수·중복 제거)을 통과한 후보를 전부 돌려준다
+    (Gonny 공통 규칙 V4 요구사항 1 - 예전 상한 min(40, 구역 수*6)은
+    측정 근거 없는 제안값이었고, 경주를 다시 수집하니 36곳에서 잘렸는데
+    84개 시나리오 지표는 숙소 14곳일 때와 36곳일 때 같았다. 한 구역
+    몰림은 이 상한이 아니라 구역 배정 자체로 이미 막혀 있어, 상한을
+    없애도 그 문제는 재발하지 않는다). area_count는 과거 호출 호환을
+    위해 받지만 더는 쓰지 않는다(상한 계산에만 쓰던 인자였다). 후보가
+    없는 구역은 이 라운드로빈에 끼지 않는다(돌 차례가 없을 뿐)."""
     by_area: dict[str, list[dict]] = {}
     for item in candidates:
         by_area.setdefault(item["_area"], []).append(item)
     if not by_area:
         return []
-    if area_count is None:
-        area_count = len(by_area)
-    limit = min(ABSOLUTE_SELECTION_CAP, area_count * PER_AREA_SELECTION_CAP)
 
     per_area_queue = {area: _round_robin_by_type(items, limit=len(items)) for area, items in by_area.items()}
     area_order = sorted(per_area_queue.keys())
+    total = len(candidates)
 
     selected: list[dict] = []
     index = 0
-    while len(selected) < limit and any(per_area_queue.values()):
+    while len(selected) < total and any(per_area_queue.values()):
         area = area_order[index % len(area_order)]
         if per_area_queue[area]:
             selected.append(per_area_queue[area].pop(0))
         index += 1
-        if index > 10_000:  # safety valve, should never trigger
+        if index > 1_000_000:  # safety valve, should never trigger
             break
     return selected
-
-
-def activity_area_count(city: str) -> int:
-    """활동 장소(비식당, mvp_tier != alternate)가 있는 구역 수 -
-    collect_restaurant_candidates.load_main_places와 같은 정의를 쓴다
-    (Gonny 공통 규칙 V3 요구사항 3 - 선정 상한의 기준)."""
-    from collect_restaurant_candidates import load_main_places
-
-    places = load_main_places(city)
-    return len({p["area"] for p in places if p.get("area")})
 
 
 def build_accommodation(city: str, item: dict, detail: dict | None) -> AccommodationData:
@@ -399,7 +387,7 @@ def process_city(client: TourApiClient, city: str) -> tuple[CityAccommodationCat
         area_matched.append(item)
 
     deduped, duplicates = partition_duplicate_candidates(area_matched)
-    selected = select_diverse_candidates(deduped, area_count=activity_area_count(city))
+    selected = select_diverse_candidates(deduped)
 
     accommodations: list[AccommodationData] = []
     for item in selected:

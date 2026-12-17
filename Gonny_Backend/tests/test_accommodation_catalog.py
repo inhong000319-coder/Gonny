@@ -7,10 +7,14 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
+SCRIPTS_DIR = PROJECT_ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
 from app.domains.accommodation_catalog.schemas import AccommodationData, CityAccommodationCatalog
 from app.domains.rule_planner.services.policies.city.jeju_zones import ZONE_CENTERS
 from app.services.external_clients import extract_lodging_amenities
+from fetch_accommodation_catalog import MIN_SELECTED_PER_CITY
 
 ACCOMMODATIONS_DIR = PROJECT_ROOT / "app" / "data" / "accommodations"
 
@@ -20,11 +24,16 @@ ACCOMMODATIONS_DIR = PROJECT_ROOT / "app" / "data" / "accommodations"
 # 정확한 기대값으로 바꿔 회귀를 더 정밀하게 잡는다. 서울은 대표 호텔 중
 # "레스케이프 호텔(L'Escape Hotel)"이 풀의 표기(아포스트로피 문자 차이)와
 # 정확히 일치하지 않아 건너뛰어 49가 아닌 48곳만 추가됐다(15+48=63).
-#
-# 경주(V3, 2026.12.17): fetch_accommodation_catalog.py --city gyeongju
-# (전체 페이지네이션 + 구역별 라운드로빈 선정 + 중복 제거)로 재수집한
-# 뒤 --apply-catalog --replace-existing로 교체한 36곳.
-EXPECTED_ACCOMMODATION_COUNT: dict[str, int] = {"seoul": 63, "busan": 38, "jeju": 50, "gyeongju": 36}
+EXPECTED_ACCOMMODATION_COUNT: dict[str, int] = {"seoul": 63, "busan": 38, "jeju": 50}
+
+# 공통 도구(fetch_accommodation_catalog.py --city X)로 만든 도시 - 서울·
+# 부산·제주와 달리 사람이 고른 추가분이 아니라 수집 시점마다 선정 결과가
+# 달라질 수 있어(Gonny 공통 규칙 V4 요구사항 4 - 선정 상한을 없앤 뒤로는
+# 더더욱 그렇다), 정확한 개수 대신 불변식(최소 표본·content_id 중복 없음)
+# 으로만 검사한다. 좌표·area 소속은 test_accommodations_have_coordinates_
+# and_content_id/test_accommodation_areas_overlap_existing_destination_
+# catalog_areas가 네 도시 전부에 대해 이미 일반적으로 검사한다.
+COMMON_TOOL_CITIES = {"gyeongju"}
 
 
 def build_accommodation(**overrides) -> AccommodationData:
@@ -104,9 +113,20 @@ def _load_city_catalog(city: str) -> CityAccommodationCatalog:
 
 
 def test_each_city_has_the_expected_accommodation_count() -> None:
-    for city in ["seoul", "busan", "jeju", "gyeongju"]:
+    for city in ["seoul", "busan", "jeju"]:
         catalog = _load_city_catalog(city)
         assert len(catalog.accommodations) == EXPECTED_ACCOMMODATION_COUNT[city], city
+
+
+def test_common_tool_cities_meet_accommodation_invariants() -> None:
+    # 공통 도구 도시는 정확한 개수 대신 불변식만 검사한다(Gonny 공통 규칙
+    # V4 요구사항 4) - 지금의 경주 14곳 파일로도 통과해야 하고, 다시
+    # 반영해 개수가 바뀌어도(예: 36곳) 이 테스트를 고칠 필요가 없어야 한다.
+    for city in COMMON_TOOL_CITIES:
+        catalog = _load_city_catalog(city)
+        assert len(catalog.accommodations) >= MIN_SELECTED_PER_CITY, city
+        content_ids = [accommodation.content_id for accommodation in catalog.accommodations]
+        assert len(content_ids) == len(set(content_ids)), city
 
 
 def test_each_city_has_at_least_two_accommodation_types() -> None:

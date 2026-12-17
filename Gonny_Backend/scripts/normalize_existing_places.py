@@ -78,9 +78,9 @@ from place_expansion.slot_bias import (  # noqa: E402
     TIME_SLOTS,
     build_fill_plan,
     compute_reference_stats,
-    is_active_non_restaurant,
     is_restaurant,
     is_slot_bias_empty,
+    resolve_reference_places,
 )
 
 from app.domains.destination_catalog.city_profiles import VISIBLE_CITY_CODES  # noqa: E402
@@ -193,21 +193,6 @@ def load_fallback_reference_places(target_city: str) -> list[dict[str, Any]]:
     for other_city in sorted(VISIBLE_CITY_CODES - {target_city}):
         places.extend(load_existing_places(other_city))
     return places
-
-
-def resolve_reference_places(
-    own_places: list[dict[str, Any]], fallback_places: list[dict[str, Any]], fill_target_ids: set[str]
-) -> tuple[list[dict[str, Any]], str]:
-    """own_places(대상 도시 자신, 이번에 채울 대상 제외) 중 활성·비식당·
-    slot_bias 있는 표본이 하나라도 있으면 그걸(own_city) 쓰고, 없으면
-    fallback_places(노출 중인 다른 도시 전체 합계, fallback_combined)를
-    쓴다 - refill_gyeongju_slot_bias.py의 resolve_reference_places와 같은
-    규칙이다."""
-    non_target_places = [p for p in own_places if p.get("id") not in fill_target_ids]
-    has_own_sample = any(is_active_non_restaurant(p) and p.get("slot_bias") for p in non_target_places)
-    if has_own_sample:
-        return own_places, "own_city"
-    return fallback_places, "fallback_combined"
 
 
 # --- (c) 구역 이름 -------------------------------------------------------------

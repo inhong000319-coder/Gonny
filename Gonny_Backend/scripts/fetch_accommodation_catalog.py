@@ -22,6 +22,7 @@
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import re
 import sys
@@ -59,12 +60,20 @@ MAX_RETRIES_ON_API_ERROR = 5
 RETRY_BACKOFF_SECONDS = 2.0
 CANDIDATES_PER_CITY = 50
 MIN_SELECTED_PER_CITY = 10
-MAX_SELECTED_PER_CITY = 15
+# 구역 간 라운드로빈 상한(Gonny 공통 규칙 V3 - 요구사항 3) -
+# min(ABSOLUTE_SELECTION_CAP, 활동 장소가 있는 구역 수 * PER_AREA_SELECTION_CAP).
+PER_AREA_SELECTION_CAP = 6
+ABSOLUTE_SELECTION_CAP = 40
+# 중복 판정 기준(식당 공통 도구와 같은 값 -
+# collect_restaurant_candidates.find_within_batch_duplicate).
+DEDUP_DISTANCE_KM = 0.3
+DEDUP_NAME_SIMILARITY_THRESHOLD = 0.45
 
-# 기존에 이미 app/data/accommodations/<city>.json이 있는 도시 - 이 도시들만
-# "인자 없이 전체 순회"했을 때 기존처럼 돌고, 결과도 기존 경로에 쓴다.
-# 경주처럼 새로 추가되는 도시는 --city로 명시해야만 실행되고, 결과는
-# local_only/reports/ 아래에 쓴다(실제 카탈로그 파일은 K7에서 만든다).
+# 기존에 이미 app/data/accommodations/<city>.json이 있는 도시 - "인자 없이
+# 전체 순회"했을 때 도는 기본 도시 목록으로만 쓴다(Gonny 공통 규칙 V3
+# 이후로는 이 목록이어도 기본 출력은 항상 local_only/reports/로만 가고,
+# 실제 카탈로그는 --apply-catalog를 명시해야만 건드린다 - city_catalog_
+# output_path/apply_catalog 참고).
 EXISTING_CATALOG_CITIES = frozenset(TOUR_API_AREA_CODE_BY_CITY)
 
 # Keyword match against addr1, in priority order (first match wins) per
@@ -181,26 +190,46 @@ def estimate_suitable_for(accommodation_type: str) -> list[str]:
     return ["solo", "couple", "friend", "family"]
 
 
+def _fetch_signgu_page_with_retry(
+    client: TourApiClient, city_config: CityConfig, page_no: int
+) -> tuple[list[dict] | None, int | None]:
+    for attempt in range(MAX_RETRIES_ON_API_ERROR):
+        items, total_count, status = client.fetch_area_based_list2(
+            "32",
+            None,
+            page_no,
+            num_rows=CANDIDATES_PER_CITY,
+            ldong_regn_cd=city_config.ldong_regn_cd,
+            ldong_signgu_cd=city_config.ldong_signgu_cd,
+        )
+        if status == "ok":
+            return items, total_count
+        time.sleep(RETRY_BACKOFF_SECONDS * (attempt + 1))
+    return None, None
+
+
 def fetch_candidates_with_retry(client: TourApiClient, city: str, city_config: CityConfig | None) -> list[dict] | None:
     """city_config.ldong_signgu_cd가 있으면(경주 - K6, 2026.12.14) 그
     시군구 코드로 areaBasedList2를 조회하고, 없으면(서울·부산·제주는
-    전부 None) 기존 fetch_lodging_candidates(areaCode)를 그대로 쓴다."""
+    전부 None) fetch_lodging_candidates(areaCode)를 쓴다. 두 경로 모두
+    totalCount에 도달할 때까지 전체 페이지를 모은다(Gonny 공통 규칙 V3
+    요구사항 3 - "한 번에 받기"의 서버 상한에 갇히지 않기 위함)."""
+    if city_config is not None and city_config.ldong_signgu_cd is not None:
+        all_items: list[dict] = []
+        page_no = 1
+        while True:
+            items, total_count = _fetch_signgu_page_with_retry(client, city_config, page_no)
+            if items is None:
+                return all_items if all_items else None
+            all_items.extend(items)
+            if not items or total_count is None or len(all_items) >= total_count:
+                return all_items
+            page_no += 1
+
     for attempt in range(MAX_RETRIES_ON_API_ERROR):
-        if city_config is not None and city_config.ldong_signgu_cd is not None:
-            items, _total_count, status = client.fetch_area_based_list2(
-                "32",
-                None,
-                1,
-                num_rows=CANDIDATES_PER_CITY,
-                ldong_regn_cd=city_config.ldong_regn_cd,
-                ldong_signgu_cd=city_config.ldong_signgu_cd,
-            )
-            if status == "ok":
-                return items
-        else:
-            items = client.fetch_lodging_candidates(city, num_rows=CANDIDATES_PER_CITY)
-            if items is not None:
-                return items
+        items = client.fetch_lodging_candidates(city, num_rows=CANDIDATES_PER_CITY, fetch_all_pages=True)
+        if items is not None:
+            return items
         time.sleep(RETRY_BACKOFF_SECONDS * (attempt + 1))
     return None
 
@@ -214,12 +243,57 @@ def fetch_details_with_retry(client: TourApiClient, content_id: str) -> dict | N
     return None
 
 
-def select_diverse_candidates(candidates: list[dict]) -> list[dict]:
-    """Round-robins across accommodation_type groups (stable title order
-    within each group) so one type (typically 호텔, since it's the most
-    common registered category) doesn't dominate the selection. Stops at
-    MAX_SELECTED_PER_CITY; never pads with off-criteria candidates to
-    reach MIN_SELECTED_PER_CITY - a short list is reported as-is."""
+def _normalize_name_for_dedup(name: str) -> str:
+    """공백을 전부 지우고 괄호 문자만 벗겨 비교한다(괄호 안 내용은
+    남긴다) - "호텔 (강남점)"과 "호텔(강남점)"을 같은 이름으로 본다."""
+    return re.sub(r"\s+", "", name or "").replace("(", "").replace(")", "")
+
+
+def find_duplicate_candidate(item: dict, kept: list[dict]) -> dict | None:
+    """300m 이내 + 이름 유사도(공백/괄호 정규화 후) 0.45 이상이면 중복으로
+    본다(식당 공통 도구의 같은 기준과 동일 - Gonny 공통 규칙 V3 요구사항 3)."""
+    if not item.get("mapx") or not item.get("mapy"):
+        return None
+    for existing in kept:
+        if not existing.get("mapx") or not existing.get("mapy"):
+            continue
+        distance_km = haversine_distance_km(
+            float(item["mapy"]), float(item["mapx"]), float(existing["mapy"]), float(existing["mapx"])
+        )
+        if distance_km > DEDUP_DISTANCE_KM:
+            continue
+        similarity = difflib.SequenceMatcher(
+            None,
+            _normalize_name_for_dedup(item.get("title", "")),
+            _normalize_name_for_dedup(existing.get("title", "")),
+        ).ratio()
+        if similarity >= DEDUP_NAME_SIMILARITY_THRESHOLD:
+            return {
+                "matched_title": existing.get("title"),
+                "matched_contentid": existing.get("contentid"),
+                "reason": f"이름 유사도 {round(similarity, 3)} + 거리 {round(distance_km * 1000)}m 이내",
+            }
+    return None
+
+
+def partition_duplicate_candidates(candidates: list[dict]) -> tuple[list[dict], list[dict]]:
+    """입력 순서상 먼저 온 후보만 남기고 나머지는 제외한다."""
+    kept: list[dict] = []
+    duplicates: list[dict] = []
+    for item in candidates:
+        match = find_duplicate_candidate(item, kept)
+        if match is None:
+            kept.append(item)
+        else:
+            duplicates.append({**item, "exclude_reason": "duplicate", "matched": match})
+    return kept, duplicates
+
+
+def _round_robin_by_type(candidates: list[dict], limit: int) -> list[dict]:
+    """유형 그룹(accommodation_type)을 라운드로빈으로 돌며 뽑는다(원래
+    select_diverse_candidates의 로직 - 한 유형이 선정을 독점하지 않게
+    한다). limit에 못 미쳐도 그대로 돌려준다(짧은 목록을 억지로 채우지
+    않음)."""
     groups: dict[str, list[dict]] = {}
     for item in candidates:
         groups.setdefault(item["_accommodation_type"], []).append(item)
@@ -229,7 +303,7 @@ def select_diverse_candidates(candidates: list[dict]) -> list[dict]:
     selected: list[dict] = []
     type_order = sorted(groups.keys())
     index = 0
-    while len(selected) < MAX_SELECTED_PER_CITY and any(groups.values()):
+    while len(selected) < limit and any(groups.values()):
         type_key = type_order[index % len(type_order)]
         if groups[type_key]:
             selected.append(groups[type_key].pop(0))
@@ -237,6 +311,47 @@ def select_diverse_candidates(candidates: list[dict]) -> list[dict]:
         if index > 10_000:  # safety valve, should never trigger
             break
     return selected
+
+
+def select_diverse_candidates(candidates: list[dict], *, area_count: int | None = None) -> list[dict]:
+    """구역 간 라운드로빈으로 한 곳씩 뽑되, 구역 안에서는 기존 유형
+    다양성 로직(_round_robin_by_type)을 그대로 쓴다(Gonny 공통 규칙 V3
+    요구사항 3). 상한은 min(ABSOLUTE_SELECTION_CAP, area_count *
+    PER_AREA_SELECTION_CAP) - area_count를 안 주면(과거 호출 호환) 후보에
+    실제로 등장하는 구역 수를 쓴다. 후보가 없는 구역은 이 라운드로빈에
+    끼지 않는다(돌 차례가 없을 뿐)."""
+    by_area: dict[str, list[dict]] = {}
+    for item in candidates:
+        by_area.setdefault(item["_area"], []).append(item)
+    if not by_area:
+        return []
+    if area_count is None:
+        area_count = len(by_area)
+    limit = min(ABSOLUTE_SELECTION_CAP, area_count * PER_AREA_SELECTION_CAP)
+
+    per_area_queue = {area: _round_robin_by_type(items, limit=len(items)) for area, items in by_area.items()}
+    area_order = sorted(per_area_queue.keys())
+
+    selected: list[dict] = []
+    index = 0
+    while len(selected) < limit and any(per_area_queue.values()):
+        area = area_order[index % len(area_order)]
+        if per_area_queue[area]:
+            selected.append(per_area_queue[area].pop(0))
+        index += 1
+        if index > 10_000:  # safety valve, should never trigger
+            break
+    return selected
+
+
+def activity_area_count(city: str) -> int:
+    """활동 장소(비식당, mvp_tier != alternate)가 있는 구역 수 -
+    collect_restaurant_candidates.load_main_places와 같은 정의를 쓴다
+    (Gonny 공통 규칙 V3 요구사항 3 - 선정 상한의 기준)."""
+    from collect_restaurant_candidates import load_main_places
+
+    places = load_main_places(city)
+    return len({p["area"] for p in places if p.get("area")})
 
 
 def build_accommodation(city: str, item: dict, detail: dict | None) -> AccommodationData:
@@ -269,6 +384,7 @@ def process_city(client: TourApiClient, city: str) -> tuple[CityAccommodationCat
             "fetched": 0,
             "area_matched": 0,
             "type_classified": 0,
+            "duplicates_removed": 0,
             "selected": 0,
         }
 
@@ -282,7 +398,8 @@ def process_city(client: TourApiClient, city: str) -> tuple[CityAccommodationCat
         item["_accommodation_type"] = accommodation_type
         area_matched.append(item)
 
-    selected = select_diverse_candidates(area_matched)
+    deduped, duplicates = partition_duplicate_candidates(area_matched)
+    selected = select_diverse_candidates(deduped, area_count=activity_area_count(city))
 
     accommodations: list[AccommodationData] = []
     for item in selected:
@@ -294,18 +411,24 @@ def process_city(client: TourApiClient, city: str) -> tuple[CityAccommodationCat
         "fetched": len(raw_candidates),
         "area_matched": len(area_matched),
         "type_classified": len(area_matched),  # area_matched already requires a known type
+        "duplicates_removed": len(duplicates),
         "selected": len(accommodations),
     }
     return CityAccommodationCatalog(city=city, accommodations=accommodations), stats
 
 
 def city_catalog_output_path(city: str) -> Path:
-    """기존 도시(app/data/accommodations/<city>.json)는 경로를 그대로
-    쓰고, 아직 카탈로그 파일이 없는 신규 도시(경주 - K6, 2026.12.14)는
-    local_only/reports/ 아래에 쓴다(실제 카탈로그 생성은 K7로 미룬다)."""
-    if city in EXISTING_CATALOG_CITIES:
-        return ACCOMMODATIONS_DIR / f"{city}.json"
-    return LOCAL_ONLY_REPORTS_DIR / f"accommodation_candidates_{city}.json"
+    """항상 local_only/reports/<city>/accommodation_candidates.json를
+    돌려준다(Gonny 공통 규칙 V3 요구사항 3) - 기존 카탈로그 파일(서울·
+    부산·제주 포함)은 이 기본 경로로 더는 덮어쓰지 않는다. 실제
+    app/data/accommodations/<city>.json에 쓰는 유일한 방법은
+    --apply-catalog(catalog_path/apply_catalog)뿐이다."""
+    return LOCAL_ONLY_REPORTS_DIR / city / "accommodation_candidates.json"
+
+
+def catalog_path(city: str) -> Path:
+    """실제 카탈로그 파일 경로 - --apply-catalog에서만 쓴다."""
+    return ACCOMMODATIONS_DIR / f"{city}.json"
 
 
 def save_city_catalog(city: str, catalog: CityAccommodationCatalog) -> None:
@@ -316,6 +439,21 @@ def save_city_catalog(city: str, catalog: CityAccommodationCatalog) -> None:
         file.write("\n")
 
 
+def apply_catalog(city: str, catalog: CityAccommodationCatalog, *, replace_existing: bool) -> tuple[bool, str]:
+    """app/data/accommodations/<city>.json에 실제로 쓴다 - 그 파일이 이미
+    있으면 replace_existing=True가 아닌 한 거부하고 아무것도 쓰지 않는다
+    (Gonny 공통 규칙 V3 요구사항 3 - 서울·부산·제주를 실수로 다시 만들지
+    않기 위한 가드). Returns (썼는지 여부, 사람이 읽을 메시지)."""
+    path = catalog_path(city)
+    if path.exists() and not replace_existing:
+        return False, f"{path}가 이미 있습니다 - 덮어쓰려면 --replace-existing을 추가하세요. 아무것도 쓰지 않았습니다."
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as file:
+        json.dump(catalog.model_dump(), file, ensure_ascii=False, indent=2)
+        file.write("\n")
+    return True, f"{path}에 썼습니다."
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="TourAPI contentTypeId=32(숙박) 후보를 도시별로 수집·선정한다."
@@ -324,13 +462,30 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--city",
         choices=sorted(set(TOUR_API_AREA_CODE_BY_CITY) | set(CITY_CONFIGS)),
         default=None,
-        help="도시 하나만 실행한다. 생략하면 기존처럼 서울·부산·제주 전체를 순회한다.",
+        help="도시 하나만 실행한다. 생략하면 기존처럼 서울·부산·제주 전체를 순회한다(결과는 로컬 리포트로만 쓴다).",
+    )
+    parser.add_argument(
+        "--apply-catalog",
+        action="store_true",
+        help=(
+            "결과를 app/data/accommodations/<city>.json에도 쓴다(--city 필수). "
+            "그 파일이 이미 있으면 --replace-existing 없이는 거부한다."
+        ),
+    )
+    parser.add_argument(
+        "--replace-existing",
+        action="store_true",
+        help="--apply-catalog와 함께 - 이미 있는 app/data/accommodations/<city>.json을 덮어쓴다.",
     )
     return parser.parse_args(argv)
 
 
 def main() -> None:
     args = parse_args()
+    if args.apply_catalog and args.city is None:
+        print("--apply-catalog는 --city와 함께 써야 합니다 - 아무것도 하지 않았습니다.")
+        return
+
     api_key = load_tour_api_key_from_env_file()
     if not api_key:
         print("TOUR_API_KEY not found in .env - aborting without touching any files.")
@@ -345,9 +500,10 @@ def main() -> None:
         save_city_catalog(city, catalog)
 
         print(f"=== {city} ===")
-        print(f"  output: {city_catalog_output_path(city)}")
-        print(f"  fetched (areaBasedList2, contentTypeId=32): {stats['fetched']}")
+        print(f"  report: {city_catalog_output_path(city)}")
+        print(f"  fetched (areaBasedList2, contentTypeId=32, 전체 페이지): {stats['fetched']}")
         print(f"  area+type matched (our area vocabulary): {stats['area_matched']}")
+        print(f"  duplicates removed (300m + name similarity): {stats['duplicates_removed']}")
         print(f"  selected: {stats['selected']}")
         if stats["selected"] < MIN_SELECTED_PER_CITY:
             print(f"  NOTE: below the {MIN_SELECTED_PER_CITY} target - reported as-is, not padded.")
@@ -361,6 +517,12 @@ def main() -> None:
         for accommodation in catalog.accommodations:
             area_counts[accommodation.area] = area_counts.get(accommodation.area, 0) + 1
         print(f"  area distribution: {area_counts}")
+
+        if args.apply_catalog:
+            written, message = apply_catalog(city, catalog, replace_existing=args.replace_existing)
+            print(f"  --apply-catalog: {message}")
+            if not written:
+                print("  (실제 카탈로그 파일은 그대로입니다.)")
         print()
 
 

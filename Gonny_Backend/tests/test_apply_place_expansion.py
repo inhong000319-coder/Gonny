@@ -633,10 +633,22 @@ def test_resolve_activation_targets_main_excludes_alternate():
 
 
 def _reference_places_for_slot_bias() -> list[dict]:
+    # ref-1~3에 더해, resolve_reference_places(Gonny 공통 규칙 V3)의
+    # MIN_OWN_CITY_SAMPLE(30)을 채우는 채움용 장소 30곳을 더한다 - morning
+    # has 그룹(ref-1=4, ref-2=6, 평균 5)에 평균값 5를 그대로 추가해 평균을
+    # 바꾸지 않으면서((4+6+30*5)/32 = 5) afternoon/evening 키는 전혀 쓰지
+    # 않아 그 두 슬롯의 표본 수(0)에도 영향이 없다 - own_city 기준이 그대로
+    # 쓰이게 한다(30곳 미만이면 fallback_combined로 빠져 실제 다른 도시
+    # 데이터를 읽게 된다 - 이 테스트들이 검증하려는 숫자와 무관해진다).
+    padding = [
+        build_place(id=f"pad-{i}", content_id=f"pad{i}", is_active=True, time_fit=["morning"], slot_bias={"morning": 5})
+        for i in range(30)
+    ]
     return [
         build_place(id="ref-1", content_id="r1", is_active=True, time_fit=["morning"], slot_bias={"morning": 4}),
         build_place(id="ref-2", content_id="r2", is_active=True, time_fit=["morning"], slot_bias={"morning": 6}),
         build_place(id="ref-3", content_id="r3", is_active=True, time_fit=["afternoon"], slot_bias={"morning": -4}),
+        *padding,
     ]
 
 
@@ -654,6 +666,75 @@ def test_run_add_auto_fills_slot_bias_from_existing_active_places(tmp_path):
     # morning은 has 그룹 표본이 있어 평균(4,6)=5로 채워지고, afternoon/evening은
     # 표본이 0이라 비어 있는 채로 남는다.
     assert by_id["new-a"]["slot_bias"] == {"morning": 5}
+
+
+def test_run_add_falls_back_to_other_cities_when_own_sample_below_threshold(tmp_path, monkeypatch):
+    # 기준 모집단 표본이 MIN_OWN_CITY_SAMPLE(30) 미만이면 그 도시 자신이
+    # 아니라 노출 중인 다른 도시 전체 합계를 쓴다(Gonny 공통 규칙 V3) -
+    # load_existing_places를 가짜로 바꿔 다른 도시 쪽 값(50)이 실제로
+    # 쓰이는지 확인한다.
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(
+        catalog_path,
+        [
+            build_place(id="ref-1", content_id="r1", is_active=True, time_fit=["morning"], slot_bias={"morning": 4}),
+            build_place(id="ref-2", content_id="r2", is_active=True, time_fit=["morning"], slot_bias={"morning": 6}),
+        ],
+    )
+    write_proposal(input_path, mains=[build_place(id="new-a", content_id="10", time_fit=["morning"])])
+
+    def fake_load_existing_places(city: str) -> list[dict]:
+        return [
+            build_place(
+                id=f"{city}-other", content_id=f"o-{city}", is_active=True, time_fit=["morning"],
+                slot_bias={"morning": 50},
+            )
+        ]
+
+    monkeypatch.setattr("apply_place_expansion.load_existing_places", fake_load_existing_places)
+
+    exit_code = run_add(make_args(input_path=input_path, catalog_path=catalog_path, apply=True))
+    assert exit_code == 0
+
+    catalog = read_catalog(catalog_path)
+    by_id = {p["id"]: p for p in catalog["places"]}
+    assert by_id["new-a"]["slot_bias"] == {"morning": 50}
+    # 기준 모집단 표본이 아닌(own city) ref-1/ref-2는 영향이 없다.
+    assert by_id["ref-1"]["slot_bias"] == {"morning": 4}
+
+
+def test_fill_slot_bias_falls_back_to_other_cities_when_own_sample_below_threshold(tmp_path, monkeypatch):
+    catalog_path = tmp_path / "seoul.json"
+    input_path = tmp_path / "proposal.json"
+    write_catalog(
+        catalog_path,
+        [
+            build_place(id="ref-1", content_id="r1", is_active=True, time_fit=["morning"], slot_bias={"morning": 4}),
+            build_place(id="ref-2", content_id="r2", is_active=True, time_fit=["morning"], slot_bias={"morning": 6}),
+            build_place(id="new-a", content_id="10", is_active=False, time_fit=["morning"]),
+        ],
+    )
+    write_proposal(input_path, mains=[build_place(id="new-a", content_id="10", time_fit=["morning"])])
+
+    def fake_load_existing_places(city: str) -> list[dict]:
+        return [
+            build_place(
+                id=f"{city}-other", content_id=f"o-{city}", is_active=True, time_fit=["morning"],
+                slot_bias={"morning": 50},
+            )
+        ]
+
+    monkeypatch.setattr("apply_place_expansion.load_existing_places", fake_load_existing_places)
+
+    exit_code = run_fill_slot_bias(
+        make_args(input_path=input_path, catalog_path=catalog_path, apply=True, fill_slot_bias=True)
+    )
+    assert exit_code == 0
+
+    catalog = read_catalog(catalog_path)
+    by_id = {p["id"]: p for p in catalog["places"]}
+    assert by_id["new-a"]["slot_bias"] == {"morning": 50}
 
 
 def test_run_add_does_not_overwrite_slot_bias_already_set_in_proposal(tmp_path):

@@ -601,7 +601,9 @@ class TourApiClient:
             items = [items]
         return items, "ok"
 
-    def fetch_lodging_candidates(self, city: str, num_rows: int = 50) -> list[dict] | None:
+    def fetch_lodging_candidates(
+        self, city: str, num_rows: int = 50, *, fetch_all_pages: bool = False
+    ) -> list[dict] | None:
         """Browse-by-region listing of contentTypeId=32 (숙박) items for a
         city via areaBasedList2. Returns raw TourAPI items (title,
         contentid, mapx/mapy, lclsSystm2, addr1, etc.) or None on any
@@ -609,36 +611,56 @@ class TourApiClient:
 
         Unlike searchKeyword2, areaBasedList2's areaCode filter is safe to
         use here - see TOUR_API_AREA_CODE_BY_CITY.
+
+        fetch_all_pages (keyword-only, default False) - when True, keeps
+        requesting page 2, 3, ... until the response's totalCount is
+        reached or a page comes back empty, returning every item across
+        all pages (Gonny 공통 규칙 V3 - "전체 페이지 수집"). When omitted,
+        the request/behavior is unchanged from before this argument
+        existed: a single page-1 call, same as every existing caller.
         """
         area_code = TOUR_API_AREA_CODE_BY_CITY.get(city)
         if not self.api_key or area_code is None:
             return None
 
         url = f"{self.base_url}/areaBasedList2"
-        params = {
-            "serviceKey": self.api_key,
-            "numOfRows": num_rows,
-            "pageNo": 1,
-            "MobileOS": "ETC",
-            "MobileApp": "Gonny",
-            "_type": "json",
-            "contentTypeId": "32",
-            "areaCode": area_code,
-            "arrange": "Q",  # 수정일순 - stable, not popularity-skewed
-        }
+        all_items: list[dict] = []
         try:
             with httpx.Client(timeout=8.0) as client:
-                resp = client.get(url, params=params)
-                resp.raise_for_status()
-            payload = resp.json()["response"]
-            if payload["header"]["resultCode"] != "0000":
-                return None
-            body = payload["body"]["items"]
-            items = body["item"] if body else []
+                page_no = 1
+                while True:
+                    params = {
+                        "serviceKey": self.api_key,
+                        "numOfRows": num_rows,
+                        "pageNo": page_no,
+                        "MobileOS": "ETC",
+                        "MobileApp": "Gonny",
+                        "_type": "json",
+                        "contentTypeId": "32",
+                        "areaCode": area_code,
+                        "arrange": "Q",  # 수정일순 - stable, not popularity-skewed
+                    }
+                    resp = client.get(url, params=params)
+                    resp.raise_for_status()
+                    payload = resp.json()["response"]
+                    if payload["header"]["resultCode"] != "0000":
+                        return None
+                    body = payload["body"]
+                    items_body = body["items"]
+                    items = items_body["item"] if items_body else []
+                    if not isinstance(items, list):
+                        items = [items]
+                    all_items.extend(items)
+                    if not fetch_all_pages:
+                        break
+                    total_count = body.get("totalCount")
+                    if not items or total_count is None or len(all_items) >= total_count:
+                        break
+                    page_no += 1
         except Exception:
             return None
 
-        return items if isinstance(items, list) else [items]
+        return all_items
 
     def fetch_lodging_details(self, content_id: str) -> dict | None:
         """Raw detailIntro2 (contentTypeId=32) item for one lodging

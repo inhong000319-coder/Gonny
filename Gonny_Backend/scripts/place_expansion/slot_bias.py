@@ -104,3 +104,39 @@ def build_fill_plan(
         if new_bias:
             plan.append({"id": place["id"], "new_slot_bias": new_bias})
     return plan
+
+
+# 기준 모집단 최소 표본(Gonny 공통 규칙 V3, 2026.12.17) - 그 도시 자신의
+# 활성·비식당·slot_bias 있는 장소(대상 제외)가 "하나라도" 있으면 그 도시를
+# 기준으로 쓰던 이전 규칙은 표본이 한두 곳뿐이어도 그 도시 전체의 기준으로
+# 삼는 결함이 있었다. 전주 dry-run에서 표본 1~2곳짜리 값(+8/n=1, -8/n=2)이
+# 다른 도시 합계 기준(+5/-3/-4)과 다르게 나온 사례, 그리고 실제로 경주에서
+# 이 결함이 터진 사례(K4a - 경주엑스포대공원 1곳의 값으로 신규 207곳을
+# 채움, K6에서 수정)가 이 상수의 근거다. 30은 "정책으로 고른 임의의 값"
+# 이지만, 그보다 작은 값(예: 10)으로는 전주 사례의 표본 1~2곳을 걸러내지
+# 못할 이유가 없어 안전하게 큰 쪽을 택했다 - 기존 4개 도시는 전부 활성
+# 비식당 slot_bias 보유 장소가 수백 곳이라 이 값을 훨씬 넘겨 결과가
+# 바뀌지 않는다.
+MIN_OWN_CITY_SAMPLE = 30
+
+
+def resolve_reference_places(
+    own_places: list[dict[str, Any]],
+    fallback_places: list[dict[str, Any]],
+    fill_target_ids: set[str],
+    *,
+    min_own_sample: int = MIN_OWN_CITY_SAMPLE,
+) -> tuple[list[dict[str, Any]], str]:
+    """own_places(대상 도시 자신, 이번에 채울 대상 제외) 중 활성·비식당·
+    slot_bias 있는 표본이 min_own_sample(기본 MIN_OWN_CITY_SAMPLE)곳
+    이상이면 그걸(own_city) 쓰고, 그보다 적으면 fallback_places(노출 중인
+    다른 도시 전체 합계, fallback_combined)를 쓴다. normalize_existing_
+    places.py(기존 장소 정리)와 apply_place_expansion.py(추가 모드,
+    --fill-slot-bias)가 이 함수 하나로 기준 모집단을 정한다 - 도구마다
+    다른 규칙을 쓰면 같은 도시에서 도구별로 다른 slot_bias 값이 나올 수
+    있다."""
+    non_target_places = [p for p in own_places if p.get("id") not in fill_target_ids]
+    own_sample_count = sum(1 for p in non_target_places if is_active_non_restaurant(p) and p.get("slot_bias"))
+    if own_sample_count >= min_own_sample:
+        return own_places, "own_city"
+    return fallback_places, "fallback_combined"

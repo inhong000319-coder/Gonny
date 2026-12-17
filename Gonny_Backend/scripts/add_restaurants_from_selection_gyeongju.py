@@ -1,4 +1,9 @@
-"""collect_restaurant_candidates_gyeongju.py의 선정 결과(--input, 기본은
+"""공통 도구로 대체됨(Gonny 공통 규칙 V3, 2026.12.17) - 새 도시의 식당
+선정 결과 반영에는 scripts/add_restaurants_from_selection.py --city
+<city>를 쓴다. 이 파일은 삭제하지 않고 과거 경주 작업 기록으로 남겨둔다.
+아래는 이 파일 자체의 원래 설명이다.
+
+collect_restaurant_candidates_gyeongju.py의 선정 결과(--input, 기본은
 local_only/reports/gyeongju_restaurant_expansion.json - K5b 요구사항 5로
 TourAPI 수집 결과물은 더는 git에 커밋하지 않는다)를 읽어 경주 카탈로그
 (app/data/destinations/gyeongju.json)에 "비활성"(is_active=false) 식당으로

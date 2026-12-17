@@ -975,6 +975,1494 @@
       "checkout_time": "11:00",
       "view": null,
       "average_price_krw": null
+    },
+    {
+      "id": "2446529",
+      "name": "경주수호정",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8368132387,
+      "longitude": 129.2110685007,
+      "content_id": "2446529",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "14:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3354917",
+      "name": "키녹",
+      "city": "gyeongju",
+      "area": "bomun",
+      "latitude": 35.8538044732,
+      "longitude": 129.2774041766,
+      "content_id": "3354917",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2706685",
+      "name": "앨리게스트하우스",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8437511762,
+      "longitude": 129.2147145529,
+      "content_id": "2706685",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "음료서비스",
+        "자전거대여"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "16:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "142892",
+      "name": "힐튼 경주",
+      "city": "gyeongju",
+      "area": "bomun",
+      "latitude": 35.8399132684,
+      "longitude": 129.2859476544,
+      "content_id": "142892",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium",
+        "high"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "1873982",
+      "name": "신라부티크호텔 프리미엄",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8413716844,
+      "longitude": 129.2015058058,
+      "content_id": "1873982",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능",
+        "사우나",
+        "음료서비스",
+        "PC실"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2700309",
+      "name": "경주읍성한옥",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8495228502,
+      "longitude": 129.2114958716,
+      "content_id": "2700309",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능",
+        "바비큐"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "16:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4171203",
+      "name": "연리지(Happy Tree)",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8343331506,
+      "longitude": 129.2066335727,
+      "content_id": "4171203",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "취사가능"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3090441",
+      "name": "지지호텔",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8389726675,
+      "longitude": 129.2043833996,
+      "content_id": "3090441",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2531357",
+      "name": "경주한옥1번가",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8254800508,
+      "longitude": 129.2130283176,
+      "content_id": "2531357",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3101941",
+      "name": "우드인스테이",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8375446263,
+      "longitude": 129.2037060986,
+      "content_id": "3101941",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "주차가능",
+        "음료서비스",
+        "바비큐",
+        "캠프파이어"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4153301",
+      "name": "호텔801",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8549858252,
+      "longitude": 129.2239553377,
+      "content_id": "4153301",
+      "accommodation_type": "호텔",
+      "amenities": [],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "16:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4086569",
+      "name": "경주한옥독채 오릉도원",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8170165235,
+      "longitude": 129.2164886101,
+      "content_id": "4086569",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "취사가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "16:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3532956",
+      "name": "경주황리단길숙소 한옥스테이 목화",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8366292918,
+      "longitude": 129.211165984,
+      "content_id": "3532956",
+      "accommodation_type": "펜션·민박",
+      "amenities": [],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "1867200",
+      "name": "계림궁",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8243421893,
+      "longitude": 129.2111959697,
+      "content_id": "1867200",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능",
+        "음료서비스"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "익일 11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2668037",
+      "name": "김호장군고택",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8195904263,
+      "longitude": 129.2186405085,
+      "content_id": "2668037",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "음료서비스",
+        "대중목욕탕"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2595871",
+      "name": "나들한옥",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.836071799,
+      "longitude": 129.2183345064,
+      "content_id": "2595871",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2696256",
+      "name": "낙안재",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8359466235,
+      "longitude": 129.2083826668,
+      "content_id": "2696256",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "14:00",
+      "checkout_time": "10:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3532990",
+      "name": "더옐로우",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8349799941,
+      "longitude": 129.2076556206,
+      "content_id": "3532990",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "16:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3533116",
+      "name": "덕만재",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8218974957,
+      "longitude": 129.2439369422,
+      "content_id": "3533116",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능",
+        "음료서비스",
+        "바비큐"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2613254",
+      "name": "도봉서당",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8274444017,
+      "longitude": 129.1847018024,
+      "content_id": "2613254",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "바비큐",
+        "대중목욕탕"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3102081",
+      "name": "동파랑",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8438968883,
+      "longitude": 129.2244489514,
+      "content_id": "3102081",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능",
+        "바비큐"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3102030",
+      "name": "라연재",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8256104174,
+      "longitude": 129.2164196605,
+      "content_id": "3102030",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능",
+        "바비큐"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2604344",
+      "name": "락희원",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8373270842,
+      "longitude": 129.2119850664,
+      "content_id": "2604344",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "PC실"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "14:30",
+      "checkout_time": "10:30",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4171614",
+      "name": "무울",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8377410005,
+      "longitude": 129.2075505014,
+      "content_id": "4171614",
+      "accommodation_type": "펜션·민박",
+      "amenities": [],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "16:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4171492",
+      "name": "바운더리",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8357608551,
+      "longitude": 129.2045579675,
+      "content_id": "4171492",
+      "accommodation_type": "펜션·민박",
+      "amenities": [],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3532927",
+      "name": "별사이",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8231271585,
+      "longitude": 129.1908726561,
+      "content_id": "3532927",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2701396",
+      "name": "서남산한옥",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.7808197537,
+      "longitude": 129.2045290604,
+      "content_id": "2701396",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능",
+        "음료서비스",
+        "바비큐"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3101953",
+      "name": "석등있는집",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8299367333,
+      "longitude": 129.2161380369,
+      "content_id": "3101953",
+      "accommodation_type": "펜션·민박",
+      "amenities": [],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2569552",
+      "name": "셔블",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8367715855,
+      "longitude": 129.2115129046,
+      "content_id": "2569552",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2531372",
+      "name": "소설재",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8341852764,
+      "longitude": 129.2145068378,
+      "content_id": "2531372",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3102089",
+      "name": "소소정",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8358146728,
+      "longitude": 129.2083721771,
+      "content_id": "3102089",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "음료서비스"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3102108",
+      "name": "소여정",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8414215911,
+      "longitude": 129.2209049849,
+      "content_id": "3102108",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4072014",
+      "name": "스테이 화녹",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8011231109,
+      "longitude": 129.1969400314,
+      "content_id": "4072014",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4039810",
+      "name": "스테이꼬리",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8131462306999,
+      "longitude": 129.212539729592,
+      "content_id": "4039810",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2575745",
+      "name": "시우와당",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.834932934,
+      "longitude": 129.2125239738,
+      "content_id": "2575745",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3102074",
+      "name": "알천스테이 한옥커플가족독채펜션",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8408217333,
+      "longitude": 129.2307189368,
+      "content_id": "3102074",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4171412",
+      "name": "연이재",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8355866842,
+      "longitude": 129.2122575452,
+      "content_id": "4171412",
+      "accommodation_type": "펜션·민박",
+      "amenities": [],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4158481",
+      "name": "오소한옥스테이",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.7888581757,
+      "longitude": 129.2478889207,
+      "content_id": "4158481",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3102073",
+      "name": "오원 스테이",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8363052455,
+      "longitude": 129.2089013539,
+      "content_id": "3102073",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "캠프파이어"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3072218",
+      "name": "오히",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8241259856,
+      "longitude": 129.2125537637,
+      "content_id": "3072218",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능",
+        "음료서비스",
+        "바비큐"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2531362",
+      "name": "와담정",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8258152404,
+      "longitude": 129.2129647152,
+      "content_id": "2531362",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2569237",
+      "name": "운정루",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.791238753,
+      "longitude": 129.245866548,
+      "content_id": "2569237",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2613097",
+      "name": "월암재",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8156269603,
+      "longitude": 129.2161769651,
+      "content_id": "2613097",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "14:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3532598",
+      "name": "월하",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8480246398,
+      "longitude": 129.2073854496,
+      "content_id": "3532598",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2707242",
+      "name": "위연재",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.836144006,
+      "longitude": 129.2179873147,
+      "content_id": "2707242",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "음료서비스"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3532605",
+      "name": "조각집",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8468607144,
+      "longitude": 129.2106180704,
+      "content_id": "3532605",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:30",
+      "checkout_time": "11:30",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "1972397",
+      "name": "주식회사 황남관",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.833663584,
+      "longitude": 129.209588175,
+      "content_id": "1972397",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "음료서비스",
+        "자전거대여"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3532948",
+      "name": "하녹명당",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8365855905,
+      "longitude": 129.2118038705,
+      "content_id": "3532948",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "취사가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "13:00",
+      "checkout_time": "10:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3102206",
+      "name": "한옥스테이 수향",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8333940897,
+      "longitude": 129.2142279751,
+      "content_id": "3102206",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3102072",
+      "name": "한옥스테이 여여",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8145164971,
+      "longitude": 129.2370558434,
+      "content_id": "3102072",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3532970",
+      "name": "한옥스테이 유유자적",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.826706708,
+      "longitude": 129.2069218064,
+      "content_id": "3532970",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2707233",
+      "name": "한옥인",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8348245923,
+      "longitude": 129.2114157476,
+      "content_id": "2707233",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3106613",
+      "name": "화랑루",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8142334198,
+      "longitude": 129.2110952368,
+      "content_id": "3106613",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "음료서비스"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3102164",
+      "name": "황남별곡",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8373155026,
+      "longitude": 129.2102908053,
+      "content_id": "3102164",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2603913",
+      "name": "후연지한옥펜션",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.7804682683,
+      "longitude": 129.2040948328,
+      "content_id": "2603913",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2663065",
+      "name": "휴휴당",
+      "city": "gyeongju",
+      "area": "downtown",
+      "latitude": 35.8354689762,
+      "longitude": 129.2122462066,
+      "content_id": "2663065",
+      "accommodation_type": "펜션·민박",
+      "amenities": [],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "14:00",
+      "checkout_time": "10:30",
+      "view": null,
+      "average_price_krw": null
     }
   ]
 }

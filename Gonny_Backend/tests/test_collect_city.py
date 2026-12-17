@@ -75,7 +75,10 @@ def fake_accommodation_catalog(city: str = CITY) -> CityAccommodationCatalog:
 
 
 def fake_accommodation_stats() -> dict:
-    return {"fetched": 10, "area_matched": 8, "duplicates_removed": 1, "selected": 6}
+    return {
+        "fetched": 10, "area_matched": 8, "duplicates_removed": 1, "selected": 6,
+        "detail_cached": 2, "detail_fetched_new": 4, "detail_failed": 0, "detail_rate_limited": False,
+    }
 
 
 def patch_report_dirs(monkeypatch, tmp_path) -> None:

@@ -29,6 +29,8 @@ import sys
 import time
 from pathlib import Path
 
+from pydantic import ValidationError
+
 # On Windows, stdout defaults to the console codepage (cp949) rather than
 # UTF-8 when redirected to a file, corrupting Korean output.
 sys.stdout.reconfigure(encoding="utf-8")
@@ -60,10 +62,15 @@ MAX_RETRIES_ON_API_ERROR = 5
 RETRY_BACKOFF_SECONDS = 2.0
 CANDIDATES_PER_CITY = 50
 MIN_SELECTED_PER_CITY = 10
-# 구역 간 라운드로빈 상한(Gonny 공통 규칙 V3 - 요구사항 3) -
-# min(ABSOLUTE_SELECTION_CAP, 활동 장소가 있는 구역 수 * PER_AREA_SELECTION_CAP).
-PER_AREA_SELECTION_CAP = 6
-ABSOLUTE_SELECTION_CAP = 40
+# 상세 조회 캐시(Gonny 공통 규칙 V4 요구사항 2) - 선정 상한을 없애면서
+# 상세 조회(fetch_lodging_details)가 후보 수만큼 늘어날 수 있다. 캐시가
+# 없으면 TourAPI 호출 한도가 있는 개발 계정이 큰 도시를 한 번에 못 받고,
+# 재실행마다 처음부터 다시 부르게 된다 - content_id -> 상세 응답을
+# 캐시 파일에 저장해 다시 실행하면 캐시에 있는 건 건너뛴다.
+LOCAL_ONLY_CACHE_DIR = PROJECT_ROOT / "local_only" / "cache"
+# 상세 조회가 이 횟수만큼 연속 실패하면 호출 한도로 보고 멈춘다(그때까지
+# 받은 결과는 그대로 쓴다) - 재실행하면 캐시 덕분에 이어서 받는다.
+MAX_CONSECUTIVE_DETAIL_FAILURES = 10
 # 중복 판정 기준(식당 공통 도구와 같은 값 -
 # collect_restaurant_candidates.find_within_batch_duplicate).
 DEDUP_DISTANCE_KM = 0.3
@@ -243,6 +250,28 @@ def fetch_details_with_retry(client: TourApiClient, content_id: str) -> dict | N
     return None
 
 
+def detail_cache_path(city: str) -> Path:
+    return LOCAL_ONLY_CACHE_DIR / city / "lodging_details.json"
+
+
+def load_detail_cache(city: str) -> dict[str, dict]:
+    path = detail_cache_path(city)
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save_detail_cache(city: str, cache: dict[str, dict]) -> None:
+    """한 건 받을 때마다(process_city가 매 성공 직후 호출) 전체를 다시
+    써서, 상세 조회 중간에 멈춰도(호출 한도 등) 그때까지 받은 건 캐시에
+    남는다."""
+    path = detail_cache_path(city)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as file:
+        json.dump(cache, file, ensure_ascii=False, indent=2)
+        file.write("\n")
+
+
 def _normalize_name_for_dedup(name: str) -> str:
     """공백을 전부 지우고 괄호 문자만 벗겨 비교한다(괄호 안 내용은
     남긴다) - "호텔 (강남점)"과 "호텔(강남점)"을 같은 이름으로 본다."""
@@ -315,43 +344,35 @@ def _round_robin_by_type(candidates: list[dict], limit: int) -> list[dict]:
 
 def select_diverse_candidates(candidates: list[dict], *, area_count: int | None = None) -> list[dict]:
     """구역 간 라운드로빈으로 한 곳씩 뽑되, 구역 안에서는 기존 유형
-    다양성 로직(_round_robin_by_type)을 그대로 쓴다(Gonny 공통 규칙 V3
-    요구사항 3). 상한은 min(ABSOLUTE_SELECTION_CAP, area_count *
-    PER_AREA_SELECTION_CAP) - area_count를 안 주면(과거 호출 호환) 후보에
-    실제로 등장하는 구역 수를 쓴다. 후보가 없는 구역은 이 라운드로빈에
-    끼지 않는다(돌 차례가 없을 뿐)."""
+    다양성 로직(_round_robin_by_type)을 그대로 쓴다. 상한 없이 조건(구역
+    배정·유형 매핑·좌표 필수·중복 제거)을 통과한 후보를 전부 돌려준다
+    (Gonny 공통 규칙 V4 요구사항 1 - 예전 상한 min(40, 구역 수*6)은
+    측정 근거 없는 제안값이었고, 경주를 다시 수집하니 36곳에서 잘렸는데
+    84개 시나리오 지표는 숙소 14곳일 때와 36곳일 때 같았다. 한 구역
+    몰림은 이 상한이 아니라 구역 배정 자체로 이미 막혀 있어, 상한을
+    없애도 그 문제는 재발하지 않는다). area_count는 과거 호출 호환을
+    위해 받지만 더는 쓰지 않는다(상한 계산에만 쓰던 인자였다). 후보가
+    없는 구역은 이 라운드로빈에 끼지 않는다(돌 차례가 없을 뿐)."""
     by_area: dict[str, list[dict]] = {}
     for item in candidates:
         by_area.setdefault(item["_area"], []).append(item)
     if not by_area:
         return []
-    if area_count is None:
-        area_count = len(by_area)
-    limit = min(ABSOLUTE_SELECTION_CAP, area_count * PER_AREA_SELECTION_CAP)
 
     per_area_queue = {area: _round_robin_by_type(items, limit=len(items)) for area, items in by_area.items()}
     area_order = sorted(per_area_queue.keys())
+    total = len(candidates)
 
     selected: list[dict] = []
     index = 0
-    while len(selected) < limit and any(per_area_queue.values()):
+    while len(selected) < total and any(per_area_queue.values()):
         area = area_order[index % len(area_order)]
         if per_area_queue[area]:
             selected.append(per_area_queue[area].pop(0))
         index += 1
-        if index > 10_000:  # safety valve, should never trigger
+        if index > 1_000_000:  # safety valve, should never trigger
             break
     return selected
-
-
-def activity_area_count(city: str) -> int:
-    """활동 장소(비식당, mvp_tier != alternate)가 있는 구역 수 -
-    collect_restaurant_candidates.load_main_places와 같은 정의를 쓴다
-    (Gonny 공통 규칙 V3 요구사항 3 - 선정 상한의 기준)."""
-    from collect_restaurant_candidates import load_main_places
-
-    places = load_main_places(city)
-    return len({p["area"] for p in places if p.get("area")})
 
 
 def build_accommodation(city: str, item: dict, detail: dict | None) -> AccommodationData:
@@ -376,17 +397,25 @@ def build_accommodation(city: str, item: dict, detail: dict | None) -> Accommoda
     )
 
 
+def _empty_process_city_stats() -> dict:
+    return {
+        "fetched": 0,
+        "area_matched": 0,
+        "type_classified": 0,
+        "duplicates_removed": 0,
+        "selected": 0,
+        "detail_cached": 0,
+        "detail_fetched_new": 0,
+        "detail_failed": 0,
+        "detail_rate_limited": False,
+    }
+
+
 def process_city(client: TourApiClient, city: str) -> tuple[CityAccommodationCatalog, dict]:
     city_config = CITY_CONFIGS.get(city)
     raw_candidates = fetch_candidates_with_retry(client, city, city_config)
     if raw_candidates is None:
-        return CityAccommodationCatalog(city=city, accommodations=[]), {
-            "fetched": 0,
-            "area_matched": 0,
-            "type_classified": 0,
-            "duplicates_removed": 0,
-            "selected": 0,
-        }
+        return CityAccommodationCatalog(city=city, accommodations=[]), _empty_process_city_stats()
 
     area_matched: list[dict] = []
     for item in raw_candidates:
@@ -399,12 +428,36 @@ def process_city(client: TourApiClient, city: str) -> tuple[CityAccommodationCat
         area_matched.append(item)
 
     deduped, duplicates = partition_duplicate_candidates(area_matched)
-    selected = select_diverse_candidates(deduped, area_count=activity_area_count(city))
+    selected = select_diverse_candidates(deduped)
+
+    detail_cache = load_detail_cache(city)
+    detail_cached = 0
+    detail_fetched_new = 0
+    detail_failed = 0
+    consecutive_failures = 0
+    detail_rate_limited = False
 
     accommodations: list[AccommodationData] = []
     for item in selected:
-        detail = fetch_details_with_retry(client, str(item["contentid"]))
-        time.sleep(REQUEST_INTERVAL_SECONDS)
+        content_id = str(item["contentid"])
+        if content_id in detail_cache:
+            detail = detail_cache[content_id]
+            detail_cached += 1
+            consecutive_failures = 0
+        else:
+            detail = fetch_details_with_retry(client, content_id)
+            time.sleep(REQUEST_INTERVAL_SECONDS)
+            if detail is None:
+                detail_failed += 1
+                consecutive_failures += 1
+                if consecutive_failures >= MAX_CONSECUTIVE_DETAIL_FAILURES:
+                    detail_rate_limited = True
+                    break
+                continue
+            detail_cache[content_id] = detail
+            save_detail_cache(city, detail_cache)
+            detail_fetched_new += 1
+            consecutive_failures = 0
         accommodations.append(build_accommodation(city, item, detail))
 
     stats = {
@@ -413,6 +466,10 @@ def process_city(client: TourApiClient, city: str) -> tuple[CityAccommodationCat
         "type_classified": len(area_matched),  # area_matched already requires a known type
         "duplicates_removed": len(duplicates),
         "selected": len(accommodations),
+        "detail_cached": detail_cached,
+        "detail_fetched_new": detail_fetched_new,
+        "detail_failed": detail_failed,
+        "detail_rate_limited": detail_rate_limited,
     }
     return CityAccommodationCatalog(city=city, accommodations=accommodations), stats
 
@@ -454,6 +511,44 @@ def apply_catalog(city: str, catalog: CityAccommodationCatalog, *, replace_exist
     return True, f"{path}에 썼습니다."
 
 
+def load_catalog_from_report(city: str) -> tuple[CityAccommodationCatalog | None, list[str]]:
+    """local_only/reports/<city>/accommodation_candidates.json을 읽어
+    검증한다(네트워크 없음 - Gonny 공통 규칙 V4 요구사항 3, --apply-catalog
+    --from-report). 하나라도 실패하면 (None, 이유 목록)을 돌려주고
+    호출부는 아무것도 쓰지 않는다: 스키마 검증 -> city 값 일치 ->
+    content_id 중복 없음 -> 좌표 있음 순으로 검사한다."""
+    report_path = city_catalog_output_path(city)
+    if not report_path.exists():
+        return None, [f"{report_path}가 없습니다 - 먼저 --city {city}로 수집하세요."]
+
+    payload = json.loads(report_path.read_text(encoding="utf-8"))
+    try:
+        catalog = CityAccommodationCatalog.model_validate(payload)
+    except ValidationError as exc:
+        return None, [f"스키마 검증 실패: {exc}"]
+
+    errors: list[str] = []
+    if catalog.city != city:
+        errors.append(f"city 값이 일치하지 않습니다: 보고서={catalog.city!r}, --city={city!r}")
+
+    content_ids = [accommodation.content_id for accommodation in catalog.accommodations]
+    duplicate_ids = sorted({cid for cid in content_ids if cid is not None and content_ids.count(cid) > 1})
+    if duplicate_ids:
+        errors.append(f"content_id 중복: {duplicate_ids}")
+
+    missing_coords = [
+        accommodation.id
+        for accommodation in catalog.accommodations
+        if accommodation.latitude is None or accommodation.longitude is None
+    ]
+    if missing_coords:
+        errors.append(f"좌표 없는 숙소: {missing_coords}")
+
+    if errors:
+        return None, errors
+    return catalog, []
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="TourAPI contentTypeId=32(숙박) 후보를 도시별로 수집·선정한다."
@@ -477,6 +572,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="--apply-catalog와 함께 - 이미 있는 app/data/accommodations/<city>.json을 덮어쓴다.",
     )
+    parser.add_argument(
+        "--from-report",
+        action="store_true",
+        help=(
+            "--apply-catalog와 함께 - 네트워크를 쓰지 않고 이미 만들어진 "
+            "local_only/reports/<city>/accommodation_candidates.json을 그대로 읽어 반영한다."
+        ),
+    )
     return parser.parse_args(argv)
 
 
@@ -484,6 +587,21 @@ def main() -> None:
     args = parse_args()
     if args.apply_catalog and args.city is None:
         print("--apply-catalog는 --city와 함께 써야 합니다 - 아무것도 하지 않았습니다.")
+        return
+    if args.from_report and not args.apply_catalog:
+        print("--from-report는 --apply-catalog와 함께 써야 합니다 - 아무것도 하지 않았습니다.")
+        return
+
+    if args.from_report:
+        catalog, errors = load_catalog_from_report(args.city)
+        if errors:
+            for error in errors:
+                print(error)
+            return
+        written, message = apply_catalog(args.city, catalog, replace_existing=args.replace_existing)
+        print(message)
+        if not written:
+            print("(실제 카탈로그 파일은 그대로입니다.)")
         return
 
     api_key = load_tour_api_key_from_env_file()
@@ -505,6 +623,15 @@ def main() -> None:
         print(f"  area+type matched (our area vocabulary): {stats['area_matched']}")
         print(f"  duplicates removed (300m + name similarity): {stats['duplicates_removed']}")
         print(f"  selected: {stats['selected']}")
+        print(
+            f"  상세 조회: 캐시 {stats['detail_cached']}, 새로 받음 {stats['detail_fetched_new']}, "
+            f"실패 {stats['detail_failed']}(다시 실행하면 이어서 받음)"
+        )
+        if stats["detail_rate_limited"]:
+            print(
+                f"  NOTE: 상세 조회가 {MAX_CONSECUTIVE_DETAIL_FAILURES}건 연속 실패해 "
+                "호출 한도로 보고 멈췄습니다 - 그때까지 받은 결과만 반영됐습니다. 다시 실행하면 이어서 받습니다."
+            )
         if stats["selected"] < MIN_SELECTED_PER_CITY:
             print(f"  NOTE: below the {MIN_SELECTED_PER_CITY} target - reported as-is, not padded.")
 

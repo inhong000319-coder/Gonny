@@ -136,6 +136,10 @@ def print_accommodation_summary(stats: dict) -> None:
     print(f"구역+유형 매칭: {stats['area_matched']}건")
     print(f"중복 제거: {stats['duplicates_removed']}건")
     print(f"선정: {stats['selected']}건")
+    print(
+        f"상세 조회: 캐시 {stats['detail_cached']}, 새로 받음 {stats['detail_fetched_new']}, "
+        f"실패 {stats['detail_failed']}(다시 실행하면 이어서 받음)"
+    )
 
 
 def build_collect_summary_markdown(
@@ -190,6 +194,11 @@ def build_collect_summary_markdown(
     lines.append(f"- 구역+유형 매칭: {accommodation_stats['area_matched']}건")
     lines.append(f"- 중복 제거: {accommodation_stats['duplicates_removed']}건")
     lines.append(f"- 선정: {accommodation_stats['selected']}건")
+    lines.append(
+        f"- 상세 조회: 캐시 {accommodation_stats['detail_cached']}, "
+        f"새로 받음 {accommodation_stats['detail_fetched_new']}, "
+        f"실패 {accommodation_stats['detail_failed']}(다시 실행하면 이어서 받음)"
+    )
     lines.append("")
     return "\n".join(lines) + "\n"
 

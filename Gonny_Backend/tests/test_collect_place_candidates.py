@@ -660,6 +660,115 @@ def test_fetch_type_candidates_raises_quota_exceeded_from_big_call(monkeypatch) 
         pass
 
 
+# --- fetch_type_candidates_for_signgu_codes(전주 J1 요구사항 1) ------------
+
+
+def test_fetch_type_candidates_for_signgu_codes_empty_codes_calls_once_without_signgu(monkeypatch) -> None:
+    no_sleep(monkeypatch)
+    items = [build_raw_item(contentid="1")]
+    client = FakeTourApiClient(pages_by_type={"12": type_page(items)})
+
+    merged, total_count, duplicates_removed, per_code = cpc.fetch_type_candidates_for_signgu_codes(
+        client, "26", "12", call_counter=[0], signgu_codes=()
+    )
+
+    assert [item["contentid"] for item in merged] == ["1"]
+    assert total_count == 1
+    assert duplicates_removed == 0
+    assert per_code == {"all": 1}
+    assert all(call[5] is None for call in client.area_based_list_calls)  # ldong_signgu_cd
+
+
+def test_fetch_type_candidates_for_signgu_codes_single_code_matches_plain_call(monkeypatch) -> None:
+    # 경주(코드 하나) - fetch_type_candidates를 그 코드로 한 번만 호출하는
+    # 것과 완전히 같아야 한다(요구사항 1 명시).
+    no_sleep(monkeypatch)
+    items = [build_raw_item(contentid="1")]
+    client = FakeTourApiClient(pages_by_type={"12": type_page(items)})
+
+    merged, total_count, duplicates_removed, per_code = cpc.fetch_type_candidates_for_signgu_codes(
+        client, "47", "12", call_counter=[0], signgu_codes=("130",)
+    )
+
+    assert [item["contentid"] for item in merged] == ["1"]
+    assert total_count == 1
+    assert duplicates_removed == 0
+    assert per_code == {"130": 1}
+    assert all(call[5] == "130" for call in client.area_based_list_calls)
+
+
+def test_fetch_type_candidates_for_signgu_codes_multiple_codes_merge_and_report_per_code(monkeypatch) -> None:
+    # 전주(코드 둘, 완산구 111·덕진구 113) - 코드별로 각각 조회해 합친다.
+    no_sleep(monkeypatch)
+    items_111 = [build_raw_item(contentid="1")]
+    items_113 = [build_raw_item(contentid="2"), build_raw_item(contentid="3")]
+    pages_by_type = {"12": type_page(items_111) + type_page(items_113)}
+    client = FakeTourApiClient(pages_by_type=pages_by_type)
+
+    merged, total_count, duplicates_removed, per_code = cpc.fetch_type_candidates_for_signgu_codes(
+        client, "52", "12", call_counter=[0], signgu_codes=("111", "113")
+    )
+
+    assert sorted(item["contentid"] for item in merged) == ["1", "2", "3"]
+    assert total_count == 3  # 1 + 2
+    assert duplicates_removed == 0
+    assert per_code == {"111": 1, "113": 2}
+
+
+def test_fetch_type_candidates_for_signgu_codes_dedupes_same_contentid_across_codes(monkeypatch) -> None:
+    # TourAPI가 lDongSignguCd 필터를 무시했을 가능성에 대한 안전장치 -
+    # 같은 contentid가 두 코드 응답 모두에 섞여 와도 하나만 남긴다.
+    no_sleep(monkeypatch)
+    items_111 = [build_raw_item(contentid="1")]
+    items_113 = [build_raw_item(contentid="1")]
+    pages_by_type = {"12": type_page(items_111) + type_page(items_113)}
+    client = FakeTourApiClient(pages_by_type=pages_by_type)
+
+    merged, _total, duplicates_removed, _per_code = cpc.fetch_type_candidates_for_signgu_codes(
+        client, "52", "12", call_counter=[0], signgu_codes=("111", "113")
+    )
+
+    assert [item["contentid"] for item in merged] == ["1"]
+    assert duplicates_removed == 1
+
+
+# --- get_city_collection_config(전주 J1 요구사항 2) -------------------------
+
+
+def test_get_city_collection_config_returns_hardcoded_dict_for_existing_four_cities() -> None:
+    for city in ("seoul", "busan", "jeju", "gyeongju"):
+        config = cpc.get_city_collection_config(city)
+        assert config is cpc.CITY_COLLECTION_CONFIG[city]  # 기존 하드코딩 dict 그대로, 새로 합성하지 않는다
+
+
+def test_get_city_collection_config_synthesizes_from_cityconfig_for_jeonju() -> None:
+    config = cpc.get_city_collection_config("jeonju")
+    city_config = cpc.CITY_CONFIGS["jeonju"]
+    assert config["bounds"] == city_config.bounds
+    assert "jeonju" in config["bounds_exclude_reason"]
+    assert config.get("area_suggestion_keywords") is None
+    assert config["out_path"] == cpc.PROJECT_ROOT / "local_only" / "reports" / "place_candidates_jeonju_raw.json"
+    assert config.get("default_max_per_type") is None
+
+
+def test_suggest_area_generic_always_returns_none_area_with_sigungu_name_lookup() -> None:
+    suggested_area, _area_note, sigungu_name = cpc.suggest_area_generic("jeonju", "111")
+    assert suggested_area is None
+    assert sigungu_name == "완산구"  # CityConfig.signgu_names 조회
+
+
+def test_suggest_area_generic_falls_back_to_raw_code_when_name_unknown() -> None:
+    _suggested_area, _area_note, sigungu_name = cpc.suggest_area_generic("jeonju", "999")
+    assert sigungu_name == "999"
+
+
+def test_get_detail_cache_path_is_per_city_for_jeonju_not_shared_with_seoul() -> None:
+    jeonju_path = cpc.get_detail_cache_path("jeonju")
+    seoul_path = cpc.get_detail_cache_path("seoul")
+    assert jeonju_path != seoul_path
+    assert "jeonju" in jeonju_path.name
+
+
 # --- collect_place_candidates (전체 오케스트레이션 + 요약 집계) -------------
 
 
@@ -1518,7 +1627,7 @@ def test_partition_signgu_mismatch_keeps_matching_and_excludes_others() -> None:
         cpc.normalize_raw_item(build_gyeongju_raw_item(contentid="1", lDongSignguCd="130"), "12", "gyeongju"),
         cpc.normalize_raw_item(build_gyeongju_raw_item(contentid="2", lDongSignguCd="210"), "12", "gyeongju"),
     ]
-    kept, excluded = cpc.partition_signgu_mismatch(items, "130")
+    kept, excluded = cpc.partition_signgu_mismatch(items, ("130",))
     assert [item["contentid"] for item in kept] == ["1"]
     assert [item["contentid"] for item in excluded] == ["2"]
     assert excluded[0]["exclude_reason"] == "시군구 불일치(기대 130, 실제 210)"
@@ -1526,7 +1635,7 @@ def test_partition_signgu_mismatch_keeps_matching_and_excludes_others() -> None:
 
 def test_partition_signgu_mismatch_excludes_items_without_signgu_code() -> None:
     items = [cpc.normalize_raw_item(build_gyeongju_raw_item(contentid="1", lDongSignguCd=""), "12", "gyeongju")]
-    kept, excluded = cpc.partition_signgu_mismatch(items, "130")
+    kept, excluded = cpc.partition_signgu_mismatch(items, ("130",))
     assert kept == []
     assert len(excluded) == 1
 

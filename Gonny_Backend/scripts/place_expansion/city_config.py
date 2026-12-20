@@ -5,7 +5,7 @@ destinations/<city>.json과 후보 주소에서 계산한다(engine.py 참고).
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True)
@@ -59,6 +59,15 @@ class CityConfig:
     # 2026.12.10). None(기본값)이면 시도 코드만으로 수집하며, 기존 서울·
     # 부산·제주는 전부 None이라 동작이 그대로다.
     ldong_signgu_cd: str | None = None
+    # 시군구 코드 여러 개(전주 J1, 2026.12.17) - 전주처럼 한 도시 안에 구가
+    # 둘 이상이라 시군구 코드도 둘 이상인 경우에 쓴다. 비어 있으면(기본값)
+    # signgu_codes 프로퍼티가 ldong_signgu_cd 하나짜리 튜플로(그것도 없으면
+    # 빈 튜플로) 대신한다 - 기존 서울·부산·제주·경주는 전부 이 필드가
+    # 비어 있어 동작이 그대로다.
+    ldong_signgu_cds: tuple[str, ...] = ()
+    # 시군구 코드 -> 한글 구/군 이름(전주 J1) - 수집 스크립트가 도시 이름으로
+    # 분기하지 않고 보고용 이름을 채우는 데 쓴다(없으면 코드를 그대로 쓴다).
+    signgu_names: dict[str, str] = field(default_factory=dict)
     # 구역 중심 직접 지정(K2b) - 비어 있으면(기본값) engine.run_engine이
     # rules.compute_area_centers(기존 장소 좌표 평균, 구역당 최소 장소 수
     # 조건 적용)를 그대로 쓴다 - 기존 서울·부산·제주는 전부 빈 튜플이라
@@ -167,6 +176,19 @@ class CityConfig:
     # 수 있다 - 이 목록은 실제로 점수에 영향을 준다.
     landmark_score_bonus_names: tuple[str, ...] = ()
     landmark_score_bonus_points: int = 4
+
+    @property
+    def signgu_codes(self) -> tuple[str, ...]:
+        """실제로 써야 할 시군구 코드 목록(전주 J1 요구사항 1) -
+        ldong_signgu_cds가 있으면 그것, 없으면 ldong_signgu_cd 하나짜리
+        튜플(그것도 없으면 빈 튜플 - 시도 전체, 시군구 필터 없음). 수집
+        스크립트는 이 프로퍼티 하나만 보고, 필드 두 개를 직접 비교하지
+        않는다."""
+        if self.ldong_signgu_cds:
+            return self.ldong_signgu_cds
+        if self.ldong_signgu_cd:
+            return (self.ldong_signgu_cd,)
+        return ()
 
 
 # 좌표 범위는 collect_place_candidates.py의 CITY_COLLECTION_CONFIG와 같은 값
@@ -349,6 +371,23 @@ CITY_CONFIGS: dict[str, CityConfig] = {
             "양남 주상절리군", "경주 남산", "기림사", "경주 월성", "천마총(대릉원)",
             "경주 서악동 고분군",
         ),
+    ),
+    "jeonju": CityConfig(
+        city="jeonju",
+        ldong_regn_cd="52",
+        # 전주시는 구가 둘(완산구·덕진구)이라 시군구 코드도 둘이다(전주
+        # J1, 2026.12.17) - ktriptips 사이트의 TourAPI 기반 조회
+        # (s_ac=52&s_sc=111/113)로 확인했다. 경주(구 없음, 코드 하나)와
+        # 달리 이번에 처음 생긴 사례라 signgu_codes 프로퍼티를 추가했다.
+        ldong_signgu_cds=("111", "113"),
+        signgu_names={"111": "완산구", "113": "덕진구"},
+        # 전주시 전역에 여유를 둔 범위(수집 결과로 재확인 필요 - 기존
+        # 세 도시도 수집 전엔 추정치였다).
+        bounds={"lat_min": 35.70, "lat_max": 35.95, "lng_min": 126.98, "lng_max": 127.25},
+        # 구역은 아직 없다 - S2(구역 설계)에서 정한다. 품질 옵션(테마
+        # 상한·명소 가산 등)은 측정 근거 없는 판단 옵션이라 Gonny 공통
+        # 규칙 V2의 "새 도시 금지" 방침대로 넣지 않는다.
+        enable_new_area_proposals=False,
     ),
 }
 

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -31,6 +32,7 @@ def fake_place_result(city: str = CITY) -> dict:
             "excluded_total": 2,
             "excluded_by_reason": {"좌표 없음": 2},
             "new_candidates_by_suggested_area": {"downtown": 3},
+            "partial_due_to_quota": False,
         },
     }
 
@@ -44,6 +46,7 @@ def fake_restaurant_result(city: str = CITY, *, mode: str = "full") -> dict:
     }
     if mode == "list-only":
         base["quality_candidate_count"] = 5
+        base["partial_due_to_quota"] = False
         return base
     base.update(
         {
@@ -77,7 +80,19 @@ def fake_accommodation_catalog(city: str = CITY) -> CityAccommodationCatalog:
 def fake_accommodation_stats() -> dict:
     return {
         "fetched": 10, "area_matched": 8, "duplicates_removed": 1, "selected": 6,
-        "detail_cached": 2, "detail_fetched_new": 4, "detail_failed": 0, "detail_rate_limited": False,
+        "detail_total": 6, "detail_cached": 2, "detail_fetched_new": 4, "detail_failed": 0,
+        "detail_rate_limited": False,
+    }
+
+
+def fake_no_area_accommodation_stats(*, detail_rate_limited: bool = False) -> dict:
+    """(전주 J1 요구사항 3·5) process_city_no_area가 돌려주는 모양 - 구역
+    배정 방법이 없는 도시(전주 등)."""
+    return {
+        "fetched": 5, "type_classified": 3, "signgu_mismatch_removed": 1, "duplicates_removed": 0,
+        "raw_candidate_count": 2, "raw_path": "local_only/reports/jeonju/accommodation_raw.json",
+        "detail_total": 2, "detail_cached": 0, "detail_fetched_new": 1, "detail_failed": 1,
+        "detail_rate_limited": detail_rate_limited, "no_area_resolution": True,
     }
 
 
@@ -151,6 +166,26 @@ def test_run_restaurant_step_runs_full_when_engine_has_run_and_not_list_only(mon
     assert crc.default_out_path(CITY).exists()
 
 
+def test_run_restaurant_step_saves_raw_candidates_even_when_downgraded_to_list_only(monkeypatch, tmp_path) -> None:
+    # 전주 J1 요구사항 4 - 엔진 미실행이라 list-only로 낮아져도 원자료는
+    # 기본 경로(crc.default_raw_path)에 저장해야 한다.
+    patch_report_dirs(monkeypatch, tmp_path)
+
+    def fake_collect(client, city, *, list_only=False, **kwargs):
+        result = fake_restaurant_result(city, mode="list-only" if list_only else "full")
+        result["_candidates"] = [{"contentid": "1", "title": "새 식당"}]
+        return result
+
+    monkeypatch.setattr(crc, "collect_restaurant_candidates", fake_collect)
+
+    cc.run_restaurant_step(None, CITY, list_only=False, engine_has_run=False)
+
+    raw_path = crc.default_raw_path(CITY)
+    assert raw_path.exists()
+    saved = json.loads(raw_path.read_text(encoding="utf-8"))
+    assert [item["contentid"] for item in saved["candidates"]] == ["1"]
+
+
 def test_run_restaurant_step_respects_explicit_list_only_even_when_engine_has_run(monkeypatch, tmp_path) -> None:
     patch_report_dirs(monkeypatch, tmp_path)
     calls = []
@@ -179,6 +214,39 @@ def test_run_accommodation_step_saves_catalog_via_report_path(monkeypatch, tmp_p
     assert fac.city_catalog_output_path(CITY).exists()
 
 
+def test_run_accommodation_step_skips_save_for_no_area_resolution_city(monkeypatch, tmp_path) -> None:
+    patch_report_dirs(monkeypatch, tmp_path)
+    monkeypatch.setattr(
+        fac, "process_city",
+        lambda client, city: (fac.CityAccommodationCatalog(city=city, accommodations=[]), fake_no_area_accommodation_stats()),
+    )
+
+    _catalog, stats = cc.run_accommodation_step(None, "jeonju")
+
+    assert stats["no_area_resolution"] is True
+    assert not fac.city_catalog_output_path("jeonju").exists()
+
+
+# --- print_accommodation_summary / accommodation_detail_remaining -----------
+
+
+def test_print_accommodation_summary_no_area_resolution_shows_raw_and_guidance(capsys) -> None:
+    cc.print_accommodation_summary(fake_no_area_accommodation_stats())
+    captured = capsys.readouterr()
+    assert "원자료 저장" in captured.out
+    assert "--from-raw" in captured.out
+    assert "선정" not in captured.out.split("원자료")[0]  # 선정 문구는 없어야 한다
+
+
+def test_accommodation_detail_remaining_counts_untried_candidates() -> None:
+    stats = fake_no_area_accommodation_stats()  # detail_total=2, cached=0, fetched_new=1 -> 남은 1건
+    assert cc.accommodation_detail_remaining(stats) == 1
+
+
+def test_accommodation_detail_remaining_zero_when_all_done() -> None:
+    assert cc.accommodation_detail_remaining(fake_accommodation_stats()) == 0
+
+
 # --- build_collect_summary_markdown ------------------------------------------
 
 
@@ -198,6 +266,38 @@ def test_build_collect_summary_markdown_full_mode_reports_selection_counts() -> 
     )
     assert "최종 선정" in markdown
     assert "6건" in markdown  # 숙소 선정 수
+
+
+# --- 전주 J1 요구사항 5: "상세 조회 남은 건수"·"다음에 할 일" ---------------
+
+
+def test_build_collect_summary_markdown_fully_done_points_to_area_design() -> None:
+    markdown = cc.build_collect_summary_markdown(
+        CITY, fake_place_result(), fake_restaurant_result(mode="full"), fake_accommodation_stats(),
+        engine_has_run=True,
+    )
+    assert "상세 조회 남은 건수: 0건" in markdown
+    assert "구역 설계 단계로" in markdown
+    assert "내일 같은 명령" not in markdown
+
+
+def test_build_collect_summary_markdown_quota_stopped_suggests_retry_tomorrow() -> None:
+    markdown = cc.build_collect_summary_markdown(
+        CITY, fake_place_result(), fake_restaurant_result(mode="full"),
+        fake_accommodation_stats() | {"detail_rate_limited": True},
+        engine_has_run=True,
+    )
+    assert "내일 같은 명령을 다시 실행하세요" in markdown
+
+
+def test_build_collect_summary_markdown_no_area_resolution_reports_raw_path() -> None:
+    markdown = cc.build_collect_summary_markdown(
+        CITY, fake_place_result(), fake_restaurant_result(mode="list-only"),
+        fake_no_area_accommodation_stats(), engine_has_run=False,
+    )
+    assert "원자료 경로" in markdown
+    assert "--from-raw" in markdown
+    assert "상세 조회 남은 건수: 1건" in markdown
 
 
 # --- main(): 전체 순서와 카탈로그 미접촉 -------------------------------------
@@ -241,6 +341,27 @@ def test_main_runs_all_three_steps_in_order_and_touches_no_catalog_files(monkeyp
     assert accommodations_before == accommodations_after
 
     assert cc.default_summary_path(CITY).exists()
+
+
+def test_main_prints_wrapup_guidance_to_stdout(monkeypatch, tmp_path, capsys) -> None:
+    patch_report_dirs(monkeypatch, tmp_path)
+    monkeypatch.setattr(cc, "TOUR_API_LDONG_REGN_CD_BY_CITY", {CITY: "47"})
+    monkeypatch.setattr(cpc, "load_tour_api_key_from_env_file", lambda: "fake-key")
+    monkeypatch.setattr(crc, "load_main_places", lambda city: [{"id": "1", "area": "downtown"}])
+    monkeypatch.setattr(cpc, "collect_place_candidates", lambda client, city, **kwargs: fake_place_result(city))
+    monkeypatch.setattr(
+        crc, "collect_restaurant_candidates",
+        lambda client, city, *, list_only=False, **kwargs: fake_restaurant_result(city, mode="full"),
+    )
+    monkeypatch.setattr(
+        fac, "process_city", lambda client, city: (fake_accommodation_catalog(city), fake_accommodation_stats())
+    )
+
+    cc.main(["--city", CITY])
+
+    captured = capsys.readouterr()
+    assert "상세 조회 남은 건수: 0건" in captured.out
+    assert "구역 설계 단계로" in captured.out
 
 
 def test_main_rejects_city_without_tour_api_config(monkeypatch, capsys) -> None:

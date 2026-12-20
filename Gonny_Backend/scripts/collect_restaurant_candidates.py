@@ -76,7 +76,7 @@ from app.services.external_clients import TOUR_API_LDONG_REGN_CD_BY_CITY, TourAp
 
 from collect_place_candidates import (  # noqa: E402
     QuotaExceeded,
-    fetch_type_candidates,
+    fetch_type_candidates_for_signgu_codes,
     filter_by_coordinates,
     load_detail_cache,
     load_existing_places,
@@ -393,10 +393,10 @@ def collect_restaurant_candidates(
         stage1_summary = {"from_raw": True, "candidate_count": len(quality_survivors)}
     else:
         ldong_regn_cd = TOUR_API_LDONG_REGN_CD_BY_CITY[city]
-        ldong_signgu_cd = city_config.ldong_signgu_cd
+        signgu_codes = city_config.signgu_codes
         try:
-            raw_items, total_count, duplicates_removed = fetch_type_candidates(
-                client, ldong_regn_cd, RESTAURANT_CONTENT_TYPE_ID, call_counter, ldong_signgu_cd=ldong_signgu_cd,
+            raw_items, total_count, duplicates_removed, _per_code_collected = fetch_type_candidates_for_signgu_codes(
+                client, ldong_regn_cd, RESTAURANT_CONTENT_TYPE_ID, call_counter, signgu_codes=signgu_codes,
             )
         except QuotaExceeded:
             return {
@@ -446,6 +446,12 @@ def collect_restaurant_candidates(
             "quality_candidate_count": len(quality_survivors),
             "api_call_count_total": stage1_api_call_count,
             "partial_due_to_quota": False,
+            # 전주 J1 요구사항 4 - list-only여도 원자료 저장을 기본으로
+            # 한다(collect_city.py의 식당 단계가 엔진 미실행 도시에서
+            # list-only로 낮아질 때도 1회차에서 원자료를 받아 두기 위함).
+            # 밑줄 접두는 build_markdown_report의 list-only 요약에서
+            # 빠진다(값이 큰 목록이라 사람이 읽는 보고서엔 안 맞는다).
+            "_candidates": quality_survivors,
         }
 
     candidates_by_area = assign_candidates_to_areas(city, quality_survivors)
@@ -527,7 +533,7 @@ def build_markdown_report(result: dict) -> str:
         lines.append("## list-only 모드 - 후보 선정 전 탐색 요약")
         lines.append("")
         for key, value in result.items():
-            if key in ("city", "mode", "generated", "area_targets"):
+            if key in ("city", "mode", "generated", "area_targets") or key.startswith("_"):
                 continue
             lines.append(f"- {key}: {value}")
         return "\n".join(lines) + "\n"
@@ -609,11 +615,16 @@ def main(argv: list[str] | None = None) -> None:
     report_dir = default_report_dir(city)
     report_dir.mkdir(parents=True, exist_ok=True)
 
-    if result["mode"] != "list-only" and not from_raw_candidates:
+    # 전주 J1 요구사항 4 - list-only("_candidates")든 full 모드("candidates")든
+    # --from-raw가 아닌 한 원자료를 기본 경로에 저장한다(이전에는 list-only일
+    # 때 저장하지 않았다 - 엔진 미실행 도시의 1회차 수집에서 원자료가 전혀
+    # 안 남는 문제가 있었다).
+    raw_candidates = result.get("candidates", result.get("_candidates"))
+    if raw_candidates is not None and not from_raw_candidates:
         raw_out_path = args.raw_out if args.raw_out is not None else default_raw_path(city)
         raw_out_path = raw_out_path if raw_out_path.is_absolute() else PROJECT_ROOT / raw_out_path
         raw_out_path.parent.mkdir(parents=True, exist_ok=True)
-        raw_payload = {"city": city, "generated": result["generated"], "candidates": result["candidates"]}
+        raw_payload = {"city": city, "generated": result["generated"], "candidates": raw_candidates}
         raw_out_path.write_text(json.dumps(raw_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"후보 풀(원자료): {raw_out_path}")
 

@@ -23,14 +23,17 @@ def test_supported_cities_unchanged() -> None:
 
 
 def test_transit_speed_kmh_by_city_unchanged() -> None:
-    expected = {"seoul": 25.0, "busan": 22.0, "jeju": 15.0}
+    # 전주(J1, 2026.12.17)는 비노출이지만 transit_speed_kmh는 None이 아니라
+    # 이 dict에는 나타난다(VISIBLE_CITY_CODES와는 별개 - visible과 무관하게
+    # _by_code 헬퍼는 값이 있는 모든 도시를 포함한다).
+    expected = {"seoul": 25.0, "busan": 22.0, "jeju": 15.0, "jeonju": 16.0}
     assert travel_estimate.TRANSIT_SPEED_KMH_BY_CITY == expected
     assert city_profiles.TRANSIT_SPEED_KMH_BY_CITY == expected
     assert "gyeongju" not in travel_estimate.TRANSIT_SPEED_KMH_BY_CITY
 
 
 def test_car_speed_kmh_by_city_unchanged() -> None:
-    expected = {"seoul": 20.0, "busan": 25.0, "jeju": 65.0, "gyeongju": 70.0}
+    expected = {"seoul": 20.0, "busan": 25.0, "jeju": 65.0, "gyeongju": 70.0, "jeonju": 60.0}
     assert travel_estimate.CAR_SPEED_KMH_BY_CITY == expected
     assert city_profiles.CAR_SPEED_KMH_BY_CITY == expected
 
@@ -50,7 +53,7 @@ def test_tour_api_area_code_by_city_unchanged() -> None:
 
 
 def test_tour_api_ldong_regn_cd_by_city_unchanged() -> None:
-    expected = {"seoul": "11", "busan": "26", "jeju": "50", "gyeongju": "47"}
+    expected = {"seoul": "11", "busan": "26", "jeju": "50", "gyeongju": "47", "jeonju": "52"}
     assert external_clients.TOUR_API_LDONG_REGN_CD_BY_CITY == expected
     assert city_profiles.TOUR_API_LDONG_REGN_CD_BY_CITY == expected
 
@@ -79,3 +82,16 @@ def test_seasonal_feed_city_places_have_city_label() -> None:
     assert label_by_city["busan"] == "부산"
     assert label_by_city["jeju"] == "제주"
     assert label_by_city["gyeongju"] == "경주"
+    assert "jeonju" not in label_by_city
+
+
+def test_jeonju_profile_is_not_visible() -> None:
+    """전주(J1, 2026.12.17)는 CityProfile이 있지만 visible=False라 노출
+    목록·탐색 피드·화면 도시 목록 어디에도 나오면 안 된다."""
+    assert "jeonju" not in city_profiles.VISIBLE_CITY_CODES
+    assert "jeonju" not in city_profiles.SUPPORTED_CITIES
+    assert "jeonju" not in VISIBLE_CITY_CODES
+
+    repository = DestinationCatalogRepository()
+    visible_cities = {option.city for option in repository.list_city_options(visible_only=True)}
+    assert "jeonju" not in visible_cities

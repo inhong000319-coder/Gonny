@@ -132,6 +132,30 @@ CITY_PROFILES: dict[str, CityProfile] = {
         tour_api_area_code=None,
         tour_api_ldong_regn_cd="47",
     ),
+    "jeonju": CityProfile(
+        code="jeonju",
+        label_ko="전주",
+        visible=False,
+        # 카카오맵 실측 4구간(2026-12-17 목요일 밤 22시 50분경, 전주한옥마을
+        # 출발 - 덕진공원/국립전주박물관/전주역/한국도로공사 전주수목원).
+        # CAR_FIXED_MINUTES(8분)·TRANSIT_FIXED_MINUTES(10분)·
+        # ROUTE_DETOUR_FACTOR(1.3)를 그대로 두고 최소제곱으로 맞추면
+        # 자동차 60.6km/h(오차 +2.9/-0.4/+1.1/-1.5분), 대중교통 16.0km/h
+        # (오차 +4.4/+1.8/-8.7/+0.3분)다. 밤 측정이라 자동차는 낮보다
+        # 빠르고 대중교통은 배차 간격 때문에 낮보다 느리게 나왔을 수 있어
+        # 활성화 전(S7)에 낮 시간으로 재측정해 확정한다 - 지금은 60/16을
+        # 그대로 쓴다.
+        transit_speed_kmh=16.0,
+        car_speed_kmh=60.0,
+        default_day_transport="transit",
+        weather_query=None,
+        # 전주 좌표 (35.82, 127.15) - 경주와 같은 방식(좌표 조회).
+        weather_lat_lng=(35.82, 127.15),
+        tour_api_area_code=None,
+        tour_api_ldong_regn_cd="52",
+        # 구역 확정 후 compute_extreme_distance_threshold.py로 정한다.
+        extreme_distance_km=None,
+    ),
 }
 
 

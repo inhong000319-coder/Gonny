@@ -91,6 +91,16 @@ def run_restaurant_step(
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(crc.build_markdown_report(result), encoding="utf-8")
 
+    # 전주 J1 요구사항 4 - list-only로 낮아져도(엔진 미실행 도시의 1회차
+    # 수집) 원자료는 기본 경로에 저장한다(collect_restaurant_candidates.py
+    # main()의 같은 동작을 collect_city.py 경로에서도 재현한다).
+    raw_candidates = result.get("candidates", result.get("_candidates"))
+    if raw_candidates is not None:
+        raw_out_path = crc.default_raw_path(city)
+        raw_out_path.parent.mkdir(parents=True, exist_ok=True)
+        raw_payload = {"city": city, "generated": result["generated"], "candidates": raw_candidates}
+        raw_out_path.write_text(json.dumps(raw_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     if result["mode"] == "full":
         out_path = crc.default_out_path(city)
         out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -107,7 +117,12 @@ def run_restaurant_step(
 
 def run_accommodation_step(client: TourApiClient, city: str) -> tuple[fac.CityAccommodationCatalog, dict]:
     catalog, stats = fac.process_city(client, city)
-    fac.save_city_catalog(city, catalog)
+    # 전주 J1 요구사항 3·5 - 구역을 배정할 방법이 없는 도시(전주 등)는
+    # process_city가 선정을 하지 않으므로(process_city_no_area), 빈
+    # accommodation_candidates.json을 쓰지 않는다 - fetch_accommodation_
+    # catalog.py main()의 같은 분기를 여기서도 재현한다.
+    if not stats.get("no_area_resolution"):
+        fac.save_city_catalog(city, catalog)
     return catalog, stats
 
 
@@ -132,6 +147,21 @@ def print_restaurant_summary(result: dict) -> None:
 
 
 def print_accommodation_summary(stats: dict) -> None:
+    if stats.get("no_area_resolution"):
+        # 전주 J1 요구사항 3·5 - 구역이 없어 선정을 안 한 도시는 원자료
+        # 저장·상세 조회 결과만 보여준다(fetch_accommodation_catalog.py
+        # main()의 같은 분기와 같은 문구).
+        print(f"수집(전체 페이지): {stats['fetched']}건")
+        print(f"유형 매칭: {stats['type_classified']}건, 시군구 불일치 제외: {stats['signgu_mismatch_removed']}건")
+        print(f"중복 제거: {stats['duplicates_removed']}건, 원자료 저장: {stats['raw_candidate_count']}건")
+        print(f"원자료 경로: {stats['raw_path']}")
+        print(
+            f"상세 조회: 캐시 {stats['detail_cached']}, 새로 받음 {stats['detail_fetched_new']}, "
+            f"실패 {stats['detail_failed']}(다시 실행하면 이어서 받음)"
+        )
+        print("이 도시는 구역이 아직 없습니다 - 구역을 정한 뒤 --from-raw로 선정하세요.")
+        return
+
     print(f"수집(전체 페이지): {stats['fetched']}건")
     print(f"구역+유형 매칭: {stats['area_matched']}건")
     print(f"중복 제거: {stats['duplicates_removed']}건")
@@ -139,6 +169,17 @@ def print_accommodation_summary(stats: dict) -> None:
     print(
         f"상세 조회: 캐시 {stats['detail_cached']}, 새로 받음 {stats['detail_fetched_new']}, "
         f"실패 {stats['detail_failed']}(다시 실행하면 이어서 받음)"
+    )
+
+
+def accommodation_detail_remaining(accommodation_stats: dict) -> int:
+    """(전주 J1 요구사항 5) 숙소 상세 조회가 아직 안 끝난 건수 - 구역이
+    있든 없든 process_city/process_city_no_area 둘 다 detail_total(상세를
+    시도할 예정이었던 전체 후보 수)을 돌려준다."""
+    return (
+        accommodation_stats["detail_total"]
+        - accommodation_stats["detail_cached"]
+        - accommodation_stats["detail_fetched_new"]
     )
 
 
@@ -190,15 +231,53 @@ def build_collect_summary_markdown(
 
     lines.append("## 3단계 - 숙소 후보")
     lines.append("")
-    lines.append(f"- 수집(전체 페이지): {accommodation_stats['fetched']}건")
-    lines.append(f"- 구역+유형 매칭: {accommodation_stats['area_matched']}건")
-    lines.append(f"- 중복 제거: {accommodation_stats['duplicates_removed']}건")
-    lines.append(f"- 선정: {accommodation_stats['selected']}건")
-    lines.append(
-        f"- 상세 조회: 캐시 {accommodation_stats['detail_cached']}, "
-        f"새로 받음 {accommodation_stats['detail_fetched_new']}, "
-        f"실패 {accommodation_stats['detail_failed']}(다시 실행하면 이어서 받음)"
+    if accommodation_stats.get("no_area_resolution"):
+        lines.append(f"- 수집(전체 페이지): {accommodation_stats['fetched']}건")
+        lines.append(
+            f"- 유형 매칭: {accommodation_stats['type_classified']}건, "
+            f"시군구 불일치 제외: {accommodation_stats['signgu_mismatch_removed']}건"
+        )
+        lines.append(
+            f"- 중복 제거: {accommodation_stats['duplicates_removed']}건, "
+            f"원자료 저장: {accommodation_stats['raw_candidate_count']}건"
+        )
+        lines.append(f"- 원자료 경로: {accommodation_stats['raw_path']}")
+        lines.append(
+            f"- 상세 조회: 캐시 {accommodation_stats['detail_cached']}, "
+            f"새로 받음 {accommodation_stats['detail_fetched_new']}, "
+            f"실패 {accommodation_stats['detail_failed']}(다시 실행하면 이어서 받음)"
+        )
+        lines.append("- 이 도시는 구역이 아직 없습니다 - 구역을 정한 뒤 --from-raw로 선정하세요.")
+    else:
+        lines.append(f"- 수집(전체 페이지): {accommodation_stats['fetched']}건")
+        lines.append(f"- 구역+유형 매칭: {accommodation_stats['area_matched']}건")
+        lines.append(f"- 중복 제거: {accommodation_stats['duplicates_removed']}건")
+        lines.append(f"- 선정: {accommodation_stats['selected']}건")
+        lines.append(
+            f"- 상세 조회: 캐시 {accommodation_stats['detail_cached']}, "
+            f"새로 받음 {accommodation_stats['detail_fetched_new']}, "
+            f"실패 {accommodation_stats['detail_failed']}(다시 실행하면 이어서 받음)"
+        )
+    lines.append("")
+
+    detail_remaining = accommodation_detail_remaining(accommodation_stats)
+    any_quota_stopped = (
+        place_result["summary"]["partial_due_to_quota"]
+        or restaurant_result["partial_due_to_quota"]
+        or accommodation_stats["detail_rate_limited"]
     )
+    lines.append("## 마무리")
+    lines.append("")
+    lines.append(f"- 숙소 상세 조회 남은 건수: {detail_remaining}건")
+    if any_quota_stopped:
+        lines.append("- 다음에 할 일: 호출 한도로 멈춘 단계가 있습니다 - 내일 같은 명령을 다시 실행하세요.")
+    elif not engine_has_run:
+        lines.append(
+            "- 다음에 할 일: 1단계 장소 후보를 place_expansion 엔진으로 카탈로그에 반영한 뒤, "
+            "구역 설계 단계로 넘어가세요."
+        )
+    else:
+        lines.append("- 다음에 할 일: 수집이 끝났습니다 - 구역 설계 단계로 넘어가세요.")
     lines.append("")
     return "\n".join(lines) + "\n"
 
@@ -253,6 +332,26 @@ def main(argv: list[str] | None = None) -> None:
     print(f"\n=== 3단계: 숙소 후보 수집 ({city}) ===")
     _accommodation_catalog, accommodation_stats = run_accommodation_step(client, city)
     print_accommodation_summary(accommodation_stats)
+
+    # 전주 J1 요구사항 5 - "상세 조회 남은 건수"와 "다음에 할 일"을
+    # 화면에도 출력한다(collect_summary.md와 같은 내용).
+    detail_remaining = accommodation_detail_remaining(accommodation_stats)
+    any_quota_stopped = (
+        place_result["summary"]["partial_due_to_quota"]
+        or restaurant_result["partial_due_to_quota"]
+        or accommodation_stats["detail_rate_limited"]
+    )
+    print("\n=== 마무리 ===")
+    print(f"숙소 상세 조회 남은 건수: {detail_remaining}건")
+    if any_quota_stopped:
+        print("다음에 할 일: 호출 한도로 멈춘 단계가 있습니다 - 내일 같은 명령을 다시 실행하세요.")
+    elif not engine_has_run:
+        print(
+            "다음에 할 일: 1단계 장소 후보를 place_expansion 엔진으로 카탈로그에 반영한 뒤, "
+            "구역 설계 단계로 넘어가세요."
+        )
+    else:
+        print("다음에 할 일: 수집이 끝났습니다 - 구역 설계 단계로 넘어가세요.")
 
     summary_markdown = build_collect_summary_markdown(
         city, place_result, restaurant_result, accommodation_stats, engine_has_run=engine_has_run,

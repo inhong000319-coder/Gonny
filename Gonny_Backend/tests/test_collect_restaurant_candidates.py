@@ -263,6 +263,34 @@ def test_collect_restaurant_candidates_list_only_skips_selection_and_detail_call
     assert client.detail_intro_calls == []
 
 
+def test_collect_restaurant_candidates_list_only_still_returns_raw_candidates_for_saving(monkeypatch) -> None:
+    # 전주 J1 요구사항 4 - list-only로 낮아져도(엔진 미실행 도시의 1회차
+    # 수집) 원자료는 "_candidates" 키로 돌려줘야 collect_city.py/main()이
+    # 기본 경로에 저장할 수 있다.
+    no_sleep(monkeypatch)
+    monkeypatch.setattr(crc, "load_existing_restaurants", lambda city: [])
+    monkeypatch.setattr(crc, "load_main_places", lambda city: [main_place(id="main-1", area="downtown")])
+
+    raw_items = [_raw_item("500001")]
+    client = FakeTourApiClient(pages=[(raw_items, 1, "ok"), (raw_items, 1, "ok")])
+    result = crc.collect_restaurant_candidates(client, CITY, list_only=True)
+
+    assert [item["contentid"] for item in result["_candidates"]] == ["500001"]
+
+
+def test_build_markdown_report_omits_underscore_prefixed_keys_from_list_only_summary(monkeypatch) -> None:
+    no_sleep(monkeypatch)
+    monkeypatch.setattr(crc, "load_existing_restaurants", lambda city: [])
+    monkeypatch.setattr(crc, "load_main_places", lambda city: [main_place(id="main-1", area="downtown")])
+
+    raw_items = [_raw_item("500001", title="사람이 읽는 보고서엔 안 보여야 할 이름")]
+    client = FakeTourApiClient(pages=[(raw_items, 1, "ok"), (raw_items, 1, "ok")])
+    result = crc.collect_restaurant_candidates(client, CITY, list_only=True)
+
+    markdown = crc.build_markdown_report(result)
+    assert "사람이 읽는 보고서엔 안 보여야 할 이름" not in markdown
+
+
 def test_collect_restaurant_candidates_full_mode_respects_shortfall(monkeypatch, tmp_path) -> None:
     no_sleep(monkeypatch)
     cache_path = tmp_path / "cache.json"

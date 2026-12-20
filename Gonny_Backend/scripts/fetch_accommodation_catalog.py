@@ -159,6 +159,17 @@ def resolve_area(city: str, city_config: CityConfig | None, item: dict) -> str |
     return match_area(city, str(item.get("addr1", "")))
 
 
+def has_area_resolution(city: str, city_config: CityConfig | None) -> bool:
+    """(전주 J1 요구사항 3) 이 도시가 구역을 배정할 방법이 있는지 -
+    area_center_overrides(좌표 기반, 경주)나 AREA_MATCH_KEYWORDS(주소
+    키워드, 서울·부산·제주) 중 하나라도 있으면 True. 둘 다 없으면(전주처럼
+    구역이 아직 없는 신규 도시) False - process_city가 선정 대신 원자료
+    저장 + 상세 전부 미리 받기 경로(process_city_no_area)로 빠진다."""
+    if city_config is not None and city_config.area_center_overrides:
+        return True
+    return bool(AREA_MATCH_KEYWORDS.get(city))
+
+
 def parse_room_count(roomcount_text: str) -> int | None:
     match = re.search(r"\d+", roomcount_text or "")
     return int(match.group()) if match else None
@@ -198,7 +209,7 @@ def estimate_suitable_for(accommodation_type: str) -> list[str]:
 
 
 def _fetch_signgu_page_with_retry(
-    client: TourApiClient, city_config: CityConfig, page_no: int
+    client: TourApiClient, city_config: CityConfig, page_no: int, *, signgu_code: str
 ) -> tuple[list[dict] | None, int | None]:
     for attempt in range(MAX_RETRIES_ON_API_ERROR):
         items, total_count, status = client.fetch_area_based_list2(
@@ -207,7 +218,7 @@ def _fetch_signgu_page_with_retry(
             page_no,
             num_rows=CANDIDATES_PER_CITY,
             ldong_regn_cd=city_config.ldong_regn_cd,
-            ldong_signgu_cd=city_config.ldong_signgu_cd,
+            ldong_signgu_cd=signgu_code,
         )
         if status == "ok":
             return items, total_count
@@ -215,23 +226,50 @@ def _fetch_signgu_page_with_retry(
     return None, None
 
 
+def _fetch_signgu_code_all_pages(
+    client: TourApiClient, city_config: CityConfig, signgu_code: str
+) -> list[dict] | None:
+    """한 시군구 코드에 대해 totalCount에 도달할 때까지 전체 페이지를
+    모은다(Gonny 공통 규칙 V3 요구사항 3의 "한 번에 받기" 그대로, 코드
+    하나짜리 호출로 분리한 것 - 전주 J1 요구사항 1)."""
+    all_items: list[dict] = []
+    page_no = 1
+    while True:
+        items, total_count = _fetch_signgu_page_with_retry(client, city_config, page_no, signgu_code=signgu_code)
+        if items is None:
+            return all_items if all_items else None
+        all_items.extend(items)
+        if not items or total_count is None or len(all_items) >= total_count:
+            return all_items
+        page_no += 1
+
+
 def fetch_candidates_with_retry(client: TourApiClient, city: str, city_config: CityConfig | None) -> list[dict] | None:
-    """city_config.ldong_signgu_cd가 있으면(경주 - K6, 2026.12.14) 그
-    시군구 코드로 areaBasedList2를 조회하고, 없으면(서울·부산·제주는
-    전부 None) fetch_lodging_candidates(areaCode)를 쓴다. 두 경로 모두
-    totalCount에 도달할 때까지 전체 페이지를 모은다(Gonny 공통 규칙 V3
-    요구사항 3 - "한 번에 받기"의 서버 상한에 갇히지 않기 위함)."""
-    if city_config is not None and city_config.ldong_signgu_cd is not None:
-        all_items: list[dict] = []
-        page_no = 1
-        while True:
-            items, total_count = _fetch_signgu_page_with_retry(client, city_config, page_no)
+    """city_config.signgu_codes가 있으면(경주 - K6, 2026.12.14 - 코드 하나,
+    전주 J1 - 코드 둘) 그 시군구 코드들로 각각 areaBasedList2를 조회해
+    contentid 기준으로 합치고, 없으면(서울·부산·제주는 전부 빈 튜플)
+    fetch_lodging_candidates(areaCode)를 쓴다. 코드 기반 경로는 totalCount에
+    도달할 때까지 전체 페이지를 모은다(Gonny 공통 규칙 V3 요구사항 3 -
+    "한 번에 받기"의 서버 상한에 갇히지 않기 위함). 코드가 하나뿐이면(경주)
+    기존 동작과 완전히 같다."""
+    signgu_codes = city_config.signgu_codes if city_config is not None else ()
+    if signgu_codes:
+        merged: list[dict] = []
+        seen_content_ids: set[str] = set()
+        any_success = False
+        for signgu_code in signgu_codes:
+            items = _fetch_signgu_code_all_pages(client, city_config, signgu_code)
             if items is None:
-                return all_items if all_items else None
-            all_items.extend(items)
-            if not items or total_count is None or len(all_items) >= total_count:
-                return all_items
-            page_no += 1
+                continue
+            any_success = True
+            for item in items:
+                content_id = str(item.get("contentid") or "")
+                if content_id and content_id in seen_content_ids:
+                    continue
+                if content_id:
+                    seen_content_ids.add(content_id)
+                merged.append(item)
+        return merged if any_success else None
 
     for attempt in range(MAX_RETRIES_ON_API_ERROR):
         items = client.fetch_lodging_candidates(city, num_rows=CANDIDATES_PER_CITY, fetch_all_pages=True)
@@ -270,6 +308,31 @@ def save_detail_cache(city: str, cache: dict[str, dict]) -> None:
     with path.open("w", encoding="utf-8", newline="\n") as file:
         json.dump(cache, file, ensure_ascii=False, indent=2)
         file.write("\n")
+
+
+def raw_candidates_path(city: str) -> Path:
+    """(전주 J1 요구사항 3) 구역을 배정할 방법이 없는 도시가 1회차에서
+    저장하는 원자료 경로 - 유형 매핑·좌표·시군구 일치를 통과하고 중복
+    제거까지 끝난 후보 전부(선정 전)를 담는다. --from-raw가 이 파일과
+    상세 캐시만으로 네트워크 없이 구역 배정·선정을 한다."""
+    return LOCAL_ONLY_REPORTS_DIR / city / "accommodation_raw.json"
+
+
+def save_raw_candidates(city: str, candidates: list[dict]) -> None:
+    path = raw_candidates_path(city)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"city": city, "candidates": candidates}
+    with path.open("w", encoding="utf-8", newline="\n") as file:
+        json.dump(payload, file, ensure_ascii=False, indent=2)
+        file.write("\n")
+
+
+def load_raw_candidates(city: str) -> list[dict] | None:
+    path = raw_candidates_path(city)
+    if not path.exists():
+        return None
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return payload.get("candidates", [])
 
 
 def _normalize_name_for_dedup(name: str) -> str:
@@ -316,6 +379,20 @@ def partition_duplicate_candidates(candidates: list[dict]) -> tuple[list[dict], 
         else:
             duplicates.append({**item, "exclude_reason": "duplicate", "matched": match})
     return kept, duplicates
+
+
+def partition_lodging_signgu_mismatch(
+    items: list[dict], expected_signgu_codes: tuple[str, ...]
+) -> tuple[list[dict], int]:
+    """(전주 J1 요구사항 3) TourAPI가 lDongSignguCd 필터를 무시했을 가능성에
+    대한 안전장치 - collect_place_candidates.partition_signgu_mismatch와
+    같은 판정이지만 숙소 원자료 dict 모양(원본 필드 "lDongSignguCd")에
+    맞췄다. expected_signgu_codes가 비어 있으면(서울·부산·제주) 아무것도
+    거르지 않는다. Returns (kept, 제외 건수)."""
+    if not expected_signgu_codes:
+        return items, 0
+    kept = [item for item in items if str(item.get("lDongSignguCd") or "") in expected_signgu_codes]
+    return kept, len(items) - len(kept)
 
 
 def _round_robin_by_type(candidates: list[dict], limit: int) -> list[dict]:
@@ -404,6 +481,7 @@ def _empty_process_city_stats() -> dict:
         "type_classified": 0,
         "duplicates_removed": 0,
         "selected": 0,
+        "detail_total": 0,
         "detail_cached": 0,
         "detail_fetched_new": 0,
         "detail_failed": 0,
@@ -416,6 +494,14 @@ def process_city(client: TourApiClient, city: str) -> tuple[CityAccommodationCat
     raw_candidates = fetch_candidates_with_retry(client, city, city_config)
     if raw_candidates is None:
         return CityAccommodationCatalog(city=city, accommodations=[]), _empty_process_city_stats()
+
+    # 전주 J1 요구사항 3 - 구역을 배정할 방법이 없는 도시(area_center_
+    # overrides도 없고 AREA_MATCH_KEYWORDS에도 없음)는 선정 대신 원자료
+    # 저장 + 상세 전부 미리 받기 경로로 보낸다. 구역이 있는 도시(서울·
+    # 부산·제주·경주)는 has_area_resolution이 항상 True라 이 분기 자체가
+    # 없는 것과 같다(동작 불변).
+    if not has_area_resolution(city, city_config):
+        return process_city_no_area(client, city, city_config, raw_candidates)
 
     area_matched: list[dict] = []
     for item in raw_candidates:
@@ -466,10 +552,129 @@ def process_city(client: TourApiClient, city: str) -> tuple[CityAccommodationCat
         "type_classified": len(area_matched),  # area_matched already requires a known type
         "duplicates_removed": len(duplicates),
         "selected": len(accommodations),
+        # (전주 J1 요구사항 5) collect_city.py가 "상세 조회 남은 건수"를
+        # 계산할 수 있게, 상세 조회를 시도할 예정이었던 전체 후보 수(선정
+        # 직후, 상세 조회 전)를 남겨둔다 - detail_total - (detail_cached +
+        # detail_fetched_new)가 남은 건수다(호출 한도로 멈췄으면 >0).
+        "detail_total": len(selected),
         "detail_cached": detail_cached,
         "detail_fetched_new": detail_fetched_new,
         "detail_failed": detail_failed,
         "detail_rate_limited": detail_rate_limited,
+    }
+    return CityAccommodationCatalog(city=city, accommodations=accommodations), stats
+
+
+def process_city_no_area(
+    client: TourApiClient, city: str, city_config: CityConfig | None, raw_candidates: list[dict]
+) -> tuple[CityAccommodationCatalog, dict]:
+    """(전주 J1 요구사항 3) 구역을 배정할 방법이 없는 도시 - 유형 매핑·
+    좌표·시군구 일치를 통과한 후보를 중복 제거까지 끝낸 뒤 원자료로
+    저장하고, 그 후보 전부에 대해 상세 조회를 미리 해서 V4 캐시(detail_
+    cache_path)에 채운다. 선정·accommodation_candidates.json은 만들지
+    않는다 - 구역이 없으면 AccommodationData.area를 채울 수 없다(실제
+    선정은 구역 확정 후 select_from_raw/--from-raw가 한다)."""
+    signgu_codes = city_config.signgu_codes if city_config is not None else ()
+
+    type_matched: list[dict] = []
+    for item in raw_candidates:
+        accommodation_type = ACCOMMODATION_TYPE_LABELS_BY_LCLS2.get(str(item.get("lclsSystm2", "")))
+        if accommodation_type is None or not item.get("mapx") or not item.get("mapy"):
+            continue
+        item["_accommodation_type"] = accommodation_type
+        type_matched.append(item)
+
+    signgu_matched, signgu_mismatch_removed = partition_lodging_signgu_mismatch(type_matched, signgu_codes)
+    deduped, duplicates = partition_duplicate_candidates(signgu_matched)
+
+    save_raw_candidates(city, deduped)
+
+    detail_cache = load_detail_cache(city)
+    detail_cached = 0
+    detail_fetched_new = 0
+    detail_failed = 0
+    consecutive_failures = 0
+    detail_rate_limited = False
+
+    for item in deduped:
+        content_id = str(item["contentid"])
+        if content_id in detail_cache:
+            detail_cached += 1
+            consecutive_failures = 0
+            continue
+        detail = fetch_details_with_retry(client, content_id)
+        time.sleep(REQUEST_INTERVAL_SECONDS)
+        if detail is None:
+            detail_failed += 1
+            consecutive_failures += 1
+            if consecutive_failures >= MAX_CONSECUTIVE_DETAIL_FAILURES:
+                detail_rate_limited = True
+                break
+            continue
+        detail_cache[content_id] = detail
+        save_detail_cache(city, detail_cache)
+        detail_fetched_new += 1
+        consecutive_failures = 0
+
+    stats = {
+        "fetched": len(raw_candidates),
+        "type_classified": len(type_matched),
+        "signgu_mismatch_removed": signgu_mismatch_removed,
+        "duplicates_removed": len(duplicates),
+        "raw_candidate_count": len(deduped),
+        "raw_path": str(raw_candidates_path(city)),
+        "detail_total": len(deduped),
+        "detail_cached": detail_cached,
+        "detail_fetched_new": detail_fetched_new,
+        "detail_failed": detail_failed,
+        "detail_rate_limited": detail_rate_limited,
+        "no_area_resolution": True,
+    }
+    return CityAccommodationCatalog(city=city, accommodations=[]), stats
+
+
+def select_from_raw(city: str) -> tuple[CityAccommodationCatalog, dict]:
+    """(전주 J1 요구사항 3) process_city_no_area가 저장한 원자료
+    (raw_candidates_path)와 상세 캐시로 네트워크 없이 구역 배정 -> 선정을
+    한다(--from-raw). 구역을 아직도 못 배정한 후보는 "area 미배정"으로,
+    캐시에 상세가 없는 후보는 V4와 같이 "상세 미조회"로 빼고 센다."""
+    city_config = CITY_CONFIGS.get(city)
+    raw_candidates = load_raw_candidates(city)
+    if raw_candidates is None:
+        return (
+            CityAccommodationCatalog(city=city, accommodations=[]),
+            {"error": f"{raw_candidates_path(city)}가 없습니다 - 먼저 네트워크 수집(--city {city})을 실행하세요."},
+        )
+
+    area_matched: list[dict] = []
+    for item in raw_candidates:
+        area = resolve_area(city, city_config, item)
+        if area is None:
+            continue
+        item["_area"] = area
+        area_matched.append(item)
+
+    selected = select_diverse_candidates(area_matched)
+
+    detail_cache = load_detail_cache(city)
+    accommodations: list[AccommodationData] = []
+    detail_missing = 0
+    for item in selected:
+        content_id = str(item["contentid"])
+        detail = detail_cache.get(content_id)
+        if detail is None:
+            detail_missing += 1
+            continue
+        accommodations.append(build_accommodation(city, item, detail))
+
+    stats = {
+        "raw_candidate_count": len(raw_candidates),
+        "area_matched": len(area_matched),
+        "area_unresolved": len(raw_candidates) - len(area_matched),
+        "selected_before_detail_check": len(selected),
+        "detail_missing": detail_missing,
+        "selected": len(accommodations),
+        "from_raw": True,
     }
     return CityAccommodationCatalog(city=city, accommodations=accommodations), stats
 
@@ -580,6 +785,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
             "local_only/reports/<city>/accommodation_candidates.json을 그대로 읽어 반영한다."
         ),
     )
+    parser.add_argument(
+        "--from-raw",
+        action="store_true",
+        help=(
+            "--city 필수(구역을 배정할 방법이 없어 process_city_no_area가 저장한 원자료가 있는 도시 - "
+            "전주 등) - 네트워크를 쓰지 않고 accommodation_raw.json과 상세 캐시로 구역 배정·선정을 해서 "
+            "accommodation_candidates.json을 쓴다. --apply-catalog와 함께 쓰면 실제 카탈로그에도 반영한다."
+        ),
+    )
     return parser.parse_args(argv)
 
 
@@ -590,6 +804,9 @@ def main() -> None:
         return
     if args.from_report and not args.apply_catalog:
         print("--from-report는 --apply-catalog와 함께 써야 합니다 - 아무것도 하지 않았습니다.")
+        return
+    if args.from_raw and args.city is None:
+        print("--from-raw는 --city와 함께 써야 합니다 - 아무것도 하지 않았습니다.")
         return
 
     if args.from_report:
@@ -604,6 +821,26 @@ def main() -> None:
             print("(실제 카탈로그 파일은 그대로입니다.)")
         return
 
+    if args.from_raw:
+        catalog, stats = select_from_raw(args.city)
+        if "error" in stats:
+            print(stats["error"])
+            return
+        save_city_catalog(args.city, catalog)
+        print(f"=== {args.city} (--from-raw) ===")
+        print(f"  report: {city_catalog_output_path(args.city)}")
+        print(
+            f"  원자료: {stats['raw_candidate_count']}건, "
+            f"구역 배정 {stats['area_matched']}건(미배정 {stats['area_unresolved']}건)"
+        )
+        print(f"  선정: {stats['selected']}건(상세 미조회로 제외 {stats['detail_missing']}건)")
+        if args.apply_catalog:
+            written, message = apply_catalog(args.city, catalog, replace_existing=args.replace_existing)
+            print(f"  --apply-catalog: {message}")
+            if not written:
+                print("  (실제 카탈로그 파일은 그대로입니다.)")
+        return
+
     api_key = load_tour_api_key_from_env_file()
     if not api_key:
         print("TOUR_API_KEY not found in .env - aborting without touching any files.")
@@ -615,6 +852,30 @@ def main() -> None:
     cities = [args.city] if args.city is not None else list(TOUR_API_AREA_CODE_BY_CITY)
     for city in cities:
         catalog, stats = process_city(client, city)
+
+        if stats.get("no_area_resolution"):
+            # 전주 J1 요구사항 3 - 구역이 없는 도시는 accommodation_
+            # candidates.json을 쓰지 않는다(선정을 하지 않았으므로). 원자료
+            # 저장·상세 조회 결과만 보고하고, 구역 확정 후 --from-raw로
+            # 선정하라고 안내한다.
+            print(f"=== {city} (구역 미배정) ===")
+            print(f"  수집(areaBasedList2, contentTypeId=32, 전체 페이지): {stats['fetched']}")
+            print(f"  유형 매칭: {stats['type_classified']}, 시군구 불일치 제외: {stats['signgu_mismatch_removed']}")
+            print(f"  중복 제거: {stats['duplicates_removed']}, 원자료 저장: {stats['raw_candidate_count']}건")
+            print(f"  원자료 경로: {stats['raw_path']}")
+            print(
+                f"  상세 조회: 캐시 {stats['detail_cached']}, 새로 받음 {stats['detail_fetched_new']}, "
+                f"실패 {stats['detail_failed']}(다시 실행하면 이어서 받음)"
+            )
+            if stats["detail_rate_limited"]:
+                print(
+                    f"  NOTE: 상세 조회가 {MAX_CONSECUTIVE_DETAIL_FAILURES}건 연속 실패해 "
+                    "호출 한도로 보고 멈췄습니다 - 그때까지 받은 결과만 캐시에 반영됐습니다. 다시 실행하면 이어서 받습니다."
+                )
+            print(f"  이 도시는 구역이 아직 없습니다 - 구역을 정한 뒤 --city {city} --from-raw로 선정하세요.")
+            print()
+            continue
+
         save_city_catalog(city, catalog)
 
         print(f"=== {city} ===")

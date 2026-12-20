@@ -22,13 +22,18 @@ from fetch_accommodation_catalog import (  # noqa: E402
     city_catalog_output_path,
     fetch_candidates_with_retry,
     find_duplicate_candidate,
+    has_area_resolution,
     load_catalog_from_report,
     match_area_by_coordinate,
     parse_args,
     partition_duplicate_candidates,
+    partition_lodging_signgu_mismatch,
     process_city,
+    process_city_no_area,
+    raw_candidates_path,
     resolve_area,
     select_diverse_candidates,
+    select_from_raw,
 )
 from place_expansion.city_config import CITY_CONFIGS  # noqa: E402
 
@@ -105,6 +110,93 @@ def test_city_with_no_city_config_falls_back_to_area_code() -> None:
     assert client.area_based_list2_calls == []
 
 
+# --- 시군구 코드 여러 개(전주 J1 요구사항 1) -- 코드별로 조회해 합친다 -------
+
+
+class FakeClientMultiSignguCode(FakeClientNoNetwork):
+    """signgu_code별로 다른 결과(또는 실패)를 미리 정해둔다 - 전주처럼
+    코드가 둘(완산구 111, 덕진구 113)인 도시의 조회-합치기를 테스트하기
+    위함. page_no == 1에서 전체를 돌려주고 total_count를 그 길이로 맞춰
+    1페이지 만에 끝나게 한다(페이지네이션 자체는 경주 단일 코드 테스트가
+    이미 커버)."""
+
+    def __init__(self, *, items_by_signgu_code: dict[str, list[dict] | None]) -> None:
+        super().__init__()
+        self._items_by_signgu_code = items_by_signgu_code
+
+    def fetch_area_based_list2(self, content_type_id, area_code, page_no, num_rows=100, *, ldong_regn_cd=None, ldong_signgu_cd=None):
+        self.area_based_list2_calls.append(
+            (content_type_id, area_code, page_no, num_rows, ldong_regn_cd, ldong_signgu_cd)
+        )
+        items = self._items_by_signgu_code.get(ldong_signgu_cd)
+        if items is None:
+            return [], None, "error"
+        if page_no == 1:
+            return items, len(items), "ok"
+        return [], len(items), "ok"
+
+
+def test_jeonju_signgu_codes_property_has_two_codes() -> None:
+    city_config = CITY_CONFIGS["jeonju"]
+    assert city_config.signgu_codes == ("111", "113")
+
+
+def test_jeonju_fetches_both_signgu_codes_and_merges() -> None:
+    city_config = CITY_CONFIGS["jeonju"]
+    client = FakeClientMultiSignguCode(
+        items_by_signgu_code={
+            "111": [{"contentid": "1", "title": "완산구 숙소"}],
+            "113": [{"contentid": "2", "title": "덕진구 숙소"}],
+        }
+    )
+    items = fetch_candidates_with_retry(client, "jeonju", city_config)
+    assert {item["contentid"] for item in items} == {"1", "2"}
+    called_codes = {call[5] for call in client.area_based_list2_calls}
+    assert called_codes == {"111", "113"}
+    assert all(call[4] == "52" for call in client.area_based_list2_calls)  # ldong_regn_cd
+
+
+def test_fetch_candidates_with_retry_dedupes_same_contentid_across_signgu_codes() -> None:
+    # 실제로는 생길 수 없어야 하지만(구가 다르면 같은 숙소가 두 번 안 나와야
+    # 한다), TourAPI가 lDongSignguCd 필터를 무시할 가능성에 대한 안전장치로
+    # 코드 간에도 contentid 기준 중복 제거가 되는지 확인한다.
+    city_config = CITY_CONFIGS["jeonju"]
+    client = FakeClientMultiSignguCode(
+        items_by_signgu_code={
+            "111": [{"contentid": "1", "title": "같은 숙소"}],
+            "113": [{"contentid": "1", "title": "같은 숙소"}],
+        }
+    )
+    items = fetch_candidates_with_retry(client, "jeonju", city_config)
+    assert [item["contentid"] for item in items] == ["1"]
+
+
+def test_fetch_candidates_with_retry_succeeds_if_at_least_one_code_succeeds(monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "MAX_RETRIES_ON_API_ERROR", 1)
+    monkeypatch.setattr(fac, "RETRY_BACKOFF_SECONDS", 0)
+    city_config = CITY_CONFIGS["jeonju"]
+    client = FakeClientMultiSignguCode(
+        items_by_signgu_code={
+            "111": [{"contentid": "1", "title": "완산구 숙소"}],
+            "113": None,  # 이 코드는 전부 실패
+        }
+    )
+    items = fac.fetch_candidates_with_retry(client, "jeonju", city_config)
+    assert [item["contentid"] for item in items] == ["1"]
+
+
+def test_fetch_candidates_with_retry_returns_none_if_every_code_fails(monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "MAX_RETRIES_ON_API_ERROR", 1)
+    monkeypatch.setattr(fac, "RETRY_BACKOFF_SECONDS", 0)
+    city_config = CITY_CONFIGS["jeonju"]
+    client = FakeClientMultiSignguCode(items_by_signgu_code={"111": None, "113": None})
+    assert fac.fetch_candidates_with_retry(client, "jeonju", city_config) is None
+
+
 # --- 구역 배정: area_center_overrides가 있으면 좌표, 없으면 기존 키워드 ----
 
 
@@ -137,6 +229,194 @@ def test_gyeongju_area_assignment_without_coordinates_returns_none_not_keyword_f
     city_config = CITY_CONFIGS["gyeongju"]
     item = {"mapx": "", "mapy": "", "addr1": "경주시 아무개로"}
     assert resolve_area("gyeongju", city_config, item) is None
+
+
+# --- 구역 배정 방법이 없는 도시(전주 J1 요구사항 3) --------------------------
+
+
+def test_has_area_resolution_true_for_existing_four_cities() -> None:
+    for city in ("seoul", "busan", "jeju", "gyeongju"):
+        assert has_area_resolution(city, CITY_CONFIGS.get(city)) is True
+
+
+def test_has_area_resolution_false_for_jeonju() -> None:
+    assert has_area_resolution("jeonju", CITY_CONFIGS["jeonju"]) is False
+
+
+def _jeonju_raw_item(
+    contentid: str, *, signgu_cd: str = "111", lcls_systm2: str = "AC01", offset: float = 0.0
+) -> dict:
+    return {
+        "contentid": contentid,
+        "title": f"전주 숙소{contentid}",
+        "mapx": str(127.148 + offset),
+        "mapy": str(35.816 + offset),
+        "lclsSystm2": lcls_systm2,
+        "lDongSignguCd": signgu_cd,
+    }
+
+
+def _jeonju_saved_raw_item(contentid: str, *, addr1: str) -> dict:
+    """process_city_no_area가 실제로 저장하는 모양(이미 _accommodation_type이
+    채워진 상태) - select_from_raw는 이 모양을 전제로 구역만 추가로 배정한다."""
+    return {**_jeonju_raw_item(contentid), "addr1": addr1, "_accommodation_type": "호텔"}
+
+
+def test_partition_lodging_signgu_mismatch_keeps_matching_codes() -> None:
+    items = [
+        _jeonju_raw_item("1", signgu_cd="111"),
+        _jeonju_raw_item("2", signgu_cd="113"),
+        _jeonju_raw_item("3", signgu_cd="999"),  # 전주 범위 밖 코드
+    ]
+    kept, excluded_count = partition_lodging_signgu_mismatch(items, ("111", "113"))
+    assert [item["contentid"] for item in kept] == ["1", "2"]
+    assert excluded_count == 1
+
+
+def test_partition_lodging_signgu_mismatch_no_filter_when_codes_empty() -> None:
+    items = [_jeonju_raw_item("1", signgu_cd="anything")]
+    kept, excluded_count = partition_lodging_signgu_mismatch(items, ())
+    assert kept == items
+    assert excluded_count == 0
+
+
+def test_process_city_no_area_saves_raw_and_fetches_all_details_without_selecting(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+    raw_candidates = [_jeonju_raw_item("1"), _jeonju_raw_item("2", signgu_cd="113", offset=0.05)]
+    client = FakeClientWithDetails(
+        details_by_content_id={
+            "1": {"checkintime": "15:00"},
+            "2": {"checkintime": "16:00"},
+        }
+    )
+    city_config = CITY_CONFIGS["jeonju"]
+
+    catalog, stats = process_city_no_area(client, "jeonju", city_config, raw_candidates)
+
+    assert catalog.accommodations == []  # 선정은 안 한다
+    assert stats["no_area_resolution"] is True
+    assert stats["raw_candidate_count"] == 2
+    assert stats["detail_fetched_new"] == 2
+    assert sorted(client.detail_calls) == ["1", "2"]
+
+    saved = fac.load_raw_candidates("jeonju")
+    assert sorted(item["contentid"] for item in saved) == ["1", "2"]
+    assert fac.load_detail_cache("jeonju")["1"]["checkintime"] == "15:00"
+
+
+def test_process_city_no_area_excludes_signgu_mismatch_and_wrong_type(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+    raw_candidates = [
+        _jeonju_raw_item("1", signgu_cd="111"),
+        _jeonju_raw_item("2", signgu_cd="999"),  # 시군구 불일치
+        {**_jeonju_raw_item("3"), "lclsSystm2": "NOT_A_REAL_TYPE"},  # 유형 매핑 없음
+    ]
+    client = FakeClientWithDetails(details_by_content_id={"1": {}})
+    city_config = CITY_CONFIGS["jeonju"]
+
+    _catalog, stats = process_city_no_area(client, "jeonju", city_config, raw_candidates)
+
+    assert stats["signgu_mismatch_removed"] == 1
+    assert stats["type_classified"] == 2  # 1, 2만 유형 매핑됨(3은 제외)
+    assert stats["raw_candidate_count"] == 1  # 시군구 불일치까지 뺀 뒤 저장되는 건 1뿐
+    assert client.detail_calls == ["1"]
+
+
+def test_process_city_no_area_stops_after_consecutive_detail_failures(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+    monkeypatch.setattr(fac, "MAX_RETRIES_ON_API_ERROR", 1)
+    monkeypatch.setattr(fac, "RETRY_BACKOFF_SECONDS", 0)
+    monkeypatch.setattr(fac, "MAX_CONSECUTIVE_DETAIL_FAILURES", 2)
+    raw_candidates = [_jeonju_raw_item(str(i), offset=i * 0.01) for i in range(5)]
+    client = FakeClientWithDetails(details_by_content_id={})
+    city_config = CITY_CONFIGS["jeonju"]
+
+    _catalog, stats = process_city_no_area(client, "jeonju", city_config, raw_candidates)
+
+    assert stats["detail_failed"] == 2
+    assert stats["detail_rate_limited"] is True
+    assert client.detail_calls == ["0", "1"]
+
+
+def test_process_city_calls_process_city_no_area_for_jeonju(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+    # 상세를 미리 캐시에 채워, process_city_no_area의 상세 조회 루프가
+    # fetch_lodging_details(FakeClientMultiSignguCode엔 없음)를 부르지 않게 한다.
+    fac.save_detail_cache("jeonju", {"1": {"checkintime": "15:00"}})
+    item = _jeonju_raw_item("1")
+    client = FakeClientMultiSignguCode(items_by_signgu_code={"111": [item], "113": []})
+
+    catalog, stats = process_city(client, "jeonju")
+
+    assert stats["no_area_resolution"] is True
+    assert catalog.accommodations == []
+
+
+def test_select_from_raw_errors_when_raw_file_missing(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+    _catalog, stats = select_from_raw("jeonju")
+    assert "error" in stats
+    assert "accommodation_raw.json" in stats["error"] or str(raw_candidates_path("jeonju")) in stats["error"]
+
+
+def test_select_from_raw_resolves_area_and_selects_using_detail_cache(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+    # 전주 범위면 좌표 기반 구역 배정은 아직 없으므로, 구역이 생겼다고
+    # 가정하고 주소 키워드 사전에 임시로 넣어 "구역 확정 후" 상태를 흉내낸다.
+    monkeypatch.setitem(fac.AREA_MATCH_KEYWORDS, "jeonju", {"hanok-village": ["한옥마을"]})
+
+    raw_item_with_area = _jeonju_saved_raw_item("1", addr1="전주시 완산구 한옥마을길")
+    raw_item_without_area = _jeonju_saved_raw_item("2", addr1="전주시 완산구 아무개로")
+    fac.save_raw_candidates("jeonju", [raw_item_with_area, raw_item_without_area])
+    fac.save_detail_cache("jeonju", {"1": {"checkintime": "15:00"}})  # "2"는 상세 미조회
+
+    catalog, stats = select_from_raw("jeonju")
+
+    assert stats["from_raw"] is True
+    assert stats["raw_candidate_count"] == 2
+    assert stats["area_matched"] == 1
+    assert stats["area_unresolved"] == 1
+    assert stats["detail_missing"] == 0  # "2"는 애초에 구역 미배정이라 선정 후보에도 안 들어간다
+    assert stats["selected"] == 1
+    assert catalog.accommodations[0].id == "1"
+    assert catalog.accommodations[0].area == "hanok-village"
+
+
+def test_select_from_raw_counts_detail_missing_separately_from_area_unresolved(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+    monkeypatch.setitem(fac.AREA_MATCH_KEYWORDS, "jeonju", {"hanok-village": ["한옥마을"]})
+
+    raw_item = _jeonju_saved_raw_item("1", addr1="전주시 완산구 한옥마을길")
+    fac.save_raw_candidates("jeonju", [raw_item])
+    # 상세 캐시를 아예 비워둔다 - 구역은 배정됐지만 상세가 없는 경우.
+
+    catalog, stats = select_from_raw("jeonju")
+
+    assert stats["area_matched"] == 1
+    assert stats["selected_before_detail_check"] == 1
+    assert stats["detail_missing"] == 1
+    assert stats["selected"] == 0
+    assert catalog.accommodations == []
 
 
 # --- 출력 경로(Gonny 공통 규칙 V3 - 기본은 항상 로컬 리포트로만) -------------
@@ -222,6 +502,21 @@ def test_parse_args_accepts_gyeongju() -> None:
 def test_parse_args_defaults_to_none() -> None:
     args = parse_args([])
     assert args.city is None
+
+
+def test_parse_args_accepts_jeonju() -> None:
+    args = parse_args(["--city", "jeonju"])
+    assert args.city == "jeonju"
+
+
+def test_parse_args_accepts_from_raw_flag() -> None:
+    args = parse_args(["--city", "jeonju", "--from-raw"])
+    assert args.from_raw is True
+
+
+def test_parse_args_from_raw_defaults_to_false() -> None:
+    args = parse_args([])
+    assert args.from_raw is False
 
 
 def test_match_area_by_coordinate_picks_the_closest_center_not_just_any() -> None:
@@ -342,7 +637,7 @@ def test_main_without_city_never_touches_real_accommodation_files(monkeypatch, t
     monkeypatch.setattr(
         fac, "parse_args",
         lambda argv=None: fac.argparse.Namespace(
-            city=None, apply_catalog=False, replace_existing=False, from_report=False,
+            city=None, apply_catalog=False, replace_existing=False, from_report=False, from_raw=False,
         ),
     )
 
@@ -585,10 +880,101 @@ def test_main_from_report_applies_without_any_network_or_api_key_lookup(tmp_path
     monkeypatch.setattr(
         fac, "parse_args",
         lambda argv=None: fac.argparse.Namespace(
-            city="gyeongju", apply_catalog=True, replace_existing=False, from_report=True,
+            city="gyeongju", apply_catalog=True, replace_existing=False, from_report=True, from_raw=False,
         ),
     )
 
     fac.main()
 
     assert json.loads(new_catalog_path.read_text(encoding="utf-8"))["accommodations"][0]["id"] == "1"
+
+
+# --- --from-raw(전주 J1 요구사항 3) ------------------------------------------
+
+
+def test_main_from_raw_requires_city(monkeypatch, capsys) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(
+        fac, "parse_args",
+        lambda argv=None: fac.argparse.Namespace(
+            city=None, apply_catalog=False, replace_existing=False, from_report=False, from_raw=True,
+        ),
+    )
+    fac.main()
+    captured = capsys.readouterr()
+    assert "--from-raw" in captured.out
+
+
+def test_main_from_raw_writes_report_without_network(tmp_path, monkeypatch) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+
+    def _fail_if_called():
+        raise AssertionError("--from-raw는 TourAPI 키를 조회하면 안 된다")
+
+    monkeypatch.setattr(fac, "load_tour_api_key_from_env_file", _fail_if_called)
+    monkeypatch.setattr(
+        fac, "select_from_raw",
+        lambda city: (_sample_catalog(city), {
+            "raw_candidate_count": 2, "area_matched": 1, "area_unresolved": 1,
+            "selected_before_detail_check": 1, "detail_missing": 0, "selected": 1, "from_raw": True,
+        }),
+    )
+    monkeypatch.setattr(
+        fac, "parse_args",
+        lambda argv=None: fac.argparse.Namespace(
+            city="jeonju", apply_catalog=False, replace_existing=False, from_report=False, from_raw=True,
+        ),
+    )
+
+    fac.main()
+
+    report_path = fac.city_catalog_output_path("jeonju")
+    assert json.loads(report_path.read_text(encoding="utf-8"))["accommodations"][0]["id"] == "1"
+
+
+def test_main_from_raw_reports_error_and_writes_nothing_when_raw_file_missing(tmp_path, monkeypatch, capsys) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+    monkeypatch.setattr(fac, "select_from_raw", lambda city: (None, {"error": "먼저 수집하세요"}))
+    monkeypatch.setattr(
+        fac, "parse_args",
+        lambda argv=None: fac.argparse.Namespace(
+            city="jeonju", apply_catalog=False, replace_existing=False, from_report=False, from_raw=True,
+        ),
+    )
+
+    fac.main()
+
+    captured = capsys.readouterr()
+    assert "먼저 수집하세요" in captured.out
+    assert not fac.city_catalog_output_path("jeonju").exists()
+
+
+def test_main_skips_save_city_catalog_for_no_area_resolution_city(tmp_path, monkeypatch, capsys) -> None:
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+    monkeypatch.setattr(fac, "load_tour_api_key_from_env_file", lambda: "fake-key")
+    monkeypatch.setattr(fac, "process_city", lambda client, city: (_sample_catalog(city), {
+        "fetched": 5, "type_classified": 3, "signgu_mismatch_removed": 1, "duplicates_removed": 0,
+        "raw_candidate_count": 2, "raw_path": str(fac.raw_candidates_path(city)),
+        "detail_cached": 0, "detail_fetched_new": 2, "detail_failed": 0, "detail_rate_limited": False,
+        "no_area_resolution": True,
+    }))
+    monkeypatch.setattr(
+        fac, "parse_args",
+        lambda argv=None: fac.argparse.Namespace(
+            city="jeonju", apply_catalog=False, replace_existing=False, from_report=False, from_raw=False,
+        ),
+    )
+
+    fac.main()
+
+    captured = capsys.readouterr()
+    assert "--from-raw" in captured.out
+    # 선정을 안 했으니 accommodation_candidates.json을 쓰면 안 된다.
+    assert not fac.city_catalog_output_path("jeonju").exists()

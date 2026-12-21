@@ -74,7 +74,11 @@ def test_known_areas_for_city_uses_area_neighbors_when_no_overrides() -> None:
 
 
 def test_known_areas_for_city_is_empty_for_unregistered_city() -> None:
-    assert known_areas_for_city("jeonju") == set()
+    # 전주 J2(2026.12.21)에서 area_center_overrides가 생겨 더 이상 "구역이
+    # 없는 도시" 예시로 못 쓴다 - CITY_CONFIGS/AREA_NEIGHBORS_BY_CITY 어디에도
+    # 없는 이름("atlantis" - collect_city.py 등 다른 테스트에서도 쓰는
+    # 미등록 도시 자리표시자)으로 바꾼다.
+    assert known_areas_for_city("atlantis") == set()
 
 
 def test_build_area_updates_reports_unknown_and_applies_given_map() -> None:

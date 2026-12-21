@@ -100,6 +100,16 @@ def patch_report_dirs(monkeypatch, tmp_path) -> None:
     monkeypatch.setattr(cc, "PROJECT_ROOT", tmp_path)
     monkeypatch.setattr(crc, "PROJECT_ROOT", tmp_path)
     monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "local_only" / "reports")
+    # 전주 J2 요구사항 1 - run_place_step이 이제 get_city_collection_config
+    # (city)["out_path"]에 쓴다. 네 도시(서울·부산·제주·경주)는 그 경로가
+    # cpc.PROJECT_ROOT로 고정된 모듈 상수라 cpc.PROJECT_ROOT만 바꿔서는
+    # 안 바뀐다 - CITY_COLLECTION_CONFIG의 out_path 자체를 tmp_path 밑으로
+    # 돌려서 실제 저장소에 쓰지 않게 한다(파일 이름은 그대로 보존).
+    monkeypatch.setattr(cpc, "PROJECT_ROOT", tmp_path)
+    for city_config in cpc.CITY_COLLECTION_CONFIG.values():
+        monkeypatch.setitem(
+            city_config, "out_path", tmp_path / "local_only" / "reports" / city_config["out_path"].name,
+        )
 
 
 # --- has_main_places (엔진 실행 여부 판정) -----------------------------------
@@ -125,8 +135,11 @@ def test_run_place_step_writes_place_candidates_json(monkeypatch, tmp_path) -> N
     result = cc.run_place_step(None, CITY, list_only=False)
 
     assert result["summary"]["new_candidates_total"] == 3
-    out_path = cc.default_place_out_path(CITY)
+    out_path = cpc.get_city_collection_config(CITY)["out_path"]
     assert out_path.exists()
+    assert result["place_raw_out_path"] == str(out_path)
+    # 전주 J2 요구사항 1 - 예전 경로에는 더 이상 쓰지 않는다.
+    assert not cc.default_place_out_path(CITY).exists()
 
 
 # --- run_restaurant_step: 엔진 미실행이면 list-only로 강등 -------------------

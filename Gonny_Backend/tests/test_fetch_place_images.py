@@ -18,7 +18,7 @@ import fetch_place_images as fpi  # noqa: E402
 
 
 def test_cities_includes_gyeongju_without_changing_existing_order() -> None:
-    assert fpi.CITIES == ("seoul", "busan", "jeju", "gyeongju")
+    assert fpi.CITIES == ("seoul", "busan", "jeju", "gyeongju", "jeonju")
     # TOUR_API_ADDRESS_PREFIX_BY_CITY(서울·부산·제주만 있음)는 건드리지
     # 않았다 - fetch_place_coordinates.py·fetch_place_operating_hours.py가
     # 같은 사전을 써서, 거기까지 경주가 켜지면 이번 요구사항(이 파일만

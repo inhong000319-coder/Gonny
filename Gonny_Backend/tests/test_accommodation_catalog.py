@@ -33,7 +33,7 @@ EXPECTED_ACCOMMODATION_COUNT: dict[str, int] = {"seoul": 63, "busan": 38, "jeju"
 # 으로만 검사한다. 좌표·area 소속은 test_accommodations_have_coordinates_
 # and_content_id/test_accommodation_areas_overlap_existing_destination_
 # catalog_areas가 네 도시 전부에 대해 이미 일반적으로 검사한다.
-COMMON_TOOL_CITIES = {"gyeongju"}
+COMMON_TOOL_CITIES = {"gyeongju", "jeonju"}
 
 
 def build_accommodation(**overrides) -> AccommodationData:

@@ -41,7 +41,7 @@ LICENSE_BY_CPYRHT_DIV_CD = {"Type1": "kogl1"}
 # 따로 둔다. fetch_images_for_city는 content_id로만 TourAPI를 호출해
 # TOUR_API_ADDRESS_PREFIX_BY_CITY의 값(주소 접두어)을 쓰지 않으므로,
 # 경주 주소 접두어가 그 사전에 없어도 문제가 되지 않는다.
-CITIES = (*TOUR_API_ADDRESS_PREFIX_BY_CITY, "gyeongju")
+CITIES = (*TOUR_API_ADDRESS_PREFIX_BY_CITY, "gyeongju", "jeonju")
 
 
 def load_tour_api_key_from_env_file() -> str | None:

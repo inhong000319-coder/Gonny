@@ -10,7 +10,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from app.domains.destination_catalog.schemas import PlaceData
 from app.domains.destination_catalog.services.repository import DestinationCatalogRepository
 
-KOREAN_FOCUS_CITIES = {"seoul", "busan", "jeju", "gyeongju"}
+KOREAN_FOCUS_CITIES = {"seoul", "busan", "jeju", "gyeongju", "jeonju"}
 
 
 def load_korean_focus_places() -> list[PlaceData]:
@@ -143,9 +143,15 @@ def test_seoul_busan_jeju_catalogs_have_unique_place_ids() -> None:
     # same batch nature as every other city's restaurant-gap-fill additions
     # above - no setting value, see test_all_109_korean_focus_places_are_
     # classified below) - 1491 + 70 = 1561.
+    # J2 (2026.12.21) adds Jeonju to KOREAN_FOCUS_CITIES: 11 original
+    # places (pre-TourAPI-classification, setting=None, same reason as
+    # Gyeongju's 13 original places above) + 95 new expansion places
+    # (scripts/apply_place_expansion.py --city jeonju, mains 46/alternates
+    # 49, all is_active=false) that DO carry a real setting value from the
+    # same R6-style classification mapping - 1561 + 106 = 1667.
     ids = [place.id for place in load_korean_focus_places()]
 
-    assert len(ids) == 1561
+    assert len(ids) == 1667
     assert len(set(ids)) == len(ids), "duplicate place_id found across seoul/busan/jeju/gyeongju catalogs"
 
 
@@ -241,15 +247,22 @@ def test_all_109_korean_focus_places_are_classified() -> None:
     # carry no setting value: 307+70=377 unclassified. The classified side
     # (1184) and EXPECTED_SETTING_COUNTS/EXPECTED_RAIN_SENSITIVE_LIGHT_TRUE_
     # COUNT are unaffected.
-    EXPECTED_SETTING_COUNTS = {"outdoor": 626, "indoor": 321, "mixed": 237}
+    # J2 (2026.12.21) adds Jeonju: 95 new expansion places (mains 46/
+    # alternates 49) all carry a real setting value (outdoor 29 / indoor 36
+    # / mixed 30, 0 with rain_sensitive_light=True) - added entirely to the
+    # classified side: outdoor 626+29=655, indoor 321+36=357,
+    # mixed 237+30=267, rain_sensitive_light 118+0=118. Jeonju's 11 original
+    # places are unclassified (setting=None), same reason as every other
+    # city's "original" batch: 377+11=388 unclassified.
+    EXPECTED_SETTING_COUNTS = {"outdoor": 655, "indoor": 357, "mixed": 267}
     EXPECTED_RAIN_SENSITIVE_LIGHT_TRUE_COUNT = 118
-    EXPECTED_UNCLASSIFIED_RESTAURANT_COUNT = 377
+    EXPECTED_UNCLASSIFIED_RESTAURANT_COUNT = 388
 
     places = load_korean_focus_places()
     classified_places = [place for place in places if place.setting is not None]
     unclassified_places = [place for place in places if place.setting is None]
 
-    assert len(classified_places) == 1184
+    assert len(classified_places) == 1279
     assert len(unclassified_places) == EXPECTED_UNCLASSIFIED_RESTAURANT_COUNT
 
     setting_counts: dict[str, int] = {}

@@ -153,8 +153,11 @@ CITY_PROFILES: dict[str, CityProfile] = {
         weather_lat_lng=(35.82, 127.15),
         tour_api_area_code=None,
         tour_api_ldong_regn_cd="52",
-        # 구역 확정 후 compute_extreme_distance_threshold.py로 정한다.
-        extreme_distance_km=None,
+        # 전주 J2(2026.12.21) - 구역 4개 확정 후 compute_extreme_distance_
+        # threshold.py --city jeonju 실행 결과. 이웃 구역 쌍 거리(km):
+        # 덕진-한옥마을 4.69, 덕진-팔복 4.72, 한옥마을-효자 5.50,
+        # 효자-팔복 5.95. 최대 5.95km에 ceil(+0.5)한 7.0km를 쓴다.
+        extreme_distance_km=7.0,
     ),
 }
 

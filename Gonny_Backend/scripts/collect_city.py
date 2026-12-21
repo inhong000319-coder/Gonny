@@ -141,6 +141,8 @@ def print_restaurant_summary(result: dict) -> None:
         )
     if result["mode"] == "list-only":
         print(f"후보 풀(필터 통과): {result.get('quality_candidate_count')}건 (list-only - 선정은 하지 않음)")
+        if result.get("no_area_resolution"):
+            print("이 도시는 구역 중심을 계산할 방법이 없습니다(구역 설계 전) - 구역을 정한 뒤 다시 실행하면 선정까지 진행됩니다.")
     else:
         summary = result["summary"]
         print(f"최종 선정: {summary['selected_candidate_count']}건 (구역별 {summary['selected_by_area']})")
@@ -221,6 +223,8 @@ def build_collect_summary_markdown(
     lines.append("")
     if restaurant_result["mode"] == "list-only":
         lines.append(f"- 후보 풀(필터 통과): {restaurant_result.get('quality_candidate_count')}건 (list-only - 선정은 하지 않음)")
+        if restaurant_result.get("no_area_resolution"):
+            lines.append("- 이 도시는 구역 중심을 계산할 방법이 없습니다(구역 설계 전) - 구역을 정한 뒤 다시 실행하면 선정까지 진행됩니다.")
     else:
         restaurant_summary = restaurant_result["summary"]
         lines.append(

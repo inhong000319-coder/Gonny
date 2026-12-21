@@ -1,0 +1,1934 @@
+{
+  "city": "jeonju",
+  "accommodations": [
+    {
+      "id": "1634785",
+      "name": "XO모텔",
+      "city": "jeonju",
+      "area": "deokjin",
+      "latitude": 35.8351503577,
+      "longitude": 127.1310986772,
+      "content_id": "1634785",
+      "accommodation_type": "모텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "low"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple"
+      ],
+      "checkin_time": "17:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4086339",
+      "name": "AI한옥호텔",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8303390823,
+      "longitude": 127.1738947033,
+      "content_id": "4086339",
+      "accommodation_type": "모텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "low"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "13:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2783770",
+      "name": "더메이호텔",
+      "city": "jeonju",
+      "area": "palbok",
+      "latitude": 35.8598465901,
+      "longitude": 127.0956924682,
+      "content_id": "2783770",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능",
+        "세미나실",
+        "피트니스"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3531408",
+      "name": "전주 시그니처 호텔",
+      "city": "jeonju",
+      "area": "deokjin",
+      "latitude": 35.8486708623,
+      "longitude": 127.1598954847,
+      "content_id": "3531408",
+      "accommodation_type": "콘도미니엄",
+      "amenities": [
+        "주차가능",
+        "세미나실",
+        "PC실"
+      ],
+      "budget_level": [
+        "medium",
+        "high"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2666854",
+      "name": "전주 카누호텔",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8377951561,
+      "longitude": 127.1693866256,
+      "content_id": "2666854",
+      "accommodation_type": "콘도미니엄",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium",
+        "high"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "17:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3532764",
+      "name": "H스테이",
+      "city": "jeonju",
+      "area": "deokjin",
+      "latitude": 35.8366279694,
+      "longitude": 127.1221884983,
+      "content_id": "3532764",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "주차가능",
+        "취사가능"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2593271",
+      "name": "가은채",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8170195792,
+      "longitude": 127.1532748201,
+      "content_id": "2593271",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "13:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4175514",
+      "name": "HOTEL yaja",
+      "city": "jeonju",
+      "area": "deokjin",
+      "latitude": 35.8359157884,
+      "longitude": 127.1316413304,
+      "content_id": "4175514",
+      "accommodation_type": "호텔",
+      "amenities": [],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "16:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2623938",
+      "name": "길건너한옥마을",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8206192224,
+      "longitude": 127.1534694665,
+      "content_id": "2623938",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "주차가능",
+        "취사가능",
+        "음료서비스",
+        "바비큐"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "1635552",
+      "name": "블루원호텔",
+      "city": "jeonju",
+      "area": "deokjin",
+      "latitude": 35.835478106,
+      "longitude": 127.1316541712,
+      "content_id": "1635552",
+      "accommodation_type": "모텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "low"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple"
+      ],
+      "checkin_time": "16:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2399572",
+      "name": "라임호텔",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8331207584,
+      "longitude": 127.1718781784,
+      "content_id": "2399572",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2570638",
+      "name": "강령전",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8150109024,
+      "longitude": 127.1519179986,
+      "content_id": "2570638",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2571938",
+      "name": "다나하루(다나하루 게스트하우스)",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8117423789,
+      "longitude": 127.1502419148,
+      "content_id": "2571938",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2945609",
+      "name": "라한호텔 전주",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8170307028,
+      "longitude": 127.1540664111,
+      "content_id": "2945609",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능",
+        "세미나실",
+        "체육시설",
+        "사우나",
+        "음료서비스",
+        "피트니스",
+        "PC실"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3102050",
+      "name": "객리당",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8232634891,
+      "longitude": 127.1375736859,
+      "content_id": "3102050",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2593270",
+      "name": "단경",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8158697723,
+      "longitude": 127.1540139865,
+      "content_id": "2593270",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "주차가능",
+        "음료서비스"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "10:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "496396",
+      "name": "베니키아 전주한성 호텔",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8198769183,
+      "longitude": 127.1447889257,
+      "content_id": "496396",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "14:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2651962",
+      "name": "고유",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8120590439,
+      "longitude": 127.1523111538,
+      "content_id": "2651962",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "체육시설",
+        "음료서비스"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3438716",
+      "name": "독채 와이에스",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8168280663,
+      "longitude": 127.158016383,
+      "content_id": "3438716",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "주차가능",
+        "음료서비스"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2783515",
+      "name": "베스트웨스턴플러스전주호텔",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8224325634,
+      "longitude": 127.1470054406,
+      "content_id": "2783515",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium",
+        "high"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2049706",
+      "name": "교동가온",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8134227825,
+      "longitude": 127.1530332713,
+      "content_id": "2049706",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3438704",
+      "name": "독채 전주 수",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8153836777,
+      "longitude": 127.1517808649,
+      "content_id": "3438704",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "주차가능",
+        "음료서비스"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2707452",
+      "name": "솔호텔",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8294760265,
+      "longitude": 127.1732903961,
+      "content_id": "2707452",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "- 일반객실 15:00- 료칸객실 16:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3438674",
+      "name": "교동스테이",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8159969015,
+      "longitude": 127.1514212218,
+      "content_id": "3438674",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2570244",
+      "name": "뜨레가",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8116285761,
+      "longitude": 127.1543859675,
+      "content_id": "2570244",
+      "accommodation_type": "호스텔",
+      "amenities": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "14:00",
+      "checkout_time": "10:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3066567",
+      "name": "엔브릿지호텔",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8099103849,
+      "longitude": 127.1523993968,
+      "content_id": "3066567",
+      "accommodation_type": "호텔",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "checkin_time": "16:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4068861",
+      "name": "노송맨숀",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.820590191433,
+      "longitude": 127.160597993671,
+      "content_id": "4068861",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4079530",
+      "name": "마당댁",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8193906348,
+      "longitude": 127.159091853,
+      "content_id": "4079530",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "취사가능"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "1883085",
+      "name": "늘봄스테이",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8132894782,
+      "longitude": 127.1521808839,
+      "content_id": "1883085",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2572871",
+      "name": "백희",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8170500652,
+      "longitude": 127.1495085114,
+      "content_id": "2572871",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "음료서비스"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "10:30",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2607765",
+      "name": "다락",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8169084893,
+      "longitude": 127.1509531207,
+      "content_id": "2607765",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2528149",
+      "name": "블루보트게스트하우스 전주점",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.818858143,
+      "longitude": 127.1472531231,
+      "content_id": "2528149",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "사우나",
+        "PC실"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "10:30",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3469822",
+      "name": "대동고택",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8215311254,
+      "longitude": 127.1363341286,
+      "content_id": "3469822",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "사우나"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4175603",
+      "name": "스테이70",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.819597803,
+      "longitude": 127.1551861573,
+      "content_id": "4175603",
+      "accommodation_type": "호스텔",
+      "amenities": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": null,
+      "checkout_time": null,
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2695742",
+      "name": "대성 정담한옥",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.7967237894,
+      "longitude": 127.1783171559,
+      "content_id": "2695742",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3102125",
+      "name": "완산골게스트하우스",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8111286995,
+      "longitude": 127.146253616,
+      "content_id": "3102125",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "주차가능",
+        "취사가능"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2531409",
+      "name": "더 한옥",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8136866592,
+      "longitude": 127.152403076,
+      "content_id": "2531409",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "세미나실",
+        "음료서비스"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3066163",
+      "name": "이오이일",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8131828508,
+      "longitude": 127.1553695905,
+      "content_id": "3066163",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "주차가능",
+        "음료서비스",
+        "바비큐",
+        "캠프파이어"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2595021",
+      "name": "동락원",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8168656483396,
+      "longitude": 127.15265087135619,
+      "content_id": "2595021",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "10:30",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2635946",
+      "name": "전주게스트하우스 고사동",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8214716212,
+      "longitude": 127.1416285901,
+      "content_id": "2635946",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "음료서비스"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2576343",
+      "name": "뜰안채",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8170917236,
+      "longitude": 127.1493196395,
+      "content_id": "2576343",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "10:30",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2570724",
+      "name": "전주한옥마을 산아래(전주한옥마을산아래)",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8131089355,
+      "longitude": 127.1532860333,
+      "content_id": "2570724",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "주차가능",
+        "음료서비스"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "14:00",
+      "checkout_time": "10:30",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4175776",
+      "name": "라담",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8125432662,
+      "longitude": 127.1534395716,
+      "content_id": "4175776",
+      "accommodation_type": "펜션·민박",
+      "amenities": [],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4175128",
+      "name": "전주한옥마을펜션 다움",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8162718765,
+      "longitude": 127.1398413831,
+      "content_id": "4175128",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "취사가능"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "16:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3533156",
+      "name": "라라몽몽",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8216225143,
+      "longitude": 127.1386380149,
+      "content_id": "3533156",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능",
+        "바비큐"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4175825",
+      "name": "행옥",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8114136388,
+      "longitude": 127.1516535566,
+      "content_id": "4175825",
+      "accommodation_type": "호스텔",
+      "amenities": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3101966",
+      "name": "무와섬",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8119907859,
+      "longitude": 127.1510212179,
+      "content_id": "3101966",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "16:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2572759",
+      "name": "휴",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8114535589,
+      "longitude": 127.1522084018,
+      "content_id": "2572759",
+      "accommodation_type": "호스텔",
+      "amenities": [
+        "주차가능",
+        "취사가능",
+        "음료서비스"
+      ],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "solo",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3533157",
+      "name": "미미몽몽",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8190167119,
+      "longitude": 127.1583857378,
+      "content_id": "3533157",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3102092",
+      "name": "별빛쉼터",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8113158491,
+      "longitude": 127.1519379958,
+      "content_id": "3102092",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "14:30",
+      "checkout_time": "10:30",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2593571",
+      "name": "부경당",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8159892071,
+      "longitude": 127.1542361861,
+      "content_id": "2593571",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "음료서비스"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "14:00",
+      "checkout_time": "10:30",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3532666",
+      "name": "산다",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8190884872,
+      "longitude": 127.1574654301,
+      "content_id": "3532666",
+      "accommodation_type": "펜션·민박",
+      "amenities": [],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "1972014",
+      "name": "삼락헌",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8156475531,
+      "longitude": 127.1527196631,
+      "content_id": "1972014",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "음료서비스"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3102213",
+      "name": "성심",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8171665958,
+      "longitude": 127.1519195076,
+      "content_id": "3102213",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "10:30",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "1972487",
+      "name": "시원 한옥체험관",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8126161852,
+      "longitude": 127.1538008374,
+      "content_id": "1972487",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "14:00",
+      "checkout_time": "10:30",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3532694",
+      "name": "어보이",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8116282887,
+      "longitude": 127.1532237436,
+      "content_id": "3532694",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "16:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2706568",
+      "name": "왕의지밀",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.7997970778,
+      "longitude": 127.1784617643,
+      "content_id": "2706568",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "16:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2708322",
+      "name": "이화고택",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8162391292,
+      "longitude": 127.1539775515,
+      "content_id": "2708322",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2458168",
+      "name": "일락당사랑채",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8161304874,
+      "longitude": 127.1528584769,
+      "content_id": "2458168",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3102211",
+      "name": "자하연",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8122146499,
+      "longitude": 127.1550112156,
+      "content_id": "3102211",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:50",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2719855",
+      "name": "전주 한옥마을 백년한옥",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8159669626,
+      "longitude": 127.1553024325,
+      "content_id": "2719855",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "17:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2531417",
+      "name": "전주 한옥숙박체험관",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8149698047618,
+      "longitude": 127.152169423915,
+      "content_id": "2531417",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "음료서비스"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "10:30",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4177868",
+      "name": "전주 한옥스테이 쉼",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8245937499,
+      "longitude": 127.1558168214,
+      "content_id": "4177868",
+      "accommodation_type": "펜션·민박",
+      "amenities": [],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2594216",
+      "name": "전주한옥마당",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8113424765,
+      "longitude": 127.1521337168,
+      "content_id": "2594216",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "14:00",
+      "checkout_time": "10:30",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3438736",
+      "name": "전주한옥마을 독채덕수궁",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8167485681,
+      "longitude": 127.1516313811,
+      "content_id": "3438736",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "2594218",
+      "name": "정가한옥",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8162885485,
+      "longitude": 127.1551125625,
+      "content_id": "2594218",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "10:30",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "1971880",
+      "name": "좋은날",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8172834185,
+      "longitude": 127.1492921477,
+      "content_id": "1971880",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "10:30",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "3438576",
+      "name": "테오리아",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8184879391,
+      "longitude": 127.1510342259,
+      "content_id": "3438576",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "1882853",
+      "name": "풍남헌",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8167820225,
+      "longitude": 127.152418314,
+      "content_id": "1882853",
+      "accommodation_type": "펜션·민박",
+      "amenities": [],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "10:30",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "1882371",
+      "name": "학인당",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8118115422,
+      "longitude": 127.1520572676,
+      "content_id": "1882371",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4175639",
+      "name": "한옥스테이 이룸",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8207372879,
+      "longitude": 127.1386506625,
+      "content_id": "4175639",
+      "accommodation_type": "펜션·민박",
+      "amenities": [],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:30",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4175741",
+      "name": "행복헌",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8126754645,
+      "longitude": 127.1535937375,
+      "content_id": "4175741",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "취사가능"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "15:00",
+      "checkout_time": "11:00",
+      "view": null,
+      "average_price_krw": null
+    },
+    {
+      "id": "4070358",
+      "name": "호메오",
+      "city": "jeonju",
+      "area": "hanok-village",
+      "latitude": 35.8152582435,
+      "longitude": 127.1421340812,
+      "content_id": "4070358",
+      "accommodation_type": "펜션·민박",
+      "amenities": [
+        "주차가능",
+        "취사가능",
+        "바비큐",
+        "캠프파이어"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "budget_level_estimated": true,
+      "suitable_for": [
+        "couple",
+        "family",
+        "friend"
+      ],
+      "checkin_time": "16:00",
+      "checkout_time": "12:00",
+      "view": null,
+      "average_price_krw": null
+    }
+  ]
+}

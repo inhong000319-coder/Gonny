@@ -845,9 +845,28 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def resolve_raw_path(city: str, explicit: Path | None) -> Path:
+    """(전주 J2 요구사항 1) collect_place_candidates.py 단독 실행과 같은
+    기본 경로(place_candidates_<city>_raw.json)를 먼저 본다. 없으면
+    collect_city.py가 예전에 쓰던 경로(local_only/reports/<city>/
+    place_candidates.json - 전주 1회차 수집 결과가 이 경로에 있다)를 한
+    번 더 찾아보고, 찾으면 그 경로를 쓴다는 안내를 출력한다. --raw로
+    명시하면 이 자동 탐색은 건너뛴다."""
+    if explicit is not None:
+        return explicit
+    default_path = PROJECT_ROOT / "local_only" / "reports" / f"place_candidates_{city}_raw.json"
+    if default_path.exists():
+        return default_path
+    legacy_path = PROJECT_ROOT / "local_only" / "reports" / city / "place_candidates.json"
+    if legacy_path.exists():
+        print(f"기본 경로({default_path})에 파일이 없어 예전 경로를 대신 씁니다: {legacy_path}")
+        return legacy_path
+    return default_path
+
+
 def main(argv: list[str] | None = None) -> None:
     args = parse_args(argv)
-    raw_path = args.raw if args.raw is not None else PROJECT_ROOT / "local_only" / "reports" / f"place_candidates_{args.city}_raw.json"
+    raw_path = resolve_raw_path(args.city, args.raw)
     matches_path = args.matches if args.matches is not None else PROJECT_ROOT / "scripts" / "data" / f"{args.city}_existing_matches.json"
     out_dir = args.out_dir if args.out_dir is not None else PROJECT_ROOT / "local_only" / "reports" / f"area_design_{args.city}"
 

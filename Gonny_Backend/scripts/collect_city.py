@@ -71,10 +71,16 @@ def has_main_places(city: str) -> bool:
 
 
 def run_place_step(client: TourApiClient, city: str, *, list_only: bool) -> dict:
+    """전주 J2 요구사항 1 - collect_place_candidates.py 단독 실행과 같은
+    경로(get_city_collection_config(city)["out_path"])에 쓴다. 예전 경로
+    (default_place_out_path - local_only/reports/<city>/place_candidates.json)
+    에는 더 이상 쓰지 않는다(design_city_areas.py가 그 경로를 못 찾는 문제가
+    있었다 - resolve_raw_path가 이제 그 예전 경로를 폴백으로 찾는다)."""
     result = cpc.collect_place_candidates(client, city, skip_detail=list_only)
-    out_path = default_place_out_path(city)
+    out_path = cpc.get_city_collection_config(city)["out_path"]
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    result["place_raw_out_path"] = str(out_path)
     return result
 
 
@@ -131,6 +137,8 @@ def print_place_summary(result: dict) -> None:
     print(f"신규 후보: {summary['new_candidates_total']}건 (기존 카탈로그 중복 {summary['already_in_catalog_total']}건 제외)")
     print(f"좌표 제외: {summary['excluded_total']}건 {summary['excluded_by_reason']}")
     print(f"신규 후보 suggested_area 분포: {summary['new_candidates_by_suggested_area']}")
+    if result.get("place_raw_out_path"):
+        print(f"저장 경로: {result['place_raw_out_path']}")
 
 
 def print_restaurant_summary(result: dict) -> None:

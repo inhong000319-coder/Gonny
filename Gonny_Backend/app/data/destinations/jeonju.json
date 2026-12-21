@@ -12,8 +12,7 @@
       "id": "hanok-village",
       "name": "전주한옥마을",
       "activity_type": [
-        "culture",
-        "sightseeing"
+        "문화·역사"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -33,7 +32,7 @@
         "morning",
         "afternoon"
       ],
-      "area": "한옥마을",
+      "area": "hanok-village",
       "duration_hours": 3,
       "priority": 10,
       "pace": [
@@ -55,544 +54,21 @@
       ],
       "note_templates": [
         "{place_name}은(는) 전주의 분위기와 결을 조금 더 깊게 느끼고 싶을 때 잘 맞아요."
-      ]
+      ],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      },
+      "latitude": 35.8182727649,
+      "longitude": 127.1536126138,
+      "content_id": "264284"
     },
     {
       "id": "gyeonggijeon",
       "name": "경기전",
       "activity_type": [
-        "culture",
-        "sightseeing"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "한옥마을",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "한옥마을과 함께 묶으면 문화 중심 전주 일정이 더 단단해져요.",
-      "mood_keywords": [
-        "차분한",
-        "정돈된",
-        "깊이 있는"
-      ],
-      "highlight_tags": [
-        "문화 포인트",
-        "전주다운 분위기",
-        "차분한 관람"
-      ],
-      "note_templates": [
-        "{place_name}은(는) 전주의 분위기와 결을 조금 더 깊게 느끼고 싶을 때 잘 맞아요."
-      ]
-    },
-    {
-      "id": "jeondong-cathedral",
-      "name": "전동성당",
-      "activity_type": [
-        "culture",
-        "sightseeing"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon"
-      ],
-      "area": "한옥마을",
-      "duration_hours": 1,
-      "priority": 7,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable",
-        "nearby"
-      ],
-      "summary": "짧게 들르기 좋고 한옥마을과 다른 분위기를 주는 포인트예요.",
-      "mood_keywords": [
-        "차분한",
-        "정돈된",
-        "깊이 있는"
-      ],
-      "highlight_tags": [
-        "문화 포인트",
-        "전주다운 분위기",
-        "차분한 관람"
-      ],
-      "note_templates": [
-        "{place_name}은(는) 전주의 분위기와 결을 조금 더 깊게 느끼고 싶을 때 잘 맞아요."
-      ]
-    },
-    {
-      "id": "nambu-market",
-      "name": "남부시장",
-      "activity_type": [
-        "food",
-        "shopping",
-        "culture"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium"
-      ],
-      "suitable_for": [
-        "solo",
-        "friend",
-        "family",
-        "couple"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "시장권",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "전주 먹거리와 시장 분위기를 함께 즐기기에 좋은 실속 코스예요.",
-      "mood_keywords": [
-        "맛있게 즐기기 좋은",
-        "로컬한",
-        "활기 있는"
-      ],
-      "highlight_tags": [
-        "먹거리 동선",
-        "전주다운 분위기",
-        "현지 분위기"
-      ],
-      "note_templates": [
-        "{place_name}은(는) {area} 동선에서 먹거리와 분위기를 함께 즐기고 싶을 때 잘 어울려요."
-      ]
-    },
-    {
-      "id": "gaekridan-gil",
-      "name": "객리단길",
-      "activity_type": [
-        "food",
-        "shopping"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "객사",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "전주에서 조금 더 트렌디한 카페와 식사 코스를 보고 싶을 때 좋아요.",
-      "mood_keywords": [
-        "맛있게 즐기기 좋은",
-        "로컬한",
-        "활기 있는"
-      ],
-      "highlight_tags": [
-        "먹거리 동선",
-        "전주다운 분위기",
-        "현지 분위기"
-      ],
-      "note_templates": [
-        "{place_name}은(는) {area} 동선에서 먹거리와 분위기를 함께 즐기고 싶을 때 잘 어울려요."
-      ]
-    },
-    {
-      "id": "deokjin-park",
-      "name": "덕진공원",
-      "activity_type": [
-        "relax",
-        "nature"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "덕진",
-      "duration_hours": 2,
-      "priority": 7,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "taxi-needed"
-      ],
-      "summary": "전주 일정에 한 번쯤 쉬어 가는 호수 공원 코스를 넣고 싶을 때 좋아요.",
-      "mood_keywords": [
-        "여유로운",
-        "편안한",
-        "부드러운"
-      ],
-      "highlight_tags": [
-        "여유로운 흐름",
-        "전주다운 분위기",
-        "부드러운 템포"
-      ],
-      "note_templates": [
-        "{place_name}은(는) 일정을 너무 빽빽하게 채우지 않고 조금 더 여유 있게 풀고 싶을 때 좋아요."
-      ]
-    },
-    {
-      "id": "deokjin-art",
-      "name": "전주국립박물관",
-      "activity_type": [
-        "culture",
-        "sightseeing"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium"
-      ],
-      "suitable_for": [
-        "solo",
-        "family",
-        "friend",
-        "couple"
-      ],
-      "time_fit": [
-        "morning",
-        "afternoon"
-      ],
-      "area": "덕진",
-      "duration_hours": 2,
-      "priority": 6,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "taxi-needed"
-      ],
-      "summary": "실내에서 문화 코스를 넣고 싶을 때 무난하게 선택하기 좋아요.",
-      "mood_keywords": [
-        "차분한",
-        "정돈된",
-        "깊이 있는"
-      ],
-      "highlight_tags": [
-        "문화 포인트",
-        "전주다운 분위기",
-        "차분한 관람"
-      ],
-      "note_templates": [
-        "{place_name}은(는) 전주의 분위기와 결을 조금 더 깊게 느끼고 싶을 때 잘 맞아요."
-      ]
-    },
-    {
-      "id": "makgeolli-town",
-      "name": "전주 막걸리 골목",
-      "activity_type": [
-        "food",
-        "culture",
-        "nightlife"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium"
-      ],
-      "suitable_for": [
-        "friend",
-        "couple",
-        "solo"
-      ],
-      "time_fit": [
-        "evening"
-      ],
-      "area": "서신권",
-      "duration_hours": 2,
-      "priority": 8,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "taxi-needed"
-      ],
-      "summary": "전주다운 저녁 식사 분위기를 만들고 싶을 때 확실한 선택지예요.",
-      "mood_keywords": [
-        "맛있게 즐기기 좋은",
-        "로컬한",
-        "활기 있는"
-      ],
-      "highlight_tags": [
-        "먹거리 동선",
-        "전주다운 분위기",
-        "현지 분위기"
-      ],
-      "note_templates": [
-        "{place_name}은(는) {area} 동선에서 먹거리와 분위기를 함께 즐기고 싶을 때 잘 어울려요."
-      ]
-    },
-    {
-      "id": "jaman-mural",
-      "name": "자만벽화마을",
-      "activity_type": [
-        "culture",
-        "relax"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium"
-      ],
-      "suitable_for": [
-        "solo",
-        "friend",
-        "couple"
-      ],
-      "time_fit": [
-        "afternoon"
-      ],
-      "area": "한옥마을",
-      "duration_hours": 1,
-      "priority": 6,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "가볍게 사진 포인트를 더하고 싶을 때 한옥마을과 함께 보기 좋아요.",
-      "mood_keywords": [
-        "사진이 잘 나오는",
-        "감성적인",
-        "기억에 남는"
-      ],
-      "highlight_tags": [
-        "사진 포인트",
-        "전주다운 분위기",
-        "시각적인 재미"
-      ],
-      "note_templates": [
-        "{place_name}은(는) 사진으로 남기기 좋은 장면을 일정에 더하고 싶을 때 만족도가 높아요."
-      ]
-    },
-    {
-      "id": "wansan-park",
-      "name": "완산공원",
-      "activity_type": [
-        "nature",
-        "relax"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend"
-      ],
-      "time_fit": [
-        "morning",
-        "evening"
-      ],
-      "area": "완산",
-      "duration_hours": 2,
-      "priority": 6,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "taxi-needed"
-      ],
-      "summary": "도심과는 다른 풍경으로 전주 일정을 차분하게 열거나 마무리하기 좋아요.",
-      "mood_keywords": [
-        "시원한",
-        "상쾌한",
-        "자연적인"
-      ],
-      "highlight_tags": [
-        "자연 풍경",
-        "전주다운 분위기",
-        "시원한 장면"
-      ],
-      "note_templates": [
-        "{place_name}은(는) 전주 일정에 자연 풍경을 부드럽게 섞고 싶을 때 잘 맞아요."
-      ]
-    },
-    {
-      "id": "hanbyeokdang",
-      "name": "한벽당",
-      "activity_type": [
-        "culture",
-        "relax"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "couple",
-        "friend",
-        "family"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "한옥마을",
-      "duration_hours": 1,
-      "priority": 6,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "전주천과 함께 조용히 사진을 찍고 싶을 때 넣기 좋은 코스예요.",
-      "mood_keywords": [
-        "차분한",
-        "정돈된",
-        "깊이 있는"
-      ],
-      "highlight_tags": [
-        "문화 포인트",
-        "전주다운 분위기",
-        "차분한 관람"
-      ],
-      "note_templates": [
-        "{place_name}은(는) 전주의 분위기와 결을 조금 더 깊게 느끼고 싶을 때 잘 맞아요."
-      ]
-    },
-    {
-      "id": "bibimbap-street",
-      "name": "비빔밥 골목",
-      "activity_type": [
-        "food",
-        "culture"
-      ],
-      "mood": [],
-      "mood_evening_override": [],
-      "visual_feature": [],
-      "budget_level": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "suitable_for": [
-        "solo",
-        "friend",
-        "family",
-        "couple"
-      ],
-      "time_fit": [
-        "afternoon",
-        "evening"
-      ],
-      "area": "객사",
-      "duration_hours": 1,
-      "priority": 7,
-      "pace": [
-        "easy"
-      ],
-      "mobility": [
-        "walkable"
-      ],
-      "summary": "전주 대표 음식을 일정에 자연스럽게 넣기 좋은 식사 포인트예요.",
-      "mood_keywords": [
-        "맛있게 즐기기 좋은",
-        "로컬한",
-        "활기 있는"
-      ],
-      "highlight_tags": [
-        "먹거리 동선",
-        "전주다운 분위기",
-        "현지 분위기"
-      ],
-      "note_templates": [
-        "{place_name}은(는) {area} 동선에서 먹거리와 분위기를 함께 즐기고 싶을 때 잘 어울려요."
-      ]
-    },
-    {
-      "id": "jeonju-hanok-hanbok-experience",
-      "name": "Jeonju Hanok Hanbok Experience",
-      "activity_type": [
-        "activity",
-        "local_experience",
-        "culture"
+        "문화·역사"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -620,35 +96,474 @@
       "mobility": [
         "walkable"
       ],
-      "summary": "전주한옥마을 분위기를 가장 직접적으로 즐길 수 있는 대표 체험이에요.",
-      "official_url": "https://hanok.jeonju.go.kr/contents/exp10",
-      "booking_hint": "한옥마을 산책 코스와 함께 붙이면 사진 남기기에도 좋아요.",
-      "slot_bias": {
-        "morning": 8,
-        "afternoon": 5,
-        "evening": -6
-      },
+      "summary": "한옥마을과 함께 묶으면 문화 중심 전주 일정이 더 단단해져요.",
       "mood_keywords": [
-        "전주다운",
-        "사진 남기기 좋은",
-        "가볍게 즐기는"
+        "차분한",
+        "정돈된",
+        "깊이 있는"
       ],
       "highlight_tags": [
-        "한복 체험",
-        "한옥마을 코스",
-        "전주 감성"
+        "문화 포인트",
+        "전주다운 분위기",
+        "차분한 관람"
       ],
       "note_templates": [
-        "{place_name}은(는) 전주 분위기를 눈으로만 보는 대신 직접 입고 걸어보는 재미가 있어요."
-      ]
+        "{place_name}은(는) 전주의 분위기와 결을 조금 더 깊게 느끼고 싶을 때 잘 맞아요."
+      ],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      },
+      "latitude": 35.8141717863,
+      "longitude": 127.1500212472,
+      "content_id": "147656"
+    },
+    {
+      "id": "jeondong-cathedral",
+      "name": "전동성당",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable",
+        "nearby"
+      ],
+      "summary": "짧게 들르기 좋고 한옥마을과 다른 분위기를 주는 포인트예요.",
+      "mood_keywords": [
+        "차분한",
+        "정돈된",
+        "깊이 있는"
+      ],
+      "highlight_tags": [
+        "문화 포인트",
+        "전주다운 분위기",
+        "차분한 관람"
+      ],
+      "note_templates": [
+        "{place_name}은(는) 전주의 분위기와 결을 조금 더 깊게 느끼고 싶을 때 잘 맞아요."
+      ],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": -4
+      },
+      "latitude": 35.8138202884,
+      "longitude": 127.1492841196,
+      "content_id": "250331"
+    },
+    {
+      "id": "nambu-market",
+      "name": "남부시장",
+      "activity_type": [
+        "미식",
+        "쇼핑",
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "friend",
+        "family",
+        "couple"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주 먹거리와 시장 분위기를 함께 즐기기에 좋은 실속 코스예요.",
+      "mood_keywords": [
+        "맛있게 즐기기 좋은",
+        "로컬한",
+        "활기 있는"
+      ],
+      "highlight_tags": [
+        "먹거리 동선",
+        "전주다운 분위기",
+        "현지 분위기"
+      ],
+      "note_templates": [
+        "{place_name}은(는) {area} 동선에서 먹거리와 분위기를 함께 즐기고 싶을 때 잘 어울려요."
+      ],
+      "latitude": 35.8127838738,
+      "longitude": 127.1475365896,
+      "content_id": "132326",
+      "meal_eligible": false
+    },
+    {
+      "id": "gaekridan-gil",
+      "name": "객리단길",
+      "activity_type": [
+        "미식",
+        "쇼핑"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주에서 조금 더 트렌디한 카페와 식사 코스를 보고 싶을 때 좋아요.",
+      "mood_keywords": [
+        "맛있게 즐기기 좋은",
+        "로컬한",
+        "활기 있는"
+      ],
+      "highlight_tags": [
+        "먹거리 동선",
+        "전주다운 분위기",
+        "현지 분위기"
+      ],
+      "note_templates": [
+        "{place_name}은(는) {area} 동선에서 먹거리와 분위기를 함께 즐기고 싶을 때 잘 어울려요."
+      ],
+      "latitude": 35.8176221177,
+      "longitude": 127.1437118264,
+      "content_id": "2774063",
+      "meal_eligible": false
+    },
+    {
+      "id": "deokjin-park",
+      "name": "덕진공원",
+      "activity_type": [
+        "휴양·힐링",
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "deokjin",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "taxi-needed"
+      ],
+      "summary": "전주 일정에 한 번쯤 쉬어 가는 호수 공원 코스를 넣고 싶을 때 좋아요.",
+      "mood_keywords": [
+        "여유로운",
+        "편안한",
+        "부드러운"
+      ],
+      "highlight_tags": [
+        "여유로운 흐름",
+        "전주다운 분위기",
+        "부드러운 템포"
+      ],
+      "note_templates": [
+        "{place_name}은(는) 일정을 너무 빽빽하게 채우지 않고 조금 더 여유 있게 풀고 싶을 때 좋아요."
+      ],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      },
+      "latitude": 35.8474709454,
+      "longitude": 127.1218520114,
+      "content_id": "126320"
+    },
+    {
+      "id": "deokjin-art",
+      "name": "전주국립박물관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "family",
+        "friend",
+        "couple"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hyoja",
+      "duration_hours": 2,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "taxi-needed"
+      ],
+      "summary": "실내에서 문화 코스를 넣고 싶을 때 무난하게 선택하기 좋아요.",
+      "mood_keywords": [
+        "차분한",
+        "정돈된",
+        "깊이 있는"
+      ],
+      "highlight_tags": [
+        "문화 포인트",
+        "전주다운 분위기",
+        "차분한 관람"
+      ],
+      "note_templates": [
+        "{place_name}은(는) 전주의 분위기와 결을 조금 더 깊게 느끼고 싶을 때 잘 맞아요."
+      ],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      },
+      "latitude": 35.8012786831,
+      "longitude": 127.0897035135,
+      "content_id": "129786"
+    },
+    {
+      "id": "jaman-mural",
+      "name": "자만벽화마을",
+      "activity_type": [
+        "문화·역사",
+        "휴양·힐링"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "friend",
+        "couple"
+      ],
+      "time_fit": [
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "가볍게 사진 포인트를 더하고 싶을 때 한옥마을과 함께 보기 좋아요.",
+      "mood_keywords": [
+        "사진이 잘 나오는",
+        "감성적인",
+        "기억에 남는"
+      ],
+      "highlight_tags": [
+        "사진 포인트",
+        "전주다운 분위기",
+        "시각적인 재미"
+      ],
+      "note_templates": [
+        "{place_name}은(는) 사진으로 남기기 좋은 장면을 일정에 더하고 싶을 때 만족도가 높아요."
+      ],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": -4
+      },
+      "latitude": 35.8140508602,
+      "longitude": 127.1573836436,
+      "content_id": "2606603"
+    },
+    {
+      "id": "wansan-park",
+      "name": "완산공원",
+      "activity_type": [
+        "자연·트레킹",
+        "휴양·힐링"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend"
+      ],
+      "time_fit": [
+        "morning",
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "taxi-needed"
+      ],
+      "summary": "도심과는 다른 풍경으로 전주 일정을 차분하게 열거나 마무리하기 좋아요.",
+      "mood_keywords": [
+        "시원한",
+        "상쾌한",
+        "자연적인"
+      ],
+      "highlight_tags": [
+        "자연 풍경",
+        "전주다운 분위기",
+        "시원한 장면"
+      ],
+      "note_templates": [
+        "{place_name}은(는) 전주 일정에 자연 풍경을 부드럽게 섞고 싶을 때 잘 맞아요."
+      ],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 2,
+        "evening": 6
+      },
+      "latitude": 35.8046549176,
+      "longitude": 127.141892144,
+      "content_id": "126627"
+    },
+    {
+      "id": "hanbyeokdang",
+      "name": "한벽당",
+      "activity_type": [
+        "문화·역사",
+        "휴양·힐링"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주천과 함께 조용히 사진을 찍고 싶을 때 넣기 좋은 코스예요.",
+      "mood_keywords": [
+        "차분한",
+        "정돈된",
+        "깊이 있는"
+      ],
+      "highlight_tags": [
+        "문화 포인트",
+        "전주다운 분위기",
+        "차분한 관람"
+      ],
+      "note_templates": [
+        "{place_name}은(는) 전주의 분위기와 결을 조금 더 깊게 느끼고 싶을 때 잘 맞아요."
+      ],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": 6
+      },
+      "latitude": 35.8118342197,
+      "longitude": 127.1608214602,
+      "content_id": "126388"
     },
     {
       "id": "hanbyeok-traditional-play",
       "name": "Hanbyeok Traditional Play Experience",
       "activity_type": [
-        "activity",
-        "local_experience",
-        "culture"
+        "액티비티",
+        "문화·역사"
       ],
       "mood": [],
       "mood_evening_override": [],
@@ -664,7 +579,7 @@
       "time_fit": [
         "afternoon"
       ],
-      "area": "jeonjucheon",
+      "area": "hanok-village",
       "duration_hours": 2,
       "priority": 7,
       "pace": [
@@ -693,7 +608,4649 @@
       ],
       "note_templates": [
         "{place_name}은(는) 전주에서 조금 더 생활감 있는 체험을 하고 싶을 때 만족도가 높아요."
-      ]
+      ],
+      "latitude": 35.8122765071,
+      "longitude": 127.1595840813,
+      "content_id": "3065579"
+    },
+    {
+      "id": "jeonju-tour-1625244",
+      "name": "전북대학교 박물관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "deokjin",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 문화·역사.",
+      "latitude": 35.8462046075,
+      "longitude": 127.1319982999,
+      "content_id": "1625244",
+      "open_hours": "09:30~17:30",
+      "closed_days": "매주 일요일 / 법정공휴일 / 개교기념일 (10월 15일)",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-130444",
+      "name": "전주 전통술박물관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8170392598,
+      "longitude": 127.1536689155,
+      "content_id": "130444",
+      "open_hours": "[기관 운영시간] - 화요일~일요일 10:00~18:00  ※ 6월~10월은 20시까지 운영[수을갤러리 운영시간] - 화요일~금요일 14:00~17:00- 토요일~일요일 10:00~18:00  ※ 점심 휴게 시간 12:00~13:00",
+      "closed_days": "매주 월요일 / 1월 1일 / 설·추석 당일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-130445",
+      "name": "전주역사박물관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hyoja",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8011445973,
+      "longitude": 127.0933286183,
+      "content_id": "130445",
+      "open_hours": "09:00~18:00 (입장 마감 17:30)",
+      "closed_days": "매주 월요일 / 1월 1일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-268161",
+      "name": "전주한지박물관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "palbok",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 문화·역사.",
+      "latitude": 35.8489731658,
+      "longitude": 127.1002345881,
+      "content_id": "268161",
+      "open_hours": "09:00~17:00 (입장 마감 16:30)",
+      "closed_days": "매주 월요일 / 일요일 / 1월 1일 / 설·추석 연휴",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2750890",
+      "name": "전주시 농수산물도매시장",
+      "activity_type": [
+        "쇼핑"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "friend",
+        "family",
+        "couple"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "deokjin",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 쇼핑.",
+      "latitude": 35.8681491419,
+      "longitude": 127.1174220265,
+      "content_id": "2750890",
+      "open_hours": "- 청과 02:00~20:00- 수산 04:00~20:00",
+      "closed_days": "매주 일요일 / 설·추석 연휴 / 1월 1일",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": 6
+      }
+    },
+    {
+      "id": "jeonju-tour-1587143",
+      "name": "어진박물관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8161807217,
+      "longitude": 127.1493418836,
+      "content_id": "1587143",
+      "open_hours": "- 09:00~19:00- 하절기(6월~8월) 연장운영 09:00~20:00- 동절기(11월~2월) 단축운영 09:00~18:00- 입장 마감 : 관람 종료 1시간 전",
+      "closed_days": "1월 1일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1595042",
+      "name": "황강서원",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hyoja",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8289468956,
+      "longitude": 127.1032479592,
+      "content_id": "1595042",
+      "open_hours": null,
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-127045",
+      "name": "한국도로공사 전주수목원",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "palbok",
+      "duration_hours": 2,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "taxi-needed"
+      ],
+      "summary": "덕진구 자연·트레킹.",
+      "latitude": 35.8710780448,
+      "longitude": 127.0537828803,
+      "content_id": "127045",
+      "open_hours": "09:00~18:00 (입장 마감 17:00)",
+      "closed_days": "매주 월요일 / 설날 및 추석 당일",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-126624",
+      "name": "조경단",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "deokjin",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 문화·역사.",
+      "latitude": 35.8515207143,
+      "longitude": 127.1363199699,
+      "content_id": "126624",
+      "open_hours": "내부 관람 시 협의 필요",
+      "closed_days": null,
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2606585",
+      "name": "서학동사진미술관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8091954787,
+      "longitude": 127.1512502193,
+      "content_id": "2606585",
+      "open_hours": "10:30~18:00",
+      "closed_days": "매주 월요일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2605804",
+      "name": "팔복예술공장",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "palbok",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 문화·역사.",
+      "latitude": 35.8613355888,
+      "longitude": 127.1009425281,
+      "content_id": "2605804",
+      "open_hours": "10:00~18:00 (입장마감 17:30)",
+      "closed_days": "매주 월요일 / 명절 당일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1587082",
+      "name": "오송제",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "deokjin",
+      "duration_hours": 2,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "taxi-needed"
+      ],
+      "summary": "덕진구 자연·트레킹.",
+      "latitude": 35.8618830041,
+      "longitude": 127.1366774605,
+      "content_id": "1587082",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3056560",
+      "name": "교동미술관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8154870156,
+      "longitude": 127.1511349757,
+      "content_id": "3056560",
+      "open_hours": "10:00~18:00",
+      "closed_days": "매주 월요일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-4066652",
+      "name": "팔복동 이팝나무 철길",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "palbok",
+      "duration_hours": 2,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "taxi-needed"
+      ],
+      "summary": "덕진구 자연·트레킹.",
+      "latitude": 35.856819,
+      "longitude": 127.100213,
+      "content_id": "4066652",
+      "open_hours": "상시 개방",
+      "closed_days": null,
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2750851",
+      "name": "세병호",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "deokjin",
+      "duration_hours": 2,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "taxi-needed"
+      ],
+      "summary": "덕진구 자연·트레킹.",
+      "latitude": 35.87752,
+      "longitude": 127.130515,
+      "content_id": "2750851",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1003205",
+      "name": "전주 신중앙시장",
+      "activity_type": [
+        "쇼핑"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "friend",
+        "family",
+        "couple"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 쇼핑.",
+      "latitude": 35.8241338785,
+      "longitude": 127.1434774298,
+      "content_id": "1003205",
+      "open_hours": "점포별로 상이함",
+      "closed_days": "점포별로 상이함",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": 6
+      }
+    },
+    {
+      "id": "jeonju-tour-3056623",
+      "name": "전주천",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "deokjin",
+      "duration_hours": 2,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "taxi-needed"
+      ],
+      "summary": "덕진구 자연·트레킹.",
+      "latitude": 35.8550678037,
+      "longitude": 127.114494109,
+      "content_id": "3056623",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-126621",
+      "name": "오목대와 이목대",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8143893608,
+      "longitude": 127.1545858757,
+      "content_id": "126621",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-126626",
+      "name": "전주동물원",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "deokjin",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 문화·역사.",
+      "latitude": 35.8552176572,
+      "longitude": 127.1456162084,
+      "content_id": "126626",
+      "open_hours": "[하절기(3월~10월)]09:00~19:00 (입장 마감 18:00)[동절기(11월~2월)]09:00~18:00 (입장 마감 17:00)",
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-126622",
+      "name": "전주 풍남문",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8135083536,
+      "longitude": 127.1475789981,
+      "content_id": "126622",
+      "open_hours": null,
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-130054",
+      "name": "전주덕진예술회관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "deokjin",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 문화·역사.",
+      "latitude": 35.8477406175,
+      "longitude": 127.1194099319,
+      "content_id": "130054",
+      "open_hours": "공연 별로 상이함",
+      "closed_days": "공연 별로 상이함",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-126623",
+      "name": "관성묘",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.7958982643,
+      "longitude": 127.1608150715,
+      "content_id": "126623",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2790515",
+      "name": "전주드림랜드",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "deokjin",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 문화·역사.",
+      "latitude": 35.8551176463,
+      "longitude": 127.1443080024,
+      "content_id": "2790515",
+      "open_hours": "[하절기]- 평일 10:00~18:00 - 주말, 공휴일 10:00~18:30[동절기]- 평일 10:00~17:00- 주말, 공휴일 10:00~17:30",
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-126625",
+      "name": "충경사(전주)",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.80525,
+      "longitude": 127.156917,
+      "content_id": "126625",
+      "open_hours": "09:00~18:00",
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-147684",
+      "name": "전주향교",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.812903129,
+      "longitude": 127.1565208671,
+      "content_id": "147684",
+      "open_hours": "- 동절기(11~2월) 10:00~17:00- 하절기(3~10월) 09:00~18:00",
+      "closed_days": "매주 월요일※ 단, 월요일이 공휴일일 경우 익일 휴관",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1594796",
+      "name": "남천교 청연루",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8106758907,
+      "longitude": 127.1531583318,
+      "content_id": "1594796",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1595444",
+      "name": "동고산성",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8109,
+      "longitude": 127.1723,
+      "content_id": "1595444",
+      "open_hours": null,
+      "closed_days": null,
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3066348",
+      "name": "전라 감영",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.816,
+      "longitude": 127.146,
+      "content_id": "3066348",
+      "open_hours": "- 하절기(3월~10월) 09:00~21:00- 동절기(11월~2월) 09:00~18:00",
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2606240",
+      "name": "전주 산성벽화마을",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.7994,
+      "longitude": 127.1573,
+      "content_id": "2606240",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2606577",
+      "name": "전주 동문예술거리",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8180090853,
+      "longitude": 127.1482408658,
+      "content_id": "2606577",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2946487",
+      "name": "전주 영화의 거리",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8212383599,
+      "longitude": 127.1441533557,
+      "content_id": "2946487",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3019402",
+      "name": "바람쐬는길",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.811592645,
+      "longitude": 127.1625871986,
+      "content_id": "3019402",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3056468",
+      "name": "서학동 예술마을",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8094805118,
+      "longitude": 127.1522331951,
+      "content_id": "3056468",
+      "open_hours": "점포 별로 상이함",
+      "closed_days": "점포 별로 상이함",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3056502",
+      "name": "웨딩의 거리",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8166455617,
+      "longitude": 127.1453135547,
+      "content_id": "3056502",
+      "open_hours": "점포 별로 상이함",
+      "closed_days": "점포 별로 상이함",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-130357",
+      "name": "전주공예품전시관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8173445004,
+      "longitude": 127.1509916957,
+      "content_id": "130357",
+      "open_hours": "10:00~18:00",
+      "closed_days": "매주 월요일 / 1월1일 / 설·추석 당일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1586889",
+      "name": "목우헌",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8170501612,
+      "longitude": 127.1549968775,
+      "content_id": "1586889",
+      "open_hours": "09:00~17:30",
+      "closed_days": "매주 토요일 / 일요일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1586964",
+      "name": "전주자연생태관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.811592645,
+      "longitude": 127.1625871986,
+      "content_id": "1586964",
+      "open_hours": "- 동절기(10월-4월) 09:00~18:00 (매표 마감 17:00)- 하절기(5월~9월) 09:00~19:00 (매표 마감 18:00)",
+      "closed_days": "매주 월요일 (단, 월요일 공휴일인 경우 다음날 휴관) / 1월 1일 / 설·추석 당일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1592428",
+      "name": "다가공원",
+      "activity_type": [
+        "휴양·힐링"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "taxi-needed"
+      ],
+      "summary": "완산구 휴양·힐링.",
+      "latitude": 35.8139,
+      "longitude": 127.1378,
+      "content_id": "1592428",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2778059",
+      "name": "전주난장",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.81853928800866,
+      "longitude": 127.15255533094316,
+      "content_id": "2778059",
+      "open_hours": "- 월요일~금요일 10:00~19:00- 토요일 09:30~19:30- 일요일 09:30~19:00※ 1시간 전 입장 마감",
+      "closed_days": "연중무휴",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2930122",
+      "name": "아중체련공원",
+      "activity_type": [
+        "휴양·힐링"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "taxi-needed"
+      ],
+      "summary": "덕진구 휴양·힐링.",
+      "latitude": 35.8226502152,
+      "longitude": 127.1691934986,
+      "content_id": "2930122",
+      "open_hours": "06:00~22:00",
+      "closed_days": "연중무휴",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2946402",
+      "name": "한벽굴",
+      "activity_type": [
+        "휴양·힐링"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "taxi-needed"
+      ],
+      "summary": "완산구 휴양·힐링.",
+      "latitude": 35.8118842107,
+      "longitude": 127.1606464755,
+      "content_id": "2946402",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3067827",
+      "name": "완판본문화관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8119622535,
+      "longitude": 127.1579796624,
+      "content_id": "3067827",
+      "open_hours": "[동절기(12월~2월)] 10:00~17:00[하절기(6월~10월)] 10:00~20:00[3월~5월/11월] 10:00~18:00",
+      "closed_days": "매주 월요일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2804498",
+      "name": "색장정미소",
+      "activity_type": [
+        "액티비티"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 액티비티.",
+      "latitude": 35.7975593069138,
+      "longitude": 127.187470102102,
+      "content_id": "2804498",
+      "open_hours": "11:00~21:00",
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-127611",
+      "name": "치명자산성지",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8032200819,
+      "longitude": 127.1676097006,
+      "content_id": "127611",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2426995",
+      "name": "전주한옥레일바이크",
+      "activity_type": [
+        "액티비티"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 액티비티.",
+      "latitude": 35.8296768232,
+      "longitude": 127.1759712778,
+      "content_id": "2426995",
+      "open_hours": "- 10:00~17:30- 공휴일, 우천시 정상영업※ 마지막 출발 17:00",
+      "closed_days": "연중무휴 (명절 당일 운영시간 홈페이지 확인)",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [
+        "sports"
+      ],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-4054925",
+      "name": "전주정원문화센터",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8248177421471,
+      "longitude": 127.121581917306,
+      "content_id": "4054925",
+      "open_hours": "10:00~18:00",
+      "closed_days": "매주 일요일 / 공휴일",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "standard",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3056595",
+      "name": "전주한옥마을역사관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8160067248,
+      "longitude": 127.1529375711,
+      "content_id": "3056595",
+      "open_hours": "10:00~18:00 (입장 마감 17:45)",
+      "closed_days": "매주 월요일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1594308",
+      "name": "예종대왕 태실 및 비",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8141717863,
+      "longitude": 127.1500212472,
+      "content_id": "1594308",
+      "open_hours": "[3월~5월] 09:00~19:00 (입장 마감 18:00)[6월~8월] 09:00~20:00 (입장 마감 19:00)[9월~10월] 09:00~19:00 (입장 마감 18:00)[11월~2월] 09:00~18:00 (입장 마감 17:00)",
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1594746",
+      "name": "장현식고택",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8121127399,
+      "longitude": 127.1564749479,
+      "content_id": "1594746",
+      "open_hours": null,
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1595105",
+      "name": "화산서원비",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8157039834,
+      "longitude": 127.1303043623,
+      "content_id": "1595105",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-129937",
+      "name": "미술관 솔",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8211135838,
+      "longitude": 127.1464626502,
+      "content_id": "129937",
+      "open_hours": "10:00~18:00 (전시 입장마감 17:30)",
+      "closed_days": "매주 월요일 / 연휴 및 공휴일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-130435",
+      "name": "한국소리문화의전당",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "deokjin",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 문화·역사.",
+      "latitude": 35.856303,
+      "longitude": 127.138113,
+      "content_id": "130435",
+      "open_hours": "공연 별로 상이함",
+      "closed_days": "매주 월요일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1626011",
+      "name": "전북예술회관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8168222714,
+      "longitude": 127.1471090136,
+      "content_id": "1626011",
+      "open_hours": "10:00~18:00",
+      "closed_days": "연중무휴",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1626103",
+      "name": "전주대학교 박물관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hyoja",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8140993808,
+      "longitude": 127.0901475787,
+      "content_id": "1626103",
+      "open_hours": "09:00~17:00",
+      "closed_days": "매주 토요일, 일요일 / 공휴일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2469196",
+      "name": "한국전통문화전당",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8208421818,
+      "longitude": 127.148010301,
+      "content_id": "2469196",
+      "open_hours": "09:00~18:00",
+      "closed_days": "연중무휴",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-301276",
+      "name": "동고사(전주)",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.809405688,
+      "longitude": 127.1676076929,
+      "content_id": "301276",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-337432",
+      "name": "약수암(전주)",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "deokjin",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 문화·역사.",
+      "latitude": 35.8450890396,
+      "longitude": 127.1583809315,
+      "content_id": "337432",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3585820",
+      "name": "금성당",
+      "activity_type": [
+        "액티비티"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 액티비티.",
+      "latitude": 35.816265495285805,
+      "longitude": 127.14434133848337,
+      "content_id": "3585820",
+      "open_hours": "10:00~21:00",
+      "closed_days": "연중무휴",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1187336",
+      "name": "전주 모래내시장",
+      "activity_type": [
+        "쇼핑"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "friend",
+        "family",
+        "couple"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 쇼핑.",
+      "latitude": 35.8335648534,
+      "longitude": 127.1438703241,
+      "content_id": "1187336",
+      "open_hours": "점포 별로 상이함",
+      "closed_days": "점포 별로 상이함",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": 6
+      }
+    },
+    {
+      "id": "jeonju-tour-3065483",
+      "name": "전주 도깨비시장",
+      "activity_type": [
+        "쇼핑"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "friend",
+        "family",
+        "couple"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 쇼핑.",
+      "latitude": 35.8114975002,
+      "longitude": 127.1462350223,
+      "content_id": "3065483",
+      "open_hours": "04:00~09:00",
+      "closed_days": "연중무휴",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": 6
+      }
+    },
+    {
+      "id": "jeonju-tour-126387",
+      "name": "전주 풍패지관 (전주객사)",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8185,
+      "longitude": 127.1454,
+      "content_id": "126387",
+      "open_hours": "09:00~18:00",
+      "closed_days": "매주 월요일 / 설·추석",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-126620",
+      "name": "전주 남고산성",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.7994,
+      "longitude": 127.1573,
+      "content_id": "126620",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1592606",
+      "name": "천양정",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8154667189,
+      "longitude": 127.1379513209,
+      "content_id": "1592606",
+      "open_hours": "06:00~18:00",
+      "closed_days": "연중무휴 (행사에 따라 상이)",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1957104",
+      "name": "청하서원",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hyoja",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.7574393941,
+      "longitude": 127.084985669,
+      "content_id": "1957104",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2750918",
+      "name": "호남제일문",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "palbok",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 문화·역사.",
+      "latitude": 35.8693507717,
+      "longitude": 127.0708674073,
+      "content_id": "2750918",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3056624",
+      "name": "한복남 전주한옥마을점",
+      "activity_type": [
+        "액티비티"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 액티비티.",
+      "latitude": 35.8145322728364,
+      "longitude": 127.15236554922,
+      "content_id": "3056624",
+      "open_hours": "09:30~20:00",
+      "closed_days": "연중무휴",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3056499",
+      "name": "삼천 2동 막걸리골목",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.7975,
+      "longitude": 127.1228,
+      "content_id": "3056499",
+      "open_hours": "점포 별로 상이함",
+      "closed_days": "점포 별로 상이함",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-130090",
+      "name": "강암서예관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8112369228,
+      "longitude": 127.1524750488,
+      "content_id": "130090",
+      "open_hours": "09:00~18:00",
+      "closed_days": "매주 일요일 / 설·추석 당일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-130712",
+      "name": "농촌진흥청 농업과학관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hyoja",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 문화·역사.",
+      "latitude": 35.8303749946,
+      "longitude": 127.0583105907,
+      "content_id": "130712",
+      "open_hours": "10:00~17:00 (입장 마감 16:30)",
+      "closed_days": "매주 월요일 / 1월 1일 / 설날·추석 연휴(대체공휴일 포함) / 노동절※ 단, 월요일이 공휴일인 경우 그 다음날 휴관",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1594231",
+      "name": "동학혁명기념관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8168418005,
+      "longitude": 127.1520082788,
+      "content_id": "1594231",
+      "open_hours": "10:00~17:00",
+      "closed_days": "매주 월요일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2606578",
+      "name": "전주부채문화관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8154217009,
+      "longitude": 127.1516378451,
+      "content_id": "2606578",
+      "open_hours": "10:00~18:00",
+      "closed_days": "매주 월요일 / 설·추석 당일 / 1월 1일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2750816",
+      "name": "나들목 가족공원",
+      "activity_type": [
+        "휴양·힐링"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "palbok",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "taxi-needed"
+      ],
+      "summary": "덕진구 휴양·힐링.",
+      "latitude": 35.8762774533,
+      "longitude": 127.055529799,
+      "content_id": "2750816",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2750859",
+      "name": "아중호수",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "taxi-needed"
+      ],
+      "summary": "덕진구 자연·트레킹.",
+      "latitude": 35.8219,
+      "longitude": 127.1774,
+      "content_id": "2750859",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2752449",
+      "name": "전북특별자치도 어린이 창의체험관",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "deokjin",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 문화·역사.",
+      "latitude": 35.8555075662,
+      "longitude": 127.1281404742,
+      "content_id": "2752449",
+      "open_hours": "09:00~18:00 ※ 체험별로 이용시간이 상이하므로 자세한 이용시간은 공식 홈페이지 참",
+      "closed_days": "매주 월요일 / 1월 1일 / 설·추석 당일※ 단, 월요일이 공휴일인 경우 그 다음날 휴관",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2759662",
+      "name": "세병공원",
+      "activity_type": [
+        "휴양·힐링"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "deokjin",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "taxi-needed"
+      ],
+      "summary": "덕진구 휴양·힐링.",
+      "latitude": 35.8768231474,
+      "longitude": 127.1307781634,
+      "content_id": "2759662",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3065551",
+      "name": "전주영화제작소",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8183601965,
+      "longitude": 127.14271675,
+      "content_id": "3065551",
+      "open_hours": "- 영화관 10:00~20:00- 자료열람실/기획전시실  13:00~19:00",
+      "closed_days": "매주 월요일",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3065596",
+      "name": "전북대학교 문회루",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "deokjin",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 문화·역사.",
+      "latitude": 35.8407519515,
+      "longitude": 127.1293756543,
+      "content_id": "3065596",
+      "open_hours": "상시 개방",
+      "closed_days": null,
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3065619",
+      "name": "한해랑아트홀",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hyoja",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8148849623,
+      "longitude": 127.1087355873,
+      "content_id": "3065619",
+      "open_hours": "공연별로 상이함",
+      "closed_days": "공연별로 상이함",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3066245",
+      "name": "우진문화공간",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 문화·역사.",
+      "latitude": 35.8275147443,
+      "longitude": 127.1303990528,
+      "content_id": "3066245",
+      "open_hours": "10:00~22:00",
+      "closed_days": "매주 월요일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3066436",
+      "name": "팔복동 천변",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "palbok",
+      "duration_hours": 2,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "taxi-needed"
+      ],
+      "summary": "덕진구 자연·트레킹.",
+      "latitude": 35.8598,
+      "longitude": 127.1073,
+      "content_id": "3066436",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3074840",
+      "name": "기린봉",
+      "activity_type": [
+        "자연·트레킹"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "taxi-needed"
+      ],
+      "summary": "덕진구 자연·트레킹.",
+      "latitude": 35.8177,
+      "longitude": 127.1695,
+      "content_id": "3074840",
+      "open_hours": "상시 개방",
+      "closed_days": "연중무휴",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3492135",
+      "name": "완산벙커 더 스페이스",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8063738256,
+      "longitude": 127.142332751,
+      "content_id": "3492135",
+      "open_hours": "10:00~19:00 (입장 마감 18:00)",
+      "closed_days": "매주 월요일 / 1월 1일 / 설·추석 당일",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1594374",
+      "name": "전주전통한지원",
+      "activity_type": [
+        "액티비티"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 액티비티.",
+      "latitude": 35.815952236,
+      "longitude": 127.1535167199,
+      "content_id": "1594374",
+      "open_hours": "09:00~18:00",
+      "closed_days": "매주 월요일",
+      "setting": "mixed",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1595026",
+      "name": "온고을공예방",
+      "activity_type": [
+        "쇼핑"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "friend",
+        "family",
+        "couple"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 쇼핑.",
+      "latitude": 35.8121812511,
+      "longitude": 127.152286153,
+      "content_id": "1595026",
+      "open_hours": "10:00~22:00",
+      "closed_days": "매주 월요일, 화요일 / 설·추석 연휴",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": 6
+      }
+    },
+    {
+      "id": "jeonju-tour-3066402",
+      "name": "전북특별자치도 관광기념품 100선 판매관",
+      "activity_type": [
+        "쇼핑"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "friend",
+        "family",
+        "couple"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 쇼핑.",
+      "latitude": 35.811428476,
+      "longitude": 127.1529221436,
+      "content_id": "3066402",
+      "open_hours": "10:00~19:00",
+      "closed_days": "매월 둘째주 화요일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": 6
+      }
+    },
+    {
+      "id": "jeonju-tour-4055325",
+      "name": "전북삼락로컬마켓",
+      "activity_type": [
+        "쇼핑"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "friend",
+        "family",
+        "couple"
+      ],
+      "time_fit": [
+        "afternoon",
+        "evening"
+      ],
+      "area": "palbok",
+      "duration_hours": 2,
+      "priority": 8,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 쇼핑.",
+      "latitude": 35.8356047996335,
+      "longitude": 127.059342148854,
+      "content_id": "4055325",
+      "open_hours": "10:00~20:00",
+      "closed_days": "명절 당일 및 익일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": 6
+      }
+    },
+    {
+      "id": "jeonju-tour-131254",
+      "name": "전주승마장",
+      "activity_type": [
+        "액티비티"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon"
+      ],
+      "area": "deokjin",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 액티비티.",
+      "latitude": 35.8528323234,
+      "longitude": 127.1516378476,
+      "content_id": "131254",
+      "open_hours": "- 오전 강습 09:00~12:00 - 오후 강습 14:00~18:00 - 야간 강습 18:00~20:00 - 준비시간 12:00~14:00 ※ 혹서기는 오후 강습 15:00~18:00",
+      "closed_days": "매주 월요일 / 1월 1일 / 설·추석 연휴",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [
+        "sports"
+      ],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-1594500",
+      "name": "전주목판서화체험관",
+      "activity_type": [
+        "액티비티"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 액티비티.",
+      "latitude": 35.8114707451,
+      "longitude": 127.1556339318,
+      "content_id": "1594500",
+      "open_hours": "- 동절기 10:00~17:00- 하절기 10:00~18:00※ 상이할수 있으므로 전화문의",
+      "closed_days": "매주 월요일 / 설·추석",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-2599911",
+      "name": "전주 초코파이 체험장",
+      "activity_type": [
+        "문화·역사"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "morning",
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 문화·역사.",
+      "latitude": 35.8168165286,
+      "longitude": 127.1550595425,
+      "content_id": "2599911",
+      "open_hours": "10:00~18:00",
+      "closed_days": "연중무휴",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3056500",
+      "name": "러쉬 실내카트장",
+      "activity_type": [
+        "액티비티"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 액티비티.",
+      "latitude": 35.8203258874,
+      "longitude": 127.1420805057,
+      "content_id": "3056500",
+      "open_hours": "14:00~19:00",
+      "closed_days": "매주 화요일",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [
+        "sports"
+      ],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3065503",
+      "name": "전주 대사습청",
+      "activity_type": [
+        "액티비티"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 액티비티.",
+      "latitude": 35.8176435616,
+      "longitude": 127.1535279283,
+      "content_id": "3065503",
+      "open_hours": "09:00~18:00",
+      "closed_days": "매주 월요일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3066280",
+      "name": "전주일몽",
+      "activity_type": [
+        "액티비티"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 액티비티.",
+      "latitude": 35.815716653,
+      "longitude": 127.1509099666,
+      "content_id": "3066280",
+      "open_hours": "- 평일 12:00~18:00- 주말 12:00~19:30",
+      "closed_days": "매주 화요일, 수요일",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3066521",
+      "name": "전주화산체육관 빙상경기장",
+      "activity_type": [
+        "액티비티"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 액티비티.",
+      "latitude": 35.8218,
+      "longitude": 127.124,
+      "content_id": "3066521",
+      "open_hours": "09:00~18:00",
+      "closed_days": "설·추석 전일 및 당일",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [
+        "sports"
+      ],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3066619",
+      "name": "덕진수영장",
+      "activity_type": [
+        "액티비티"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon"
+      ],
+      "area": "deokjin",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진구 액티비티.",
+      "latitude": 35.840349183,
+      "longitude": 127.1255516415,
+      "content_id": "3066619",
+      "open_hours": "- 평일 06:00~20:00 (휴게시간 12:00~13:00)- 토요일 06:00~17:00 (휴게시간 12:00~13:00)- 일요일 10:00~17:00※ 일요일에는 휴게시간 없이 운영함",
+      "closed_days": "매달 첫째·셋째 일요일",
+      "setting": "outdoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [
+        "sports"
+      ],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": -4
+      }
+    },
+    {
+      "id": "jeonju-tour-3114431",
+      "name": "모주체험 여",
+      "activity_type": [
+        "액티비티"
+      ],
+      "mood": [],
+      "mood_evening_override": [],
+      "visual_feature": [],
+      "budget_level": [
+        "low",
+        "medium"
+      ],
+      "suitable_for": [
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "afternoon"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 2,
+      "priority": 7,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "완산구 액티비티.",
+      "latitude": 35.8158085628,
+      "longitude": 127.1520691152,
+      "content_id": "3114431",
+      "open_hours": "- 평일/공휴일 12:30~17:00 - 토요일 12:30~18:30 - 일요일 11:30~17:00",
+      "closed_days": "연중무휴",
+      "setting": "indoor",
+      "is_active": false,
+      "mvp_tier": "alternate",
+      "season_months": [],
+      "theme_tags": [],
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": -4
+      }
     }
   ],
   "featured_video": {

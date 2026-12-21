@@ -1,0 +1,13 @@
+{
+  "hanok-village": {"content_id": "264284"},
+  "gyeonggijeon": {"content_id": "147656"},
+  "jeondong-cathedral": {"content_id": "250331"},
+  "nambu-market": {"content_id": "132326"},
+  "gaekridan-gil": {"content_id": "2774063", "note": "확인 필요 - 원자료 이름이 \"객사길\"로, 객리단길(객사 주변 골목)로 추정 매칭"},
+  "deokjin-park": {"content_id": "126320"},
+  "deokjin-art": {"content_id": "129786", "note": "카탈로그 이름 \"전주국립박물관\" = 원자료 \"국립전주박물관\"(완산구 효자동). 카탈로그 구역 \"덕진\"은 실제 위치와 다름"},
+  "jaman-mural": {"content_id": "2606603", "note": "원자료 이름 \"자만마을 벽화갤러리\""},
+  "wansan-park": {"content_id": "126627"},
+  "hanbyeokdang": {"content_id": "126388"},
+  "hanbyeok-traditional-play": {"content_id": "3065579", "note": "확인 필요 - 영문 이름 \"Hanbyeok Traditional Play Experience\"를 전주한벽문화관으로 추정 매칭"}
+}

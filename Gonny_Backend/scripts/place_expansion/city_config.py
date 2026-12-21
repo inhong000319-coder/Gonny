@@ -384,9 +384,33 @@ CITY_CONFIGS: dict[str, CityConfig] = {
         # 전주시 전역에 여유를 둔 범위(수집 결과로 재확인 필요 - 기존
         # 세 도시도 수집 전엔 추정치였다).
         bounds={"lat_min": 35.70, "lat_max": 35.95, "lng_min": 126.98, "lng_max": 127.25},
-        # 구역은 아직 없다 - S2(구역 설계)에서 정한다. 품질 옵션(테마
-        # 상한·명소 가산 등)은 측정 근거 없는 판단 옵션이라 Gonny 공통
-        # 규칙 V2의 "새 도시 금지" 방침대로 넣지 않는다.
+        # 구역 4개(전주 J2, 2026.12.21) - design_city_areas.py --city jeonju
+        # --raw local_only/reports/jeonju/place_candidates.json으로 설계
+        # 대상 113곳(R1·중복 규칙 적용 후)을 본 결과. 기존 카탈로그 구역은
+        # 한글·영문이 섞인 8개(한옥마을·hanok-village·jeonjucheon·객사·
+        # 시장권·완산·덕진·서신권)였고 앞의 6개는 구도심 안 0.5~1.8km
+        # 거리에 몰려 있었다 - 실제 장소 분포로 4개(중심은 배정 후보 좌표
+        # 평균, 한옥마을만 한옥마을 쪽에 고정)로 다시 잡았다:
+        #   slug            표시명         중심                  배정  최원 거리
+        #   hanok-village  한옥마을·구도심  35.8150, 127.1500      81  색장정미소 3.9km
+        #   deokjin        덕진·전북대      35.8549, 127.1330      17  2.5km
+        #   palbok         팔복·수목원      35.8599, 127.0810       8  3.3km
+        #   hyoja          효자·서부        35.8069, 127.0898       7  청하서원 5.5km
+        # 중심 간 거리(km): 한옥마을-덕진 4.7, 한옥마을-효자 5.5, 덕진-팔복
+        # 4.7, 효자-팔복 5.9, 덕진-효자 6.6, 한옥마을-팔복 8.0.
+        area_center_overrides=(
+            AreaCenterOverride("hanok-village", 35.8150, 127.1500),
+            AreaCenterOverride("deokjin", 35.8549, 127.1330),
+            AreaCenterOverride("palbok", 35.8599, 127.0810),
+            AreaCenterOverride("hyoja", 35.8069, 127.0898),
+        ),
+        # 배정 거리 D(km) - 엔진 기본 계산(최근접 중앙값 4.7km x 0.6 ->
+        # 하한 3km 적용)이면 3km인데, 그러면 설계 대상 113곳 중 일부(색장
+        # 정미소 3.9, 팔복 쪽 3.3, 효자 쪽 5.5km 등)가 구역 밖으로 빠진다.
+        # 113곳이 전부 들어가는 값(최대 5.5km)에 여유를 둔 6.0km로 고정한다.
+        area_assignment_distance_km_override=6.0,
+        # 품질 옵션(테마 상한·명소 가산 등)은 측정 근거 없는 판단 옵션이라
+        # Gonny 공통 규칙 V2의 "새 도시 금지" 방침대로 넣지 않는다.
         enable_new_area_proposals=False,
     ),
 }

@@ -128,6 +128,17 @@ GYEONGJU_AREA_NEIGHBORS = {
     "north": {"bomun"},
     "west": {"downtown"},
 }
+# 전주(J2, 2026.12.21) - 구역 중심 간 거리(km)가 6.6 미만인 쌍만 이웃으로
+# 묶는다(place_expansion.city_config.CITY_CONFIGS["jeonju"].area_center_
+# overrides 주석의 거리표 참고): 한옥마을-덕진 4.7, 한옥마을-효자 5.5,
+# 덕진-팔복 4.7, 효자-팔복 5.9 (덕진-효자 6.6, 한옥마을-팔복 8.0은 이웃
+# 아님).
+JEONJU_AREA_NEIGHBORS = {
+    "hanok-village": {"deokjin", "hyoja"},
+    "deokjin": {"hanok-village", "palbok"},
+    "palbok": {"deokjin", "hyoja"},
+    "hyoja": {"hanok-village", "palbok"},
+}
 # Used by RuleItineraryService._recommend_meals to widen the meal-candidate
 # search from "same area as the day's activities" to "a neighboring area"
 # before falling back to the whole city - mirrors the *_AREA_NEIGHBORS
@@ -137,6 +148,7 @@ AREA_NEIGHBORS_BY_CITY: dict[str, dict[str, set[str]]] = {
     "busan": BUSAN_AREA_NEIGHBORS,
     "jeju": JEJU_AREA_NEIGHBORS,
     "gyeongju": GYEONGJU_AREA_NEIGHBORS,
+    "jeonju": JEONJU_AREA_NEIGHBORS,
 }
 PLACE_NAME_KO = {
     "gyeongbokgung": "경복궁",
@@ -296,8 +308,13 @@ AREA_LABEL_KO = {
     "bercy": "베르시",
     "seongsan": "성산",
     "gujwa": "구좌",
-    "hanok-village": "전주한옥마을",
+    # 전주 J2(2026.12.21) - 구역 4개로 다시 잡으면서 hanok-village 표시명을
+    # "한옥마을·구도심"으로 바꾼다(전주만 쓰는 slug - 충돌 없음).
+    "hanok-village": "한옥마을·구도심",
     "jeonjucheon": "전주천",
+    "deokjin": "덕진·전북대",
+    "palbok": "팔복·수목원",
+    "hyoja": "효자·서부",
     "uzumasa": "우즈마사",
     "arashiyama": "아라시야마",
     "marne-la-vallee": "마른라발레",

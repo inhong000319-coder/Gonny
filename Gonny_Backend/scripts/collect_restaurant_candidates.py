@@ -387,6 +387,15 @@ def collect_restaurant_candidates(
     main_places = load_main_places(city)
     existing_restaurants = [] if ignore_existing_restaurants else load_existing_restaurants(city)
     area_targets = compute_area_targets(city, main_places, existing_restaurants)
+    # 전주 J1 사후 수정 - 기존 레거시 메인 장소(좌표 없음, 예: destinations/
+    # jeonju.json의 14곳)가 있어 load_main_places()는 비어 있지 않아도
+    # compute_area_centers_for_city가 구역 중심을 하나도 못 내는 도시가
+    # 있다(area_center_overrides도 없고, 기존 장소에 좌표도 없는 경우).
+    # 이럴 때 list_only=False로 들어오면 assign_candidates_to_areas가
+    # 빈 구역 목록으로 min()을 호출해 터진다 - 호출자의 list_only 값과
+    # 무관하게 area_slugs(city)가 비어 있으면 list-only로 강제 전환한다.
+    has_resolvable_areas = bool(area_slugs(city))
+    effective_list_only = list_only or not has_resolvable_areas
 
     if from_raw_candidates is not None:
         quality_survivors = from_raw_candidates
@@ -401,7 +410,7 @@ def collect_restaurant_candidates(
         except QuotaExceeded:
             return {
                 "city": city,
-                "mode": "list-only" if list_only else "full",
+                "mode": "list-only" if effective_list_only else "full",
                 "generated": date.today().isoformat(),
                 "area_targets": area_targets,
                 "partial_due_to_quota": True,
@@ -436,8 +445,8 @@ def collect_restaurant_candidates(
 
     stage1_api_call_count = call_counter[0]
 
-    if list_only:
-        return {
+    if effective_list_only:
+        result = {
             "city": city,
             "mode": "list-only",
             "generated": date.today().isoformat(),
@@ -453,6 +462,11 @@ def collect_restaurant_candidates(
             # 빠진다(값이 큰 목록이라 사람이 읽는 보고서엔 안 맞는다).
             "_candidates": quality_survivors,
         }
+        if not has_resolvable_areas:
+            # 호출자가 list_only=False를 줬어도 구역 중심을 계산할 방법이
+            # 없어 강제로 낮춘 경우를 구분한다(메시지 안내용).
+            result["no_area_resolution"] = True
+        return result
 
     candidates_by_area = assign_candidates_to_areas(city, quality_survivors)
     for area, area_candidates in candidates_by_area.items():

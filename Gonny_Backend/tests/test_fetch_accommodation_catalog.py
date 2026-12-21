@@ -239,8 +239,17 @@ def test_has_area_resolution_true_for_existing_four_cities() -> None:
         assert has_area_resolution(city, CITY_CONFIGS.get(city)) is True
 
 
-def test_has_area_resolution_false_for_jeonju() -> None:
-    assert has_area_resolution("jeonju", CITY_CONFIGS["jeonju"]) is False
+def test_has_area_resolution_false_for_city_without_overrides_or_keywords() -> None:
+    # 전주 J2(2026.12.21)에서 area_center_overrides가 생겨 더 이상 "구역
+    # 배정 방법이 없는 도시" 예시로 못 쓴다 - CITY_CONFIGS/AREA_MATCH_
+    # KEYWORDS 어디에도 없는 도시("atlantis")로 일반 동작을 확인한다.
+    assert has_area_resolution("atlantis", CITY_CONFIGS.get("atlantis")) is False
+
+
+def test_has_area_resolution_true_for_jeonju_via_area_center_overrides() -> None:
+    # 전주 J2 - 구역 4개(area_center_overrides)가 생겨 경주와 같은 방식
+    # (좌표 기반)으로 구역 배정이 된다.
+    assert has_area_resolution("jeonju", CITY_CONFIGS["jeonju"]) is True
 
 
 def _jeonju_raw_item(
@@ -347,21 +356,59 @@ def test_process_city_no_area_stops_after_consecutive_detail_failures(tmp_path, 
     assert client.detail_calls == ["0", "1"]
 
 
-def test_process_city_calls_process_city_no_area_for_jeonju(tmp_path, monkeypatch) -> None:
+def test_process_city_calls_process_city_no_area_for_city_without_area_config(tmp_path, monkeypatch) -> None:
     import fetch_accommodation_catalog as fac
 
     monkeypatch.setattr(fac, "LOCAL_ONLY_CACHE_DIR", tmp_path / "cache")
     monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+    # 전주 J2(2026.12.21)에서 area_center_overrides가 생겨 더 이상 "구역을
+    # 배정할 방법이 없는 도시" 예시로 못 쓴다(아래 test_process_city_
+    # resolves_area_via_coordinates_for_jeonju가 전주의 새 동작을 확인한다) -
+    # CITY_CONFIGS에도 AREA_MATCH_KEYWORDS에도 없는 도시("atlantis")로
+    # process_city의 분기 자체를 확인한다.
+    city = "atlantis"
     # 상세를 미리 캐시에 채워, process_city_no_area의 상세 조회 루프가
-    # fetch_lodging_details(FakeClientMultiSignguCode엔 없음)를 부르지 않게 한다.
-    fac.save_detail_cache("jeonju", {"1": {"checkintime": "15:00"}})
-    item = _jeonju_raw_item("1")
-    client = FakeClientMultiSignguCode(items_by_signgu_code={"111": [item], "113": []})
+    # fetch_lodging_details(FakeClientNoNetwork엔 없음)를 부르지 않게 한다.
+    fac.save_detail_cache(city, {"1": {"checkintime": "15:00"}})
+    item = _jeonju_raw_item("1")  # 필드 모양만 재사용(숙소 유형·좌표만 본다, 도시 고유값 아님)
+    client = FakeClientNoNetwork(lodging_candidates_result=[item])
 
-    catalog, stats = process_city(client, "jeonju")
+    catalog, stats = process_city(client, city)
 
     assert stats["no_area_resolution"] is True
     assert catalog.accommodations == []
+
+
+def test_process_city_resolves_area_via_coordinates_for_jeonju(tmp_path, monkeypatch) -> None:
+    # 전주 J2 - area_center_overrides가 생긴 뒤에는 경주처럼 process_city가
+    # 좌표 기준으로 바로 선정까지 한다(process_city_no_area로 빠지지 않음).
+    import fetch_accommodation_catalog as fac
+
+    monkeypatch.setattr(fac, "LOCAL_ONLY_CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
+    city_config = CITY_CONFIGS["jeonju"]
+    hanok_center = next(o for o in city_config.area_center_overrides if o.slug == "hanok-village")
+    item = {
+        "contentid": "1",
+        "title": "전주 숙소1",
+        "mapx": str(hanok_center.longitude),
+        "mapy": str(hanok_center.latitude),
+        "lclsSystm2": "AC01",
+        "lDongSignguCd": "111",
+    }
+    # 전주는 signgu_codes가 있어 fetch_lodging_candidates가 아니라
+    # fetch_area_based_list2 경로로 수집한다(두 코드 모두 같은 응답을
+    # 돌려줘도 contentid 기준 중복 제거로 1건만 남는다).
+    client = FakeClientWithDetails(
+        area_based_list2_result=([item], "ok"), details_by_content_id={"1": {"checkintime": "15:00"}}
+    )
+
+    catalog, stats = process_city(client, "jeonju")
+
+    assert "no_area_resolution" not in stats
+    assert stats["area_matched"] == 1
+    assert len(catalog.accommodations) == 1
+    assert catalog.accommodations[0].area == "hanok-village"
 
 
 def test_select_from_raw_errors_when_raw_file_missing(tmp_path, monkeypatch) -> None:
@@ -374,17 +421,18 @@ def test_select_from_raw_errors_when_raw_file_missing(tmp_path, monkeypatch) -> 
 
 
 def test_select_from_raw_resolves_area_and_selects_using_detail_cache(tmp_path, monkeypatch) -> None:
+    # 전주 J2(2026.12.21) - area_center_overrides가 생긴 뒤에는 실제로
+    # 좌표 기준(match_area_by_coordinate)으로 구역을 배정한다(J1 때는
+    # 주소 키워드 사전을 임시로 끼워 흉내 냈지만, 지금은 진짜 동작을
+    # 그대로 확인할 수 있다).
     import fetch_accommodation_catalog as fac
 
     monkeypatch.setattr(fac, "LOCAL_ONLY_CACHE_DIR", tmp_path / "cache")
     monkeypatch.setattr(fac, "LOCAL_ONLY_REPORTS_DIR", tmp_path / "reports")
-    # 전주 범위면 좌표 기반 구역 배정은 아직 없으므로, 구역이 생겼다고
-    # 가정하고 주소 키워드 사전에 임시로 넣어 "구역 확정 후" 상태를 흉내낸다.
-    monkeypatch.setitem(fac.AREA_MATCH_KEYWORDS, "jeonju", {"hanok-village": ["한옥마을"]})
 
-    raw_item_with_area = _jeonju_saved_raw_item("1", addr1="전주시 완산구 한옥마을길")
-    raw_item_without_area = _jeonju_saved_raw_item("2", addr1="전주시 완산구 아무개로")
-    fac.save_raw_candidates("jeonju", [raw_item_with_area, raw_item_without_area])
+    raw_item_with_coords = _jeonju_saved_raw_item("1", addr1="전주시 완산구 한옥마을길")  # hanok-village 중심 근처 좌표
+    raw_item_without_coords = {**_jeonju_saved_raw_item("2", addr1="전주시 완산구 아무개로"), "mapx": "", "mapy": ""}
+    fac.save_raw_candidates("jeonju", [raw_item_with_coords, raw_item_without_coords])
     fac.save_detail_cache("jeonju", {"1": {"checkintime": "15:00"}})  # "2"는 상세 미조회
 
     catalog, stats = select_from_raw("jeonju")

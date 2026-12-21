@@ -278,6 +278,39 @@ def test_collect_restaurant_candidates_list_only_still_returns_raw_candidates_fo
     assert [item["contentid"] for item in result["_candidates"]] == ["500001"]
 
 
+def test_collect_restaurant_candidates_forces_list_only_when_no_area_center_can_be_computed(monkeypatch) -> None:
+    # 실제로 발생한 버그 - 전주가 area_center_overrides도 없고 기존
+    # 메인 장소(destinations/jeonju.json의 14곳, 전주 J1 당시)에 좌표도
+    # 없었을 때 compute_area_centers_for_city가 구역 중심을 하나도 못
+    # 냈다. 이 상태로 list_only=False가 들어오면(collect_city.py가 기존
+    # 레거시 장소를 "엔진이 돌았다"로 잘못 판단해 list_only를 강제하지
+    # 않을 때) assign_candidates_to_areas -> nearest_area_slug가 min()을
+    # 빈 시퀀스에 호출해 ValueError로 죽었다 - 호출자의 list_only 값과
+    # 무관하게 구역 중심을 계산할 수 없으면 list-only로 강제 전환해야
+    # 한다. 전주는 J2(2026.12.21)에서 area_center_overrides가 생겨 더
+    # 이상 이 상황의 예시가 아니다 - compute_area_centers_for_city 자체를
+    # 직접 빈 결과로 바꿔(override가 없는 서울로) 같은 상황을 재현한다.
+    no_sleep(monkeypatch)
+    monkeypatch.setattr(crc, "load_existing_restaurants", lambda city: [])
+    monkeypatch.setattr(
+        crc, "load_main_places",
+        lambda city: [main_place(id="legacy-1", area="downtown", latitude=None, longitude=None)],
+    )
+    assert not crc.get_city_config("seoul").area_center_overrides
+    monkeypatch.setattr(crc, "compute_area_centers_for_city", lambda city: {})
+
+    seoul_item = _raw_item("500001")
+    seoul_item.update({"addr1": "서울특별시 강남구", "mapx": "127.03", "mapy": "37.50", "lDongSignguCd": "11680"})
+    raw_items = [seoul_item]
+    client = FakeTourApiClient(pages=[(raw_items, 1, "ok"), (raw_items, 1, "ok")])
+
+    result = crc.collect_restaurant_candidates(client, "seoul", list_only=False)
+
+    assert result["mode"] == "list-only"
+    assert result["no_area_resolution"] is True
+    assert [item["contentid"] for item in result["_candidates"]] == ["500001"]
+
+
 def test_build_markdown_report_omits_underscore_prefixed_keys_from_list_only_summary(monkeypatch) -> None:
     no_sleep(monkeypatch)
     monkeypatch.setattr(crc, "load_existing_restaurants", lambda city: [])

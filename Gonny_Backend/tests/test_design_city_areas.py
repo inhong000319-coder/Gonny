@@ -325,3 +325,43 @@ def test_build_area_distance_matrix_only_includes_computable_centers() -> None:
     assert names == ["bulguksa", "downtown"]
     assert matrix["downtown"]["downtown"] == 0.0
     assert len(nearest_pairs) == 1
+
+
+# --- resolve_raw_path(전주 J2 요구사항 1) --------------------------------------
+
+
+def test_resolve_raw_path_returns_explicit_path_without_touching_disk(tmp_path) -> None:
+    explicit = tmp_path / "custom_raw.json"
+    assert dca.resolve_raw_path("jeonju", explicit) == explicit
+
+
+def test_resolve_raw_path_prefers_default_path_when_it_exists(monkeypatch, tmp_path) -> None:
+    monkeypatch.setattr(dca, "PROJECT_ROOT", tmp_path)
+    default_path = tmp_path / "local_only" / "reports" / "place_candidates_jeonju_raw.json"
+    default_path.parent.mkdir(parents=True, exist_ok=True)
+    default_path.write_text("{}", encoding="utf-8")
+    legacy_path = tmp_path / "local_only" / "reports" / "jeonju" / "place_candidates.json"
+    legacy_path.parent.mkdir(parents=True, exist_ok=True)
+    legacy_path.write_text("{}", encoding="utf-8")
+
+    assert dca.resolve_raw_path("jeonju", None) == default_path
+
+
+def test_resolve_raw_path_falls_back_to_legacy_collect_city_path(monkeypatch, tmp_path, capsys) -> None:
+    # collect_city.py가 한동안 썼던 경로(local_only/reports/<city>/
+    # place_candidates.json) - 기본 경로에 없으면 이 경로를 찾아 쓴다.
+    monkeypatch.setattr(dca, "PROJECT_ROOT", tmp_path)
+    legacy_path = tmp_path / "local_only" / "reports" / "jeonju" / "place_candidates.json"
+    legacy_path.parent.mkdir(parents=True, exist_ok=True)
+    legacy_path.write_text("{}", encoding="utf-8")
+
+    resolved = dca.resolve_raw_path("jeonju", None)
+
+    assert resolved == legacy_path
+    assert "예전 경로" in capsys.readouterr().out
+
+
+def test_resolve_raw_path_returns_default_when_neither_path_exists(monkeypatch, tmp_path) -> None:
+    monkeypatch.setattr(dca, "PROJECT_ROOT", tmp_path)
+    default_path = tmp_path / "local_only" / "reports" / "place_candidates_jeonju_raw.json"
+    assert dca.resolve_raw_path("jeonju", None) == default_path

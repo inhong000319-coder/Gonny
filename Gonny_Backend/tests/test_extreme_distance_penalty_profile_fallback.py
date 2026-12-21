@@ -107,8 +107,9 @@ def test_profile_only_path_is_zero_when_coordinates_missing(monkeypatch) -> None
 
 
 def test_neither_policy_function_nor_profile_value_is_zero(monkeypatch) -> None:
-    # 프로필은 있지만 extreme_distance_km이 None인 경우(지금의 4개 기존
-    # 프로필 전부 이 상태다) - 정책 모듈도 없는 도시이므로 항상 0.
+    # 프로필은 있지만 extreme_distance_km이 None인 경우(서울·부산·제주
+    # 전부 이 상태다 - 경주·전주는 J2 기준 값이 있다) - 정책 모듈도 없는
+    # 도시이므로 항상 0.
     monkeypatch.setitem(city_policy_module.CITY_PROFILES, "faketown", build_fake_profile(extreme_distance_km=None))
     request = build_request()
     other = build_place(id="a", latitude=35.0966, longitude=129.0306)

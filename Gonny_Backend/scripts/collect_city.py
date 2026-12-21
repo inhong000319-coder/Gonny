@@ -71,10 +71,16 @@ def has_main_places(city: str) -> bool:
 
 
 def run_place_step(client: TourApiClient, city: str, *, list_only: bool) -> dict:
+    """전주 J2 요구사항 1 - collect_place_candidates.py 단독 실행과 같은
+    경로(get_city_collection_config(city)["out_path"])에 쓴다. 예전 경로
+    (default_place_out_path - local_only/reports/<city>/place_candidates.json)
+    에는 더 이상 쓰지 않는다(design_city_areas.py가 그 경로를 못 찾는 문제가
+    있었다 - resolve_raw_path가 이제 그 예전 경로를 폴백으로 찾는다)."""
     result = cpc.collect_place_candidates(client, city, skip_detail=list_only)
-    out_path = default_place_out_path(city)
+    out_path = cpc.get_city_collection_config(city)["out_path"]
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    result["place_raw_out_path"] = str(out_path)
     return result
 
 
@@ -131,6 +137,8 @@ def print_place_summary(result: dict) -> None:
     print(f"신규 후보: {summary['new_candidates_total']}건 (기존 카탈로그 중복 {summary['already_in_catalog_total']}건 제외)")
     print(f"좌표 제외: {summary['excluded_total']}건 {summary['excluded_by_reason']}")
     print(f"신규 후보 suggested_area 분포: {summary['new_candidates_by_suggested_area']}")
+    if result.get("place_raw_out_path"):
+        print(f"저장 경로: {result['place_raw_out_path']}")
 
 
 def print_restaurant_summary(result: dict) -> None:
@@ -141,6 +149,8 @@ def print_restaurant_summary(result: dict) -> None:
         )
     if result["mode"] == "list-only":
         print(f"후보 풀(필터 통과): {result.get('quality_candidate_count')}건 (list-only - 선정은 하지 않음)")
+        if result.get("no_area_resolution"):
+            print("이 도시는 구역 중심을 계산할 방법이 없습니다(구역 설계 전) - 구역을 정한 뒤 다시 실행하면 선정까지 진행됩니다.")
     else:
         summary = result["summary"]
         print(f"최종 선정: {summary['selected_candidate_count']}건 (구역별 {summary['selected_by_area']})")
@@ -221,6 +231,8 @@ def build_collect_summary_markdown(
     lines.append("")
     if restaurant_result["mode"] == "list-only":
         lines.append(f"- 후보 풀(필터 통과): {restaurant_result.get('quality_candidate_count')}건 (list-only - 선정은 하지 않음)")
+        if restaurant_result.get("no_area_resolution"):
+            lines.append("- 이 도시는 구역 중심을 계산할 방법이 없습니다(구역 설계 전) - 구역을 정한 뒤 다시 실행하면 선정까지 진행됩니다.")
     else:
         restaurant_summary = restaurant_result["summary"]
         lines.append(

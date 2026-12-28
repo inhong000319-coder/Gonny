@@ -135,7 +135,10 @@ CITY_PROFILES: dict[str, CityProfile] = {
     "jeonju": CityProfile(
         code="jeonju",
         label_ko="전주",
-        visible=False,
+        # J3(2026.12.28) - 84개 시나리오가 main/all 둘 다 새 활성화 기준을
+        # 통과해(busiest_place_share_pct 제외) 경주처럼 all로 활성화하고
+        # 노출한다.
+        visible=True,
         # 자동차 - J3(2026.12.28)에서 낮 시간으로 재측정했다(카카오맵
         # "나중에 출발" 2026-12-29 화 오전 11:50 기준, 전주한옥마을 출발).
         # 덕진공원 4.60km 밤 11분/낮 12분, 국립전주박물관 5.89km 밤 16분/

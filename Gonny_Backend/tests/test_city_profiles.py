@@ -13,19 +13,17 @@ from app.services import external_clients
 
 
 def test_visible_city_codes_unchanged() -> None:
-    assert VISIBLE_CITY_CODES == {"seoul", "busan", "jeju", "gyeongju"}
-    assert city_profiles.VISIBLE_CITY_CODES == {"seoul", "busan", "jeju", "gyeongju"}
+    # 전주는 J3(2026.12.28)에서 활성화·노출됐다.
+    assert VISIBLE_CITY_CODES == {"seoul", "busan", "jeju", "gyeongju", "jeonju"}
+    assert city_profiles.VISIBLE_CITY_CODES == {"seoul", "busan", "jeju", "gyeongju", "jeonju"}
 
 
 def test_supported_cities_unchanged() -> None:
-    assert seasonal_feed_service.SUPPORTED_CITIES == ["seoul", "busan", "jeju", "gyeongju"]
-    assert city_profiles.SUPPORTED_CITIES == ["seoul", "busan", "jeju", "gyeongju"]
+    assert seasonal_feed_service.SUPPORTED_CITIES == ["seoul", "busan", "jeju", "gyeongju", "jeonju"]
+    assert city_profiles.SUPPORTED_CITIES == ["seoul", "busan", "jeju", "gyeongju", "jeonju"]
 
 
 def test_transit_speed_kmh_by_city_unchanged() -> None:
-    # 전주(J1, 2026.12.17)는 비노출이지만 transit_speed_kmh는 None이 아니라
-    # 이 dict에는 나타난다(VISIBLE_CITY_CODES와는 별개 - visible과 무관하게
-    # _by_code 헬퍼는 값이 있는 모든 도시를 포함한다).
     expected = {"seoul": 25.0, "busan": 22.0, "jeju": 15.0, "jeonju": 16.0}
     assert travel_estimate.TRANSIT_SPEED_KMH_BY_CITY == expected
     assert city_profiles.TRANSIT_SPEED_KMH_BY_CITY == expected
@@ -74,6 +72,8 @@ def test_list_city_options_fills_label_and_default_transport() -> None:
     assert options_by_city["jeju"].default_day_transport == "car"
     assert options_by_city["gyeongju"].city_label == "경주"
     assert options_by_city["gyeongju"].default_day_transport == "transit"
+    assert options_by_city["jeonju"].city_label == "전주"
+    assert options_by_city["jeonju"].default_day_transport == "transit"
 
 
 def test_seasonal_feed_city_places_have_city_label() -> None:
@@ -84,16 +84,18 @@ def test_seasonal_feed_city_places_have_city_label() -> None:
     assert label_by_city["busan"] == "부산"
     assert label_by_city["jeju"] == "제주"
     assert label_by_city["gyeongju"] == "경주"
-    assert "jeonju" not in label_by_city
+    assert label_by_city["jeonju"] == "전주"
 
 
-def test_jeonju_profile_is_not_visible() -> None:
-    """전주(J1, 2026.12.17)는 CityProfile이 있지만 visible=False라 노출
-    목록·탐색 피드·화면 도시 목록 어디에도 나오면 안 된다."""
-    assert "jeonju" not in city_profiles.VISIBLE_CITY_CODES
-    assert "jeonju" not in city_profiles.SUPPORTED_CITIES
-    assert "jeonju" not in VISIBLE_CITY_CODES
+def test_jeonju_profile_is_visible() -> None:
+    """전주는 J3(2026.12.28)에서 84개 시나리오가 새 활성화 기준을 통과해
+    노출 목록·탐색 피드·화면 도시 목록에 나온다(K9가 경주에 대해 확인한
+    것과 같은 방식)."""
+    assert "jeonju" in city_profiles.VISIBLE_CITY_CODES
+    assert "jeonju" in city_profiles.SUPPORTED_CITIES
+    assert "jeonju" in VISIBLE_CITY_CODES
+    assert {"seoul", "busan", "jeju", "gyeongju"} <= city_profiles.VISIBLE_CITY_CODES
 
     repository = DestinationCatalogRepository()
     visible_cities = {option.city for option in repository.list_city_options(visible_only=True)}
-    assert "jeonju" not in visible_cities
+    assert "jeonju" in visible_cities

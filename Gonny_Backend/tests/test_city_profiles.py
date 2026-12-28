@@ -33,7 +33,9 @@ def test_transit_speed_kmh_by_city_unchanged() -> None:
 
 
 def test_car_speed_kmh_by_city_unchanged() -> None:
-    expected = {"seoul": 20.0, "busan": 25.0, "jeju": 65.0, "gyeongju": 70.0, "jeonju": 60.0}
+    # 전주 car_speed_kmh는 J3(2026.12.28)에서 낮 재측정값 50.0으로 바뀌었다
+    # (J1의 60.0은 밤 측정값이었다).
+    expected = {"seoul": 20.0, "busan": 25.0, "jeju": 65.0, "gyeongju": 70.0, "jeonju": 50.0}
     assert travel_estimate.CAR_SPEED_KMH_BY_CITY == expected
     assert city_profiles.CAR_SPEED_KMH_BY_CITY == expected
 

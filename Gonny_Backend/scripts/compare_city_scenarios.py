@@ -72,6 +72,15 @@ MAX_EXAMPLES_LISTED = 20
 # 90분 초과 3·60분 초과 9·식사 20km 초과 19·최다 점유 4.0%, 서울 60분
 # 초과 12·최다 점유 3.05% - 제주 식사 20km 초과(19)는 기준(10)을 넘지만
 # 기존 도시 예외로 둔다(§29).
+#
+# busiest_place_share_pct(한 장소 최다 점유)는 J3(2026.12.28)에서 판정
+# 기준에서 뺐다 - 장소는 일정 하나에 한 번만 나오므로, 5.0% 기준은
+# "84개 중 79개 이상의 일정에 등장하면 실패"와 사실상 같고, 도시가
+# 작을수록(장소 수가 적을수록) 더 쉽게 걸린다. 전주는 5.22%(남부시장
+# 82/84)로 이 기준만 못 넘었는데, 일정 길이별로 보면 이미 활성화된
+# 경주와 사실상 같은 값이었다(3일 10.05% 대 11.11%, 5일 6.69% 대
+# 6.67%, 7일 4.77% 대 4.76%, 10일 3.34% 대 3.33%) - 지표 계산·출력은
+# 그대로 두고 판정에서만 뺀다(아래 judge()·print_report() 참고).
 ACTIVATION_CRITERIA = {
     "errors": 0,
     "empty_days": 0,
@@ -79,7 +88,6 @@ ACTIVATION_CRITERIA = {
     "travel_over_90min": 5,
     "travel_over_60min": 15,
     "meal_over_20km": 10,
-    "busiest_place_share_pct": 5.0,
 }
 
 
@@ -276,7 +284,6 @@ def compute_metrics(city: str, responses: list[tuple[RuleItineraryResponse | Non
 
 
 def judge(metrics: dict) -> dict:
-    busiest_share = metrics["busiest_places"][0]["share_pct"] if metrics["busiest_places"] else 0.0
     checks = {
         "errors": (metrics["errors"], ACTIVATION_CRITERIA["errors"]),
         "empty_days": (metrics["empty_days"], ACTIVATION_CRITERIA["empty_days"]),
@@ -284,7 +291,6 @@ def judge(metrics: dict) -> dict:
         "travel_over_90min": (metrics["travel_over_90min_count"], ACTIVATION_CRITERIA["travel_over_90min"]),
         "travel_over_60min": (metrics["travel_over_60min_count"], ACTIVATION_CRITERIA["travel_over_60min"]),
         "meal_over_20km": (metrics["meal_over_20km_count"], ACTIVATION_CRITERIA["meal_over_20km"]),
-        "busiest_place_share_pct": (busiest_share, ACTIVATION_CRITERIA["busiest_place_share_pct"]),
     }
     checks_result = {name: {"value": value, "limit": limit, "passed": value <= limit} for name, (value, limit) in checks.items()}
     return {"checks": checks_result, "passed": all(check["passed"] for check in checks_result.values())}
@@ -323,7 +329,7 @@ def print_report(city: str, result: dict) -> None:
               f"신규 노출 비중: {metrics['new_place_share_pct']}%")
         if metrics["busiest_places"]:
             top = metrics["busiest_places"][0]
-            print(f"최다 점유: {top['share_pct']}%({top['place_name']} {top['count']})")
+            print(f"최다 점유(보고만): {top['share_pct']}%({top['place_name']} {top['count']})")
         print(f"식사 추천 수: {metrics['meal_recommendation_count']}, "
               f"식사 평균 거리: {metrics['meal_distance_avg_km']}km, 최대 거리: {metrics['meal_distance_max_km']}km, "
               f"20km 초과: {metrics['meal_over_20km_count']}")

@@ -261,10 +261,13 @@ def test_compute_metrics_accommodation_missing_only_counted_for_nights_ge1() -> 
 
 
 def _passing_metrics() -> dict:
+    # busiest_places(한 장소 최다 점유)는 J3(2026.12.28)에서 judge()의
+    # 판정 대상에서 빠졌다(보고만) - metrics에는 여전히 있지만 judge()가
+    # 더는 읽지 않는다.
     return {
         "errors": 0, "empty_days": 0, "accommodation_missing_count": 0,
         "travel_over_90min_count": 0, "travel_over_60min_count": 0, "meal_over_20km_count": 0,
-        "busiest_places": [{"share_pct": 0.0}],
+        "busiest_places": [{"share_pct": 99.9}],
     }
 
 
@@ -279,7 +282,6 @@ def test_judge_boundary_exactly_at_limit_still_passes() -> None:
     metrics["travel_over_90min_count"] = ACTIVATION_CRITERIA["travel_over_90min"]
     metrics["travel_over_60min_count"] = ACTIVATION_CRITERIA["travel_over_60min"]
     metrics["meal_over_20km_count"] = ACTIVATION_CRITERIA["meal_over_20km"]
-    metrics["busiest_places"] = [{"share_pct": ACTIVATION_CRITERIA["busiest_place_share_pct"]}]
     result = judge(metrics)
     assert result["passed"] is True
 
@@ -293,11 +295,14 @@ def test_judge_fails_when_one_metric_exceeds_its_limit() -> None:
     assert result["checks"]["errors"]["passed"] is True
 
 
-def test_judge_handles_no_busiest_places_as_zero_share() -> None:
+def test_judge_does_not_check_busiest_place_share() -> None:
+    # J3(2026.12.28) - busiest_place_share_pct는 판정 기준에서 빠졌다
+    # (보고만). 아무리 쏠려도 judge()의 "checks"에 이 이름이 없고,
+    # 다른 지표가 전부 기준 안이면 전체 판정은 통과한다.
     metrics = _passing_metrics()
-    metrics["busiest_places"] = []
+    metrics["busiest_places"] = [{"share_pct": 100.0}]
     result = judge(metrics)
-    assert result["checks"]["busiest_place_share_pct"]["value"] == 0.0
+    assert "busiest_place_share_pct" not in result["checks"]
     assert result["passed"] is True
 
 

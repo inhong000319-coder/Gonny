@@ -226,7 +226,12 @@
       "latitude": 35.8127838738,
       "longitude": 127.1475365896,
       "content_id": "132326",
-      "meal_eligible": false
+      "meal_eligible": false,
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": 6
+      }
     },
     {
       "id": "gaekridan-gil",
@@ -278,7 +283,12 @@
       "latitude": 35.8176221177,
       "longitude": 127.1437118264,
       "content_id": "2774063",
-      "meal_eligible": false
+      "meal_eligible": false,
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": 6
+      }
     },
     {
       "id": "deokjin-park",
@@ -652,7 +662,7 @@
       "open_hours": "09:30~17:30",
       "closed_days": "매주 일요일 / 법정공휴일 / 개교기념일 (10월 15일)",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -701,7 +711,7 @@
       "open_hours": "[기관 운영시간] - 화요일~일요일 10:00~18:00  ※ 6월~10월은 20시까지 운영[수을갤러리 운영시간] - 화요일~금요일 14:00~17:00- 토요일~일요일 10:00~18:00  ※ 점심 휴게 시간 12:00~13:00",
       "closed_days": "매주 월요일 / 1월 1일 / 설·추석 당일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -750,7 +760,7 @@
       "open_hours": "09:00~18:00 (입장 마감 17:30)",
       "closed_days": "매주 월요일 / 1월 1일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -799,7 +809,7 @@
       "open_hours": "09:00~17:00 (입장 마감 16:30)",
       "closed_days": "매주 월요일 / 일요일 / 1월 1일 / 설·추석 연휴",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -848,7 +858,7 @@
       "open_hours": "- 청과 02:00~20:00- 수산 04:00~20:00",
       "closed_days": "매주 일요일 / 설·추석 연휴 / 1월 1일",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -897,7 +907,7 @@
       "open_hours": "- 09:00~19:00- 하절기(6월~8월) 연장운영 09:00~20:00- 동절기(11월~2월) 단축운영 09:00~18:00- 입장 마감 : 관람 종료 1시간 전",
       "closed_days": "1월 1일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -946,7 +956,7 @@
       "open_hours": null,
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -996,7 +1006,7 @@
       "open_hours": "09:00~18:00 (입장 마감 17:00)",
       "closed_days": "매주 월요일 / 설날 및 추석 당일",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1045,7 +1055,7 @@
       "open_hours": "내부 관람 시 협의 필요",
       "closed_days": null,
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1094,7 +1104,7 @@
       "open_hours": "10:30~18:00",
       "closed_days": "매주 월요일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1143,7 +1153,7 @@
       "open_hours": "10:00~18:00 (입장마감 17:30)",
       "closed_days": "매주 월요일 / 명절 당일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1193,7 +1203,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1242,7 +1252,7 @@
       "open_hours": "10:00~18:00",
       "closed_days": "매주 월요일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1292,7 +1302,7 @@
       "open_hours": "상시 개방",
       "closed_days": null,
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1342,7 +1352,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1391,7 +1401,7 @@
       "open_hours": "점포별로 상이함",
       "closed_days": "점포별로 상이함",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1441,7 +1451,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1490,7 +1500,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1539,7 +1549,7 @@
       "open_hours": "[하절기(3월~10월)]09:00~19:00 (입장 마감 18:00)[동절기(11월~2월)]09:00~18:00 (입장 마감 17:00)",
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1588,7 +1598,7 @@
       "open_hours": null,
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1637,7 +1647,7 @@
       "open_hours": "공연 별로 상이함",
       "closed_days": "공연 별로 상이함",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1686,7 +1696,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1735,7 +1745,7 @@
       "open_hours": "[하절기]- 평일 10:00~18:00 - 주말, 공휴일 10:00~18:30[동절기]- 평일 10:00~17:00- 주말, 공휴일 10:00~17:30",
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1784,7 +1794,7 @@
       "open_hours": "09:00~18:00",
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1833,7 +1843,7 @@
       "open_hours": "- 동절기(11~2월) 10:00~17:00- 하절기(3~10월) 09:00~18:00",
       "closed_days": "매주 월요일※ 단, 월요일이 공휴일일 경우 익일 휴관",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1882,7 +1892,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1931,7 +1941,7 @@
       "open_hours": null,
       "closed_days": null,
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -1980,7 +1990,7 @@
       "open_hours": "- 하절기(3월~10월) 09:00~21:00- 동절기(11월~2월) 09:00~18:00",
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -2029,7 +2039,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -2078,7 +2088,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -2127,7 +2137,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -2176,7 +2186,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -2225,7 +2235,7 @@
       "open_hours": "점포 별로 상이함",
       "closed_days": "점포 별로 상이함",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -2274,7 +2284,7 @@
       "open_hours": "점포 별로 상이함",
       "closed_days": "점포 별로 상이함",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -2323,7 +2333,7 @@
       "open_hours": "10:00~18:00",
       "closed_days": "매주 월요일 / 1월1일 / 설·추석 당일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -2372,7 +2382,7 @@
       "open_hours": "09:00~17:30",
       "closed_days": "매주 토요일 / 일요일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -2421,7 +2431,7 @@
       "open_hours": "- 동절기(10월-4월) 09:00~18:00 (매표 마감 17:00)- 하절기(5월~9월) 09:00~19:00 (매표 마감 18:00)",
       "closed_days": "매주 월요일 (단, 월요일 공휴일인 경우 다음날 휴관) / 1월 1일 / 설·추석 당일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -2471,7 +2481,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -2520,7 +2530,7 @@
       "open_hours": "- 월요일~금요일 10:00~19:00- 토요일 09:30~19:30- 일요일 09:30~19:00※ 1시간 전 입장 마감",
       "closed_days": "연중무휴",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -2570,7 +2580,7 @@
       "open_hours": "06:00~22:00",
       "closed_days": "연중무휴",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -2620,7 +2630,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -2669,7 +2679,7 @@
       "open_hours": "[동절기(12월~2월)] 10:00~17:00[하절기(6월~10월)] 10:00~20:00[3월~5월/11월] 10:00~18:00",
       "closed_days": "매주 월요일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -2715,7 +2725,7 @@
       "open_hours": "11:00~21:00",
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -2764,7 +2774,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -2810,7 +2820,7 @@
       "open_hours": "- 10:00~17:30- 공휴일, 우천시 정상영업※ 마지막 출발 17:00",
       "closed_days": "연중무휴 (명절 당일 운영시간 홈페이지 확인)",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [
@@ -2861,7 +2871,7 @@
       "open_hours": "10:00~18:00",
       "closed_days": "매주 일요일 / 공휴일",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "standard",
       "season_months": [],
       "theme_tags": [],
@@ -2910,7 +2920,7 @@
       "open_hours": "10:00~18:00 (입장 마감 17:45)",
       "closed_days": "매주 월요일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -2959,7 +2969,7 @@
       "open_hours": "[3월~5월] 09:00~19:00 (입장 마감 18:00)[6월~8월] 09:00~20:00 (입장 마감 19:00)[9월~10월] 09:00~19:00 (입장 마감 18:00)[11월~2월] 09:00~18:00 (입장 마감 17:00)",
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3008,7 +3018,7 @@
       "open_hours": null,
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3057,7 +3067,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3106,7 +3116,7 @@
       "open_hours": "10:00~18:00 (전시 입장마감 17:30)",
       "closed_days": "매주 월요일 / 연휴 및 공휴일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3155,7 +3165,7 @@
       "open_hours": "공연 별로 상이함",
       "closed_days": "매주 월요일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3204,7 +3214,7 @@
       "open_hours": "10:00~18:00",
       "closed_days": "연중무휴",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3253,7 +3263,7 @@
       "open_hours": "09:00~17:00",
       "closed_days": "매주 토요일, 일요일 / 공휴일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3302,7 +3312,7 @@
       "open_hours": "09:00~18:00",
       "closed_days": "연중무휴",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3351,7 +3361,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3400,7 +3410,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3446,7 +3456,7 @@
       "open_hours": "10:00~21:00",
       "closed_days": "연중무휴",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3495,7 +3505,7 @@
       "open_hours": "점포 별로 상이함",
       "closed_days": "점포 별로 상이함",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3544,7 +3554,7 @@
       "open_hours": "04:00~09:00",
       "closed_days": "연중무휴",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3593,7 +3603,7 @@
       "open_hours": "09:00~18:00",
       "closed_days": "매주 월요일 / 설·추석",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3642,7 +3652,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3691,7 +3701,7 @@
       "open_hours": "06:00~18:00",
       "closed_days": "연중무휴 (행사에 따라 상이)",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3740,7 +3750,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3789,7 +3799,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3835,7 +3845,7 @@
       "open_hours": "09:30~20:00",
       "closed_days": "연중무휴",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3884,7 +3894,7 @@
       "open_hours": "점포 별로 상이함",
       "closed_days": "점포 별로 상이함",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3933,7 +3943,7 @@
       "open_hours": "09:00~18:00",
       "closed_days": "매주 일요일 / 설·추석 당일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -3982,7 +3992,7 @@
       "open_hours": "10:00~17:00 (입장 마감 16:30)",
       "closed_days": "매주 월요일 / 1월 1일 / 설날·추석 연휴(대체공휴일 포함) / 노동절※ 단, 월요일이 공휴일인 경우 그 다음날 휴관",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4031,7 +4041,7 @@
       "open_hours": "10:00~17:00",
       "closed_days": "매주 월요일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4080,7 +4090,7 @@
       "open_hours": "10:00~18:00",
       "closed_days": "매주 월요일 / 설·추석 당일 / 1월 1일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4130,7 +4140,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4180,7 +4190,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4229,7 +4239,7 @@
       "open_hours": "09:00~18:00 ※ 체험별로 이용시간이 상이하므로 자세한 이용시간은 공식 홈페이지 참",
       "closed_days": "매주 월요일 / 1월 1일 / 설·추석 당일※ 단, 월요일이 공휴일인 경우 그 다음날 휴관",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4279,7 +4289,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4328,7 +4338,7 @@
       "open_hours": "- 영화관 10:00~20:00- 자료열람실/기획전시실  13:00~19:00",
       "closed_days": "매주 월요일",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4377,7 +4387,7 @@
       "open_hours": "상시 개방",
       "closed_days": null,
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4426,7 +4436,7 @@
       "open_hours": "공연별로 상이함",
       "closed_days": "공연별로 상이함",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4475,7 +4485,7 @@
       "open_hours": "10:00~22:00",
       "closed_days": "매주 월요일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4525,7 +4535,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4575,7 +4585,7 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4624,7 +4634,7 @@
       "open_hours": "10:00~19:00 (입장 마감 18:00)",
       "closed_days": "매주 월요일 / 1월 1일 / 설·추석 당일",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4670,7 +4680,7 @@
       "open_hours": "09:00~18:00",
       "closed_days": "매주 월요일",
       "setting": "mixed",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4719,7 +4729,7 @@
       "open_hours": "10:00~22:00",
       "closed_days": "매주 월요일, 화요일 / 설·추석 연휴",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4768,7 +4778,7 @@
       "open_hours": "10:00~19:00",
       "closed_days": "매월 둘째주 화요일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4817,7 +4827,7 @@
       "open_hours": "10:00~20:00",
       "closed_days": "명절 당일 및 익일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4863,7 +4873,7 @@
       "open_hours": "- 오전 강습 09:00~12:00 - 오후 강습 14:00~18:00 - 야간 강습 18:00~20:00 - 준비시간 12:00~14:00 ※ 혹서기는 오후 강습 15:00~18:00",
       "closed_days": "매주 월요일 / 1월 1일 / 설·추석 연휴",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [
@@ -4911,7 +4921,7 @@
       "open_hours": "- 동절기 10:00~17:00- 하절기 10:00~18:00※ 상이할수 있으므로 전화문의",
       "closed_days": "매주 월요일 / 설·추석",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -4960,7 +4970,7 @@
       "open_hours": "10:00~18:00",
       "closed_days": "연중무휴",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -5006,7 +5016,7 @@
       "open_hours": "14:00~19:00",
       "closed_days": "매주 화요일",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [
@@ -5054,7 +5064,7 @@
       "open_hours": "09:00~18:00",
       "closed_days": "매주 월요일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -5100,7 +5110,7 @@
       "open_hours": "- 평일 12:00~18:00- 주말 12:00~19:30",
       "closed_days": "매주 화요일, 수요일",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -5146,7 +5156,7 @@
       "open_hours": "09:00~18:00",
       "closed_days": "설·추석 전일 및 당일",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [
@@ -5194,7 +5204,7 @@
       "open_hours": "- 평일 06:00~20:00 (휴게시간 12:00~13:00)- 토요일 06:00~17:00 (휴게시간 12:00~13:00)- 일요일 10:00~17:00※ 일요일에는 휴게시간 없이 운영함",
       "closed_days": "매달 첫째·셋째 일요일",
       "setting": "outdoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [
@@ -5242,7 +5252,7 @@
       "open_hours": "- 평일/공휴일 12:30~17:00 - 토요일 12:30~18:30 - 일요일 11:30~17:00",
       "closed_days": "연중무휴",
       "setting": "indoor",
-      "is_active": false,
+      "is_active": true,
       "mvp_tier": "alternate",
       "season_months": [],
       "theme_tags": [],
@@ -5251,6 +5261,1634 @@
         "afternoon": 6,
         "evening": -4
       }
+    },
+    {
+      "id": "jeonju-restaurant-tour-2938673",
+      "name": "태조밥상",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "경기전 인근, 대표 메뉴는 태조밥상",
+      "latitude": 35.8140282306,
+      "longitude": 127.1510278908,
+      "content_id": "2938673",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-1855052",
+      "name": "강촌떡갈비",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "Hanbyeok Traditional Play Experience 인근, 대표 메뉴는 수제떡갈비",
+      "latitude": 35.8112952859,
+      "longitude": 127.1545748472,
+      "content_id": "1855052",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-1316009",
+      "name": "다문",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "한벽당 인근, 대표 메뉴는 다문정식",
+      "latitude": 35.8134283255,
+      "longitude": 127.1523527804,
+      "content_id": "1316009",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2840189",
+      "name": "한울밥상",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주한옥마을 인근, 대표 메뉴는 특한울정식",
+      "latitude": 35.8187182249,
+      "longitude": 127.1549735389,
+      "content_id": "2840189",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-1855062",
+      "name": "교동떡갈비",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "자만벽화마을 인근, 대표 메뉴는 교동떡갈비",
+      "latitude": 35.8153003225,
+      "longitude": 127.1522638506,
+      "content_id": "1855062",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-3591576",
+      "name": "전주는전주",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전동성당 인근, 대표 메뉴는 보석육회김밥",
+      "latitude": 35.81425971863244,
+      "longitude": 127.15134895682378,
+      "content_id": "3591576",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2778471",
+      "name": "진미집 본점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주 신중앙시장 인근, 대표 메뉴는 돼지불고기",
+      "latitude": 35.8268515475,
+      "longitude": 127.1424144844,
+      "content_id": "2778471",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2759615",
+      "name": "베테랑칼국수",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "오목대와 이목대 인근, 대표 메뉴는 칼국수",
+      "latitude": 35.8134366466,
+      "longitude": 127.1517111747,
+      "content_id": "2759615",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2759619",
+      "name": "조점례남문피순대",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주 풍남문 인근, 대표 메뉴는 순대국밥",
+      "latitude": 35.8125800995,
+      "longitude": 127.1471521137,
+      "content_id": "2759619",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-3526562",
+      "name": "하와이안레시피",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "관성묘 인근, 대표 메뉴는 해로카레",
+      "latitude": 35.81163295788702,
+      "longitude": 127.15194195289885,
+      "content_id": "3526562",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2899014",
+      "name": "노벨반점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "충경사(전주) 인근, 대표 메뉴는 물짜장",
+      "latitude": 35.8134463157,
+      "longitude": 127.1440838303,
+      "content_id": "2899014",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2870801",
+      "name": "자매갈비전골",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "치명자산성지 인근, 대표 메뉴는 수제물갈비",
+      "latitude": 35.8198119539,
+      "longitude": 127.1534925094,
+      "content_id": "2870801",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-1597873",
+      "name": "전주 왱이콩나물국밥전문점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주공예품전시관 인근, 대표 메뉴는 전주왱이국밥",
+      "latitude": 35.8182360287,
+      "longitude": 127.1491751786,
+      "content_id": "1597873",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-133228",
+      "name": "한국집",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주 전통술박물관 인근, 대표 메뉴는 전주비빔밥",
+      "latitude": 35.8164806662,
+      "longitude": 127.1482197603,
+      "content_id": "133228",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-579046",
+      "name": "가족회관",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주향교 인근, 대표 메뉴는 전주비빔밥",
+      "latitude": 35.8170222283,
+      "longitude": 127.1459421853,
+      "content_id": "579046",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-1597886",
+      "name": "하숙영가마솥비빔밥",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "목우헌 인근, 대표 메뉴는 옛날가마솥육회비빔밥",
+      "latitude": 35.8173721844,
+      "longitude": 127.1458199655,
+      "content_id": "1597886",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2759623",
+      "name": "성미당",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주자연생태관 인근, 대표 메뉴는 전주비빔밥",
+      "latitude": 35.8173582906,
+      "longitude": 127.1454450016,
+      "content_id": "2759623",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-3444028",
+      "name": "진미반점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "어진박물관 인근, 대표 메뉴는 물짜장",
+      "latitude": 35.8165116759,
+      "longitude": 127.1433636537,
+      "content_id": "3444028",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2809103",
+      "name": "온담",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "다가공원 인근, 대표 메뉴는 직각목살",
+      "latitude": 35.8151306816,
+      "longitude": 127.1398761464,
+      "content_id": "2809103",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-133413",
+      "name": "백번집",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "남천교 청연루 인근, 대표 메뉴는 한정식",
+      "latitude": 35.8152723658,
+      "longitude": 127.141842622,
+      "content_id": "133413",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-1597401",
+      "name": "솔가숯불갈비",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "동고산성 인근, 대표 메뉴는 수제 돼지갈비",
+      "latitude": 35.8287860785,
+      "longitude": 127.173052322,
+      "content_id": "1597401",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-1861084",
+      "name": "기찻길옆오막살이 전주아중리본점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주한옥레일바이크 인근, 대표 메뉴는 마늘숙성닭볶음탕",
+      "latitude": 35.828751803,
+      "longitude": 127.1753642565,
+      "content_id": "1861084",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-1598081",
+      "name": "해초냉면",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주 산성벽화마을 인근, 대표 메뉴는 물냉면",
+      "latitude": 35.7949774472,
+      "longitude": 127.1348993735,
+      "content_id": "1598081",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-1598226",
+      "name": "효자문식당",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주 동문예술거리 인근, 대표 메뉴는 갈비탕",
+      "latitude": 35.8195524289,
+      "longitude": 127.1429312943,
+      "content_id": "1598226",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2907462",
+      "name": "또순이네집",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "서학동사진미술관 인근, 대표 메뉴는 김치찜",
+      "latitude": 35.8177475964,
+      "longitude": 127.1418447284,
+      "content_id": "2907462",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-133608",
+      "name": "백송회관",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주난장 인근, 대표 메뉴는 전주비빔밥",
+      "latitude": 35.82343129675902,
+      "longitude": 127.14913623584746,
+      "content_id": "133608",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-1596302",
+      "name": "바다꽃게탕 본점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "아중체련공원 인근, 대표 메뉴는 꽃게장",
+      "latitude": 35.8288045917,
+      "longitude": 127.1709728231,
+      "content_id": "1596302",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2841846",
+      "name": "아중리 육전골 본점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hanok-village",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "한벽굴 인근, 대표 메뉴는 육전골",
+      "latitude": 35.828882385,
+      "longitude": 127.1723865752,
+      "content_id": "2841846",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-1985792",
+      "name": "수복회관",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "deokjin",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "덕진공원 인근, 대표 메뉴는 비빔밥",
+      "latitude": 35.8465738099,
+      "longitude": 127.1206771471,
+      "content_id": "1985792",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-1595441",
+      "name": "감로헌",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "deokjin",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "조경단 인근, 대표 메뉴는 약선정식",
+      "latitude": 35.8393609955879,
+      "longitude": 127.132820624304,
+      "content_id": "1595441",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-4175445",
+      "name": "하이넬그린농장정육식당",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "deokjin",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주동물원 인근, 대표 메뉴는 삼겹살, 목살",
+      "latitude": 35.8591172553,
+      "longitude": 127.1527494147,
+      "content_id": "4175445",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2870723",
+      "name": "족보설렁탕",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "deokjin",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주덕진예술회관 인근, 대표 메뉴는 설렁탕",
+      "latitude": 35.8494984338,
+      "longitude": 127.1191688804,
+      "content_id": "2870723",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2870691",
+      "name": "진가진설렁탕",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "deokjin",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "오송제 인근, 대표 메뉴는 수육설렁탕",
+      "latitude": 35.8697810032,
+      "longitude": 127.13568163,
+      "content_id": "2870691",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2840840",
+      "name": "한국관 본점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "deokjin",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전북대학교 박물관 인근, 대표 메뉴는 육회비빔밥",
+      "latitude": 35.8390831941,
+      "longitude": 127.1295653863,
+      "content_id": "2840840",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2891331",
+      "name": "두거리우신탕 본점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "deokjin",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "세병호 인근, 대표 메뉴는 우신전골",
+      "latitude": 35.8701214489,
+      "longitude": 127.1261844884,
+      "content_id": "2891331",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2930014",
+      "name": "마이산피순대",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "deokjin",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주시 농수산물도매시장 인근, 대표 메뉴는 순대국밥",
+      "latitude": 35.8660602713306,
+      "longitude": 127.115102164488,
+      "content_id": "2930014",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2891369",
+      "name": "차오프라야 전주점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "palbok",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "한국도로공사 전주수목원 인근, 대표 메뉴는 똠양꿍",
+      "latitude": 35.8550330169,
+      "longitude": 127.0670768098,
+      "content_id": "2891369",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2891323",
+      "name": "갑기회관 본점",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "palbok",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "팔복예술공장 인근, 대표 메뉴는 약용비빔밥",
+      "latitude": 35.8525897317,
+      "longitude": 127.1043118952,
+      "content_id": "2891323",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2870741",
+      "name": "정인가든",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "palbok",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주한지박물관 인근, 대표 메뉴는 훈제오리 한마리",
+      "latitude": 35.8433544109,
+      "longitude": 127.1012540834,
+      "content_id": "2870741",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-3508899",
+      "name": "호남문가든전주비빔밥",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "palbok",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "팔복동 이팝나무 철길 인근, 대표 메뉴는 전주비빔밥",
+      "latitude": 35.8654190168,
+      "longitude": 127.0789915046,
+      "content_id": "3508899",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2867049",
+      "name": "사랑오리",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hyoja",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주국립박물관 인근, 대표 메뉴는 양념바베큐",
+      "latitude": 35.8001642384,
+      "longitude": 127.0923587699,
+      "content_id": "2867049",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2899090",
+      "name": "송가",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hyoja",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주역사박물관 인근, 대표 메뉴는 통갈비",
+      "latitude": 35.7986605905,
+      "longitude": 127.0898519506,
+      "content_id": "2899090",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2825050",
+      "name": "세이토",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hyoja",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "황강서원 인근, 대표 메뉴는 토리우동",
+      "latitude": 35.8234651576,
+      "longitude": 127.1032988567,
+      "content_id": "2825050",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
+    },
+    {
+      "id": "jeonju-restaurant-tour-2899032",
+      "name": "동원순대집",
+      "activity_type": [
+        "미식"
+      ],
+      "budget_level": [
+        "medium"
+      ],
+      "suitable_for": [
+        "solo",
+        "couple",
+        "friend",
+        "family"
+      ],
+      "time_fit": [
+        "evening"
+      ],
+      "area": "hyoja",
+      "duration_hours": 1,
+      "priority": 6,
+      "pace": [
+        "easy"
+      ],
+      "mobility": [
+        "walkable"
+      ],
+      "summary": "전주국립박물관 인근, 대표 메뉴는 순대국밥",
+      "latitude": 35.8046041585,
+      "longitude": 127.1076669043,
+      "content_id": "2899032",
+      "google_rating": null,
+      "google_rating_count": null,
+      "is_active": true,
+      "mood": [],
+      "visual_feature": []
     }
   ],
   "featured_video": {

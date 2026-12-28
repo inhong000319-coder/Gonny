@@ -313,6 +313,25 @@ def test_gyeongju_queries_openweather_by_coordinates() -> None:
     assert weather_client.calls == [{"destination": None, "lat": 35.86, "lon": 129.22}]
 
 
+def test_jeonju_queries_openweather_by_coordinates() -> None:
+    """전주는 경주와 같은 방식(weather_query 없음, weather_lat_lng만 있음)
+    이라 좌표(lat=35.82, lon=127.15)로 조회해야 한다(J3, 2026.12.28 - 전주
+    노출 이후에도 네트워크 없이 목킹으로 확인)."""
+    place = build_place(id="p", area="a", setting="outdoor")
+    catalog = CityPlaceCatalog(continent="asia", country="korea", city="jeonju", places=[place])
+    request = build_request(city="jeonju")
+    weather_client = FakeWeatherClient([forecast_for(0, condition="clear", precipitation_mm=0.0)])
+
+    build_weather_alerts(
+        request=request,
+        day_place_map={1: [place]},
+        city_catalog=catalog,
+        weather_client=weather_client,
+    )
+
+    assert weather_client.calls == [{"destination": None, "lat": 35.82, "lon": 127.15}]
+
+
 def test_city_with_no_weather_source_never_calls_the_client() -> None:
     place = build_place(id="p", area="a", setting="outdoor")
     catalog = CityPlaceCatalog(continent="asia", country="korea", city="nowhere", places=[place])

@@ -149,9 +149,13 @@ def test_seoul_busan_jeju_catalogs_have_unique_place_ids() -> None:
     # (scripts/apply_place_expansion.py --city jeonju, mains 46/alternates
     # 49, all is_active=false) that DO carry a real setting value from the
     # same R6-style classification mapping - 1561 + 106 = 1667.
+    # J3 (2026.12.28) adds 44 Jeonju restaurants via
+    # scripts/add_restaurants_from_selection.py --city jeonju (is_active=
+    # false) - restaurants like every other city's gap-fill batch above,
+    # so they carry no setting value: 1667 + 44 = 1711.
     ids = [place.id for place in load_korean_focus_places()]
 
-    assert len(ids) == 1667
+    assert len(ids) == 1711
     assert len(set(ids)) == len(ids), "duplicate place_id found across seoul/busan/jeju/gyeongju catalogs"
 
 
@@ -254,9 +258,15 @@ def test_all_109_korean_focus_places_are_classified() -> None:
     # mixed 237+30=267, rain_sensitive_light 118+0=118. Jeonju's 11 original
     # places are unclassified (setting=None), same reason as every other
     # city's "original" batch: 377+11=388 unclassified.
+    # J3 (2026.12.28) adds 44 Jeonju restaurants via
+    # add_restaurants_from_selection.py --city jeonju (is_active=false) -
+    # restaurants like every other city's gap-fill batch above, so they
+    # carry no setting value: 388+44=432 unclassified. The classified side
+    # (1279) and EXPECTED_SETTING_COUNTS/EXPECTED_RAIN_SENSITIVE_LIGHT_TRUE_
+    # COUNT are unaffected.
     EXPECTED_SETTING_COUNTS = {"outdoor": 655, "indoor": 357, "mixed": 267}
     EXPECTED_RAIN_SENSITIVE_LIGHT_TRUE_COUNT = 118
-    EXPECTED_UNCLASSIFIED_RESTAURANT_COUNT = 388
+    EXPECTED_UNCLASSIFIED_RESTAURANT_COUNT = 432
 
     places = load_korean_focus_places()
     classified_places = [place for place in places if place.setting is not None]

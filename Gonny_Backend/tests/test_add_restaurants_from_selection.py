@@ -126,6 +126,7 @@ def test_most_common_budget_level_falls_back_to_other_visible_cities_when_city_h
             "seoul": [fallback_restaurant(budget_level=["medium"])],
             "busan": [fallback_restaurant(budget_level=["medium"])],
             "jeju": [fallback_restaurant(budget_level=["low"])],
+            "jeonju": [fallback_restaurant(budget_level=["low"])],
         }[city],
     )
     assert ars.most_common_budget_level(CITY, [non_restaurant_place()]) == "medium"
@@ -148,6 +149,7 @@ def test_compute_reference_fields_falls_back_when_city_has_no_restaurants(monkey
             "seoul": [fallback_restaurant()],
             "busan": [fallback_restaurant()],
             "jeju": [fallback_restaurant()],
+            "jeonju": [fallback_restaurant()],
         }[city],
     )
     reference = ars.compute_reference_fields(CITY, [non_restaurant_place()])

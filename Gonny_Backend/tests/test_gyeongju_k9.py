@@ -102,15 +102,16 @@ def test_gyeongju_is_in_visible_city_codes() -> None:
 def test_gyeongju_appears_in_visible_city_options_and_destination_summaries() -> None:
     repo = DestinationCatalogRepository()
 
+    # 전주는 J3(2026.12.28)에서 활성화·노출됐다.
     city_option_names = {option.city for option in repo.list_city_options(visible_only=True)}
-    assert city_option_names == {"seoul", "busan", "jeju", "gyeongju"}
+    assert city_option_names == {"seoul", "busan", "jeju", "gyeongju", "jeonju"}
 
     summary_names = {summary.city for summary in repo.list_destination_summaries(visible_only=True)}
-    assert summary_names == {"seoul", "busan", "jeju", "gyeongju"}
+    assert summary_names == {"seoul", "busan", "jeju", "gyeongju", "jeonju"}
 
 
 def test_gyeongju_is_in_seasonal_feed_supported_cities() -> None:
-    assert SUPPORTED_CITIES == ["seoul", "busan", "jeju", "gyeongju"]
+    assert SUPPORTED_CITIES == ["seoul", "busan", "jeju", "gyeongju", "jeonju"]
 
 
 def test_gyeongju_appears_in_real_seasonal_feed_with_photos() -> None:

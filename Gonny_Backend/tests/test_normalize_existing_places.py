@@ -175,17 +175,37 @@ def test_select_target_places_excludes_tour_and_restaurant_tour_prefixed_ids() -
     assert [p["id"] for p in targets] == ["hand-curated"]
 
 
-# --- 기존 4개 도시: dry-run 0건 ------------------------------------------------
+# --- 기존 4개 도시: dry-run만(J3, 2026.12.28) -----------------------------------
 
 
-def test_dry_run_shows_zero_changes_for_the_four_existing_cities(capsys) -> None:
+def test_dry_run_shows_zero_vocabulary_changes_for_the_four_existing_cities(capsys) -> None:
+    # (a) 옛 어휘 변환은 네 도시 전부 여전히 0곳(J3에서 바꾼 건 식당 판정
+    # (slot_bias.is_restaurant)뿐, 어휘 변환 로직은 그대로다).
     for city in ("seoul", "busan", "jeju", "gyeongju"):
         catalog_path = DESTINATIONS_DIR / f"{city}.json"
         exit_code = run(city, apply=False, catalog_path=catalog_path)
         assert exit_code == 0
         output = capsys.readouterr().out
         assert "(a) 옛 어휘 변환: 0곳" in output
-        assert "채워짐: 0곳" in output
+
+
+def test_dry_run_reports_meal_eligible_false_restaurants_as_slot_bias_fill_targets(capsys) -> None:
+    # J3(2026.12.28) - slot_bias.is_restaurant가 meal_eligible=false를
+    # 반영하도록 바뀌면서, 거리·시장형 활동 장소(미식 activity_type +
+    # meal_eligible=false)가 처음으로 slot_bias 채움 대상에 잡힌다. 네
+    # 도시 모두 노출 중이라 이번 라운드는 dry-run만 하고 적용하지
+    # 않는다(요구사항 4) - 여기서는 그 보고 내용(대상 수)과 파일 불변만
+    # 고정한다.
+    expected_fill_counts = {"seoul": 3, "busan": 2, "jeju": 4, "gyeongju": 0}
+    for city, count in expected_fill_counts.items():
+        catalog_path = DESTINATIONS_DIR / f"{city}.json"
+        catalog_before = catalog_path.read_bytes()
+        exit_code = run(city, apply=False, catalog_path=catalog_path)
+        assert exit_code == 0
+        output = capsys.readouterr().out
+        assert f"채울 대상(활성·비식당·비어 있음): {count}곳, 채워짐: {count}곳" in output, city
+        # dry-run은 파일을 바꾸지 않는다(바이트 단위로 확인).
+        assert catalog_path.read_bytes() == catalog_before, city
 
 
 # --- --apply 경로: 바이트 보존·멱등성 -------------------------------------------

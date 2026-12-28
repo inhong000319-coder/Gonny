@@ -226,7 +226,12 @@
       "latitude": 35.8127838738,
       "longitude": 127.1475365896,
       "content_id": "132326",
-      "meal_eligible": false
+      "meal_eligible": false,
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": 6
+      }
     },
     {
       "id": "gaekridan-gil",
@@ -278,7 +283,12 @@
       "latitude": 35.8176221177,
       "longitude": 127.1437118264,
       "content_id": "2774063",
-      "meal_eligible": false
+      "meal_eligible": false,
+      "slot_bias": {
+        "morning": -3,
+        "afternoon": 6,
+        "evening": 6
+      }
     },
     {
       "id": "deokjin-park",

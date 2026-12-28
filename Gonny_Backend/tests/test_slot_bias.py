@@ -15,6 +15,7 @@ from place_expansion.slot_bias import (  # noqa: E402
     build_fill_plan,
     compute_reference_stats,
     is_fill_target,
+    is_restaurant,
     is_slot_bias_empty,
     resolve_reference_places,
 )
@@ -31,6 +32,24 @@ def place(**overrides) -> dict:
     }
     base.update(overrides)
     return base
+
+
+# --- is_restaurant: 앱의 is_activity_candidate와 같은 기준(J3, 2026.12.28) ---
+
+
+def test_is_restaurant_true_for_food_place_with_meal_eligible_default_true():
+    assert is_restaurant(place(activity_type=["미식"])) is True
+
+
+def test_is_restaurant_false_when_meal_eligible_is_explicitly_false():
+    # 거리·시장형 활동 장소(미식 activity_type이지만 실제 식사 장소는
+    # 아님) - 식당이 아니라 활동 후보로 취급해야 slot_bias 채움 대상에
+    # 들어간다.
+    assert is_restaurant(place(activity_type=["미식"], meal_eligible=False)) is False
+
+
+def test_is_restaurant_false_for_non_food_place():
+    assert is_restaurant(place(activity_type=["문화·역사"])) is False
 
 
 # --- compute_reference_stats: has/not_has 그룹 분리 -------------------------

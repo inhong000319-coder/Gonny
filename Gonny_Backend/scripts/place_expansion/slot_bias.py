@@ -27,7 +27,15 @@ RESTAURANT_ACTIVITY_TYPE = "미식"
 
 
 def is_restaurant(place: dict[str, Any]) -> bool:
-    return RESTAURANT_ACTIVITY_TYPE in (place.get("activity_type") or [])
+    """앱의 PlaceData.is_activity_candidate(app/domains/destination_catalog/
+    schemas.py)와 같은 기준으로 통일한다(J3, 2026.12.28) - "미식"
+    activity_type이 있고 meal_eligible이 False가 아니어야 식당이다.
+    이전에는 activity_type만 봐서, meal_eligible=false인 거리·시장형
+    활동 장소(예: 전주 남부시장·객리단길, 경주 황리단길·교촌한옥마을과
+    같은 성격)가 식당으로 잘못 분류돼 slot_bias 채움 대상(is_fill_target)
+    과 기준 모집단(is_active_non_restaurant) 양쪽에서 빠지는 문제가
+    있었다."""
+    return RESTAURANT_ACTIVITY_TYPE in (place.get("activity_type") or []) and place.get("meal_eligible", True) is not False
 
 
 def is_active_non_restaurant(place: dict[str, Any]) -> bool:

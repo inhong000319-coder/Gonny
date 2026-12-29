@@ -370,10 +370,30 @@ def test_real_catalogs_have_exactly_the_9_meal_ineligible_places():
     # them (jeonpo-cafe-street, obangmatgil, woljeonjangeoguichon) are the
     # same kind of food-tagged alley/cafe-street the user's review already
     # marked meal_eligible=False. All 131 are is_active=false.
+    #
+    # M1(2026.12.29): 18 street/market landmarks that were only ever used as
+    # a meal place were switched to meal_eligible=False activity places
+    # (scripts/normalize_existing_places.py --meal-ineligible, rule doc §33) -
+    # seoul +11, busan +5 (gukje-market included), jeju +2.
     import json
 
     EXPECTED_INELIGIBLE_IDS = {
-        "seoul": {"insadong", "seongsu", "apgujeong-rodeo"},
+        "seoul": {
+            "insadong",
+            "seongsu",
+            "apgujeong-rodeo",
+            "myeongdong",
+            "hongdae",
+            "gangnam",
+            "ikseon-dong",
+            "mangwon-market",
+            "itaewon",
+            "euljiro",
+            "dongdaemun-shopping-town",
+            "lotte-world-mall",
+            "the-hyundai-seoul",
+            "euljiro-nogari-alley",
+        },
         "busan": {
             "millak-waterfront",
             "onjeoncheon-cafe",
@@ -403,8 +423,20 @@ def test_real_catalogs_have_exactly_the_9_meal_ineligible_places():
             "jeonpo-cafe-street",
             "obangmatgil",
             "woljeonjangeoguichon",
+            "gwangalli-beach",
+            "jagalchi-market",
+            "gukje-market",
+            "biff-square",
+            "millac-the-market",
         },
-        "jeju": {"woljeongri", "aewol-cafe", "osulloc", "delmoondo-gimnyeong"},
+        "jeju": {
+            "woljeongri",
+            "aewol-cafe",
+            "osulloc",
+            "delmoondo-gimnyeong",
+            "dongmun-market",
+            "seogwipo-maeil-olle-market",
+        },
     }
     for city, expected_ids in EXPECTED_INELIGIBLE_IDS.items():
         payload = json.loads((PROJECT_ROOT / "app" / "data" / "destinations" / f"{city}.json").read_text(encoding="utf-8"))
@@ -414,17 +446,20 @@ def test_real_catalogs_have_exactly_the_9_meal_ineligible_places():
         assert all(p.meal_eligible for p in places if p.id not in expected_ids)
 
 
-def test_gukje_market_is_a_meal_candidate_again():
-    # Reinstated by this fix - must default to meal_eligible=True (the
-    # field is removed from its catalog entry entirely) and must still
-    # carry "food" in its concept_tags, so it's actually reachable through
-    # _pick_meal_place's filter again.
+def test_gukje_market_is_an_activity_place_after_m1():
+    # gukje-market was once reinstated as a meal candidate (its TourAPI
+    # overview describes a "먹자골목" inside the market). M1(2026.12.29)
+    # switched it - with 17 other street/market landmarks - to a
+    # meal_eligible=False activity place, the same precedent as Gyeongju/
+    # Jeonju (rule doc §33). It keeps "food" in concept_tags; only the
+    # meal flag changes, which makes it an activity candidate.
     import json
 
     payload = json.loads((PROJECT_ROOT / "app" / "data" / "destinations" / "busan.json").read_text(encoding="utf-8"))
     raw = next(p for p in payload["places"] if p["id"] == "gukje-market")
-    assert "meal_eligible" not in raw
+    assert raw["meal_eligible"] is False
 
     place = PlaceData.model_validate(raw)
-    assert place.meal_eligible is True
+    assert place.meal_eligible is False
     assert "food" in place.concept_tags
+    assert place.is_activity_candidate is True

@@ -18,6 +18,7 @@ from normalize_existing_places import (  # noqa: E402
     build_vocabulary_updates,
     convert_activity_type,
     known_areas_for_city,
+    parse_id_list,
     resolve_reference_places,
     run,
     select_target_places,
@@ -189,14 +190,13 @@ def test_dry_run_shows_zero_vocabulary_changes_for_the_four_existing_cities(caps
         assert "(a) 옛 어휘 변환: 0곳" in output
 
 
-def test_dry_run_reports_meal_eligible_false_restaurants_as_slot_bias_fill_targets(capsys) -> None:
-    # J3(2026.12.28) - slot_bias.is_restaurant가 meal_eligible=false를
-    # 반영하도록 바뀌면서, 거리·시장형 활동 장소(미식 activity_type +
-    # meal_eligible=false)가 처음으로 slot_bias 채움 대상에 잡힌다. 네
-    # 도시 모두 노출 중이라 이번 라운드는 dry-run만 하고 적용하지
-    # 않는다(요구사항 4) - 여기서는 그 보고 내용(대상 수)과 파일 불변만
-    # 고정한다.
-    expected_fill_counts = {"seoul": 3, "busan": 2, "jeju": 4, "gyeongju": 0}
+def test_dry_run_shows_no_slot_bias_or_meal_review_left_for_the_four_existing_cities(capsys) -> None:
+    # J3(2026.12.28)에서 slot_bias.is_restaurant가 meal_eligible=false를
+    # 반영하게 되며 서울 3·부산 2·제주 4곳이 채울 대상으로 잡혔고, M1
+    # (2026.12.29)에서 (e) 검토 대상 18곳을 meal_eligible=false로 바꾸며
+    # 생긴 13곳까지 22곳을 모두 채웠다 - 이제 네 도시 모두 채울 대상과
+    # (e) 검토 대상이 0곳이고, dry-run은 파일을 바꾸지 않는다.
+    expected_fill_counts = {"seoul": 0, "busan": 0, "jeju": 0, "gyeongju": 0}
     for city, count in expected_fill_counts.items():
         catalog_path = DESTINATIONS_DIR / f"{city}.json"
         catalog_before = catalog_path.read_bytes()
@@ -204,8 +204,34 @@ def test_dry_run_reports_meal_eligible_false_restaurants_as_slot_bias_fill_targe
         assert exit_code == 0
         output = capsys.readouterr().out
         assert f"채울 대상(활성·비식당·비어 있음): {count}곳, 채워짐: {count}곳" in output, city
+        assert "(e) meal_eligible=false 검토 대상: 0곳" in output, city
         # dry-run은 파일을 바꾸지 않는다(바이트 단위로 확인).
         assert catalog_path.read_bytes() == catalog_before, city
+
+
+# M1(2026.12.29) - 사용자 결정으로 meal_eligible=false로 바꾼 거리·시장형 명소 18곳.
+M1_MEAL_INELIGIBLE_IDS = {
+    "seoul": [
+        "myeongdong", "hongdae", "gangnam", "ikseon-dong", "mangwon-market", "itaewon", "euljiro",
+        "dongdaemun-shopping-town", "lotte-world-mall", "the-hyundai-seoul", "euljiro-nogari-alley",
+    ],
+    "busan": ["gwangalli-beach", "jagalchi-market", "gukje-market", "biff-square", "millac-the-market"],
+    "jeju": ["dongmun-market", "seogwipo-maeil-olle-market"],
+}
+
+
+def test_m1_eighteen_places_are_activity_candidates_with_slot_bias() -> None:
+    from app.domains.destination_catalog.schemas import PlaceData
+
+    for city, place_ids in M1_MEAL_INELIGIBLE_IDS.items():
+        by_id = {p["id"]: p for p in json.loads((DESTINATIONS_DIR / f"{city}.json").read_text(encoding="utf-8"))["places"]}
+        for place_id in place_ids:
+            raw = by_id[place_id]
+            assert raw["meal_eligible"] is False, place_id
+            assert raw["slot_bias"], place_id
+            place = PlaceData(**raw)
+            assert place.is_active is True, place_id
+            assert place.is_activity_candidate is True, place_id
 
 
 # --- --apply 경로: 바이트 보존·멱등성 -------------------------------------------
@@ -349,3 +375,127 @@ def test_apply_with_area_map_and_matches_fills_area_and_coordinates(tmp_path) ->
     # area-map에 없는 다른옛구역은 그대로 남는다(보고만).
     restaurant = by_id["legacy-restaurant"]
     assert restaurant["area"] == "다른옛구역"
+
+
+# --- (m) --meal-ineligible(M1, 2026.12.29) ---------------------------------------
+
+
+def build_meal_fixture_catalog() -> dict:
+    return {
+        "city": "testcity",
+        "places": [
+            {
+                "id": "street-market",
+                "name": "거리 시장",
+                "activity_type": ["미식", "쇼핑"],
+                "time_fit": ["afternoon", "evening"],
+                "area": "중심",
+                "summary": "fixture",
+            },
+            {
+                "id": "plain-restaurant",
+                "name": "그냥 식당",
+                "activity_type": ["미식"],
+                "time_fit": ["evening"],
+                "area": "중심",
+                "summary": "fixture",
+            },
+            {
+                "id": "museum",
+                "name": "박물관",
+                "activity_type": ["문화·역사"],
+                "time_fit": ["morning", "afternoon"],
+                "area": "중심",
+                "summary": "fixture",
+                "slot_bias": {"morning": 5, "afternoon": 5, "evening": -4},
+            },
+        ],
+    }
+
+
+def write_meal_fixture(tmp_path: Path) -> Path:
+    path = tmp_path / "testcity.json"
+    path.write_text(json.dumps(build_meal_fixture_catalog(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return path
+
+
+def test_meal_ineligible_sets_false_and_fills_slot_bias_in_the_same_run(tmp_path) -> None:
+    catalog_path = write_meal_fixture(tmp_path)
+
+    exit_code = run("testcity", apply=True, catalog_path=catalog_path, meal_ineligible_ids=["street-market"])
+    assert exit_code == 0
+
+    by_id = {p["id"]: p for p in json.loads(catalog_path.read_text(encoding="utf-8"))["places"]}
+    market = by_id["street-market"]
+    assert market["meal_eligible"] is False
+    # 같은 실행의 (b)가 바뀐 판정(활동 장소)을 반영해 slot_bias까지 채운다.
+    assert market["slot_bias"]
+    # 지정하지 않은 식당은 그대로 식당이라 아무 필드도 생기지 않는다.
+    assert "meal_eligible" not in by_id["plain-restaurant"]
+    assert "slot_bias" not in by_id["plain-restaurant"]
+
+
+def test_meal_ineligible_only_adds_meal_eligible_and_slot_bias_fields(tmp_path) -> None:
+    catalog_path = write_meal_fixture(tmp_path)
+    original_lines = catalog_path.read_text(encoding="utf-8").splitlines()
+
+    run("testcity", apply=True, catalog_path=catalog_path, meal_ineligible_ids=["street-market"])
+
+    new_text = catalog_path.read_text(encoding="utf-8")
+    new_catalog = json.loads(new_text)
+    for place in new_catalog["places"]:
+        if place["id"] == "street-market":
+            place.pop("meal_eligible")
+            place.pop("slot_bias")
+    # 두 필드를 빼면 원본과 완전히 같다 - 다른 장소·필드는 손대지 않는다.
+    assert new_catalog == build_meal_fixture_catalog()
+    # 줄 단위로도 원본 줄은 전부 순서대로 남아 있다(바뀐 건 새 필드 앞 줄의 쉼표뿐).
+    new_lines_without_trailing_comma = [line.rstrip(",") for line in new_text.splitlines()]
+    position = 0
+    for line in original_lines:
+        position = new_lines_without_trailing_comma.index(line.rstrip(","), position) + 1
+
+
+def test_meal_ineligible_is_idempotent(tmp_path, capsys) -> None:
+    catalog_path = write_meal_fixture(tmp_path)
+    run("testcity", apply=True, catalog_path=catalog_path, meal_ineligible_ids=["street-market"])
+    text_after_first_apply = catalog_path.read_text(encoding="utf-8")
+    capsys.readouterr()
+
+    exit_code = run("testcity", apply=True, catalog_path=catalog_path, meal_ineligible_ids=["street-market"])
+    assert exit_code == 0
+    assert catalog_path.read_text(encoding="utf-8") == text_after_first_apply
+    output = capsys.readouterr().out
+    assert "(m) meal_eligible=false 지정: 0곳 바꿈(이미 false 1곳)" in output
+    assert "변경할 내용이 없어 파일을 쓰지 않았습니다" in output
+
+
+def test_meal_ineligible_rejects_unknown_id_without_writing(tmp_path, capsys) -> None:
+    catalog_path = write_meal_fixture(tmp_path)
+    original_bytes = catalog_path.read_bytes()
+
+    exit_code = run(
+        "testcity", apply=True, catalog_path=catalog_path, meal_ineligible_ids=["street-market", "no-such-place"]
+    )
+
+    assert exit_code == 1
+    assert catalog_path.read_bytes() == original_bytes
+    assert "no-such-place" in capsys.readouterr().out
+
+
+def test_meal_ineligible_dry_run_does_not_write(tmp_path, capsys) -> None:
+    catalog_path = write_meal_fixture(tmp_path)
+    original_bytes = catalog_path.read_bytes()
+
+    exit_code = run("testcity", apply=False, catalog_path=catalog_path, meal_ineligible_ids=["street-market"])
+
+    assert exit_code == 0
+    assert catalog_path.read_bytes() == original_bytes
+    output = capsys.readouterr().out
+    assert "street-market: meal_eligible None -> False" in output
+    assert "채울 대상(활성·비식당·비어 있음): 1곳, 채워짐: 1곳" in output
+
+
+def test_parse_id_list_strips_and_skips_empty_items() -> None:
+    assert parse_id_list(" a, b ,,c ") == ["a", "b", "c"]
+    assert parse_id_list(None) == []

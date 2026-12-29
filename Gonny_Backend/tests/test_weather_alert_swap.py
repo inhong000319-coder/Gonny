@@ -191,8 +191,10 @@ def test_swap_candidates_respect_all_rules_at_once():
             assert place.setting == "indoor"
             # active만
             assert place.is_active
-            # 식당 아님
-            assert "food" not in place.concept_tags
+            # 식당 아님 - 엔진(weather_alerts.py)과 같은 is_activity_candidate
+            # 기준. M1(2026.12.29) 이후 더현대 서울처럼 "food" 태그가 있어도
+            # meal_eligible=false인 명소는 활동 장소라 교체 후보가 될 수 있다.
+            assert place.is_activity_candidate
             # 그 슬롯 time_fit 포함
             assert item.time_slot in place.time_fit
             # 그 요일 휴무 아님

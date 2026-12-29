@@ -448,6 +448,11 @@ def test_travel_minutes_from_previous_unchanged_for_a_fixed_request() -> None:
     # slots, shifting these minutes again. Same rationale as above: this
     # test only guards travel_minutes_from_previous's own wiring, not which
     # place gets picked.
+    #
+    # Re-captured again (2026-12-29, M1) after 18 street/market landmarks
+    # became meal_eligible=False activity candidates and empty slot_bias
+    # values were filled by the common rule - day 1/3 evenings now pick
+    # 인사동 거리/익선동 한옥거리, shifting these minutes. Same rationale.
     service = RuleItineraryService()
     response = service.generate(_build_request("seoul"))
 
@@ -459,19 +464,19 @@ def test_travel_minutes_from_previous_unchanged_for_a_fixed_request() -> None:
     assert item_minutes == [
         (1, "morning", None),
         (1, "afternoon", 5),
-        (1, "evening", 7),
+        (1, "evening", 16),
         (2, "morning", None),
         (2, "afternoon", 7),
         (2, "evening", 28),
         (3, "morning", None),
-        (3, "afternoon", 8),
-        (3, "evening", 5),
+        (3, "afternoon", 5),
+        (3, "evening", 13),
     ]
     assert meal_minutes == [
-        (1, "lunch", 9),
-        (1, "dinner", 5),
+        (1, "lunch", 8),
+        (1, "dinner", 8),
         (2, "lunch", 5),
         (2, "dinner", 7),
-        (3, "lunch", 6),
-        (3, "dinner", 9),
+        (3, "lunch", 12),
+        (3, "dinner", 6),
     ]

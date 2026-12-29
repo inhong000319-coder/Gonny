@@ -198,7 +198,12 @@
       "rain_sensitive_light": false,
       "latitude": 37.57374,
       "longitude": 126.9853,
-      "meal_eligible": false
+      "meal_eligible": false,
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "myeongdong",
@@ -257,7 +262,13 @@
       "open_hours": "상시 개방",
       "closed_days": "연중무휴",
       "setting": "mixed",
-      "rain_sensitive_light": false
+      "rain_sensitive_light": false,
+      "meal_eligible": false,
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "namsan-tower",
@@ -375,7 +386,13 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "latitude": 37.5552233,
-      "longitude": 126.9235335
+      "longitude": 126.9235335,
+      "meal_eligible": false,
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "yeouido-hangang",
@@ -495,7 +512,13 @@
       "setting": "mixed",
       "rain_sensitive_light": false,
       "latitude": 37.497823,
-      "longitude": 127.027746
+      "longitude": 127.027746,
+      "meal_eligible": false,
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "coex",
@@ -686,7 +709,13 @@
       "open_hours": "점포 별로 상이함",
       "closed_days": "점포 별로 상이함",
       "setting": "mixed",
-      "rain_sensitive_light": false
+      "rain_sensitive_light": false,
+      "meal_eligible": false,
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seongsu",
@@ -747,7 +776,12 @@
       "closed_days": "점포별로 상이함",
       "setting": "mixed",
       "rain_sensitive_light": false,
-      "meal_eligible": false
+      "meal_eligible": false,
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "mangwon-market",
@@ -804,7 +838,13 @@
       "open_hours": "점포 별로 상이함",
       "closed_days": "점포 별로 상이함",
       "setting": "mixed",
-      "rain_sensitive_light": false
+      "rain_sensitive_light": false,
+      "meal_eligible": false,
+      "slot_bias": {
+        "morning": 5,
+        "afternoon": 5,
+        "evening": -4
+      }
     },
     {
       "id": "yeonnam-forest",
@@ -917,7 +957,13 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "latitude": 37.539967,
-      "longitude": 126.992012
+      "longitude": 126.992012,
+      "meal_eligible": false,
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "apgujeong-rodeo",
@@ -972,7 +1018,12 @@
       "rain_sensitive_light": false,
       "latitude": 37.52763,
       "longitude": 127.04063,
-      "meal_eligible": false
+      "meal_eligible": false,
+      "slot_bias": {
+        "morning": -4,
+        "afternoon": 5,
+        "evening": 5
+      }
     },
     {
       "id": "seokchon-lake",
@@ -1156,7 +1207,12 @@
       "setting": "outdoor",
       "rain_sensitive_light": false,
       "latitude": 37.567195,
-      "longitude": 126.991791
+      "longitude": 126.991791,
+      "meal_eligible": false,
+      "slot_bias": {
+        "morning": -4,
+        "evening": 5
+      }
     },
     {
       "id": "lotte-world-adventure",
@@ -1833,7 +1889,8 @@
       "setting": "indoor",
       "rain_sensitive_light": false,
       "latitude": 37.5665256,
-      "longitude": 127.0092236
+      "longitude": 127.0092236,
+      "meal_eligible": false
     },
     {
       "id": "war-memorial-korea",
@@ -2212,7 +2269,8 @@
       "setting": "indoor",
       "rain_sensitive_light": false,
       "latitude": 37.514165,
-      "longitude": 127.104075
+      "longitude": 127.104075,
+      "meal_eligible": false
     },
     {
       "id": "the-hyundai-seoul",
@@ -2280,7 +2338,8 @@
       "open_hours": "- 월요일~목요일 10:30~20:00- 금요일~일요일 10:30~20:30- 식당가 10:30~22:00",
       "closed_days": "※ 매월 상이하므로 홈페이지 확인 요망",
       "setting": "indoor",
-      "rain_sensitive_light": false
+      "rain_sensitive_light": false,
+      "meal_eligible": false
     },
     {
       "id": "63-square",
@@ -2664,7 +2723,8 @@
       "open_hours": "점포 별로 상이함",
       "closed_days": "점포 별로 상이함",
       "setting": "outdoor",
-      "rain_sensitive_light": false
+      "rain_sensitive_light": false,
+      "meal_eligible": false
     },
     {
       "id": "daelim-sangga",

@@ -285,7 +285,11 @@ def test_phase_ten_jeju_draft_places_fill_east_jeju_second_wave() -> None:
     # 같은 east-jeju의 slot_bias 없는 장소(월정리·애월 카페거리·오설록)와
     # 같은 조건으로 맞춘 것 - delmoondo_gimnyeong_slot_bias_removal.md
     # 참고).
-    assert east_places["delmoondo-gimnyeong"].slot_bias == {}
+    # M1(2026.12.29)에서 빈 slot_bias를 공통 규칙(normalize_existing_places.py
+    # (b))으로 채우면서 월정리·애월 카페거리·오설록과 함께 다시 채워졌다 -
+    # 이번엔 장소별 수작업 값이 아니라 같은 규칙으로 계산한 값이다
+    # (규칙 문서 §33).
+    assert east_places["delmoondo-gimnyeong"].slot_bias == {"morning": -4, "afternoon": 6, "evening": 6}
 
 
 def test_public_catalog_options_only_include_korean_focus_cities() -> None:

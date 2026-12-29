@@ -37,6 +37,12 @@ refill_gyeongju_slot_bias.py - slot_bias)를 --city로 어떤 도시든 받는
   (e) 미식 성격: (a)~(d) 반영 후 activity_type에 "미식"과 다른 유형이
       함께 있고 meal_eligible 필드 자체가 없는 곳을 "meal_eligible=false
       검토 대상"으로 보고만 한다(자동으로 고치지 않는다).
+  (m) meal_eligible 지정(M1, 2026.12.29): --meal-ineligible id,id,...로
+      준 장소의 meal_eligible을 false로 쓴다 - (e) 검토 결과 거리·시장형
+      명소로 판단한 곳을 활동 장소로 돌릴 때 쓴다. 카탈로그에 없는 id가
+      하나라도 있으면 아무것도 쓰지 않고 멈춘다. (b)·(e)는 이 지정이
+      반영된 뷰로 판정하므로, 같은 실행에서 새로 활동 장소가 된 곳의
+      slot_bias까지 채워진다.
 
 [바이트 보존] apply_place_expansion.py의 run_fill_slot_bias/
 normalize_gyeongju_existing.py와 같은 방식 - 대상 장소의 필드만 메모리에서
@@ -55,6 +61,7 @@ normalize_gyeongju_existing.py와 같은 방식 - 대상 장소의 필드만 메
 Usage:
     python scripts/normalize_existing_places.py --city gyeongju            # dry-run
     python scripts/normalize_existing_places.py --city gyeongju --apply    # 실제로 쓴다
+    python scripts/normalize_existing_places.py --city seoul --meal-ineligible myeongdong,hongdae
 """
 from __future__ import annotations
 
@@ -185,6 +192,23 @@ def build_effective_view(
     return view
 
 
+# --- (m) meal_eligible 지정 ----------------------------------------------------
+
+
+def parse_id_list(value: str | None) -> list[str]:
+    if not value:
+        return []
+    return [item.strip() for item in value.split(",") if item.strip()]
+
+
+def apply_meal_ineligible_view(places: list[dict[str, Any]], place_ids: set[str]) -> list[dict[str, Any]]:
+    """(b)(e) 판정용 뷰에 meal_eligible=false를 (가상으로) 반영한다 -
+    build_effective_view와 같이 원본 dict는 건드리지 않는다."""
+    if not place_ids:
+        return places
+    return [{**p, "meal_eligible": False} if p.get("id") in place_ids else p for p in places]
+
+
 # --- (b) slot_bias 채우기 -----------------------------------------------------
 
 
@@ -294,6 +318,7 @@ def run(
     area_map_path: Path | None = None,
     matches_path: Path | None = None,
     raw_path: Path | None = None,
+    meal_ineligible_ids: list[str] | None = None,
 ) -> int:
     with catalog_path.open("r", encoding="utf-8", newline="") as f:
         catalog_text = f.read()
@@ -301,6 +326,14 @@ def run(
     places = catalog.get("places", [])
     by_id = {p["id"]: p for p in places}
     target_places = select_target_places(places, city)
+
+    meal_ineligible_ids = meal_ineligible_ids or []
+    unknown_meal_ids = [pid for pid in meal_ineligible_ids if pid not in by_id]
+    if unknown_meal_ids:
+        print(f"[normalize_existing_places] --meal-ineligible에 카탈로그에 없는 id가 있어 아무것도 쓰지 않습니다: {unknown_meal_ids}")
+        return 1
+    meal_ineligible_set = set(meal_ineligible_ids)
+    to_mark_meal_ineligible = [pid for pid in meal_ineligible_ids if by_id[pid].get("meal_eligible") is not False]
 
     lines = [f"=== {city} 기존 장소 정리 ({'apply' if apply else 'dry-run'}) ==="]
     lines.append(f"대상(신규 확장 제외): {len(target_places)}곳 / 전체 {len(places)}곳")
@@ -321,8 +354,20 @@ def run(
             f"{[u.place_id for u in needs_decision_vocab]}"
         )
 
-    effective_own_places = build_effective_view(places, vocabulary_by_id)
-    effective_target_places = build_effective_view(target_places, vocabulary_by_id)
+    if meal_ineligible_ids:
+        lines.append(
+            f"\n(m) meal_eligible=false 지정: {len(to_mark_meal_ineligible)}곳 바꿈"
+            f"(이미 false {len(meal_ineligible_ids) - len(to_mark_meal_ineligible)}곳)"
+        )
+        for pid in to_mark_meal_ineligible:
+            lines.append(f"  - {pid}: meal_eligible {by_id[pid].get('meal_eligible')} -> False")
+
+    effective_own_places = apply_meal_ineligible_view(
+        build_effective_view(places, vocabulary_by_id), meal_ineligible_set
+    )
+    effective_target_places = apply_meal_ineligible_view(
+        build_effective_view(target_places, vocabulary_by_id), meal_ineligible_set
+    )
 
     # (b)
     fill_candidates = [p for p in effective_target_places if not is_restaurant(p) and is_slot_bias_empty(p)]
@@ -339,6 +384,8 @@ def run(
         s = stats[slot]
         lines.append(f"  {slot}: has={s['has_fill']}(n={s['has_n']})  not_has={s['not_has_fill']}(n={s['not_has_n']})")
     lines.append(f"  채울 대상(활성·비식당·비어 있음): {len(fill_candidates)}곳, 채워짐: {len(slot_bias_plan)}곳")
+    for place_id, new_bias in slot_bias_plan_by_id.items():
+        lines.append(f"  - {place_id}: {new_bias}")
     if no_sample_ids:
         lines.append(f"  표본 0이라 비워둠: {len(no_sample_ids)}곳 - {no_sample_ids[:10]}")
 
@@ -385,6 +432,9 @@ def run(
     for u in to_convert:
         by_id[u.place_id]["activity_type"] = u.new_values
         changed_ids.add(u.place_id)
+    for pid in to_mark_meal_ineligible:
+        by_id[pid]["meal_eligible"] = False
+        changed_ids.add(pid)
     for place_id, new_bias in slot_bias_plan_by_id.items():
         by_id[place_id]["slot_bias"] = new_bias
         changed_ids.add(place_id)
@@ -418,6 +468,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--area-map", type=Path, default=None, help='{"옛 area 값": "새 slug"} JSON 파일')
     parser.add_argument("--matches", type=Path, default=None, help='{"place_id": {"content_id": "str 또는 null"}} JSON 파일')
     parser.add_argument("--raw", type=Path, default=None, help="collect_place_candidates.py 원자료 JSON(--matches와 함께)")
+    parser.add_argument(
+        "--meal-ineligible",
+        default=None,
+        help="meal_eligible=false로 쓸 장소 id(쉼표로 구분) - 없는 id가 있으면 쓰지 않고 멈춘다",
+    )
     return parser.parse_args(argv)
 
 
@@ -431,6 +486,7 @@ def main(argv: list[str] | None = None) -> int:
         area_map_path=args.area_map,
         matches_path=args.matches,
         raw_path=args.raw,
+        meal_ineligible_ids=parse_id_list(args.meal_ineligible),
     )
 
 

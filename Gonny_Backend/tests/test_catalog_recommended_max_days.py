@@ -27,7 +27,10 @@ from app.domains.rule_planner.services.service import RuleItineraryService
 # 활성화했다 - 활동 후보 수 36 -> 108, recommended_max_days 16 -> 36(서울과
 # 같은 108 -> 36인 것은 두 도시의 메인/대안 합계가 각자 활성 비대안 활동
 # 후보 수에서 같은 108에 맞춰졌기 때문으로, 우연히 일치한다).
-EXPECTED_RECOMMENDED_MAX_DAYS = {"seoul": 36, "busan": 54, "jeju": 36}
+# M1(2026.12.29): 명소 18곳이 meal_eligible=false로 활동 후보가 돼
+# 서울 108->119(36->39), 부산 162->167(54->55). 제주는 2곳 늘어도
+# 110 // 3 = 36으로 그대로.
+EXPECTED_RECOMMENDED_MAX_DAYS = {"seoul": 39, "busan": 55, "jeju": 36}
 
 
 def _activity_candidate_count(city: str) -> int:

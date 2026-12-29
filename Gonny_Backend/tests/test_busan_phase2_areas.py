@@ -217,14 +217,16 @@ def test_busan_activity_candidate_count_and_recommended_max_days_after_full_acti
     # 식당 46곳(scripts/add_busan_restaurants_expansion.py --activate-added)과
     # 기장 46곳(scripts/add_busan_expansion_places.py --activate all)을 모두
     # 활성화한 뒤 - 활동 후보 146 -> 162, recommended_max_days 48 -> 54(162 // 3).
+    # M1(2026.12.29)에서 명소 5곳이 meal_eligible=false로 활동 후보가 돼
+    # 162 -> 167, 54 -> 55(167 // 3).
     catalog = _load_real_busan_catalog()
     active_count = sum(
         1
         for place in catalog.places
         if place.is_active and place.is_activity_candidate and place.mvp_tier != ALTERNATE_TIER
     )
-    assert active_count == 162
-    assert compute_recommended_max_days(active_count) == 54
+    assert active_count == 167
+    assert compute_recommended_max_days(active_count) == 55
 
 
 def test_busan_catalog_has_exactly_540_places_all_active():

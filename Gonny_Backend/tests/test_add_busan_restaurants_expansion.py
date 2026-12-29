@@ -400,6 +400,9 @@ def test_real_busan_catalog_active_place_count_and_recommended_max_days_after_ac
     # 모두 활성화한 뒤 - 비활성 장소가 하나도 안 남아 448->540.
     # recommended_max_days는 기장이 활동 후보를 늘려 48->54(162 // 3)가
     # 된다(식당 자체는 is_activity_candidate가 아니라서 영향 없음).
+    # M1(2026.12.29)에서 명소 5곳(광안리·자갈치·국제시장·BIFF 광장·
+    # Millac The Market)이 meal_eligible=false로 활동 후보가 돼 162->167,
+    # 54->55(167 // 3).
     from app.domains.destination_catalog.services.repository import DestinationCatalogRepository, compute_recommended_max_days
     from app.domains.destination_catalog.schemas import ALTERNATE_TIER
 
@@ -411,7 +414,7 @@ def test_real_busan_catalog_active_place_count_and_recommended_max_days_after_ac
     activity_candidate_count = sum(
         1 for place in catalog.places if place.is_active and place.is_activity_candidate and place.mvp_tier != ALTERNATE_TIER
     )
-    assert compute_recommended_max_days(activity_candidate_count) == 54
+    assert compute_recommended_max_days(activity_candidate_count) == 55
 
 
 def test_real_busan_catalog_rerunning_resolve_additions_adds_nothing_more() -> None:

@@ -7,7 +7,7 @@ import { PRICE_REFERENCE_PERIOD, formatApproxManwon, formatApproxManwonRange } f
 import { createItineraryItem } from "../../itinerary/api/create-itinerary-item";
 import { WeatherBanner } from "../../itinerary/components/weather-banner";
 import { createTrip } from "../../trips/api/create-trip";
-import { GonnyMap, type MapLine, type MapPin } from "../../../shared/map";
+import { GonnyMap, addAccommodationPinDay, type MapLine, type MapPin } from "../../../shared/map";
 import {
   createItineraryDocDownload,
   createItineraryPrintPreview,
@@ -584,13 +584,24 @@ function resolveInitialForm(locationState: unknown): PlannerFormState {
     return initialForm;
   }
   const { city, duration_label, companion_type } = quickStart as Record<string, unknown>;
+  const nextCity = typeof city === "string" && city ? city : initialForm.city;
+  const nextDurationLabel =
+    typeof duration_label === "string" && duration_label ? duration_label : initialForm.duration_label;
+  // 일자별 이동수단도 빠른 시작으로 정해진 도시·기간에 맞춰 시작한다 - 도시
+  // 목록(default_day_transport)은 아직 안 받았으니 우선 코드 기본값(제주만
+  // 자동차)으로 채우고, 목록이 도착하면 TripCreateForm의 effect가 그 도시의
+  // default_day_transport로 한 번 더 맞춘다(사용자가 이미 바꿨으면 그대로 둔다).
+  const days = parseNights(nextDurationLabel) + 1;
+  const defaultMode = defaultDayTravelMode(nextCity);
   return {
     ...initialForm,
-    city: typeof city === "string" && city ? city : initialForm.city,
-    duration_label: typeof duration_label === "string" && duration_label ? duration_label : initialForm.duration_label,
+    city: nextCity,
+    duration_label: nextDurationLabel,
     companion_type: companionOptions.includes(companion_type as CompanionType)
       ? (companion_type as CompanionType)
       : initialForm.companion_type,
+    transport_modes: [defaultMode],
+    transport_by_day: Array.from({ length: days }, () => defaultMode),
   };
 }
 
@@ -1651,7 +1662,16 @@ function buildResultMapData(params: {
   // 이름)로 키를 둔다.
   const missingCoordinateKeys = new Set<string>();
 
-  function addAccommodationPin(stay: AccommodationStay | null, stayLabel: string | null): [number, number] | null {
+  // 숙소 핀 id -> 핀 - 같은 숙소를 여러 날 거쳐 가도 핀은 하나이고,
+  // 거쳐 가는 일차만 dayNumbers에 더한다(지도 일차 필터에서 분할 숙소 중
+  // 그날 출발·도착 숙소만 진하게 두는 데 쓴다).
+  const accommodationPinsById = new Map<string, MapPin>();
+
+  function addAccommodationPin(
+    stay: AccommodationStay | null,
+    stayLabel: string | null,
+    day: number,
+  ): [number, number] | null {
     const accommodation = stay?.accommodation
       ? getEffectiveStayAccommodation(stay.accommodation, accommodationSwaps, stay.stay_index)
       : null;
@@ -1663,17 +1683,22 @@ function buildResultMapData(params: {
     const id = `accommodation-${stay.stay_index}`;
     if (!addedPinIds.has(id)) {
       addedPinIds.add(id);
-      pins.push({
+      const pin: MapPin = {
         id,
         latitude: accommodation.latitude,
         longitude: accommodation.longitude,
         kind: "accommodation",
+        // 숙소는 특정 일차에 속하지 않는다 - 필터·흐림은 dayNumbers로 판단.
         dayNumber: 0,
         stayLabel: stayLabel ?? undefined,
         ariaLabel: stayLabel ? `숙소 ${stayLabel}, ${accommodation.name}` : `숙소, ${accommodation.name}`,
         placeName: accommodation.name,
-      });
+      };
+      pins.push(pin);
+      accommodationPinsById.set(id, pin);
     }
+    const pin = accommodationPinsById.get(id);
+    if (pin) addAccommodationPinDay(pin, day);
     return [accommodation.longitude, accommodation.latitude];
   }
 
@@ -1698,6 +1723,7 @@ function buildResultMapData(params: {
     const startPoint = addAccommodationPin(
       startStay,
       showStayLabels && startStay ? String(accommodationStays.indexOf(startStay) + 1) : null,
+      day,
     );
 
     let activityOrder = 0;
@@ -1801,6 +1827,7 @@ function buildResultMapData(params: {
     const endPoint = addAccommodationPin(
       endStay,
       showStayLabels && endStay ? String(accommodationStays.indexOf(endStay) + 1) : null,
+      day,
     );
     if (endPoint) {
       const lastEntry = entries[entries.length - 1];
@@ -2385,6 +2412,10 @@ export function TripCreateForm() {
   const navigate = useNavigate();
   const location = useLocation();
   const [form, setForm] = useState<PlannerFormState>(() => resolveInitialForm(location.state));
+  // 랜딩 빠른 시작으로 도시가 정해진 채 들어왔으면, 도시 목록이 도착했을 때
+  // 그 도시의 default_day_transport로 일자별 이동수단을 한 번 맞춘다. 사용자가
+  // 그 전에 이동수단이나 도시를 직접 바꾸면 false로 내려 덮어쓰지 않는다.
+  const quickStartTransportPendingRef = useRef(form.city !== "");
   const [catalog, setCatalog] = useState<CatalogCityOption[]>([]);
   const [catalogLoading, setCatalogLoading] = useState(true);
   const [currentStep, setCurrentStep] = useState(1);
@@ -2611,6 +2642,13 @@ export function TripCreateForm() {
     if (!form.city) {
       return;
     }
+    // 도시 목록을 아직 받는 중이거나(첫 렌더엔 빈 배열) 못 받았으면(오류·빈
+    // 응답) "목록에 없다"고 판단할 근거가 없다 - 랜딩 빠른 시작으로 받은
+    // 도시가 목록 도착 전에 지워지던 문제(F1 버그 2). 목록을 받은 뒤 정말
+    // 없을 때만 지운다.
+    if (catalogLoading || cities.length === 0) {
+      return;
+    }
 
     const cityStillVisible = cities.some((option) => option.city === form.city);
     if (!cityStillVisible) {
@@ -2626,7 +2664,28 @@ export function TripCreateForm() {
         };
       });
     }
-  }, [cities, form.city]);
+  }, [catalogLoading, cities, form.city]);
+
+  // 빠른 시작 도시의 기본 이동수단을 도시 목록 도착 후 한 번 맞춘다(목록이
+  // 늦게 와도 같다). 목록에 그 도시가 없으면 위 effect가 도시를 지운다.
+  useEffect(() => {
+    if (!quickStartTransportPendingRef.current || catalogLoading || catalog.length === 0) {
+      return;
+    }
+    quickStartTransportPendingRef.current = false;
+    if (!catalog.some((option) => option.city === form.city)) {
+      return;
+    }
+    const defaultMode = defaultDayTravelMode(form.city, catalog);
+    setForm((prev) => {
+      const days = parseNights(prev.duration_label) + 1;
+      return {
+        ...prev,
+        transport_modes: [defaultMode],
+        transport_by_day: Array.from({ length: days }, () => defaultMode),
+      };
+    });
+  }, [catalog, catalogLoading, form.city]);
 
   useEffect(() => {
     const previousDocHref = docDownload?.href;
@@ -2709,6 +2768,9 @@ export function TripCreateForm() {
   };
 
   const updateField = <K extends keyof PlannerFormState>(key: K, value: PlannerFormState[K]) => {
+    if (key === "city") {
+      quickStartTransportPendingRef.current = false;
+    }
     setForm((prev) => {
       const next: PlannerFormState = { ...prev, [key]: value };
 
@@ -2763,6 +2825,7 @@ export function TripCreateForm() {
   };
 
   const toggleTransportMode = (mode: DayTransportMode) => {
+    quickStartTransportPendingRef.current = false;
     setForm((prev) => {
       const days = parseNights(prev.duration_label) + 1;
       const isSelected = prev.transport_modes.includes(mode);
@@ -2806,6 +2869,7 @@ export function TripCreateForm() {
   };
 
   const setDayTransportMode = (dayIndex: number, mode: DayTransportMode) => {
+    quickStartTransportPendingRef.current = false;
     setForm((prev) => {
       const nextByDay = [...prev.transport_by_day];
       nextByDay[dayIndex] = mode;

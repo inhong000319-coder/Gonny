@@ -4,6 +4,7 @@ import "./gonny-map.css";
 import type { GonnyMapProps } from "./types";
 
 export type { GonnyMapProps, MapPin, MapLine, MapPinKind } from "./types";
+export { addAccommodationPinDay } from "./day-filter";
 
 const GonnyMapCore = lazy(() => import("./gonny-map-core"));
 

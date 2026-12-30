@@ -2,7 +2,7 @@ import { useMemo, useState, type CSSProperties } from "react";
 import { useParams } from "react-router-dom";
 import { PublicLayout } from "../../app/layouts/public-layout";
 import { SharedItineraryItem, SharedTripStay } from "../../features/share/api/get-shared-trip";
-import { GonnyMap, type MapLine, type MapPin } from "../../shared/map";
+import { GonnyMap, addAccommodationPinDay, type MapLine, type MapPin } from "../../shared/map";
 import { useSharedTripQuery } from "../../features/share/hooks/use-shared-trip-query";
 import { formatSharedAccommodationLines } from "../../features/trips/utils/format-accommodation-label";
 import { useDocumentTitle } from "../../shared/hooks/use-document-title";
@@ -63,7 +63,12 @@ export function SharedTripPage() {
     const addedAccommodationIndexes = new Set<number>();
     const timeSlotOrder: Record<string, number> = { morning: 0, afternoon: 1, evening: 2 };
 
-    function addAccommodationPin(stay: SharedTripStay | null): [number, number] | null {
+    // 숙소 핀 index -> 핀 - 핀은 숙소마다 하나이고, 그 숙소에서 출발하거나
+    // 돌아오는 일차를 dayNumbers에 더한다(지도 일차 필터에서 분할 숙소 중
+    // 그날 출발·도착 숙소만 진하게 두는 데 쓴다).
+    const accommodationPinsByIndex = new Map<number, MapPin>();
+
+    function addAccommodationPin(stay: SharedTripStay | null, day: number): [number, number] | null {
       if (!stay) return null;
       if (stay.latitude == null || stay.longitude == null) {
         missingCoordinateKeys.add(`stay-${stay.stay_index}`);
@@ -72,17 +77,22 @@ export function SharedTripPage() {
       if (!addedAccommodationIndexes.has(stay.stay_index)) {
         addedAccommodationIndexes.add(stay.stay_index);
         const stayLabel = showStayLabels ? String(stay.stay_index + 1) : null;
-        pins.push({
+        const pin: MapPin = {
           id: `accommodation-${stay.stay_index}`,
           latitude: stay.latitude,
           longitude: stay.longitude,
           kind: "accommodation",
+          // 숙소는 특정 일차에 속하지 않는다 - 필터·흐림은 dayNumbers로 판단.
           dayNumber: 0,
           stayLabel: stayLabel ?? undefined,
           ariaLabel: stayLabel ? `숙소 ${stayLabel}, ${stay.accommodation_name}` : `숙소, ${stay.accommodation_name}`,
           placeName: stay.accommodation_name,
-        });
+        };
+        pins.push(pin);
+        accommodationPinsByIndex.set(stay.stay_index, pin);
       }
+      const pin = accommodationPinsByIndex.get(stay.stay_index);
+      if (pin) addAccommodationPinDay(pin, day);
       return [stay.longitude, stay.latitude];
     }
 
@@ -93,7 +103,7 @@ export function SharedTripPage() {
       const linePoints: [number, number][] = [];
       const startStay = group.day > 1 ? findSharedStayForDay(stays, group.day - 1) : null;
       const endStay = findSharedStayForDay(stays, group.day);
-      const startPoint = addAccommodationPin(startStay);
+      const startPoint = addAccommodationPin(startStay, group.day);
       if (startPoint) linePoints.push(startPoint);
 
       let activityOrder = 0;
@@ -126,7 +136,7 @@ export function SharedTripPage() {
         linePoints.push([item.longitude, item.latitude]);
       }
 
-      const endPoint = addAccommodationPin(endStay);
+      const endPoint = addAccommodationPin(endStay, group.day);
       if (endPoint) linePoints.push(endPoint);
 
       if (linePoints.length >= 2) {

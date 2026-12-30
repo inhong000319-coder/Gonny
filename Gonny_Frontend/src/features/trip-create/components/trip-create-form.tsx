@@ -7,7 +7,7 @@ import { PRICE_REFERENCE_PERIOD, formatApproxManwon, formatApproxManwonRange } f
 import { createItineraryItem } from "../../itinerary/api/create-itinerary-item";
 import { WeatherBanner } from "../../itinerary/components/weather-banner";
 import { createTrip } from "../../trips/api/create-trip";
-import { GonnyMap, type MapLine, type MapPin } from "../../../shared/map";
+import { GonnyMap, addAccommodationPinDay, type MapLine, type MapPin } from "../../../shared/map";
 import {
   createItineraryDocDownload,
   createItineraryPrintPreview,
@@ -1651,7 +1651,16 @@ function buildResultMapData(params: {
   // 이름)로 키를 둔다.
   const missingCoordinateKeys = new Set<string>();
 
-  function addAccommodationPin(stay: AccommodationStay | null, stayLabel: string | null): [number, number] | null {
+  // 숙소 핀 id -> 핀 - 같은 숙소를 여러 날 거쳐 가도 핀은 하나이고,
+  // 거쳐 가는 일차만 dayNumbers에 더한다(지도 일차 필터에서 분할 숙소 중
+  // 그날 출발·도착 숙소만 진하게 두는 데 쓴다).
+  const accommodationPinsById = new Map<string, MapPin>();
+
+  function addAccommodationPin(
+    stay: AccommodationStay | null,
+    stayLabel: string | null,
+    day: number,
+  ): [number, number] | null {
     const accommodation = stay?.accommodation
       ? getEffectiveStayAccommodation(stay.accommodation, accommodationSwaps, stay.stay_index)
       : null;
@@ -1663,17 +1672,22 @@ function buildResultMapData(params: {
     const id = `accommodation-${stay.stay_index}`;
     if (!addedPinIds.has(id)) {
       addedPinIds.add(id);
-      pins.push({
+      const pin: MapPin = {
         id,
         latitude: accommodation.latitude,
         longitude: accommodation.longitude,
         kind: "accommodation",
+        // 숙소는 특정 일차에 속하지 않는다 - 필터·흐림은 dayNumbers로 판단.
         dayNumber: 0,
         stayLabel: stayLabel ?? undefined,
         ariaLabel: stayLabel ? `숙소 ${stayLabel}, ${accommodation.name}` : `숙소, ${accommodation.name}`,
         placeName: accommodation.name,
-      });
+      };
+      pins.push(pin);
+      accommodationPinsById.set(id, pin);
     }
+    const pin = accommodationPinsById.get(id);
+    if (pin) addAccommodationPinDay(pin, day);
     return [accommodation.longitude, accommodation.latitude];
   }
 
@@ -1698,6 +1712,7 @@ function buildResultMapData(params: {
     const startPoint = addAccommodationPin(
       startStay,
       showStayLabels && startStay ? String(accommodationStays.indexOf(startStay) + 1) : null,
+      day,
     );
 
     let activityOrder = 0;
@@ -1801,6 +1816,7 @@ function buildResultMapData(params: {
     const endPoint = addAccommodationPin(
       endStay,
       showStayLabels && endStay ? String(accommodationStays.indexOf(endStay) + 1) : null,
+      day,
     );
     if (endPoint) {
       const lastEntry = entries[entries.length - 1];

@@ -19,6 +19,7 @@ import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import "./gonny-map.css";
 import { resolveMapStyleUrl } from "./map-style-url";
 import { dayColorIndex, getDayTextColorVar, resolveDayColorHexByIndex } from "./day-color";
+import { countAccommodationPins, getDayFocusPins, getFilterDayNumbers, isPinDimmed } from "./day-filter";
 import { GONNY_MAP_LOCALE } from "./locale";
 import type { GonnyMapProps, MapPin } from "./types";
 
@@ -118,7 +119,8 @@ export default function GonnyMapCore({
   const [mapLoaded, setMapLoaded] = useState(false);
   const [mapState, setMapState] = useState<"loading" | "ready" | "error">("loading");
 
-  const dayNumbers = Array.from(new Set(pins.map((pin) => pin.dayNumber))).sort((a, b) => a - b);
+  // 숙소 핀(dayNumber 0)은 빼고 모은다 - "0일차" 버튼이 생기지 않게(day-filter.ts).
+  const dayNumbers = getFilterDayNumbers(pins);
 
   // --- 지도 생성(마운트 1회) ---
   useEffect(() => {
@@ -244,6 +246,7 @@ export default function GonnyMapCore({
     if (!map || !mapLoaded) return;
 
     const nextIds = new Set(pins.map((pin) => pin.id));
+    const accommodationPinCount = countAccommodationPins(pins);
     for (const [id, marker] of markersRef.current.entries()) {
       if (!nextIds.has(id)) {
         marker.remove();
@@ -259,7 +262,11 @@ export default function GonnyMapCore({
         el.className = `gonny-map-pin gonny-map-pin--${pin.kind}`;
         // 핀 배경·선택 링은 흰 숫자와의 대비 때문에 --day-N이 아니라
         // --day-N-text를 쓴다(요구사항 4) - 지도 선(점선)은 --day-N 그대로.
-        el.style.setProperty("--pin-day-color", getDayTextColorVar(pin.dayNumber));
+        // 숙소 핀은 특정 일차에 속하지 않아 일차색을 넣지 않는다(선택 링은
+        // CSS 기본값 --brand).
+        if (pin.kind !== "accommodation") {
+          el.style.setProperty("--pin-day-color", getDayTextColorVar(pin.dayNumber));
+        }
         if (pin.kind === "accommodation") {
           el.innerHTML = ACCOMMODATION_PIN_ICON;
           if (pin.stayLabel) {
@@ -289,7 +296,7 @@ export default function GonnyMapCore({
 
       const el = marker.getElement();
       const isSelected = selectedPinId === pin.id;
-      const isDimmed = activeDay !== "all" && pin.dayNumber !== activeDay;
+      const isDimmed = isPinDimmed(pin, activeDay, accommodationPinCount);
       el.classList.toggle("gonny-map-pin--selected", isSelected);
       el.classList.toggle("gonny-map-pin--dimmed", isDimmed);
     }
@@ -331,7 +338,8 @@ export default function GonnyMapCore({
     setActiveDay(day);
     const map = mapRef.current;
     if (!map) return;
-    const targetPins = day === "all" ? pins : pins.filter((pin) => pin.dayNumber === day);
+    // 그 일차의 활동·식사 핀과, 그날 진하게 남는 숙소 핀을 함께 넣는다.
+    const targetPins = getDayFocusPins(pins, day);
     const bounds = buildBounds(targetPins);
     if (!bounds) return;
     if (prefersReducedMotion()) {

@@ -5,8 +5,14 @@ export type MapPin = {
   latitude: number;
   longitude: number;
   kind: MapPinKind;
-  /** 일차색 결정에 쓴다(숙소 핀은 모양이 달라 색에 쓰지 않는다). */
+  /** 활동·식사 핀의 일차 - 핀 색과 일차 필터에 쓴다. 숙소 핀은 특정
+   * 일차에 속하지 않아 0을 넣고, 색·필터 버튼·흐림 판단에 쓰지 않는다
+   * (숙소는 dayNumbers로 판단 - day-filter.ts). */
   dayNumber: number;
+  /** 숙소 핀에만: 이 숙소에서 출발하거나 이 숙소로 돌아오는 일차 목록.
+   * 분할 숙소에서 일차를 골랐을 때 어느 숙소를 진하게 둘지 정한다. 없으면
+   * 항상 진하게 둔다. */
+  dayNumbers?: number[];
   /** 활동 핀에만 표시하는 그날의 방문 순번. */
   order?: number;
   /** 분할 숙소일 때 "1"/"2" 같은 표시. */

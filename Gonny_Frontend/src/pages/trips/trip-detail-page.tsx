@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { AppShell } from "../../app/layouts/app-shell";
-import { GonnyMap, type MapLine, type MapPin } from "../../shared/map";
+import { GonnyMap, addAccommodationPinDay, type MapLine, type MapPin } from "../../shared/map";
 import { queryKeys } from "../../shared/api/query-keys";
 import { AddExpenseForm } from "../../features/budget/components/add-expense-form";
 import { BudgetSummaryCard } from "../../features/budget/components/budget-summary-card";
@@ -126,7 +126,12 @@ export function TripDetailPage() {
     const addedAccommodationIndexes = new Set<number>();
     const timeSlotOrder: Record<string, number> = { morning: 0, afternoon: 1, evening: 2 };
 
-    function addAccommodationPin(stay: TripStayOverview | null): [number, number] | null {
+    // 숙소 핀 index -> 핀 - 핀은 숙소마다 하나이고, 그 숙소에서 출발하거나
+    // 돌아오는 일차를 dayNumbers에 더한다(지도 일차 필터에서 분할 숙소 중
+    // 그날 출발·도착 숙소만 진하게 두는 데 쓴다).
+    const accommodationPinsByIndex = new Map<number, MapPin>();
+
+    function addAccommodationPin(stay: TripStayOverview | null, day: number): [number, number] | null {
       if (!stay) return null;
       if (stay.latitude == null || stay.longitude == null) {
         missingCoordinateKeys.add(`stay-${stay.stayIndex}`);
@@ -135,17 +140,22 @@ export function TripDetailPage() {
       if (!addedAccommodationIndexes.has(stay.stayIndex)) {
         addedAccommodationIndexes.add(stay.stayIndex);
         const stayLabel = showStayLabels ? String(stay.stayIndex + 1) : null;
-        pins.push({
+        const pin: MapPin = {
           id: `accommodation-${stay.stayIndex}`,
           latitude: stay.latitude,
           longitude: stay.longitude,
           kind: "accommodation",
+          // 숙소는 특정 일차에 속하지 않는다 - 필터·흐림은 dayNumbers로 판단.
           dayNumber: 0,
           stayLabel: stayLabel ?? undefined,
           ariaLabel: stayLabel ? `숙소 ${stayLabel}, ${stay.accommodationName}` : `숙소, ${stay.accommodationName}`,
           placeName: stay.accommodationName,
-        });
+        };
+        pins.push(pin);
+        accommodationPinsByIndex.set(stay.stayIndex, pin);
       }
+      const pin = accommodationPinsByIndex.get(stay.stayIndex);
+      if (pin) addAccommodationPinDay(pin, day);
       return [stay.longitude, stay.latitude];
     }
 
@@ -159,7 +169,7 @@ export function TripDetailPage() {
       // 오늘 밤(dayNumber박째) 묵을 숙소로 복귀 - 마지막 날(체크아웃 날)은
       // 그날 밤이 없어 findStayForDay가 null을 돌려준다.
       const endStay = findStayForDay(stays, dayNumber);
-      const startPoint = addAccommodationPin(startStay);
+      const startPoint = addAccommodationPin(startStay, dayNumber);
       if (startPoint) linePoints.push(startPoint);
 
       let activityOrder = 0;
@@ -190,7 +200,7 @@ export function TripDetailPage() {
         linePoints.push([item.longitude, item.latitude]);
       }
 
-      const endPoint = addAccommodationPin(endStay);
+      const endPoint = addAccommodationPin(endStay, dayNumber);
       if (endPoint) linePoints.push(endPoint);
 
       if (linePoints.length >= 2) {
